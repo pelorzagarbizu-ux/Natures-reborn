@@ -40,11 +40,11 @@ public class PandaRojoModel extends AnimalModel {
 			head.zRot = Mth.sin(t * 0.04F) * 0.08F;
 			// patas colgando hacia delante por encima de los hombros (relajadas, se balancean un poco)
 			float bal = Mth.sin(t * 0.06F) * 0.08F;
-			rf.zRot = 1.1F + bal; lf.zRot = 1.1F - bal; rf.xRot = 0.15F; lf.xRot = -0.15F;
-			rh.zRot = 1.1F - bal; lh.zRot = 1.1F + bal; rh.xRot = 0.15F; lh.xRot = -0.15F;
+			rf.zRot = -1.1F + bal; lf.zRot = -1.1F - bal; rf.xRot = 0.15F; lf.xRot = -0.15F;
+			rh.zRot = -1.1F - bal; lh.zRot = -1.1F + bal; rh.xRot = 0.15F; lh.xRot = -0.15F;
 			rf.y += 1F; lf.y += 1F; rh.y += 1F; lh.y += 1F;
 			// la cola cuelga hacia abajo, meciéndose
-			tail.xRot = 1.45F + Mth.sin(t * 0.07F) * 0.06F; tail.yRot = 0.25F; tail.zRot = Mth.sin(t * 0.05F) * 0.1F;
+			tail.xRot = -1.45F + Mth.sin(t * 0.07F) * 0.06F; tail.yRot = 0.25F; tail.zRot = Mth.sin(t * 0.05F) * 0.1F;
 			return;
 		}
 		float su = progreso(s.especial[es.animales.entity.PandaRojo.ESP_SUSTO], t, 30);
