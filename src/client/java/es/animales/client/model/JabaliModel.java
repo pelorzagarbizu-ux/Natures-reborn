@@ -34,6 +34,7 @@ public class JabaliModel extends AnimalModel {
 		andar(pos, vel, 1.15F, 0.95F, rf, lf, rh, lh);
 		this.body.y += Mth.abs(Mth.cos(pos * 0.95F)) * -0.6F * vel;
 		this.head.y += Mth.abs(Mth.cos(pos * 0.95F)) * -0.5F * vel;
+		cabezaCria(this.head, s, 1.4F);
 		mirar(this.head, s, 25, 35);
 
 		// cola que no para quieta, orejas que se sacuden de vez en cuando

@@ -42,6 +42,11 @@ public final class ModItems {
 	public static final Item ERIZO_SPAWN_EGG = huevo("erizo", ModEntities.ERIZO);
 	public static final Item JABALI_SPAWN_EGG = huevo("jabali", ModEntities.JABALI);
 	public static final Item TIGRE_SPAWN_EGG = huevo("tigre", ModEntities.TIGRE);
+	public static final Item NUTRIA_SPAWN_EGG = huevo("nutria", ModEntities.NUTRIA);
+	public static final Item FLAMENCO_SPAWN_EGG = huevo("flamenco", ModEntities.FLAMENCO);
+	public static final Item KOALA_SPAWN_EGG = huevo("koala", ModEntities.KOALA);
+	public static final Item CANGURO_SPAWN_EGG = huevo("canguro", ModEntities.CANGURO);
+	public static final Item JIRAFA_SPAWN_EGG = huevo("jirafa", ModEntities.JIRAFA);
 
 	private ModItems() {}
 

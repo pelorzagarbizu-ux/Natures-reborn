@@ -22,6 +22,15 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		return m;
 	}
 
+	/** Las crías tienen la cabeza proporcionalmente más grande. */
+	protected static void cabezaCria(final ModelPart cabeza, final AnimalRenderState s, final float factor) {
+		if (s.isBaby) {
+			cabeza.xScale = factor;
+			cabeza.yScale = factor;
+			cabeza.zScale = factor;
+		}
+	}
+
 	/** Gira la cabeza hacia donde mira el animal, con límites. */
 	protected static void mirar(final ModelPart cabeza, final AnimalRenderState s, final float maxArriba, final float maxLado) {
 		cabeza.xRot += Mth.clamp(s.xRot, -maxArriba, maxArriba) * Mth.DEG_TO_RAD;

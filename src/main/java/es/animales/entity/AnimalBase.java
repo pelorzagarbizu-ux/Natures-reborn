@@ -33,6 +33,14 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -55,12 +63,48 @@ public abstract class AnimalBase extends Animal {
 	private static final AttributeModifier LENTO_ACECHO = new AttributeModifier(AnimalesMod.id("acecho"), -0.55, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 	private @Nullable LivingEntity ultimoObjetivo;
 	private float acechoAnim, acechoAnimO;
+	private final float[] valorAnim = new float[4];
+	private final float[] valorAnimO = new float[4];
 
 	public final AnimationState ataque = new AnimationState();
 	public final AnimationState[] especial = { new AnimationState(), new AnimationState(), new AnimationState() };
 
 	protected AnimalBase(final EntityType<? extends AnimalBase> type, final Level level) {
 		super(type, level);
+		if (this.anfibio()) {
+			this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.1F, 0.5F, true);
+			this.lookControl = new SmoothSwimmingLookControl(this, 20);
+			this.setPathfindingMalus(PathType.WATER, 0.0F);
+		}
+	}
+
+	/** Los anfibios nadan y bucean con soltura y aguantan mucho la respiración. */
+	protected boolean anfibio() { return false; }
+
+	@Override
+	protected PathNavigation createNavigation(final Level level) {
+		return this.anfibio() ? new AmphibiousPathNavigation(this, level) : super.createNavigation(level);
+	}
+
+	@Override
+	protected void travelInWater(final Vec3 input, final double baseGravity, final boolean isFalling, final double oldY) {
+		if (this.anfibio()) {
+			this.moveRelative(this.getSpeed(), input);
+			this.move(MoverType.SELF, this.getDeltaMovement());
+			this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
+		} else {
+			super.travelInWater(input, baseGravity, isFalling, oldY);
+		}
+	}
+
+	@Override
+	public int getMaxAirSupply() {
+		return this.anfibio() ? 6000 : super.getMaxAirSupply();
+	}
+
+	@Override
+	public boolean isPushedByFluid() {
+		return !this.anfibio() && super.isPushedByFluid();
 	}
 
 	public abstract Caracter caracter();
@@ -120,7 +164,9 @@ public abstract class AnimalBase extends Animal {
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(0, new FloatGoal(this));
+		if (!this.anfibio()) {
+			this.goalSelector.addGoal(0, new FloatGoal(this));
+		}
 		if (this.caracter() == Caracter.PACIFICO) {
 			this.goalSelector.addGoal(1, new PanicGoal(this, this.velocidadHuida()));
 		} else {
@@ -136,7 +182,12 @@ public abstract class AnimalBase extends Animal {
 		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, this::isFood, false));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1));
 		this.objetivosPropios();
-		this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0));
+		if (this.anfibio()) {
+			this.goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 30));
+			this.goalSelector.addGoal(7, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(this, 1.0));
+		} else {
+			this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0));
+		}
 		this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
 	}
@@ -150,6 +201,10 @@ public abstract class AnimalBase extends Animal {
 		if (this.level().isClientSide()) {
 			this.acechoAnimO = this.acechoAnim;
 			this.acechoAnim += ((this.estaAcechando() ? 1.0F : 0.0F) - this.acechoAnim) * 0.2F;
+			for (int i = 1; i < 4; i++) {
+				this.valorAnimO[i] = this.valorAnim[i];
+				this.valorAnim[i] += (this.objetivoValor(i) - this.valorAnim[i]) * 0.15F;
+			}
 		}
 		// en pacífico los agresivos se calman
 		if (!this.level().isClientSide() && this.caracter() == Caracter.AGRESIVO
@@ -194,8 +249,14 @@ public abstract class AnimalBase extends Animal {
 	 * El 0 es lo agachado que va al acechar (0..1); los demás los usa cada animal.
 	 */
 	public float valorRender(final int i, final float partialTicks) {
-		return i == 0 ? this.acechoAnimO + (this.acechoAnim - this.acechoAnimO) * partialTicks : 0.0F;
+		if (i == 0) {
+			return this.acechoAnimO + (this.acechoAnim - this.acechoAnimO) * partialTicks;
+		}
+		return this.valorAnimO[i] + (this.valorAnim[i] - this.valorAnimO[i]) * partialTicks;
 	}
+
+	/** Hacia dónde tiende cada valor de animación 1..3 (en el cliente se suaviza solo). */
+	protected float objetivoValor(final int i) { return 0.0F; }
 
 	@SuppressWarnings("unchecked")
 	@Override

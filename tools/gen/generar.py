@@ -9,6 +9,11 @@ from modelo import generar  # noqa: E402
 ANIMALES = {
     'jabali': ('JabaliLayer', {'extra': 'cria'}),
     'tigre': ('TigreLayer', {}),
+    'nutria': ('NutriaLayer', {}),
+    'flamenco': ('FlamencoLayer', {}),
+    'koala': ('KoalaLayer', {}),
+    'canguro': ('CanguroLayer', {}),
+    'jirafa': ('JirafaLayer', {}),
 }
 
 

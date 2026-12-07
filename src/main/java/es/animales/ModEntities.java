@@ -3,6 +3,11 @@ package es.animales;
 import es.animales.entity.Erizo;
 import es.animales.entity.Jabali;
 import es.animales.entity.Tigre;
+import es.animales.entity.Nutria;
+import es.animales.entity.Flamenco;
+import es.animales.entity.Koala;
+import es.animales.entity.Canguro;
+import es.animales.entity.Jirafa;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -34,6 +39,17 @@ public final class ModEntities {
 	public static final EntityType<Tigre> TIGRE = animal("tigre", Tigre::new, MobCategory.CREATURE, 1.3F, 1.25F, Tigre::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 
+	public static final EntityType<Nutria> NUTRIA = animal("nutria", Nutria::new, MobCategory.CREATURE, 0.7F, 0.5F, Nutria::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Flamenco> FLAMENCO = animal("flamenco", Flamenco::new, MobCategory.CREATURE, 0.6F, 1.6F, Flamenco::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Koala> KOALA = animal("koala", Koala::new, MobCategory.CREATURE, 0.7F, 0.9F, Koala::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Canguro> CANGURO = animal("canguro", Canguro::new, MobCategory.CREATURE, 0.8F, 1.6F, Canguro::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Jirafa> JIRAFA = animal("jirafa", Jirafa::new, MobCategory.CREATURE, 1.2F, 3.0F, Jirafa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+
 	private ModEntities() {}
 
 	private static <T extends Mob> EntityType<T> animal(final String name, final EntityType.EntityFactory<T> factory,
@@ -57,5 +73,10 @@ public final class ModEntities {
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TIGRE, 2, 1, 1);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER), NUTRIA, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), FLAMENCO, 8, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE, Biomes.SAVANNA_PLATEAU), KOALA, 5, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), CANGURO, 6, 2, 4);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), JIRAFA, 5, 2, 3);
 	}
 }

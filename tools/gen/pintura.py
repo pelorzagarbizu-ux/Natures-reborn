@@ -155,3 +155,18 @@ def pintar_ojo(p, x, y, iris, grande=False, brillo=True):
         p.put(x + 1, y, iris)
     if brillo and grande:
         p.put(x, y, (240, 236, 228, 255))
+
+
+def parches_pincel(p, r, cara, fondo, parche, tam=4, semilla=0):
+    """Manchas poligonales separadas por líneas claras (jirafa)."""
+    u, v, w, h = r
+    rnd = random.Random(semilla + u * 7 + v * 13)
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            cx, cy = (x + (y // tam) % 2 * (tam // 2)) // tam, y // tam
+            lx, ly = (x + (y // tam) % 2 * (tam // 2)) % tam, y % tam
+            borde = lx == 0 or ly == 0
+            c = fondo if borde else parche
+            if not borde and rnd.random() < 0.12:
+                c = oscurecer(parche, 0.12)
+            p.put(x, y, c)

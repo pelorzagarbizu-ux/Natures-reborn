@@ -35,6 +35,7 @@ public class TigreModel extends AnimalModel {
 		andar(pos, vel, 0.95F * (1 - acecho * 0.4F), 0.7F, rf, lf, rh, lh);
 		this.body.zRot += Mth.cos(pos * 0.7F) * 0.04F * vel;
 		this.head.zRot -= Mth.cos(pos * 0.7F) * 0.03F * vel;
+		cabezaCria(this.head, s, 1.4F);
 		mirar(this.head, s, 30, 45);
 
 		// respiración y orejas atentas

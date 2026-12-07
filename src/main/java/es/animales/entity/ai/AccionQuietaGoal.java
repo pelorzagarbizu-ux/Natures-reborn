@@ -32,7 +32,7 @@ public class AccionQuietaGoal extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return this.mob.getTarget() == null && !this.mob.isInWater() && this.mob.onGround()
+		return this.mob.getTarget() == null && this.mob.onGround()
 			&& this.mob.getRandom().nextInt(this.probabilidad) == 0 && this.condicion.test(this.mob);
 	}
 

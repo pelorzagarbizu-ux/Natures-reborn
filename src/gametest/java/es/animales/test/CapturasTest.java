@@ -17,7 +17,7 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" } };
+	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.5" }, { "koala", "0.9" }, { "canguro", "1.5" }, { "jirafa", "2.8" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
@@ -102,10 +102,10 @@ public class CapturasTest implements FabricClientGameTest {
 				int est = 5 + i;
 				server.runCommand("tp @a " + (est * SEP) + " 152 -3");
 				sp.getConnection().waitForChunksRender();
-				foto(ctx, server, est, 2.2 * tam, 0.6 * tam, id + "-1-adulto");
+				foto(ctx, server, est, 1.5 * tam + 0.6, 0.5 * tam, id + "-1-adulto");
 				double x = est * SEP + 0.5;
 				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f 0.5 facing %.2f %.2f 0.5",
-					x - 2.6 * tam, 150 + 0.3 * tam, x, 150 + 0.4 * tam - 1.55));
+					x - 1.9 * tam - 0.4, 150 + 0.2 * tam, x, 150 + 0.4 * tam - 1.55));
 				ctx.waitTicks(10);
 				ctx.takeScreenshot(id + "-2-perfil");
 				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing %.2f 148.75 3.0",

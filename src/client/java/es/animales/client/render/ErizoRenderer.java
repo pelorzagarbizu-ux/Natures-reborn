@@ -30,6 +30,13 @@ public class ErizoRenderer extends MobRenderer<Erizo, ErizoRenderState, ErizoMod
 	}
 
 	@Override
+	protected void scale(final ErizoRenderState s, final com.mojang.blaze3d.vertex.PoseStack pose) {
+		if (s.ageScale != 1.0F) {
+			pose.scale(s.ageScale, s.ageScale, s.ageScale);
+		}
+	}
+
+	@Override
 	public Identifier getTextureLocation(final ErizoRenderState state) {
 		return TEXTURA;
 	}

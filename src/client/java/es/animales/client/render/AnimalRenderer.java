@@ -45,8 +45,9 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 
 	@Override
 	protected void scale(final AnimalRenderState s, final PoseStack pose) {
-		if (this.escala != 1.0F) {
-			pose.scale(this.escala, this.escala, this.escala);
+		float e = this.escala * s.ageScale;
+		if (e != 1.0F) {
+			pose.scale(e, e, e);
 		}
 	}
 
