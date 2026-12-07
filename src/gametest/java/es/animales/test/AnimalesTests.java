@@ -29,7 +29,7 @@ public class AnimalesTests {
 		Jabali a = h.spawn(ModEntities.JABALI, POS);
 		Jabali b = h.spawn(ModEntities.JABALI, POS.east());
 		Player p = h.makeMockServerPlayerInLevel();
-		p.setPos(h.absoluteVec(POS.getCenter()).add(0, 0, 2));
+		p.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 3.5)));
 		a.hurtServer(level, level.damageSources().playerAttack(p), 1.0F);
 		h.runAfterDelay(10, () -> {
 			h.assertTrue(a.getTarget() == p, "el jabalí golpeado va a por el jugador");
