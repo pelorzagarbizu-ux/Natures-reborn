@@ -24,14 +24,27 @@ public class PandaRojoModel extends AnimalModel {
 		mirar(head, s, 25, 50);
 		tail.yRot += Mth.sin(t * 0.1F) * 0.35F; tail.xRot += Mth.sin(t * 0.07F) * 0.08F;
 		if (s.valor[1] > 0.5F || s.subido) {
-			// enroscado en el cuello del dueño: cruzado sobre los hombros, por detrás de la cabeza
+			// Como una bufanda: cruzado sobre los hombros por detrás de la nuca, la cabeza asomando por el hombro
+			// izquierdo mirando hacia delante, las patas delanteras colgando sobre ese hombro, las traseras sobre el otro
+			// y la cola cayendo por delante del pecho.
 			this.raiz.yRot = Mth.HALF_PI;
-			this.raiz.z = 5.5F;
-			this.raiz.y = -1.0F;
-			body.zRot += 0.15F;
-			head.xRot += 0.5F; head.yRot += -0.6F + Mth.sin(t * 0.05F) * 0.2F;
-			rf.xRot -= 0.9F; lf.xRot -= 0.9F; rh.xRot += 0.9F; lh.xRot += 0.9F;
-			tail.xRot += 1.35F; tail.yRot = Mth.sin(t * 0.08F) * 0.15F;
+			this.raiz.z = 3.5F;
+			this.raiz.y = 4.5F;
+			float resp = Mth.sin(t * 0.08F);
+			body.y += 1.0F; body.yScale = 1F + resp * 0.03F;
+			body.zRot += 0.1F;
+			// cabeza: sobre el hombro, girada hacia donde mira el dueño, con cabeceos curiosos
+			head.y += 1.5F; head.z += 0.5F;
+			head.yRot = -1.25F + Mth.sin(t * 0.03F) * 0.25F;
+			head.xRot = 0.15F + Mth.sin(t * 0.05F) * 0.1F;
+			head.zRot = Mth.sin(t * 0.04F) * 0.08F;
+			// patas colgando hacia delante por encima de los hombros (relajadas, se balancean un poco)
+			float bal = Mth.sin(t * 0.06F) * 0.08F;
+			rf.zRot = 1.1F + bal; lf.zRot = 1.1F - bal; rf.xRot = 0.15F; lf.xRot = -0.15F;
+			rh.zRot = 1.1F - bal; lh.zRot = 1.1F + bal; rh.xRot = 0.15F; lh.xRot = -0.15F;
+			rf.y += 1F; lf.y += 1F; rh.y += 1F; lh.y += 1F;
+			// la cola baja por delante del pecho, meciéndose
+			tail.xRot = 0.35F; tail.yRot = -1.35F + Mth.sin(t * 0.07F) * 0.12F; tail.zRot = 0.9F;
 			return;
 		}
 		float su = progreso(s.especial[es.animales.entity.PandaRojo.ESP_SUSTO], t, 30);

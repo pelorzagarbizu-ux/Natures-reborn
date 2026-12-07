@@ -30,7 +30,7 @@ ANIMALES = {
     'calamar_gigante': ('CalamarGiganteLayer', {}),
     'komodo': ('KomodoLayer', {}),
     'castor': ('CastorLayer', {}),
-    'leon': ('LeonLayer', {}),
+    'leon': ('LeonLayer', {'hembra': True}),
     'cebra': ('CebraLayer', {'variantes': 3}),
     'elefante': ('ElefanteLayer', {}),
     'rinoceronte': ('RinoceronteLayer', {}),
@@ -69,6 +69,16 @@ def main():
             textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
             mod.SEMILLA[0] = 0
+        if op.get('hembra'):
+            antes = {k: getattr(mod, k) for k in mod.HEMBRA}
+            for k, val in mod.HEMBRA.items():
+                setattr(mod, k, val)
+            raiz = mod.modelo()
+            repartir(raiz)
+            textura(raiz, tam, hash(i) % 1000 + 5).save(os.path.join(
+                RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_1.png' % (i, i)))
+            for k, val in antes.items():
+                setattr(mod, k, val)
         print(i, tam)
 
 

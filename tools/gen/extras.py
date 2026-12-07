@@ -337,6 +337,7 @@ def generar_etiquetas(D, escribir):
 TEXTOS = {
     'block.animales.mesa_curtido': ('Mesa de curtido', 'Tanning Table'),
     'item.animales.mesa_curtido': ('Mesa de curtido', 'Tanning Table'),
+    'entity.animales.leona': ('Leona', 'Lioness'),
     'effect.animales.sangrado': ('Sangrado', 'Bleeding'),
     'effect.animales.camuflaje': ('Camuflaje', 'Camouflage'),
     'entity.animales.flecha_aguila': ('Flecha de pluma de águila', 'Eagle Feather Arrow'),

@@ -22,6 +22,13 @@ public class LeonModel extends AnimalModel {
 		mane.visible = s.macho && !s.isBaby;
 		maneBody.visible = s.macho && !s.isBaby;
 		cabezaCria(head, s, 1.35F);
+		if (!s.macho && !s.isBaby) {   // leona: más esbelta, cabeza más fina y patas más largas
+			body.xScale = 0.86F; body.yScale = 0.92F;
+			head.xScale = 0.9F; head.yScale = 0.92F; head.zScale = 1.05F;
+			head.y += 0.5F;
+			rf.xScale = lf.xScale = rh.xScale = lh.xScale = 0.88F;
+			rf.zScale = lf.zScale = rh.zScale = lh.zScale = 0.88F;
+		}
 		andar(pos, vel, 1.0F, 0.75F, rf, lf, rh, lh);
 		body.zRot += Mth.sin(pos * 0.75F) * 0.04F * vel;
 		head.y += Mth.sin(pos * 1.5F) * 0.4F * vel;

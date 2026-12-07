@@ -9,6 +9,9 @@ ARENA = hx('c99a55'); ARENA_CL = hx('dcb576'); ARENA_OS = hx('a87a3e'); CREMA = 
 MEL_FUERA = hx('9a6a2c'); MEL_DENTRO = hx('4e3016'); MEL_CL = hx('c08a40'); NEGRO = hx('241812'); NARIZ = hx('6e3b2e')
 OJO = hx('c98f1e'); PUPILA = hx('1a120c')
 
+# Colores de la leona: dorado más claro y uniforme, vientre y morro casi blancos (textura leon_1).
+HEMBRA = {'ARENA': hx('d4ab68'), 'ARENA_CL': hx('e6c892'), 'ARENA_OS': hx('a9813f'), 'CREMA': hx('f4ead2')}
+
 
 def piel(vientre=True):
     def f(p, cara, r):

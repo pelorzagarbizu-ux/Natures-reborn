@@ -15,12 +15,12 @@ import net.minecraft.world.level.Level;
 
 /**
  * Camaleón: pacífico y lento. Cambia poco a poco de color hasta parecerse al bloque que pisa, mueve los ojos por
- * separado y lanza la lengua. Se domestica con grillos; si lo llevas cerca, los monstruos te ven desde más cerca.
+ * separado y lanza la lengua. Es verde y matiza su color según el bloque que pisa. Se domestica con grillos; si lo llevas cerca, los monstruos te ven desde más cerca.
  */
 public class Camaleon extends AnimalBase {
 	public static final int ESP_LENGUA = 0;
 	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.FROG_HURT, SoundEvents.FROG_DEATH, null, 1.4F, 0.0F);
-	private int colorActual = 0x8FC35A;
+	private int colorActual = 0xFFFFFF;
 
 	public Camaleon(final EntityType<? extends Camaleon> type, final Level level) {
 		super(type, level);
@@ -47,7 +47,10 @@ public class Camaleon extends AnimalBase {
 		super.customServerAiStep(level);
 		if (this.tickCount % 5 == 0) {
 			// se acerca poco a poco al color del suelo
-			int obj = Util.colorSuelo(level, this.blockPosition());
+			// matiza su verde hacia el color del suelo (sin perderlo: mezcla con blanco)
+			int suelo = Util.colorSuelo(level, this.blockPosition());
+			int obj = (255 - (int) ((255 - ((suelo >> 16) & 255)) * 0.4)) << 16 | (255 - (int) ((255 - ((suelo >> 8) & 255)) * 0.4)) << 8
+				| (255 - (int) ((255 - (suelo & 255)) * 0.4));
 			int r = mezclar((this.colorActual >> 16) & 255, (obj >> 16) & 255);
 			int g = mezclar((this.colorActual >> 8) & 255, (obj >> 8) & 255);
 			int b = mezclar(this.colorActual & 255, obj & 255);

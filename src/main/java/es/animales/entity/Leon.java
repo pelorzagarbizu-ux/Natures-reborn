@@ -55,6 +55,11 @@ public class Leon extends AnimalBase {
 	public boolean macho() { return this.entityData.get(DATA_MACHO); }
 
 	@Override
+	protected net.minecraft.network.chat.Component getTypeName() {
+		return this.macho() ? super.getTypeName() : net.minecraft.network.chat.Component.translatable("entity.animales.leona");
+	}
+
+	@Override
 	protected void guardarPropio(final ValueOutput out) { out.putBoolean("macho", this.macho()); }
 
 	@Override

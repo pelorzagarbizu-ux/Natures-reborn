@@ -49,6 +49,9 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.sentado = e.isInSittingPose();
 		s.subido = e.subidoAlDueno();
 		s.macho = e instanceof es.animales.entity.Leon l && l.macho();
+		if (e instanceof es.animales.entity.Leon && !s.macho) {
+			s.variante = 1;   // leona: su propia textura
+		}
 	}
 
 	@Override

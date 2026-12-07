@@ -172,7 +172,24 @@ public class CapturasTest implements FabricClientGameTest {
 			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
 			ctx.waitTicks(30);
 			ctx.takeScreenshot("panda-rojo-cuello");
+			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+			ctx.waitTicks(10);
+			ctx.takeScreenshot("panda-rojo-cuello-espalda");
 			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+
+			// león y leona juntos, y el camaleón verde de cerca
+			server.runCommand("gamemode spectator @a");
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon animales:leon %d 150 6 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],macho:1b}", ax - 2));
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon animales:leon %d 150 6 {NoAI:1b,PersistenceRequired:1b,Rotation:[210f,0f],macho:0b}", ax + 2));
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon animales:camaleon %.1f 150 3 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f]}", ax + 0.5));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 0 %d 149 9 minecraft:grass_block", ax - 6, ax + 6));
+			ctx.waitTicks(20);
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 152 0 facing %.1f 150.6 6", ax + 0.5, ax + 0.5));
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("leon-y-leona");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f 150.7 2.0 facing %.2f 149.9 3", ax + 1.3, ax + 0.5));
+			ctx.waitTicks(15);
+			ctx.takeScreenshot("camaleon-cerca");
 		}
 	}
 }
