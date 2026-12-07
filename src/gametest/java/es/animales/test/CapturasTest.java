@@ -140,7 +140,7 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("tp @a " + ax + " 152 -3");
 			ctx.waitTicks(10);
 			sp.getConnection().waitForChunksRender();
-			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -5 %d 149 5 minecraft:grass_block", ax - 6, ax + 6));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -14 %d 149 5 minecraft:grass_block", ax - 6, ax + 6));
 			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -5 %d 156 5 minecraft:air", ax - 6, ax + 6));
 			String[] sets = { "polar", "sabana", "escamas", "coloso" };
 			for (int k = 0; k < 4; k++) {
@@ -159,8 +159,8 @@ public class CapturasTest implements FabricClientGameTest {
 			ctx.takeScreenshot("armaduras-1");
 
 			// panda rojo enroscado en el cuello (vista en tercera persona desde delante)
-			server.runCommand("tp @a " + ax + " 150 -3 facing " + ax + " 150 -10");
-			server.runCommand("summon animales:panda_rojo " + ax + " 150 -2 {PersistenceRequired:1b}");
+			server.runCommand("tp @a " + ax + " 150 -9 facing " + ax + " 150 -20");
+			server.runCommand("summon animales:panda_rojo " + ax + " 150 -8 {PersistenceRequired:1b}");
 			ctx.waitTicks(5);
 			server.runOnServer(s -> {
 				ServerPlayer j = s.getPlayerList().getPlayers().getFirst();

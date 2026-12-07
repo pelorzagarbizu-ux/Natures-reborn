@@ -26,7 +26,7 @@ public class PandaRojoModel extends AnimalModel {
 		if (s.valor[1] > 0.5F || s.subido) {
 			// Como una bufanda: cruzado sobre los hombros por detrás de la nuca, la cabeza asomando por el hombro
 			// izquierdo mirando hacia delante, las patas delanteras colgando sobre ese hombro, las traseras sobre el otro
-			// y la cola cayendo por delante del pecho.
+			// y la cola colgando por el costado.
 			this.raiz.yRot = Mth.HALF_PI;
 			this.raiz.z = 3.5F;
 			this.raiz.y = 4.5F;
@@ -43,8 +43,8 @@ public class PandaRojoModel extends AnimalModel {
 			rf.zRot = 1.1F + bal; lf.zRot = 1.1F - bal; rf.xRot = 0.15F; lf.xRot = -0.15F;
 			rh.zRot = 1.1F - bal; lh.zRot = 1.1F + bal; rh.xRot = 0.15F; lh.xRot = -0.15F;
 			rf.y += 1F; lf.y += 1F; rh.y += 1F; lh.y += 1F;
-			// la cola baja por delante del pecho, meciéndose
-			tail.xRot = 0.35F; tail.yRot = -1.35F + Mth.sin(t * 0.07F) * 0.12F; tail.zRot = 0.9F;
+			// la cola cuelga hacia abajo, meciéndose
+			tail.xRot = 1.45F + Mth.sin(t * 0.07F) * 0.06F; tail.yRot = 0.25F; tail.zRot = Mth.sin(t * 0.05F) * 0.1F;
 			return;
 		}
 		float su = progreso(s.especial[es.animales.entity.PandaRojo.ESP_SUSTO], t, 30);
