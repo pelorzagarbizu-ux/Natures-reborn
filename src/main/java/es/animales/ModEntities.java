@@ -2,6 +2,7 @@ package es.animales;
 
 import es.animales.entity.Erizo;
 import es.animales.entity.Jabali;
+import es.animales.entity.Tigre;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -30,6 +31,9 @@ public final class ModEntities {
 	public static final EntityType<Jabali> JABALI = animal("jabali", Jabali::new, MobCategory.CREATURE, 1.0F, 1.0F, Jabali::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 
+	public static final EntityType<Tigre> TIGRE = animal("tigre", Tigre::new, MobCategory.CREATURE, 1.3F, 1.25F, Tigre::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+
 	private ModEntities() {}
 
 	private static <T extends Mob> EntityType<T> animal(final String name, final EntityType.EntityFactory<T> factory,
@@ -52,5 +56,6 @@ public final class ModEntities {
 	public static void init() {
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TIGRE, 2, 1, 1);
 	}
 }

@@ -17,7 +17,7 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "jabali", "1.0" } };
+	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;

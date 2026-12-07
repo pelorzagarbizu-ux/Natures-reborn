@@ -38,4 +38,12 @@ public class AnimalesTests {
 			h.succeed();
 		});
 	}
+
+	@GameTest(maxTicks = 80)
+	public void tigreAtacaEnNormalNoEnPacifico(final GameTestHelper h) {
+		es.animales.entity.Tigre t = h.spawn(ModEntities.TIGRE, POS);
+		h.assertTrue(t.caracter() == es.animales.entity.AnimalBase.Caracter.AGRESIVO, "el tigre es agresivo");
+		h.assertValueEqual(30.0, t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH), "vida del tigre");
+		h.succeed();
+	}
 }

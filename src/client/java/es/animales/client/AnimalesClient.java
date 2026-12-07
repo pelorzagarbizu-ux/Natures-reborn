@@ -6,6 +6,8 @@ import es.animales.client.model.AnimalModel;
 import es.animales.client.model.ErizoLayer;
 import es.animales.client.model.JabaliModel;
 import es.animales.client.model.capas.JabaliLayer;
+import es.animales.client.model.capas.TigreLayer;
+import es.animales.client.model.TigreModel;
 import es.animales.client.render.AnimalRenderer;
 import es.animales.client.render.ErizoRenderer;
 import es.animales.entity.AnimalBase;
@@ -28,6 +30,7 @@ public class AnimalesClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ERIZO, ErizoRenderer::new);
 
 		animal(ModEntities.JABALI, "jabali", JabaliLayer::create, JabaliModel::new, 0.6F, 1.0F, true);
+		animal(ModEntities.TIGRE, "tigre", TigreLayer::create, TigreModel::new, 0.8F, 1.0F, false);
 	}
 
 	private static <T extends AnimalBase> void animal(final EntityType<T> tipo, final String id, final Supplier<LayerDefinition> capa,

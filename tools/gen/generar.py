@@ -8,6 +8,7 @@ from modelo import generar  # noqa: E402
 
 ANIMALES = {
     'jabali': ('JabaliLayer', {'extra': 'cria'}),
+    'tigre': ('TigreLayer', {}),
 }
 
 

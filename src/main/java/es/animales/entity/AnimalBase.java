@@ -1,6 +1,13 @@
 package es.animales.entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import es.animales.AnimalesMod;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Difficulty;
@@ -44,6 +51,11 @@ public abstract class AnimalBase extends Animal {
 	public static final byte EVENTO_ATAQUE = 4;
 	public static final byte EVENTO_ESPECIAL_0 = 60;
 
+	private static final EntityDataAccessor<Boolean> DATA_ACECHO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
+	private static final AttributeModifier LENTO_ACECHO = new AttributeModifier(AnimalesMod.id("acecho"), -0.55, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+	private @Nullable LivingEntity ultimoObjetivo;
+	private float acechoAnim, acechoAnimO;
+
 	public final AnimationState ataque = new AnimationState();
 	public final AnimationState[] especial = { new AnimationState(), new AnimationState(), new AnimationState() };
 
@@ -52,6 +64,45 @@ public abstract class AnimalBase extends Animal {
 	}
 
 	public abstract Caracter caracter();
+
+	/** Los cazadores que acechan se agachan y avanzan despacio hasta estar cerca de su presa. */
+	protected boolean acecha() { return false; }
+
+	/** Distancia a la que dejan de acechar y se lanzan. */
+	protected double distanciaAtaque() { return 5.0; }
+
+	/** Se llama una vez cuando el animal fija un objetivo nuevo (rugido, aviso...). */
+	protected void alVerObjetivo(final LivingEntity objetivo) {}
+
+	public boolean estaAcechando() { return this.entityData.get(DATA_ACECHO); }
+
+	@Override
+	protected void defineSynchedData(final SynchedEntityData.Builder entityData) {
+		super.defineSynchedData(entityData);
+		entityData.define(DATA_ACECHO, false);
+	}
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		LivingEntity objetivo = this.getTarget();
+		if (objetivo != null && objetivo != this.ultimoObjetivo) {
+			this.alVerObjetivo(objetivo);
+		}
+		this.ultimoObjetivo = objetivo;
+		if (this.acecha()) {
+			boolean acechar = objetivo != null && objetivo.isAlive() && this.distanceTo(objetivo) > this.distanciaAtaque();
+			this.entityData.set(DATA_ACECHO, acechar);
+			AttributeInstance vel = this.getAttribute(Attributes.MOVEMENT_SPEED);
+			if (vel != null) {
+				if (acechar && !vel.hasModifier(LENTO_ACECHO.id())) {
+					vel.addTransientModifier(LENTO_ACECHO);
+				} else if (!acechar && vel.hasModifier(LENTO_ACECHO.id())) {
+					vel.removeModifier(LENTO_ACECHO.id());
+				}
+			}
+		}
+	}
 
 	public abstract Sonidos sonidos();
 
@@ -96,6 +147,10 @@ public abstract class AnimalBase extends Animal {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.level().isClientSide()) {
+			this.acechoAnimO = this.acechoAnim;
+			this.acechoAnim += ((this.estaAcechando() ? 1.0F : 0.0F) - this.acechoAnim) * 0.2F;
+		}
 		// en pacífico los agresivos se calman
 		if (!this.level().isClientSide() && this.caracter() == Caracter.AGRESIVO
 				&& this.level().getDifficulty() == Difficulty.PEACEFUL && this.getTarget() instanceof Player) {
@@ -134,8 +189,13 @@ public abstract class AnimalBase extends Animal {
 		}
 	}
 
-	/** Valores sueltos que el modelo usa para animar (0..3). Se leen en el cliente. */
-	public float valorRender(final int i, final float partialTicks) { return 0.0F; }
+	/**
+	 * Valores sueltos que el modelo usa para animar (0..3). Se leen en el cliente.
+	 * El 0 es lo agachado que va al acechar (0..1); los demás los usa cada animal.
+	 */
+	public float valorRender(final int i, final float partialTicks) {
+		return i == 0 ? this.acechoAnimO + (this.acechoAnim - this.acechoAnimO) * partialTicks : 0.0F;
+	}
 
 	@SuppressWarnings("unchecked")
 	@Override
