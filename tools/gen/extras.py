@@ -42,62 +42,79 @@ def pintar(img, region, f, filas=None, saltar=()):
 
 
 def pat_polar(rng):
-    base, sombra, luz, borde = hx('e9eef0'), hx('c4ced4'), hx('ffffff'), hx('d7dfe3')
+    base, sombra, luz, cuero, azul = hx('e9eef0'), hx('c4ced4'), hx('ffffff'), hx('8a6a4a'), hx('aab8c2')
 
     def f(x, y, cara, w, h):
         q = rng.random()
-        c = luz if q < 0.15 else sombra if q < 0.32 else base
-        if y == h - 1 or y == 0 and cara not in ('arriba', 'abajo'):
-            c = borde if rng.random() < 0.6 else luz   # ribete de pelo más largo
+        t = y / max(1, h - 1)
+        c = mezcla(luz, sombra, t * 0.6) if q > 0.25 else (azul if q < 0.08 else base)
+        if cara not in ('arriba', 'abajo') and (x + y * 3) % 5 == 0:
+            c = sombra   # mechones
+        if cara not in ('arriba', 'abajo') and y == h - 1:
+            c = None if (x % 2 and rng.random() < 0.6) else luz   # flecos de pelo largo
+        if cara == 'frente' and w == 8 and h == 12 and x in (3, 4) and 1 < y < h - 2:
+            c = cuero if y % 3 else hx('3a2a1a')   # cierre de cuero con botones
         return c
     return f
 
 
 def pat_sabana(rng):
-    base, osc, mancha, cuero = hx('d4a35c'), hx('b0803e'), hx('1c1410'), hx('7a4e22')
+    base, osc, mancha, cuero, hebilla = hx('d4a35c'), hx('b0803e'), hx('1c1410'), hx('6a4220'), hx('d8c070')
 
     def f(x, y, cara, w, h):
-        c = base if rng.random() > 0.25 else osc
+        c = mezcla(base, osc, y / max(1, h - 1) * 0.5) if rng.random() > 0.2 else osc
         if (x * 7 + y * 13 + (x // 2) * 3) % 11 == 0:
             c = mancha
+            if rng.random() < 0.4:
+                c = hx('3a2414')
+        if cara in ('frente', 'detras') and w == 8 and h == 12 and abs((x - y * 0.6) - 1) < 1:
+            c = cuero if y != 6 else hebilla   # correa en bandolera con hebilla
         if y == h - 1 and cara not in ('arriba', 'abajo'):
+            c = cuero
+        if y == 0 and cara not in ('arriba', 'abajo') and h == 12:
             c = cuero
         return c
     return f
 
 
 def pat_escamas(rng):
-    base, linea, luz, vientre = hx('5f6e3c'), hx('3a4527'), hx('7c8a52'), hx('cdc59a')
+    base, linea, luz, vientre, cresta = hx('5f6e3c'), hx('2e3820'), hx('8a9a5c'), hx('cdc59a'), hx('9aa86a')
 
     def f(x, y, cara, w, h):
-        lx, ly = (x + (y // 2) % 2) % 2, y % 2
-        c = linea if lx == 0 and ly == 0 else (luz if lx == 1 and ly == 0 else base)
+        lx, ly = (x + (y // 2) % 2) % 3, y % 2
+        c = linea if ly == 0 and lx == 0 else (luz if ly == 0 else mezcla(base, linea, 0.15 * (y / max(1, h))))
         if cara == 'frente' and 2 <= x < w - 2 and h >= 8:
-            c = vientre if ly else mezcla(vientre, hx('a39c74'), 0.5)
+            c = vientre if (y % 2) else hx('a39c74')   # placas del vientre en franjas
+        if cara == 'detras' and x in (w // 2 - 1, w // 2) and y % 2 == 0:
+            c = cresta   # escudos de la columna
+        if cara == 'arriba' and x in (w // 2 - 1, w // 2):
+            c = cresta
         return c
     return f
 
 
 def pat_coloso(rng):
-    base, arr, luz, marfil = hx('8a8178'), hx('5f5852'), hx('a39a90'), hx('efe6cf')
+    base, arr, luz, marfil, marfil_os = hx('8a8178'), hx('4e4843'), hx('a39a90'), hx('efe6cf'), hx('c8bb98')
 
     def f(x, y, cara, w, h):
-        c = base if rng.random() > 0.2 else (luz if rng.random() < 0.5 else arr)
-        if (y + x // 3) % 4 == 0 and rng.random() < 0.7:
-            c = arr   # pliegues
-        if cara in ('frente', 'der', 'izq') and (x in (1, w - 2)) and y % 3 == 1:
-            c = marfil   # remaches de marfil
+        c = mezcla(luz, base, y / max(1, h - 1)) if rng.random() > 0.15 else arr
+        if y % 4 == 3:
+            c = arr   # junta entre placas
+        elif y % 4 == 0 and cara not in ('arriba', 'abajo'):
+            c = luz   # canto iluminado de cada placa
+        if cara in ('frente', 'der', 'izq', 'detras') and y % 4 in (1, 2) and x % 4 in (1, 2) and (x // 4 + y // 4) % 2 == 0:
+            c = marfil if (y % 4 == 1 and x % 4 == 1) else marfil_os   # remaches de marfil de 2x2
         return c
     return f
 
 
 def pat_plumas(rng):
-    base, punta, osc = hx('f1ead8'), hx('6a4a2c'), hx('cdbf9c')
+    base, punta, osc, cuero = hx('f1ead8'), hx('6a4a2c'), hx('cdbf9c'), hx('7a5a3a')
 
     def f(x, y, cara, w, h):
-        c = base if (x + y) % 3 else osc
-        if y >= h - 2:
-            c = punta if (x % 2 == 0) else osc
+        c = cuero if y >= h - 1 else (base if (x + y) % 3 else osc)
+        if cara not in ('arriba', 'abajo') and y < h - 1 and (y - (x % 2)) % 3 == 2:
+            c = punta   # puntas de las plumas en escalera
         return c
     return f
 
