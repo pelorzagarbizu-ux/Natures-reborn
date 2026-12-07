@@ -22,7 +22,7 @@ jobs:
       - name: preparar pantalla virtual
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers imagemagick
       - name: capturas dentro del juego
-        run: ./gradlew runProductionClientGameTest --stacktrace
+        run: ./gradlew runClientGameTest --stacktrace -Dfabric.client.gametest.disableNetworkSynchronizer=true
       - name: mostrar capturas
         if: always()
         run: |
