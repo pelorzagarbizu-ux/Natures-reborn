@@ -53,7 +53,7 @@ public class Nutria extends AnimalBase {
 		if (this.comiendo > 0) {
 			if (--this.comiendo % 8 == 0) {
 				this.playSound(SoundEvents.FOX_EAT, 0.6F, 1.5F);
-				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.COD)),
+				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.COD),
 					this.getX(), this.getY() + 0.4, this.getZ(), 4, 0.1, 0.1, 0.1, 0.05);
 			}
 			if (this.comiendo == 0) {
