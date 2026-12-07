@@ -32,7 +32,7 @@ public class CapturasTest implements FabricClientGameTest {
 		double x = estacion * SEP + 0.5;
 		// cámara delante-derecha, mirando al animal
 		server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing %.2f %.2f 0.5",
-			x + dist * 0.55, 150 + alto, 0.5 - dist * 0.85, x, 150.25));
+			x + dist * 0.55, 150 + alto, 0.5 - dist * 0.85, x, 150.25 - 1.55));
 		ctx.waitTicks(12);
 		ctx.takeScreenshot(nombre);
 	}
@@ -69,7 +69,7 @@ public class CapturasTest implements FabricClientGameTest {
 			foto(ctx, server, 0, 1.6, 0.7, "erizo-1-adulto");
 			foto(ctx, server, 0, 1.4, 0.15, "erizo-2-cara");
 			server.runCommand("tp @a 0.5 150.5 -1.5");
-			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f 150.6 0.5 facing 0.5 150.2 0.5", 0.5 - 1.8));
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f 150.6 0.5 facing 0.5 148.75 0.5", 0.5 - 1.8));
 			ctx.waitTicks(12);
 			ctx.takeScreenshot("erizo-3-perfil");
 			foto(ctx, server, 1, 1.3, 0.5, "erizo-4-cria");
