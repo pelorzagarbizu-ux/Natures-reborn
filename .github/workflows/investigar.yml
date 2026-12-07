@@ -30,6 +30,7 @@ jobs:
           grep -v '^#' tools/investigar.txt | while read -r cmd arg; do
             case "$cmd" in
               lista) echo "=== LISTA $arg"; grep -E "$arg" todas.txt;;
+              firmas) echo "=== FIRMAS $arg"; javap -public -cp "$(grep -v sources jars-mc.txt | tr '\n' ':')$(tr '\n' ':' < jars-fab.txt)" "$(echo $arg | tr / .)";;
               fuente) echo "=== FUENTE $arg"
                  if [ -f "src-mc/$arg.java" ]; then cat "src-mc/$arg.java"; else
                    rm -rf cls out; mkdir -p cls out; decomp "$arg"
