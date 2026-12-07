@@ -1,4 +1,3 @@
-lista world/entity/animal/(rabbit|chicken|fish|sheep|goat|camel|polarbear|feline|fox)/[A-Z][A-Za-z]+\.class
-lista world/entity/animal/[a-z]+/AbstractFish\.class
-firmas net/minecraft/world/entity/Mob
-fuente net/minecraft/world/entity/animal/axolotl/Axolotl
+fuente net/minecraft/world/entity/ai/goal/target/HurtByTargetGoal
+fuente net/minecraft/world/entity/ai/goal/target/TargetGoal
+fuente net/minecraft/world/entity/ai/targeting/TargetingConditions
