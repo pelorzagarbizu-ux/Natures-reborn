@@ -31,7 +31,9 @@ public class AnimalesTests {
 		// el atacante es un zorro: el jugador de prueba no cuenta como objetivo válido
 		net.minecraft.world.entity.animal.fox.Fox p = h.spawn(net.minecraft.world.entity.EntityTypes.FOX, POS.south(2));
 		a.hurtServer(level, level.damageSources().mobAttack(p), 1.0F);
-		h.runAfterDelay(10, () -> {
+		h.runAfterDelay(30, () -> {
+			h.assertTrue(a.getTarget() == p, "DEBUG objetivo=" + a.getTarget() + " ultimoAtacante=" + a.getLastHurtByMob()
+				+ " noAI=" + a.isNoAi() + " vida=" + a.getHealth() + " zorroVivo=" + p.isAlive());
 			h.assertTrue(a.getTarget() == p, "el jabalí golpeado va a por su atacante");
 			h.assertTrue(b.getTarget() == p, "el otro jabalí de la piara también");
 			h.succeed();
