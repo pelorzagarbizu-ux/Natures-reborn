@@ -49,7 +49,7 @@ public class CalamarGigante extends AnimalBase {
 		objetivo.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2), this);
 		Vec3 tiron = this.position().subtract(objetivo.position()).normalize().scale(0.6);
 		objetivo.push(tiron.x, tiron.y, tiron.z);
-		objetivo.hurtMarked = true;
+		objetivo.hurtServer(level, this.damageSources().mobAttack(this), 0.0F);
 	}
 
 	@Override

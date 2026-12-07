@@ -82,7 +82,6 @@ public abstract class AnimalBase extends Animal {
 		}
 		if (this.vuela()) {
 			this.moveControl = new FlyingMoveControl<>(this, 20, true);
-			this.setPathfindingMalus(PathType.DANGER_FIRE, -1.0F);
 			this.setPathfindingMalus(PathType.WATER, -1.0F);
 		}
 	}
