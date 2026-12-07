@@ -7,6 +7,24 @@ import es.animales.client.model.ErizoLayer;
 import es.animales.client.model.JabaliModel;
 import es.animales.client.model.capas.JabaliLayer;
 import es.animales.client.model.capas.TigreLayer;
+import es.animales.client.model.capas.AlceLayer;
+import es.animales.client.model.AlceModel;
+import es.animales.client.model.capas.AguilaLayer;
+import es.animales.client.model.AguilaModel;
+import es.animales.client.model.capas.MofetaLayer;
+import es.animales.client.model.MofetaModel;
+import es.animales.client.model.capas.OsoPardoLayer;
+import es.animales.client.model.OsoPardoModel;
+import es.animales.client.model.capas.LeopardoNievesLayer;
+import es.animales.client.model.LeopardoNievesModel;
+import es.animales.client.model.capas.SerpienteLayer;
+import es.animales.client.model.SerpienteModel;
+import es.animales.client.model.capas.LoboArticoLayer;
+import es.animales.client.model.LoboArticoModel;
+import es.animales.client.model.capas.CalamarGiganteLayer;
+import es.animales.client.model.CalamarGiganteModel;
+import es.animales.client.model.capas.KomodoLayer;
+import es.animales.client.model.KomodoModel;
 import es.animales.client.model.capas.ArdillaLayer;
 import es.animales.client.model.ArdillaModel;
 import es.animales.client.model.capas.FocaLayer;
@@ -64,6 +82,15 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.BISONTE, "bisonte", BisonteLayer::create, BisonteModel::new, 0.9F, 1.0F, false);
 		animal(ModEntities.HIPOPOTAMO, "hipopotamo", HipopotamoLayer::create, HipopotamoModel::new, 0.95F, 1.0F, false);
 		animal(ModEntities.TEJON, "tejon", TejonLayer::create, TejonModel::new, 0.45F, 1.0F, false);
+		animal(ModEntities.ALCE, "alce", AlceLayer::create, AlceModel::new, 0.9F, 1.0F, false);
+		animal(ModEntities.AGUILA, "aguila", AguilaLayer::create, AguilaModel::new, 0.4F, 1.0F, false);
+		animal(ModEntities.MOFETA, "mofeta", MofetaLayer::create, MofetaModel::new, 0.35F, 1.0F, false);
+		animal(ModEntities.OSO_PARDO, "oso_pardo", OsoPardoLayer::create, OsoPardoModel::new, 1.0F, 1.0F, false);
+		animal(ModEntities.LEOPARDO_NIEVES, "leopardo_nieves", LeopardoNievesLayer::create, LeopardoNievesModel::new, 0.7F, 1.0F, false);
+		animal(ModEntities.SERPIENTE, "serpiente", SerpienteLayer::create, SerpienteModel::new, 0.35F, 1.0F, false);
+		animal(ModEntities.LOBO_ARTICO, "lobo_artico", LoboArticoLayer::create, LoboArticoModel::new, 0.6F, 1.0F, false);
+		animal(ModEntities.CALAMAR_GIGANTE, "calamar_gigante", CalamarGiganteLayer::create, CalamarGiganteModel::new, 0.0F, 1.0F, false);
+		animal(ModEntities.KOMODO, "komodo", KomodoLayer::create, KomodoModel::new, 0.6F, 1.0F, false);
 	}
 
 	private static <T extends AnimalBase> void animal(final EntityType<T> tipo, final String id, final Supplier<LayerDefinition> capa,

@@ -38,6 +38,10 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
@@ -71,10 +75,34 @@ public abstract class AnimalBase extends Animal {
 
 	protected AnimalBase(final EntityType<? extends AnimalBase> type, final Level level) {
 		super(type, level);
-		if (this.anfibio()) {
+		if (this.anfibio() || this.acuatico()) {
 			this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.1F, 0.5F, true);
 			this.lookControl = new SmoothSwimmingLookControl(this, 20);
 			this.setPathfindingMalus(PathType.WATER, 0.0F);
+		}
+		if (this.vuela()) {
+			this.moveControl = new FlyingMoveControl<>(this, 20, true);
+			this.setPathfindingMalus(PathType.DANGER_FIRE, -1.0F);
+			this.setPathfindingMalus(PathType.WATER, -1.0F);
+		}
+	}
+
+	/** Solo vive en el agua: fuera de ella se seca y le hace daño. */
+	protected boolean acuatico() { return false; }
+
+	/** Vuela (con atributo de velocidad de vuelo). */
+	protected boolean vuela() { return false; }
+
+	@Override
+	public boolean canBreatheUnderwater() {
+		return this.acuatico() || super.canBreatheUnderwater();
+	}
+
+	@Override
+	public void baseTick() {
+		super.baseTick();
+		if (this.acuatico() && this.isAlive() && !this.isInWater() && this.level() instanceof ServerLevel sl && this.tickCount % 20 == 0) {
+			this.hurtServer(sl, this.damageSources().dryOut(), 2.0F);
 		}
 	}
 
@@ -83,12 +111,20 @@ public abstract class AnimalBase extends Animal {
 
 	@Override
 	protected PathNavigation createNavigation(final Level level) {
+		if (this.vuela()) {
+			FlyingPathNavigation nav = new FlyingPathNavigation(this, level);
+			nav.setCanFloat(true);
+			return nav;
+		}
+		if (this.acuatico()) {
+			return new WaterBoundPathNavigation(this, level);
+		}
 		return this.anfibio() ? new AmphibiousPathNavigation(this, level) : super.createNavigation(level);
 	}
 
 	@Override
 	protected void travelInWater(final Vec3 input, final double baseGravity, final boolean isFalling, final double oldY) {
-		if (this.anfibio()) {
+		if (this.anfibio() || this.acuatico()) {
 			this.moveRelative(this.getSpeed(), input);
 			this.move(MoverType.SELF, this.getDeltaMovement());
 			this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
@@ -104,7 +140,7 @@ public abstract class AnimalBase extends Animal {
 
 	@Override
 	public boolean isPushedByFluid() {
-		return !this.anfibio() && super.isPushedByFluid();
+		return !this.anfibio() && !this.acuatico() && super.isPushedByFluid();
 	}
 
 	public abstract Caracter caracter();
@@ -164,7 +200,7 @@ public abstract class AnimalBase extends Animal {
 
 	@Override
 	protected void registerGoals() {
-		if (!this.anfibio()) {
+		if (!this.anfibio() && !this.acuatico()) {
 			this.goalSelector.addGoal(0, new FloatGoal(this));
 		}
 		if (this.caracter() == Caracter.PACIFICO) {
@@ -182,7 +218,11 @@ public abstract class AnimalBase extends Animal {
 		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, this::isFood, false));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1));
 		this.objetivosPropios();
-		if (this.anfibio()) {
+		if (this.vuela()) {
+			this.goalSelector.addGoal(7, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+		} else if (this.acuatico()) {
+			this.goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 10));
+		} else if (this.anfibio()) {
 			this.goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 30));
 			this.goalSelector.addGoal(7, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(this, 1.0));
 		} else {

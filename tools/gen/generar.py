@@ -20,6 +20,15 @@ ANIMALES = {
     'bisonte': ('BisonteLayer', {}),
     'hipopotamo': ('HipopotamoLayer', {}),
     'tejon': ('TejonLayer', {}),
+    'alce': ('AlceLayer', {}),
+    'aguila': ('AguilaLayer', {}),
+    'mofeta': ('MofetaLayer', {}),
+    'oso_pardo': ('OsoPardoLayer', {}),
+    'leopardo_nieves': ('LeopardoNievesLayer', {}),
+    'serpiente': ('SerpienteLayer', {}),
+    'lobo_artico': ('LoboArticoLayer', {}),
+    'calamar_gigante': ('CalamarGiganteLayer', {}),
+    'komodo': ('KomodoLayer', {}),
 }
 
 
