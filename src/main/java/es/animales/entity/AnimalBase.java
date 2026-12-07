@@ -74,6 +74,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	private static final EntityDataAccessor<Boolean> DATA_ACECHO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> DATA_VARIANTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> DATA_TINTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> DATA_EN_DUENO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
 	private int ticksMontado;
 	private boolean duenoAgachado;
 	private static final AttributeModifier LENTO_ACECHO = new AttributeModifier(AnimalesMod.id("acecho"), -0.55, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -177,6 +178,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		entityData.define(DATA_ACECHO, false);
 		entityData.define(DATA_VARIANTE, 0);
 		entityData.define(DATA_TINTE, -1);
+		entityData.define(DATA_EN_DUENO, false);
 	}
 
 	// ---- variantes de aspecto y tinte ----
@@ -229,7 +231,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	/** Altura sobre los pies del jugador y desplazamiento lateral (bloques) al ir subido. */
 	protected Vec3 posicionEnDueno() { return new Vec3(0, 1.3, 0); }
 
-	public boolean subidoAlDueno() { return this.getVehicle() instanceof Player; }
+	public boolean subidoAlDueno() { return this.entityData.get(DATA_EN_DUENO); }
 
 	@Override
 	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
@@ -239,11 +241,17 @@ public abstract class AnimalBase extends TamableAnimal {
 		ItemStack stack = player.getItemInHand(hand);
 		if (this.isTame()) {
 			if (this.isOwnedBy(player) && this.seSubeAlDueno() && stack.isEmpty() && player.isShiftKeyDown() && !this.isBaby()) {
-				if (!this.level().isClientSide() && player.getPassengers().isEmpty()) {
+				if (!this.level().isClientSide() && !this.subidoAlDueno()) {
+					for (AnimalBase otro : Util.cerca(player, AnimalBase.class, 4)) {
+						if (otro.subidoAlDueno() && otro.isOwnedBy(player) && otro.posicionEnDueno().x == this.posicionEnDueno().x) {
+							return InteractionResult.PASS;   // ese hueco (cuello u hombro) ya está ocupado
+						}
+					}
 					this.setOrderedToSit(false);
-					this.startRiding(player, true, true);
+					this.entityData.set(DATA_EN_DUENO, true);
 					this.ticksMontado = 0;
 					this.duenoAgachado = true;
+					this.playSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.6F, 1.5F);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -279,35 +287,77 @@ public abstract class AnimalBase extends TamableAnimal {
 		return super.mobInteract(player, hand);
 	}
 
-	@Override
-	public void rideTick() {
-		super.rideTick();
-		if (this.getVehicle() instanceof Player p) {
-			Vec3 o = this.posicionEnDueno();
-			float a = p.yBodyRot * Mth.DEG_TO_RAD;
-			double x = p.getX() - Math.cos(a) * o.x, z = p.getZ() - Math.sin(a) * o.x;
-			this.setPos(x, p.getY() + o.y + (p.isShiftKeyDown() ? -0.3 : 0.0), z);
-			this.setYRot(p.yBodyRot);
-			this.yBodyRot = p.yBodyRot;
-			this.yHeadRot = p.getYHeadRot();
-			this.setDeltaMovement(Vec3.ZERO);
-			this.fallDistance = 0;
+	/** Pegado al cuello u hombro del dueño: se coloca cada tick (en servidor y cliente) donde toca, sin físicas. */
+	private void seguirEnDueno() {
+		if (!(this.getOwner() instanceof Player p) || !p.isAlive() || p.isSpectator() || p.level() != this.level()) {
 			if (!this.level().isClientSide()) {
-				this.ticksMontado++;
-				boolean agachado = p.isShiftKeyDown();
-				// se baja cuando el dueño vuelve a agacharse (un momento después de subirse)
-				if (agachado && !this.duenoAgachado && this.ticksMontado > 20 || !p.isAlive() || p.isSpectator()) {
-					this.stopRiding();
-				}
-				this.duenoAgachado = agachado;
+				this.bajarDelDueno();
 			}
+			return;
 		}
+		Vec3 o = this.posicionEnDueno();
+		double dy = o.y + (p.isShiftKeyDown() ? -0.3 : 0.0);
+		float a = p.yBodyRot * Mth.DEG_TO_RAD, ao = p.yBodyRotO * Mth.DEG_TO_RAD;
+		this.setPos(p.getX() - Math.cos(a) * o.x, p.getY() + dy, p.getZ() - Math.sin(a) * o.x);
+		this.xo = p.xo - Math.cos(ao) * o.x;
+		this.yo = p.yo + dy;
+		this.zo = p.zo - Math.sin(ao) * o.x;
+		this.xOld = this.xo; this.yOld = this.yo; this.zOld = this.zo;
+		this.setYRot(p.yBodyRot);
+		this.yRotO = p.yBodyRotO;
+		this.yBodyRot = p.yBodyRot;
+		this.yBodyRotO = p.yBodyRotO;
+		this.yHeadRot = p.getYHeadRot();
+		this.yHeadRotO = p.yHeadRotO;
+		this.setDeltaMovement(Vec3.ZERO);
+		this.fallDistance = 0;
+		this.noPhysics = true;
+		if (!this.level().isClientSide()) {
+			this.ticksMontado++;
+			boolean agachado = p.isShiftKeyDown();
+			// se baja cuando el dueño vuelve a agacharse (un momento después de subirse)
+			if (agachado && !this.duenoAgachado && this.ticksMontado > 20) {
+				this.bajarDelDueno();
+			}
+			this.duenoAgachado = agachado;
+		}
+	}
+
+	public void bajarDelDueno() {
+		this.entityData.set(DATA_EN_DUENO, false);
+		this.noPhysics = false;
+		if (this.getOwner() instanceof Player p) {
+			this.snapTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
+		}
+	}
+
+	/** Para las pruebas y el comando: subirlo directamente al dueño. */
+	public void subirAlDueno() {
+		this.entityData.set(DATA_EN_DUENO, true);
+		this.ticksMontado = 0;
+		this.duenoAgachado = true;
+	}
+
+	@Override
+	public boolean isImmobile() {
+		return super.isImmobile() || this.subidoAlDueno();
+	}
+
+	@Override
+	public boolean isPickable() {
+		return !this.subidoAlDueno() && super.isPickable();
+	}
+
+	@Override
+	public boolean isPushable() {
+		return !this.subidoAlDueno() && super.isPushable();
 	}
 
 	@Override
 	public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
 		// subido al dueño no le afectan los golpes que recibe el jugador alrededor
-		return this.subidoAlDueno() && (source.getEntity() == this.getVehicle() || source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
+		return this.subidoAlDueno() && (source.getEntity() == this.getOwner() || source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
+			|| source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
 			|| source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)) || super.isInvulnerableTo(level, source);
 	}
 
@@ -368,7 +418,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		}
 		if (this.domesticable()) {
 			this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
-			this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.15, 8.0F, 2.5F));
+			this.goalSelector.addGoal(5, new es.animales.entity.ai.SeguirDuenoGoal(this, 1.15, 8.0F, 2.5F));
 		}
 		this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, st -> this.isFood(st) || this.comidaDomesticar(st), false));
@@ -394,6 +444,11 @@ public abstract class AnimalBase extends TamableAnimal {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.subidoAlDueno()) {
+			this.seguirEnDueno();
+		} else if (this.noPhysics && !this.isSpectator()) {
+			this.noPhysics = false;
+		}
 		if (this.level().isClientSide()) {
 			this.acechoAnimO = this.acechoAnim;
 			this.acechoAnim += ((this.estaAcechando() ? 1.0F : 0.0F) - this.acechoAnim) * 0.2F;

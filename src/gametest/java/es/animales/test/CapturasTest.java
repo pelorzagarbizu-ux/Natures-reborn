@@ -126,7 +126,7 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("gamemode creative @a");
 			server.runCommand("tp @a " + px + " 150 0");
 			ctx.waitTicks(5);
-			server.runCommand("animales presa grande");
+			server.runCommand("execute positioned " + px + " 150 0 run animales presa grande");
 			ctx.waitTicks(40);
 			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %d 158 -12 facing %d 149 0", px + 8, px));
 			ctx.waitTicks(30);
@@ -167,7 +167,7 @@ public class CapturasTest implements FabricClientGameTest {
 				es.animales.entity.PandaRojo pr = s.overworld().getEntitiesOfClass(es.animales.entity.PandaRojo.class,
 					j.getBoundingBox().inflate(4), e -> true).getFirst();
 				pr.tame(j);
-				pr.startRiding(j, true, true);
+				pr.subirAlDueno();
 			});
 			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
 			ctx.waitTicks(30);

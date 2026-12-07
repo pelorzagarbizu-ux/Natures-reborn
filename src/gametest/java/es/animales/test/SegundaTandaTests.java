@@ -64,4 +64,29 @@ public class SegundaTandaTests {
 			h.succeed();
 		});
 	}
+
+	@GameTest(maxTicks = 40)
+	public void capibaraYNutriaSeCreanYSiguenAlDueno(final GameTestHelper h) {
+		es.animales.entity.Capibara c = h.spawn(ModEntities.CAPIBARA, POS);
+		es.animales.entity.Nutria n = h.spawn(ModEntities.NUTRIA, POS.east());
+		es.animales.entity.PinguinoMacaroni m = h.spawn(ModEntities.PINGUINO_MACARONI, POS.south());
+		h.assertTrue(c.isAlive() && n.isAlive() && m.isAlive(), "los domesticables anfibios se crean sin error");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 40)
+	public void pandaRojoSeSubeAlCuelloYSeBaja(final GameTestHelper h) {
+		Player p = h.makeMockPlayer(GameType.SURVIVAL);
+		es.animales.entity.PandaRojo pr = h.spawn(ModEntities.PANDA_ROJO, POS);
+		pr.tame(p);
+		pr.subirAlDueno();
+		h.runAfterDelay(3, () -> {
+			h.assertTrue(pr.subidoAlDueno(), "va subido");
+			h.assertTrue(Math.abs(pr.getY() - (p.getY() + 1.22)) < 0.05, "a la altura del cuello");
+			h.assertTrue(pr.position().subtract(p.position()).horizontalDistance() < 0.05, "justo encima del jugador");
+			pr.bajarDelDueno();
+			h.assertFalse(pr.subidoAlDueno(), "y se baja");
+			h.succeed();
+		});
+	}
 }

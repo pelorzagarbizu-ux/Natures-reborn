@@ -60,7 +60,7 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 	@Override
 	public boolean shouldRender(final T e, final net.minecraft.client.renderer.culling.Frustum f, final double x, final double y, final double z, final float pt) {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-		if (e.getVehicle() != null && e.getVehicle() == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) {
+		if (e.subidoAlDueno() && e.getOwner() == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) {
 			return false;
 		}
 		return super.shouldRender(e, f, x, y, z, pt);
