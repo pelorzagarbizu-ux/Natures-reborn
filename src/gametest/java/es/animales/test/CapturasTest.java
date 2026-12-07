@@ -48,8 +48,15 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("time set 6000");
 			server.runCommand("weather clear");
 			server.runCommand("gamemode spectator @a");
-			server.runCommand("fill -6 149 -6 260 149 8 minecraft:grass_block");
-			server.runCommand("fill -6 150 -6 260 158 8 minecraft:air");
+			// una plataforma de hierba por estación (se carga la zona antes de rellenarla)
+			for (int est = 0; est < 5 + OTROS.length; est++) {
+				int x = est * SEP;
+				server.runCommand("tp @a " + x + " 152 -3");
+				sp.getConnection().waitForChunksRender();
+				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -5 %d 149 7 minecraft:grass_block", x - 4, x + 4));
+				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -5 %d 158 7 minecraft:air", x - 4, x + 4));
+				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -12 %d 149 -6 minecraft:grass_block", x - 4, x + 4));
+			}
 			server.runCommand("tp @a 0.5 152 -3");
 			sp.getConnection().waitForChunksRender();
 
@@ -93,6 +100,8 @@ public class CapturasTest implements FabricClientGameTest {
 				String id = OTROS[i][0];
 				double tam = Double.parseDouble(OTROS[i][1]);
 				int est = 5 + i;
+				server.runCommand("tp @a " + (est * SEP) + " 152 -3");
+				sp.getConnection().waitForChunksRender();
 				foto(ctx, server, est, 2.2 * tam, 0.6 * tam, id + "-1-adulto");
 				double x = est * SEP + 0.5;
 				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f 0.5 facing %.2f %.2f 0.5",
