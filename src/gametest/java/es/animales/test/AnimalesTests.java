@@ -28,11 +28,11 @@ public class AnimalesTests {
 		ServerLevel level = h.getLevel();
 		Jabali a = h.spawn(ModEntities.JABALI, POS);
 		Jabali b = h.spawn(ModEntities.JABALI, POS.east());
-		Player p = h.makeMockServerPlayerInLevel();
-		p.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 3.5)));
-		a.hurtServer(level, level.damageSources().playerAttack(p), 1.0F);
+		// el atacante es un zorro: el jugador de prueba no cuenta como objetivo válido
+		net.minecraft.world.entity.animal.fox.Fox p = h.spawn(net.minecraft.world.entity.EntityTypes.FOX, POS.south(2));
+		a.hurtServer(level, level.damageSources().mobAttack(p), 1.0F);
 		h.runAfterDelay(10, () -> {
-			h.assertTrue(a.getTarget() == p, "el jabalí golpeado va a por el jugador");
+			h.assertTrue(a.getTarget() == p, "el jabalí golpeado va a por su atacante");
 			h.assertTrue(b.getTarget() == p, "el otro jabalí de la piara también");
 			h.succeed();
 		});
