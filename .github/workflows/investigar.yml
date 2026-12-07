@@ -37,6 +37,7 @@ jobs:
                    rm -rf cls out; mkdir -p cls out; decomp "$arg"
                    java -jar vf.jar --silent $(sed 's/^/-e=/' cp.txt) cls out > /dev/null 2>&1
                    find out -name "$(basename $arg).java" -exec cat {} \; ; fi;;
+              archivo) echo "=== ARCHIVO $arg"; for f in $(grep -v sources jars-mc.txt); do unzip -p "$f" "$arg" 2>/dev/null; done; echo;;
             esac
           done
           echo "=== ITEMS registro"; javap -p -cp "$(grep -v sources jars-mc.txt | tr '\n' ':')" net.minecraft.world.item.Items | grep -E 'static .*(register|SpawnEgg)[A-Za-z]*\(' | head -20
