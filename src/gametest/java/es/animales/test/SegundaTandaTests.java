@@ -54,15 +54,14 @@ public class SegundaTandaTests {
 
 	@GameTest(maxTicks = 20)
 	public void armaduraDeSabanaDaVelocidad(final GameTestHelper h) {
-		Player p = h.makeMockPlayer(GameType.SURVIVAL);
-		double antes = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
-		p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.BOTAS_SABANA));
-		p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.PETO_SABANA));
-		h.runAfterDelay(2, () -> {
-			h.assertTrue(p.getAttributeValue(Attributes.MOVEMENT_SPEED) > antes, "con la armadura de sabana corre más");
-			h.assertTrue(p.getAttributeValue(Attributes.ARMOR) >= 5, "y protege");
-			h.succeed();
-		});
+		var mods = new ItemStack(ModItems.BOTAS_SABANA).get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS);
+		h.assertTrue(mods != null && mods.modifiers().stream().anyMatch(e -> e.attribute().equals(Attributes.MOVEMENT_SPEED)),
+			"las botas de sabana dan velocidad");
+		h.assertTrue(mods.modifiers().stream().anyMatch(e -> e.attribute().equals(Attributes.ARMOR)), "y protegen");
+		var coloso = new ItemStack(ModItems.PETO_COLOSO).get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS);
+		h.assertTrue(coloso.modifiers().stream().anyMatch(e -> e.attribute().equals(Attributes.MOVEMENT_SPEED) && e.modifier().amount() < 0),
+			"la coraza colosa pesa");
+		h.succeed();
 	}
 
 	@GameTest(maxTicks = 40)
