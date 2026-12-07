@@ -90,11 +90,15 @@ public class Erizo extends TamableAnimal {
 	}
 
 	public void hacerseBola() {
+		this.hacerseBola(TICKS_BOLA);
+	}
+
+	public void hacerseBola(final int ticks) {
 		if (!this.estaHechoBola()) {
 			this.playSound(SoundEvents.ARMADILLO_ROLL, 0.8F, 1.3F);
 		}
 		this.entityData.set(DATA_BOLA, true);
-		this.ticksBola = TICKS_BOLA;
+		this.ticksBola = ticks;
 		this.getNavigation().stop();
 	}
 
@@ -135,6 +139,11 @@ public class Erizo extends TamableAnimal {
 			return super.hurtServer(level, source, eraBola ? damage * 0.5F : damage);
 		}
 		return super.hurtServer(level, source, damage);
+	}
+
+	@Override
+	public float getAgeScale() {
+		return this.isBaby() ? 0.5F : 1.0F;
 	}
 
 	// ---- Comida, domesticar y crías ----

@@ -1,7 +1,6 @@
 package es.animales.test;
 
 import es.animales.entity.Erizo;
-import java.util.Comparator;
 import java.util.List;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -9,61 +8,74 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 
-/** Hace fotos del erizo dentro del juego para revisar el aspecto. No comprueba nada más. */
+/** Fotos de cerca de cada animal dentro del juego, para revisar el aspecto. */
 @SuppressWarnings("UnstableApiUsage")
 public class CapturasTest implements FabricClientGameTest {
-	private static final AABB ZONA = new AABB(-10, 145, -10, 10, 160, 10);
+	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
+	private static final int SEP = 8;
 
-	private static List<Erizo> erizos(final MinecraftServer server) {
-		List<Erizo> l = server.overworld().getEntitiesOfClass(Erizo.class, ZONA, e -> true);
-		l.sort(Comparator.comparingDouble(Erizo::getX));
-		return l;
+	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
+		double x = estacion * SEP + 0.5;
+		List<T> l = s.overworld().getEntitiesOfClass(clase, new AABB(x - 2, 145, -2, x + 2, 160, 3), e -> true);
+		return l.getFirst();
+	}
+
+	private static void invocar(final TestServerContext server, final String id, final int estacion, final String nbt) {
+		server.runCommand("summon " + id + " " + (estacion * SEP + 0.5) + " 150 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f]" + nbt + "}");
+	}
+
+	private static void foto(final ClientGameTestContext ctx, final TestServerContext server, final int estacion,
+			final double dist, final double alto, final String nombre) {
+		double x = estacion * SEP + 0.5;
+		// cámara delante-derecha, mirando al animal
+		server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing %.2f %.2f 0.5",
+			x + dist * 0.55, 150 + alto, 0.5 - dist * 0.85, x, 150.25));
+		ctx.waitTicks(12);
+		ctx.takeScreenshot(nombre);
 	}
 
 	@Override
-	public void runTest(final ClientGameTestContext context) {
-		try (TestSingleplayerContext sp = context.worldBuilder().create()) {
+	public void runTest(final ClientGameTestContext ctx) {
+		try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
 			TestServerContext server = sp.getServer();
+			server.runCommand("gamerule send_command_feedback false");
+			server.runCommand("gamerule show_advancement_messages false");
 			server.runCommand("time set 6000");
 			server.runCommand("weather clear");
 			server.runCommand("gamemode spectator @a");
-			server.runCommand("fill -10 149 -10 10 149 10 minecraft:grass_block");
-			server.runCommand("fill -10 150 -10 10 158 10 minecraft:air");
-			server.runCommand("fill -10 150 3 10 150 3 minecraft:short_grass");
-
-			// 1) primer plano, tres cuartos
-			server.runCommand("summon animales:erizo 0.5 150 0.5 {NoAI:1b,Rotation:[145f,0f]}");
-			server.runCommand("tp @a 1.6 151.0 -1.2 25 32");
+			server.runCommand("fill -6 149 -6 200 149 6 minecraft:grass_block");
+			server.runCommand("fill -6 150 -6 200 156 6 minecraft:air");
+			server.runCommand("tp @a 0.5 152 -3");
 			sp.getConnection().waitForChunksRender();
-			context.waitTicks(40);
-			System.out.println("CAPTURA_RUTA " + context.takeScreenshot("erizo-1-tres-cuartos"));
 
-			// 2) perfil
-			server.runCommand("tp @a -2.2 150.7 0.5 -90 18");
-			context.waitTicks(20);
-			context.takeScreenshot("erizo-2-perfil");
-
-			// 3) grupo: adulto, cría, sentado (domesticado) y hecho bola
-			server.runCommand("kill @e[type=animales:erizo]");
-			server.runCommand("summon animales:erizo -2.5 150 0.5 {NoAI:1b,Rotation:[160f,0f]}");
-			server.runCommand("summon animales:erizo -0.8 150 0.5 {NoAI:1b,Age:-24000,Rotation:[200f,0f]}");
-			server.runCommand("summon animales:erizo 0.9 150 0.5 {NoAI:1b,Rotation:[180f,0f]}");
-			server.runCommand("summon animales:erizo 2.6 150 0.5 {NoAI:1b,Rotation:[150f,0f]}");
-			context.waitTicks(10);
+			// erizo: adulto, cría, sentado y bola
+			invocar(server, "animales:erizo", 0, "");
+			invocar(server, "animales:erizo", 1, ",Age:-24000");
+			invocar(server, "animales:erizo", 2, "");
+			invocar(server, "animales:erizo", 3, "");
+			ctx.waitTicks(5);
 			server.runOnServer(s -> {
-				List<Erizo> l = erizos(s);
-				ServerPlayer jugador = s.getPlayerList().getPlayers().get(0);
-				Erizo sentado = l.get(2);
-				sentado.tame(jugador);
+				ServerPlayer j = s.getPlayerList().getPlayers().getFirst();
+				Erizo sentado = en(s, Erizo.class, 2);
+				sentado.tame(j);
 				sentado.setOrderedToSit(true);
 				sentado.setInSittingPose(true);
-				l.get(3).hacerseBola();
 			});
-			server.runCommand("tp @a 0.2 151.6 -3.3 0 28");
-			context.waitTicks(20);
-			context.takeScreenshot("erizo-3-grupo");
+			ctx.waitTicks(220); // que se borren los mensajes del chat
+
+			foto(ctx, server, 0, 1.6, 0.7, "erizo-1-adulto");
+			foto(ctx, server, 0, 1.4, 0.15, "erizo-2-cara");
+			server.runCommand("tp @a 0.5 150.5 -1.5");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f 150.6 0.5 facing 0.5 150.2 0.5", 0.5 - 1.8));
+			ctx.waitTicks(12);
+			ctx.takeScreenshot("erizo-3-perfil");
+			foto(ctx, server, 1, 1.3, 0.5, "erizo-4-cria");
+			foto(ctx, server, 2, 1.5, 0.6, "erizo-5-sentado");
+			server.runOnServer(s -> en(s, Erizo.class, 3).hacerseBola(400));
+			foto(ctx, server, 3, 1.5, 0.6, "erizo-6-bola");
 		}
 	}
 }
