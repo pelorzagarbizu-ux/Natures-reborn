@@ -38,4 +38,8 @@ jobs:
                    find out -name "$(basename $arg).java" -exec cat {} \; ; fi;;
             esac
           done
+          echo "=== ITEMS registro"; javap -p -cp "$(grep -v sources jars-mc.txt | tr '\n' ':')" net.minecraft.world.item.Items | grep -E 'static .*(register|SpawnEgg)[A-Za-z]*\(' | head -20
+          echo "=== ARCHIVOS ASSETS armadillo"; for f in $(grep -E 'client.jar' jars-mc.txt); do unzip -Z1 "$f" | grep -iE 'armadillo' ; done | head -30
+          for f in $(grep -E 'minecraft-client.jar' jars-mc.txt); do unzip -p "$f" assets/minecraft/items/armadillo_spawn_egg.json; echo; unzip -p "$f" assets/minecraft/models/item/armadillo_spawn_egg.json; echo; done
+          echo "=== GRADLE TAREAS"; ./gradlew tasks --all -q 2>/dev/null | grep -iE 'gametest|runServer|runClient' 
           true
