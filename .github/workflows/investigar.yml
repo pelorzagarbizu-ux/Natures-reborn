@@ -18,12 +18,23 @@ jobs:
           echo "JARS:"; cat jars-mc.txt
           find ~/.gradle/caches/modules-2 -path '*fabric*' -name '*.jar' ! -name '*sources*' > jars-fab.txt
           for f in $(grep -v sources jars-mc.txt) $(cat jars-fab.txt); do unzip -Z1 "$f"; done | grep '\.class$' | grep -v '\$' | sort -u > todas.txt
-          mkdir -p src-mc; for f in $(grep sources jars-mc.txt); do unzip -qo "$f" -d src-mc; done
+          mkdir -p src-mc cls
+          SRCJ=$(find ~/.gradle .gradle -name '*sources*.jar' 2>/dev/null | grep -i minecraft); echo "SOURCES: $SRCJ"
+          for f in $SRCJ; do unzip -qo "$f" -d src-mc; done
+          VF=$(curl -s https://repo1.maven.org/maven2/org/vineflower/vineflower/maven-metadata.xml | grep -oP '(?<=<release>)[^<]+'); echo "VINEFLOWER $VF"
+          curl -sLo vf.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/$VF/vineflower-$VF.jar
+          MCJ="$(grep -E 'common-deobf|clientonly-deobf' jars-mc.txt)"
+          for f in $MCJ $(cat jars-fab.txt); do unzip -Z1 "$f" | grep '\.class$' > /dev/null && echo "$f" ; done > cp.txt
+          decomp() { c="$1"; for f in $MCJ; do unzip -qo "$f" "$c.class" "$c\$*.class" -d cls 2>/dev/null; done; }
           echo "TOTAL $(wc -l < todas.txt)"
           grep -v '^#' tools/investigar.txt | while read -r cmd arg; do
             case "$cmd" in
               lista) echo "=== LISTA $arg"; grep -E "$arg" todas.txt;;
-              fuente) echo "=== FUENTE $arg"; cat "src-mc/$arg.java" || find src-mc -name "$(basename $arg).java";;
+              fuente) echo "=== FUENTE $arg"
+                 if [ -f "src-mc/$arg.java" ]; then cat "src-mc/$arg.java"; else
+                   rm -rf cls out; mkdir -p cls out; decomp "$arg"
+                   java -jar vf.jar --silent $(sed 's/^/-e=/' cp.txt) cls out > /dev/null 2>&1
+                   find out -name "$(basename $arg).java" -exec cat {} \; ; fi;;
             esac
           done
           true
