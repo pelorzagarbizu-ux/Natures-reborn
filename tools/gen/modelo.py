@@ -100,6 +100,38 @@ def repartir(raiz):
     return ancho, alto
 
 
+VOLUMEN = [True]
+
+
+def _ajusta(px, f):
+    r, g, b, a = px
+    if a == 0:
+        return px
+    if f >= 0:
+        return (int(r + (255 - r) * f), int(g + (255 - g) * f), int(b + (255 - b) * f), a)
+    return (int(r * (1 + f)), int(g * (1 + f)), int(b * (1 + f)), a)
+
+
+def volumen(img, caras):
+    """Luz desde arriba: caras laterales con degradado (claro arriba, oscuro abajo), bordes laterales algo más
+    oscuros para dar redondez, la cara de arriba más clara y la de abajo en sombra."""
+    for nombre, (u, v, w, h) in caras.items():
+        if w <= 0 or h <= 0:
+            continue
+        for y in range(h):
+            for x in range(w):
+                if nombre == 'arriba':
+                    f = 0.07
+                elif nombre == 'abajo':
+                    f = -0.2
+                else:
+                    t = y / max(1, h - 1)
+                    f = 0.08 - 0.22 * t if h >= 3 else 0.0
+                    if w >= 4 and (x == 0 or x == w - 1):
+                        f -= 0.06
+                img.putpixel((u + x, v + y), _ajusta(img.getpixel((u + x, v + y)), f))
+
+
 def textura(raiz, tam, semilla=1):
     rng = random.Random(semilla)
     img = Image.new('RGBA', tam, TRANSP)
@@ -114,6 +146,8 @@ def textura(raiz, tam, semilla=1):
             for nombre, r in caras.items():
                 if r[2] > 0 and r[3] > 0:
                     c.pintar(pin, nombre, r)
+            if VOLUMEN[0] and min(c.tam) > 0:
+                volumen(img, caras)
             if c.detalle:
                 c.detalle(pin, caras)
     return img

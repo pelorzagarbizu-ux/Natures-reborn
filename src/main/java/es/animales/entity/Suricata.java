@@ -59,9 +59,9 @@ public class Suricata extends AnimalBase {
 			}
 			// ¿hay peligro? un monstruo o (si es salvaje) un jugador que no va agachado
 			if (this.tickCount % 10 == 0) {
-				LivingEntity peligro = level.getNearestEntity(LivingEntity.class, net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat(),
-					this, this.getX(), this.getY(), this.getZ(), this.getBoundingBox().inflate(10),
-					e -> e instanceof Enemy || !this.isTame() && e instanceof Player p && !p.isShiftKeyDown() && !p.isCreative() && !p.isSpectator());
+				LivingEntity peligro = level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10),
+					e -> e.isAlive() && (e instanceof Enemy || !this.isTame() && e instanceof Player p && !p.isShiftKeyDown() && !p.isCreative() && !p.isSpectator()))
+					.stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
 				if (peligro != null) {
 					this.playSound(SoundEvents.RABBIT_JUMP, 1.2F, 1.8F);
 					this.playSound(SoundEvents.PARROT_AMBIENT, 1.0F, 1.9F);

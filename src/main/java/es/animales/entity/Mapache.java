@@ -78,7 +78,7 @@ public class Mapache extends AnimalBase {
 			this.getNavigation().stop();
 			if (--this.lavando % 10 == 0) {
 				level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.3, this.getZ(), 6, 0.2, 0.1, 0.2, 0.1);
-				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, lleva), this.getX(), this.getY() + 0.5, this.getZ(), 3, 0.1, 0.1, 0.1, 0.05);
+				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, lleva.getItem()), this.getX(), this.getY() + 0.5, this.getZ(), 3, 0.1, 0.1, 0.1, 0.05);
 				this.playSound(SoundEvents.FOX_EAT, 0.6F, 1.3F);
 			}
 			if (this.lavando == 0) {

@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
  * Solo para operadores (o con trucos activados).
  */
 public final class PresaComando {
-	private static @Nullable PresaCastor.Resultado ultima;
+	private static PresaCastor.@Nullable Resultado ultima;
 
 	private PresaComando() {}
 
@@ -53,5 +53,5 @@ public final class PresaComando {
 	}
 
 	/** Para las pruebas. */
-	public static void ponerUltima(final @Nullable PresaCastor.Resultado r) { ultima = r; }
+	public static void ponerUltima(final PresaCastor.@Nullable Resultado r) { ultima = r; }
 }

@@ -41,7 +41,8 @@ public class Morsa extends AnimalBase {
 
 	@Override
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
-		objetivo.knockback(0.8, this.getX() - objetivo.getX(), this.getZ() - objetivo.getZ());
+		net.minecraft.world.phys.Vec3 d = objetivo.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.8);
+		objetivo.push(d.x, 0.2, d.z);
 	}
 
 	@Override

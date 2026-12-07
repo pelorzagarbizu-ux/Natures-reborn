@@ -291,7 +291,7 @@ public class Castor extends AnimalBase {
 				Castor.this.getLookControl().setLookAt(c.x, Castor.this.getEyeY(), c.z);
 				if (this.ticks % 12 == 0) {
 					Castor.this.animacionEspecial(ESP_ROER);
-					Castor.this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.4F);
+					Castor.this.playSound(SoundEvents.AXE_STRIP.value(), 0.6F, 1.4F);
 				}
 				if (this.ticks % 4 == 0 && Castor.this.level() instanceof ServerLevel sl) {
 					sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, sl.getBlockState(this.tronco)),

@@ -53,7 +53,9 @@ public class BolsaCanguro extends Item {
 				if (s.getItem() instanceof BolsaCanguro) {
 					this.setItem(i, ItemStack.EMPTY);
 					if (!this.dueno.getInventory().add(s)) {
-						this.dueno.drop(s, false);
+						if (this.dueno.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+							this.dueno.spawnAtLocation(sl, s);
+						}
 					}
 				}
 			}

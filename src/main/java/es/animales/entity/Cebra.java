@@ -67,7 +67,7 @@ public class Cebra extends AnimalBase {
 			if (detras.dot(haciaEl) > 0.3) {
 				this.animacionEspecial(ESP_COZ);
 				a.hurtServer(level, this.damageSources().mobAttack(this), 5.0F);
-				a.knockback(1.0, -detras.x, -detras.z);
+				a.push(-detras.x * 0.9, 0.3, -detras.z * 0.9);
 				this.playSound(SoundEvents.HORSE_ANGRY, 1.0F, 1.2F);
 				this.esperaCoz = 40;
 			}

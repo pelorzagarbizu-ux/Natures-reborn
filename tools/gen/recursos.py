@@ -235,7 +235,64 @@ def icono(plantilla, colores, semilla):
             if ch in '12' and rng.random() < 0.12:
                 col = oscurecer(col, 0.1)
             img.putpixel((x, y), col)
-    return img
+    return pulir(img, plantilla, colores)
+
+
+DIBUJO = {   # dibujo del material sobre el icono: (tipo, color)
+    'sabana': ('manchas', '1c1410'), 'polar': ('pelo', 'ffffff'), 'escamas': ('escamas', '3a4527'), 'coloso': ('remaches', 'efe6cf'),
+    'piel_guepardo': ('manchas', '17120e'), 'piel_leopardo': ('rosetas', '3c3c3c'), 'piel_tigre': ('rayas', '1c1410'),
+    'piel_cebra': ('rayas', '1d1a1a'), 'plumas': ('plumas', '6a4a2c'),
+}
+
+
+def pulir(img, plantilla, colores):
+    """Da volumen al icono: luz arriba-izquierda, sombra abajo-derecha y contorno oscuro donde toca el vacío."""
+    w, h = img.size
+    px = img.load()
+    lleno = lambda x, y: 0 <= x < w and 0 <= y < h and px[x, y][3] > 0
+    out = img.copy()
+    po = out.load()
+    for y in range(h):
+        for x in range(w):
+            if not lleno(x, y):
+                continue
+            r, g, b, a = px[x, y]
+            borde_arr = not lleno(x - 1, y) or not lleno(x, y - 1)
+            borde_abj = not lleno(x + 1, y) or not lleno(x, y + 1)
+            c = (r, g, b, a)
+            if borde_abj and not borde_arr:
+                c = oscurecer(c, 0.18)
+            elif borde_arr and not borde_abj and lleno(x + 1, y + 1):
+                c = aclarar(c, 0.12)
+            po[x, y] = c[:3] + (a,) if len(c) == 4 else c + (a,)
+    return out
+
+
+def dibujo_material(img, tipo, color, semilla):
+    rng = random.Random(semilla)
+    c = hx(color)
+    px = img.load()
+    w, h = img.size
+    dentro = lambda x, y: 0 <= x < w and 0 <= y < h and px[x, y][3] > 0 and all(
+        0 <= x + dx < w and 0 <= y + dy < h and px[x + dx, y + dy][3] > 0 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    for y in range(h):
+        for x in range(w):
+            if not dentro(x, y):
+                continue
+            if tipo == 'manchas' and (x * 5 + y * 3) % 7 == 0 and rng.random() < 0.8:
+                px[x, y] = c
+            elif tipo == 'rosetas' and (x % 4 == 0 and y % 3 == 0):
+                px[x, y] = c
+            elif tipo == 'rayas' and (x + y // 3) % 4 == 0:
+                px[x, y] = c
+            elif tipo == 'escamas' and ((x + (y // 2) % 2) % 2 == 0 and y % 2 == 0):
+                px[x, y] = c
+            elif tipo == 'remaches' and x % 3 == 1 and y % 3 == 1:
+                px[x, y] = c
+            elif tipo == 'pelo' and rng.random() < 0.18:
+                px[x, y] = c
+            elif tipo == 'plumas' and (x + y) % 3 == 0:
+                px[x, y] = c
 
 
 FORMA_HUEVO = [
@@ -310,7 +367,11 @@ def main(solo=None):
     for o, (n_es, n_en, plantilla, colores, _comida) in OBJETOS.items():
         es['item.animales.%s' % o] = n_es
         en['item.animales.%s' % o] = n_en
-        icono(plantilla, colores, hash(o) % 997).save(os.path.join(A, 'textures/item/%s.png' % o))
+        img = icono(plantilla, colores, hash(o) % 997)
+        clave = o if o in DIBUJO else o.split('_')[-1]
+        if clave in DIBUJO:
+            dibujo_material(img, *DIBUJO[clave], hash(o) % 991)
+        img.save(os.path.join(A, 'textures/item/%s.png' % o))
         modelo_objeto(o)
     import extras
     extras.generar(es, en, escribir, A, D)
