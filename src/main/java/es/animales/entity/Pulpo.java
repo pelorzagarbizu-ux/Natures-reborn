@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class Pulpo extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.SQUID_AMBIENT, SoundEvents.SQUID_HURT, SoundEvents.SQUID_DEATH, null, 1.2F, 0.0F);
-	private int colorActual = 0xC4553A;
+	private int colorActual = 0xFFFFFF;
 	private int tinta;
 
 	public Pulpo(final EntityType<? extends Pulpo> type, final Level level) {
@@ -44,7 +44,9 @@ public class Pulpo extends AnimalBase {
 			this.tinta--;
 		}
 		if (this.tickCount % 5 == 0) {
-			int obj = this.getTarget() != null || this.tinta > 0 ? 0xC4553A : Util.colorSuelo(level, this.blockPosition().below());
+			// enfadado recupera su rojo (sin teñir); tranquilo se mimetiza con el fondo
+			int suelo = Util.colorSuelo(level, this.blockPosition().below());
+			int obj = this.getTarget() != null || this.tinta > 0 ? 0xFFFFFF : mezclaBlanco(suelo);
 			int r = paso((this.colorActual >> 16) & 255, (obj >> 16) & 255);
 			int g = paso((this.colorActual >> 8) & 255, (obj >> 8) & 255);
 			int b = paso(this.colorActual & 255, obj & 255);
@@ -52,6 +54,11 @@ public class Pulpo extends AnimalBase {
 			// mezcla con su rojo natural para no perder del todo la forma
 			this.ponerTinte(0xFF000000 | this.colorActual);
 		}
+	}
+
+	private static int mezclaBlanco(final int c) {
+		int r = 255 - (int) ((255 - ((c >> 16) & 255)) * 0.7), g = 255 - (int) ((255 - ((c >> 8) & 255)) * 0.7), b = 255 - (int) ((255 - (c & 255)) * 0.7);
+		return r << 16 | g << 8 | b;
 	}
 
 	private static int paso(final int a, final int b) {

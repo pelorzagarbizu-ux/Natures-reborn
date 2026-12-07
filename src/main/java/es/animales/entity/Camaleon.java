@@ -24,6 +24,7 @@ public class Camaleon extends AnimalBase {
 
 	public Camaleon(final EntityType<? extends Camaleon> type, final Level level) {
 		super(type, level);
+		this.ponerTinte(0xFF000000 | this.colorActual);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
