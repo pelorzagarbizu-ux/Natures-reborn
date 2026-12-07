@@ -24,13 +24,15 @@ public final class MapacheLayer {
 			PartPose.offsetAndRotation(0.0F, -2.0F, 5.0F, -0.5236F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(24, 16).addBox(-3.0F, -2.5F, -3.0F, 6.0F, 5.0F, 3.0F)
-				.texOffs(50, 16).addBox(-1.5F, 0.0F, -5.0F, 3.0F, 2.0F, 2.0F),
+				.texOffs(0, 27).addBox(-1.5F, 0.0F, -5.0F, 3.0F, 2.0F, 2.0F)
+				.texOffs(50, 16).addBox(-3.6F, -0.5F, -2.6F, 1.0F, 3.0F, 2.0F)
+				.texOffs(50, 16).addBox(2.6F, -0.5F, -2.6F, 1.0F, 3.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 16.5F, -5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("right_ear", CubeListBuilder.create()
-				.texOffs(0, 27).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
+				.texOffs(10, 27).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
 			PartPose.offsetAndRotation(-2.0F, -2.5F, -1.5F, 0.0F, 0.0F, -0.2618F));
 		PartDefinition p5 = p3.addOrReplaceChild("left_ear", CubeListBuilder.create()
-				.texOffs(0, 27).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
+				.texOffs(10, 27).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
 			PartPose.offsetAndRotation(2.0F, -2.5F, -1.5F, 0.0F, 0.0F, 0.2618F));
 		PartDefinition p6 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(42, 16).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 6.0F, 2.0F),

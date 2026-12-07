@@ -45,14 +45,18 @@ def modelo():
         C((-4.5, -5, -8), (9, 9, 15), pelo),
         C((-4, -4.5, 7), (8, 8, 2), pelo, clave='grupa'),
         C((-4, -5.5, -6), (8, 1, 12), pelo, clave='lomo'),
+        C((-5, -3, -5), (10, 6, 10), pelo, clave='panza', inflar=0.1),
     ])
     cab = P('head', (0, 12, -7), cajas=[
         C((-3, -3, -8), (6, 6, 8), cabeza),
         C((-2.5, -1, -10), (5, 5, 2), hocico),
+        C((-2, -3.6, -9), (4, 1, 6), cabeza, clave='puente'),
+        C((-3.4, -0.5, -6.5), (1, 3, 4), cabeza, clave='mejilla'),
+        C((2.4, -0.5, -6.5), (1, 3, 4), cabeza, clave='mejilla'),
     ], hijos=[
         P('right_ear', (-2.6, -3, -1), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
         P('left_ear', (2.6, -3, -1), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
     ])
-    pierna = lambda n, x, z: P(n, (x, 19, z), cajas=[C((-1.5, 0, -1.5), (3, 5, 3), pata, clave='pata')])
+    pierna = lambda n, x, z: P(n, (x, 19, z), cajas=[C((-1.5, 0, -1.5), (3, 5, 3), pata, clave='pata'), C((-1.5, 4, -2.2), (3, 1, 1), lambda p, c, r: p.liso(r, c, HOCICO), clave='dedos')])
     return P('root', hijos=[cuerpo, cab, pierna('right_front_leg', -3, -5), pierna('left_front_leg', 3, -5),
                             pierna('right_hind_leg', -3, 5), pierna('left_hind_leg', 3, 5)])

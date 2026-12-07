@@ -33,13 +33,14 @@ public final class CebraLayer {
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p4.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 31).addBox(-2.5F, -4.0F, -6.0F, 5.0F, 5.0F, 7.0F)
-				.texOffs(36, 31).addBox(-2.0F, -2.5F, -10.0F, 4.0F, 4.0F, 4.0F),
+				.texOffs(36, 31).addBox(-2.0F, -2.5F, -10.0F, 4.0F, 4.0F, 4.0F)
+				.texOffs(76, 31).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -9.0F, 0.0F, -0.6109F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("right_ear", CubeListBuilder.create()
-				.texOffs(76, 31).addBox(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
+				.texOffs(84, 31).addBox(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
 			PartPose.offsetAndRotation(-1.6F, -4.0F, 0.0F, 0.0F, 0.0F, -0.2618F));
 		PartDefinition p8 = p6.addOrReplaceChild("left_ear", CubeListBuilder.create()
-				.texOffs(76, 31).addBox(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
+				.texOffs(84, 31).addBox(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F),
 			PartPose.offsetAndRotation(1.6F, -4.0F, 0.0F, 0.0F, 0.0F, 0.2618F));
 		PartDefinition p9 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(24, 31).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F)

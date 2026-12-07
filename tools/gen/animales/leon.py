@@ -105,6 +105,7 @@ def modelo():
         C((-4.5, -4, -10), (9, 9, 9), piel()),
         C((-4, -3.5, -1), (8, 8, 8), piel()),
         C((-4.2, -3.8, 7), (8, 8, 5), piel()),
+        C((-4, -4.6, -8), (8, 1, 14), piel(False), clave='lomo'),
     ], hijos=[
         P('mane_body', (0, 0, 0), cajas=[C((-5, -5.5, -11), (10, 5, 8), melena, inflar=0.1)]),
         P('tail', (0, -3, 11.5), (-55, 0, 0), cajas=[C((-0.5, -0.5, 0), (1, 1, 9), cola)], hijos=[
@@ -114,6 +115,9 @@ def modelo():
     cabeza = P('head', (0, 8, -10), cajas=[
         C((-3.5, -3.5, -5), (7, 7, 6), cara_leon),
         C((-2.5, 0, -8), (5, 3, 3), hocico),
+        C((-4, 0, -4.5), (1, 3, 3), cara_leon, clave='carrillo'),
+        C((3, 0, -4.5), (1, 3, 3), cara_leon, clave='carrillo'),
+        C((-3, -3.6, -4.5), (6, 1, 4), cara_leon, clave='frente'),
     ], hijos=[
         P('jaw', (0, 3, -4), cajas=[C((-2, 0, -3.8), (4, 1, 4), mandibula)]),
         P('right_ear', (-2.6, -3.3, -2), cajas=[C((-1, -1.5, -0.5), (2, 2, 1), oreja, clave='oreja')]),

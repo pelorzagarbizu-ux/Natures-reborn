@@ -84,6 +84,8 @@ def modelo():
         C((-2.5, -2.5, -4), (5, 5, 4), cara_castor),
         C((-2, -0.5, -6), (4, 3, 2), hocico),
         C((-1, 2.3, -5.6), (2, 2, 1), dientes),
+        C((-3, -1, -4), (1, 3, 3), cara_castor, clave='mejilla'),
+        C((2, -1, -4), (1, 3, 3), cara_castor, clave='mejilla'),
     ], hijos=[
         P('right_ear', (-2.3, -2.2, -1.5), cajas=[C((-0.5, -1, -0.5), (1, 1, 1), oreja, clave='oreja')]),
         P('left_ear', (2.3, -2.2, -1.5), cajas=[C((-0.5, -1, -0.5), (1, 1, 1), oreja, clave='oreja')]),

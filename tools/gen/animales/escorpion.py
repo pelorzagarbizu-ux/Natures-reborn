@@ -97,7 +97,8 @@ def modelo():
     for k, z in enumerate((-2.5, -1, 0.5, 2)):
         for lado, nombre in ((-1, 'right'), (1, 'left')):
             patas.append(P('%s_leg%d' % (nombre, k), (2.2 * lado, 0.5, z), (0, (25 - k * 15) * lado * -1, -40 * lado),
-                           cajas=[C((0, -0.5, -0.5) if lado > 0 else (-4, -0.5, -0.5), (4, 1, 1), pata, clave='pata')]))
+                           cajas=[C((0, -0.5, -0.5) if lado > 0 else (-4, -0.5, -0.5), (4, 1, 1), pata, clave='pata'),
+                                  C((3.5, -0.5, -0.5) if lado > 0 else (-4.5, -0.5, -0.5), (1, 2, 1), pata, clave='tarso')]))
     cuerpo = P('body', (0, 21.5, 0), cajas=[
         C((-2.5, -1.5, -4), (5, 2, 4), cabeza),
         C((-2, -1.5, 0), (4, 2, 5), segmento, clave='abdomen'),

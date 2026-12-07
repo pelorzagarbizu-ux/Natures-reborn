@@ -22,10 +22,12 @@ public final class TucanLayer {
 				.texOffs(48, 0).addBox(-1.5F, -0.5F, 0.0F, 3.0F, 1.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, -1.0F, 3.0F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p3 = p1.addOrReplaceChild("right_wing", CubeListBuilder.create()
-				.texOffs(20, 0).addBox(-1.0F, 0.0F, 0.0F, 1.0F, 3.0F, 6.0F),
+				.texOffs(20, 0).addBox(-1.0F, 0.0F, 0.0F, 1.0F, 3.0F, 6.0F)
+				.texOffs(12, 10).addBox(-1.0F, 1.0F, 5.5F, 1.0F, 2.0F, 3.0F),
 			PartPose.offsetAndRotation(-2.0F, -1.5F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("left_wing", CubeListBuilder.create()
-				.texOffs(20, 0).addBox(0.0F, 0.0F, 0.0F, 1.0F, 3.0F, 6.0F),
+				.texOffs(20, 0).addBox(0.0F, 0.0F, 0.0F, 1.0F, 3.0F, 6.0F)
+				.texOffs(12, 10).addBox(0.0F, 1.0F, 5.5F, 1.0F, 2.0F, 3.0F),
 			PartPose.offsetAndRotation(2.0F, -1.5F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 10).addBox(-1.5F, -2.0F, -2.5F, 3.0F, 3.0F, 3.0F),
@@ -34,10 +36,12 @@ public final class TucanLayer {
 				.texOffs(34, 0).addBox(-1.0F, -1.0F, -5.0F, 2.0F, 2.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, -0.5F, -2.5F, 0.1396F, 0.0F, 0.0F));
 		PartDefinition p7 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-				.texOffs(12, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F),
+				.texOffs(20, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+				.texOffs(24, 10).addBox(-1.0F, 2.5F, -1.2F, 2.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(-1.0F, 21.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-				.texOffs(12, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F),
+				.texOffs(20, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+				.texOffs(24, 10).addBox(-1.0F, 2.5F, -1.2F, 2.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(1.0F, 21.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);
 	}

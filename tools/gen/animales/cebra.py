@@ -101,6 +101,7 @@ def modelo():
         P('head', (0, -9, 0), (-35, 0, 0), cajas=[
             C((-2.5, -4, -6), (5, 5, 7), cabeza_pinta),
             C((-2, -2.5, -10), (4, 4, 4), hocico),
+            C((-1, -5, -2), (2, 2, 2), crin, clave='tupe'),
         ], hijos=[
             P('right_ear', (-1.6, -4, 0), (0, 0, -15), cajas=[C((-1, -3, -0.5), (2, 3, 1), oreja, clave='oreja')]),
             P('left_ear', (1.6, -4, 0), (0, 0, 15), cajas=[C((-1, -3, -0.5), (2, 3, 1), oreja, clave='oreja')]),

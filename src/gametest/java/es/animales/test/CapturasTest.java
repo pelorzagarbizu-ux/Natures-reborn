@@ -17,7 +17,7 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.5" }, { "koala", "0.9" }, { "canguro", "1.5" }, { "jirafa", "2.8" }, { "ardilla", "0.6" }, { "foca", "0.9" }, { "tortuga_gigante", "1.1" }, { "bisonte", "2.0" }, { "hipopotamo", "1.6" }, { "tejon", "0.8" }, { "alce", "2.5" }, { "aguila", "0.9" }, { "mofeta", "0.7" }, { "oso_pardo", "1.6" }, { "leopardo_nieves", "1.3" }, { "serpiente", "0.8" }, { "lobo_artico", "1.1" }, { "calamar_gigante", "1.8" }, { "komodo", "1.4" } };
+	private static final String[][] OTROS = { { "castor", "0.8" }, { "leon", "1.4" }, { "cebra", "1.6" }, { "elefante", "2.8" }, { "rinoceronte", "1.9" }, { "guepardo", "1.1" }, { "suricata", "0.6" }, { "escorpion", "0.7" }, { "gorila", "1.9" }, { "perezoso", "0.8" }, { "tucan", "0.7" }, { "camaleon", "0.5" }, { "cocodrilo", "1.5" }, { "capibara", "1.0" }, { "ornitorrinco", "0.6" }, { "tiburon", "1.8" }, { "pulpo", "1.0" }, { "pinguino", "1.2" }, { "morsa", "1.6" }, { "mapache", "0.7" }, { "pinguino_macaroni", "0.9" }, { "panda_rojo", "0.7" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
@@ -114,6 +114,65 @@ public class CapturasTest implements FabricClientGameTest {
 				ctx.waitTicks(10);
 				ctx.takeScreenshot(id + "-3-cria");
 			}
+
+			// presa de castor hecha con el comando, en un terreno de tierra
+			int px = -80;
+			server.runCommand("tp @a " + px + " 160 0");
+			ctx.waitTicks(10);
+			sp.getConnection().waitForChunksRender();
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 140 -14 %d 149 14 minecraft:dirt", px - 14, px + 14));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -14 %d 149 14 minecraft:grass_block", px - 14, px + 14));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -14 %d 165 14 minecraft:air", px - 14, px + 14));
+			server.runCommand("gamemode creative @a");
+			server.runCommand("tp @a " + px + " 150 0");
+			ctx.waitTicks(5);
+			server.runCommand("animales presa grande");
+			ctx.waitTicks(40);
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %d 158 -12 facing %d 149 0", px + 8, px));
+			ctx.waitTicks(30);
+			ctx.takeScreenshot("presa-1-arriba");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %d 152 10 facing %d 149 0", px - 9, px));
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("presa-2-lado");
+
+			// armaduras en soportes y la mesa de curtido
+			int ax = -40;
+			server.runCommand("tp @a " + ax + " 152 -3");
+			ctx.waitTicks(10);
+			sp.getConnection().waitForChunksRender();
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -5 %d 149 5 minecraft:grass_block", ax - 6, ax + 6));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -5 %d 156 5 minecraft:air", ax - 6, ax + 6));
+			String[] sets = { "polar", "sabana", "escamas", "coloso" };
+			for (int k = 0; k < 4; k++) {
+				String st = sets[k];
+				server.runCommand(String.format(java.util.Locale.ROOT,
+					"summon armor_stand %d 150 0.5 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"animales:casco_%s\"},chest:{id:\"animales:peto_%s\"},"
+						+ "legs:{id:\"animales:pantalon_%s\"},feet:{id:\"animales:botas_%s\"}}}", ax - 4 + k * 2, st, st, st, st));
+			}
+			server.runCommand(String.format(java.util.Locale.ROOT,
+				"summon armor_stand %d 150 0.5 {Rotation:[180f,0f],equipment:{feet:{id:\"animales:botas_plumas\"},mainhand:{id:\"animales:arpon_morsa\"},offhand:{id:\"animales:escudo_caparazon\"}}}",
+				ax + 4));
+			server.runCommand("setblock " + (ax + 5) + " 150 3 animales:mesa_curtido");
+			ctx.waitTicks(20);
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 151.6 -4.5 facing %.1f 150.8 0.5", ax + 0.5, ax + 0.5));
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-1");
+
+			// panda rojo enroscado en el cuello (vista en tercera persona desde delante)
+			server.runCommand("tp @a " + ax + " 150 -3 facing " + ax + " 150 -10");
+			server.runCommand("summon animales:panda_rojo " + ax + " 150 -2 {PersistenceRequired:1b}");
+			ctx.waitTicks(5);
+			server.runOnServer(s -> {
+				ServerPlayer j = s.getPlayerList().getPlayers().getFirst();
+				es.animales.entity.PandaRojo pr = s.overworld().getEntitiesOfClass(es.animales.entity.PandaRojo.class,
+					j.getBoundingBox().inflate(4), e -> true).getFirst();
+				pr.tame(j);
+				pr.startRiding(j, true, true);
+			});
+			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+			ctx.waitTicks(30);
+			ctx.takeScreenshot("panda-rojo-cuello");
+			ctx.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 		}
 	}
 }

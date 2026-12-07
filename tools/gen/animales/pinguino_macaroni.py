@@ -75,15 +75,15 @@ def pata(p, cara, r):
 
 
 def modelo():
-    cuerpo = P('body', (0, 22, 0), cajas=[C((-3, -10, -2.5), (6, 10, 5), cuerpo_p)], hijos=[
+    cuerpo = P('body', (0, 22, 0), cajas=[C((-3, -10, -2.5), (6, 10, 5), cuerpo_p), C((-2.5, -8.5, -3.2), (5, 8, 1), cuerpo_p, clave='panza')], hijos=[
         P('head', (0, -10, -0.3), cajas=[C((-2, -4, -2), (4, 4, 4), cabeza_p)], hijos=[
             P('beak', (0, -1.8, -2), (12, 0, 0), cajas=[C((-1, -0.8, -2.5), (2, 2, 3), pico)]),
-            P('right_crest', (-1.6, -3.4, -1.5), (-20, 25, 0), cajas=[C((-0.5, -1, 0), (1, 2, 4), penacho, clave='penacho')]),
-            P('left_crest', (1.6, -3.4, -1.5), (-20, -25, 0), cajas=[C((-0.5, -1, 0), (1, 2, 4), penacho, clave='penacho')]),
+            P('right_crest', (-1.6, -3.4, -1.5), (-20, 25, 0), cajas=[C((-0.5, -1, 0), (1, 2, 4), penacho, clave='penacho'), C((-0.5, -0.5, 3.5), (1, 2, 3), penacho, clave='penacho2')]),
+            P('left_crest', (1.6, -3.4, -1.5), (-20, -25, 0), cajas=[C((-0.5, -1, 0), (1, 2, 4), penacho, clave='penacho'), C((-0.5, -0.5, 3.5), (1, 2, 3), penacho, clave='penacho2')]),
         ]),
         P('right_wing', (-3, -8.5, 0), (0, 0, 8), cajas=[C((-1, 0, -1.5), (1, 6, 3), aleta, clave='aleta')]),
         P('left_wing', (3, -8.5, 0), (0, 0, -8), cajas=[C((0, 0, -1.5), (1, 6, 3), aleta, clave='aleta')]),
         P('tail', (0, -1, 2.5), (40, 0, 0), cajas=[C((-1.5, 0, 0), (3, 1, 2), lambda p, c, r: p.liso(r, c, NEGRO))]),
     ])
-    pie = lambda n, x: P(n, (x, 22, -0.8), cajas=[C((-1, 0, -2), (2, 2, 3), pata, clave='pie')])
+    pie = lambda n, x: P(n, (x, 22, -0.8), cajas=[C((-1, 0, -1), (2, 1, 2), pata, clave='tobillo'), C((-1.5, 1, -2.5), (3, 1, 4), pata, clave='pie')])
     return P('root', hijos=[cuerpo, pie('right_leg', -1.3), pie('left_leg', 1.3)])

@@ -70,13 +70,15 @@ def modelo():
     cuerpo = P('body', (0, 22, 0), cajas=[
         C((-3.5, -13, -3), (7, 13, 6), cuerpo_p),
         C((-3, -1, -2.5), (6, 1, 5), cuerpo_p, clave='base'),
+        C((-3, -11, -3.6), (6, 10, 1), cuerpo_p, clave='panza'),
+        C((-3, -14, -2.6), (6, 2, 5), cuerpo_p, clave='cuello'),
     ], hijos=[
         P('head', (0, -13, -0.5), cajas=[C((-2.5, -5, -2.5), (5, 5, 5), cabeza_p)], hijos=[
-            P('beak', (0, -2.5, -2.5), (10, 0, 0), cajas=[C((-0.5, -0.5, -3), (1, 1, 3), pico)]),
+            P('beak', (0, -2.5, -2.5), (10, 0, 0), cajas=[C((-0.5, -0.5, -3), (1, 1, 3), pico), C((-0.5, 0.3, -2.6), (1, 1, 2), pico, clave='mandibula')]),
         ]),
         P('right_wing', (-3.5, -11, 0), (0, 0, 8), cajas=[C((-1, 0, -1.5), (1, 8, 3), aleta, clave='aleta')]),
         P('left_wing', (3.5, -11, 0), (0, 0, -8), cajas=[C((0, 0, -1.5), (1, 8, 3), aleta, clave='aleta')]),
         P('tail', (0, -1, 3), (40, 0, 0), cajas=[C((-1.5, 0, 0), (3, 1, 2), lambda p, c, r: p.liso(r, c, NEGRO))]),
     ])
-    pie = lambda n, x: P(n, (x, 22, -1), cajas=[C((-1, 0, -2), (2, 2, 3), pata, clave='pie')])
+    pie = lambda n, x: P(n, (x, 22, -1), cajas=[C((-1, 0, -1), (2, 1, 2), pata, clave='tobillo'), C((-1.5, 1, -2.5), (3, 1, 4), pata, clave='pie')])
     return P('root', hijos=[cuerpo, pie('right_leg', -1.5), pie('left_leg', 1.5)])

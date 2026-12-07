@@ -78,16 +78,24 @@ def modelo():
         C((-6, -7, -8), (12, 13, 9), pecho),
         C((-5, -6, 1), (10, 10, 5), pelo(True), clave='lomo_bajo'),
         C((-5.5, -8.5, -7), (11, 2, 12), pelo(True), clave='espalda'),
+        C((-4.5, 1, -7), (9, 5, 7), pelo(), clave='barriga'),
+        C((-6.5, -9, -8), (13, 3, 5), pelo(True), clave='trapecios'),
     ])
     cabeza = P('head', (0, 5, -6.5), cajas=[
         C((-3.5, -4, -5), (7, 8, 6), cara_g),
         C((-2, -6, -3), (4, 2, 4), pelo(), clave='cresta'),
         C((-2.5, 0, -6.5), (5, 4, 2), hocico),
+        C((-3.5, -1.5, -5.8), (7, 1, 1), lambda p, c, r: p.liso(r, c, NEGRO), clave='ceja'),
+        C((-1.5, 0.3, -7.3), (3, 2, 1), hocico, clave='nariz'),
+        C((-4.2, -1, -2.5), (1, 2, 2), cara_g, clave='oreja'),
+        C((3.2, -1, -2.5), (1, 2, 2), cara_g, clave='oreja'),
+        C((-2.5, 3.6, -6), (5, 1, 3), hocico, clave='menton'),
     ])
     brazo = lambda n, x: P(n, (x, 4, -4), cajas=[
         C((-2, -1, -2), (4, 10, 4), pelo(True), clave='hombro'),
         C((-2, 9, -2), (4, 9, 4), pelo(), clave='antebrazo'),
         C((-2, 18, -2.5), (4, 2, 5), mano, clave='mano'),
+        C((-2.3, 17, -3), (5, 2, 2), mano, clave='nudillos'),
     ])
     pierna = lambda n, x: P(n, (x, 15, 6), cajas=[
         C((-2, 0, -2), (4, 5, 4), pelo(), clave='muslo'),

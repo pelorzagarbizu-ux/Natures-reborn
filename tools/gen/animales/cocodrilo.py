@@ -74,8 +74,14 @@ def pata(p, cara, r):
 
 def modelo():
     tramo = lambda n, z0, tam, hijos=(): P(n, (0, 0, z0), cajas=[C((-tam[0] / 2, -tam[1] / 2, 0), tam, escamas())], hijos=hijos)
-    cuerpo = P('body', (0, 20.5, 0), cajas=[C((-4, -2.5, -8), (8, 5, 16), escamas())], hijos=[
-        P('tail', (0, -0.5, 8), cajas=[C((-3, -2, 0), (6, 4, 8), escamas())], hijos=[
+    cuerpo = P('body', (0, 20.5, 0), cajas=[
+        C((-4, -2.5, -8), (8, 5, 16), escamas()),
+        C((-2.5, -3.4, -7), (1, 1, 14), ojo, clave='escudo'),
+        C((1.5, -3.4, -7), (1, 1, 14), ojo, clave='escudo'),
+        C((-4.6, -1.5, -6), (1, 3, 12), escamas(False), clave='flanco'),
+        C((3.6, -1.5, -6), (1, 3, 12), escamas(False), clave='flanco'),
+    ], hijos=[
+        P('tail', (0, -0.5, 8), cajas=[C((-3, -2, 0), (6, 4, 8), escamas()), C((-0.5, -3, 0), (1, 1, 8), ojo, clave='cresta_cola')], hijos=[
             tramo('tail2', 8, (4, 3, 8), [tramo('tail3', 8, (2, 2, 8))]),
         ]),
     ])
@@ -84,6 +90,9 @@ def modelo():
         C((-2, -1.5, -14), (4, 3, 8), hocico),
         C((-2.6, -3.5, -4.5), (1, 1, 2), ojo, clave='ojo'),
         C((1.6, -3.5, -4.5), (1, 1, 2), ojo, clave='ojo'),
+        C((-1.5, -2.2, -13.6), (3, 1, 2), hocico, clave='narinas'),
+        C((-3.4, -2, -6), (1, 3, 5), craneo, clave='carrillo'),
+        C((2.4, -2, -6), (1, 3, 5), craneo, clave='carrillo'),
     ], hijos=[P('jaw', (0, 1.5, -5), cajas=[C((-2.5, 0, -9), (5, 1, 9), mandibula)])])
     pata_p = lambda n, x, z, sgn: P(n, (x, 20.5, z), (0, 0, 30 * sgn), cajas=[
         C((-1, 0, -1), (2, 3, 2), pata, clave='pata'),

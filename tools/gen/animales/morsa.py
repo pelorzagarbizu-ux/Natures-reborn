@@ -46,6 +46,8 @@ def modelo():
     cuerpo = P('body', (0, 15, 0), cajas=[
         C((-6, -7, -8), (12, 13, 13), piel),
         C((-5, -8, -6), (10, 1, 9), piel, clave='lomo'),
+        C((-6.5, -2, -7), (13, 2, 11), piel, clave='rollo'),
+        C((-5, -6, -9.5), (10, 11, 2), piel, clave='papada'),
     ], hijos=[
         P('rear', (0, 1, 5), cajas=[C((-4.5, -4, 0), (9, 8, 6), piel)], hijos=[
             P('right_hind_flipper', (-2, 3, 6), (0, 25, 0), cajas=[C((-2, 0, 0), (3, 1, 5), aleta, clave='aleta_t')]),
@@ -55,6 +57,8 @@ def modelo():
     cab = P('head', (0, 11, -8), cajas=[
         C((-4, -4, -5), (8, 7, 6), cabeza),
         C((-3.5, 0, -7), (7, 4, 2), bigotera),
+        C((-2, -1, -7.4), (4, 1, 1), cabeza, clave='nariz'),
+        C((-4.5, -2, -3), (9, 6, 3), cabeza, clave='nuca'),
     ], hijos=[
         P('right_tusk', (-1.8, 3.5, -6), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
         P('left_tusk', (1.8, 3.5, -6), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),

@@ -76,10 +76,14 @@ def modelo():
     cuerpo = P('body', (0, 17.5, 0), cajas=[
         C((-3, -3, -5), (6, 6, 10), pelo),
         C((-3.2, -3.4, 0), (6, 6, 5), pelo, clave='grupa', inflar=0.2),
-    ], hijos=[P('tail', (0, -2, 5), (-25, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 10), cola)])])
+        C((-2.5, 1, -5.4), (5, 3, 4), pelo, clave='pecho'),
+    ], hijos=[P('tail', (0, -2, 5), (-25, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 10), cola), C((-2, -2, 2), (4, 4, 6), cola, clave='cola_ancha', inflar=0.05)])])
     cab = P('head', (0, 16, -5), cajas=[
         C((-3, -2.5, -4), (6, 5, 4), cara_p),
         C((-1.5, 0.3, -5.5), (3, 2, 2), hocico),
+        C((-3.7, 0, -3.5), (1, 2, 3), hocico, clave='mejilla'),
+        C((2.7, 0, -3.5), (1, 2, 3), hocico, clave='mejilla'),
+        C((-3.3, -2.9, -3.5), (6, 1, 3), cara_p, clave='frente'),
     ], hijos=[
         P('right_ear', (-2.2, -2.5, -2), (0, 0, -20), cajas=[C((-1, -2, -0.5), (2, 2, 1), oreja, clave='oreja')]),
         P('left_ear', (2.2, -2.5, -2), (0, 0, 20), cajas=[C((-1, -2, -0.5), (2, 2, 1), oreja, clave='oreja')]),

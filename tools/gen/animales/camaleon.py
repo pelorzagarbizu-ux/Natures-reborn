@@ -77,6 +77,7 @@ def modelo():
     cab = P('head', (0, 19, -4), cajas=[
         C((-1.5, -2, -3), (3, 4, 3), cabeza),
         C((-1, -3.5, -1.5), (2, 2, 3), cresta, clave='casco'),
+        C((-0.5, -5, -0.5), (1, 2, 3), cresta, clave='casco_alto'),
     ], hijos=[
         P('right_eye', (-1.4, -0.8, -1.8), cajas=[C((-1, -1, -1), (1, 2, 2), torreta, clave='ojo')]),
         P('left_eye', (1.4, -0.8, -1.8), cajas=[C((0, -1, -1), (1, 2, 2), torreta, clave='ojo')]),

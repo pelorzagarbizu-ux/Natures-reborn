@@ -97,6 +97,9 @@ def modelo():
     cabeza_p = P('head', (0, 8, -11), (25, 0, 0), cajas=[
         C((-3.5, -3, -9), (7, 7, 9), cabeza),
         C((-3, -1.5, -13), (6, 6, 4), morro),
+        C((-4, -2.5, -1), (8, 8, 2), cabeza, clave='pliegue_cuello'),
+        C((-3.8, 1, -8), (1, 3, 5), cabeza, clave='carrillo'),
+        C((2.8, 1, -8), (1, 3, 5), cabeza, clave='carrillo'),
     ], hijos=[
         P('horn', (0, -1.5, -11.5), (-12, 0, 0), cajas=[
             C((-1.5, -4, -1.5), (3, 4, 3), cuerno, clave='cuerno_base'),

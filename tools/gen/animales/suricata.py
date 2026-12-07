@@ -76,6 +76,7 @@ def modelo():
     cuerpo = P('body', (0, 20.5, 2.5), cajas=[
         C((-1.5, -1.5, -7.5), (3, 3, 5), lomo),
         C((-1.5, -1.7, -2.5), (3, 3, 4), lomo, clave='cadera'),
+        C((-1, 1, -7), (2, 1, 6), lambda p, c, r: pelaje(p, r, c, VIENTRE, VIENTRE), clave='panza'),
     ], hijos=[
         P('head', (0, -1, -7.5), cajas=[
             C((-1.5, -1.5, -3), (3, 3, 3), cara_s),

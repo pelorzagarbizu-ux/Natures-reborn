@@ -48,7 +48,7 @@ def modelo():
     ])
     cab = P('head', (0, 20.5, -4), cajas=[
         C((-2, -1.5, -2), (4, 3, 2), cara_o),
-    ], hijos=[P('bill', (0, 0.5, -2), cajas=[C((-2, -0.5, -4), (4, 1, 4), pico)])])
+    ], hijos=[P('bill', (0, 0.5, -2), cajas=[C((-2, -0.5, -4), (4, 1, 4), pico), C((-2.5, -1, -0.5), (5, 2, 1), pico, clave='escudo')])])
     pata_p = lambda n, x, z, espolon=False: P(n, (x, 22, z), cajas=[C((-0.5, 0, -0.5), (1, 1, 1), pie, clave='tobillo'), C((-1.5, 1, -2), (3, 1, 3), pie, clave='pie')] +
                                               ([C((-0.5 if x < 0 else 0, 0.5, 1.4), (1, 1, 1), lambda p, c, r: p.liso(r, c, ESPOLON), clave='espolon')] if espolon else []))
     return P('root', hijos=[cuerpo, cab, pata_p('right_front_leg', -2.8, -2.5), pata_p('left_front_leg', 2.8, -2.5),

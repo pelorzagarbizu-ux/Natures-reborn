@@ -42,11 +42,18 @@ def modelo():
     cuerpo = P('body', (0, 18, 1), cajas=[
         C((-3, -3, -5), (6, 6, 9), lana),
         C((-3.5, -2, -4), (7, 4, 7), lana, clave='flancos', inflar=0.2),
+        C((-3, 2.5, -4), (6, 2, 8), plano_recortado(PARDO, PARDO_OS, 0.6, False), clave='fleco'),
+        C((-2.5, -3.6, -3), (5, 1, 6), lana, clave='lomo'),
     ])
-    cabeza = P('head', (0, 17, -4), cajas=[C((-2.5, -2.5, -4), (5, 5, 4), cara_p)])
+    cabeza = P('head', (0, 17, -4), cajas=[
+        C((-2.5, -2.5, -4), (5, 5, 4), cara_p),
+        C((-3, -3, -3), (6, 2, 3), lana, clave='melena'),
+        C((-1, 0.5, -4.6), (2, 1, 1), lambda p, c, r: p.liso(r, c, NARIZ), clave='nariz'),
+    ])
     miembro = lambda n, x, y, z: P(n, (x, y, z), cajas=[
         C((-1, 0, -1), (2, 7, 2), lana, clave='brazo'),
         C((-1, 6.5, -2), (2, 1, 2), garra, clave='garra'),
+        C((-1, 7, -2.6), (2, 1, 1), garra, clave='punta_garra'),
     ])
     return P('root', hijos=[cuerpo, cabeza,
                             miembro('right_front_leg', -3, 17, -2.5), miembro('left_front_leg', 3, 17, -2.5),

@@ -68,12 +68,17 @@ def aleta(p, cara, r):
 
 
 def modelo():
-    cuerpo = P('body', (0, 16, 0), cajas=[C((-4, -4, -8), (8, 8, 14), piel())], hijos=[
+    cuerpo = P('body', (0, 16, 0), cajas=[
+        C((-4, -4, -8), (8, 8, 14), piel()),
+        C((-4.5, -3, -6), (9, 6, 10), piel(), clave='lomo'),
+        C((-3, 4, 2), (2, 1, 3), aleta, clave='pelvica'),
+        C((1, 4, 2), (2, 1, 3), aleta, clave='pelvica'),
+    ], hijos=[
         P('dorsal_fin', (0, -4, -2), (-30, 0, 0), cajas=[C((-0.5, -6, -1), (1, 6, 5), aleta)]),
         P('right_fin', (-4, 2, -4), (0, 20, 40), cajas=[C((-6, -0.5, -1), (6, 1, 4), aleta, clave='pectoral')]),
         P('left_fin', (4, 2, -4), (0, -20, -40), cajas=[C((0, -0.5, -1), (6, 1, 4), aleta, clave='pectoral')]),
         P('tail', (0, 0, 6), cajas=[C((-3, -3, 0), (6, 6, 8), piel())], hijos=[
-            P('tail2', (0, 0, 8), cajas=[C((-1.5, -2, 0), (3, 4, 6), piel())], hijos=[
+            P('tail2', (0, 0, 8), cajas=[C((-1.5, -2, 0), (3, 4, 6), piel()), C((-0.5, -4, 1), (1, 2, 3), aleta, clave='dorsal2'), C((-0.5, 2, 1), (1, 2, 2), aleta, clave='anal')], hijos=[
                 P('tail_fin', (0, 0, 6), cajas=[
                     C((-0.5, -9, -1), (1, 9, 4), aleta, clave='caudal_arriba'),
                     C((-0.5, 0, -1), (1, 6, 3), aleta, clave='caudal_abajo'),

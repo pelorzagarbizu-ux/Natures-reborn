@@ -42,10 +42,14 @@ def modelo():
         x, z = round(math.sin(a) * 2.2, 2), round(-math.cos(a) * 2.2, 2)
         yaw = -(k * 45 + 22.5)
         brazos.append(P('arm%d' % k, (x, 4, z), (-40, yaw, 0), cajas=[C((-1, 0, -1), (2, 4, 2), brazo, clave='brazo')], hijos=[
-            P('arm%d_tip' % k, (0, 4, 0), cajas=[C((-0.5, 0, -0.5), (1, 5, 1), brazo, clave='punta')]),
+            P('arm%d_tip' % k, (0, 4, 0), cajas=[C((-0.5, 0, -0.5), (1, 5, 1), brazo, clave='punta'), C((-0.5, 4.5, -1.5), (1, 1, 2), brazo, clave='rizo')]),
         ]))
     cuerpo = P('body', (0, 14, 0), cajas=[
         C((-3, 0, -3), (6, 4, 6), cabeza),
         C((-3.5, -7, -2.5), (7, 7, 7), piel, clave='manto'),
+        C((-3, -8.5, -1.5), (6, 2, 5), piel, clave='punta_manto'),
+        C((-3.8, 0.5, -1), (1, 2, 2), cabeza, clave='ojo'),
+        C((2.8, 0.5, -1), (1, 2, 2), cabeza, clave='ojo'),
+        C((2.6, 1.5, 1.5), (1, 1, 2), piel, clave='sifon'),
     ], hijos=brazos)
     return P('root', hijos=[cuerpo])
