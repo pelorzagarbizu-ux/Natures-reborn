@@ -52,6 +52,11 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		return t < 0 ? 0 : Mth.sin(t * Mth.PI);
 	}
 
+	/** Entra y sale suavemente al principio y al final de una animación (0..1). */
+	protected static float entrada(final float t) {
+		return t < 0 ? 0 : Mth.clamp(Math.min(t, 1 - t) * 6F, 0F, 1F);
+	}
+
 	protected static float onda(final float t, final float frec) {
 		return Mth.sin(t * frec);
 	}

@@ -68,7 +68,7 @@ public class JabaliModel extends AnimalModel {
 		// hozar: hocico al suelo removiendo la tierra
 		float h = progreso(s.especial[Jabali.ESP_HOZAR], t, 50);
 		if (h >= 0) {
-			float entra = Mth.clamp(Mth.min(h, 1 - h) * 6F, 0, 1);
+			float entra = entrada(h);
 			this.head.xRot += entra * (0.95F + Mth.sin(t * 1.3F) * 0.18F);
 			this.head.y += entra * 2.2F;
 			this.head.yRot += entra * Mth.sin(t * 0.6F) * 0.25F;
