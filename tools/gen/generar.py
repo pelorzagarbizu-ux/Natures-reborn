@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from modelo import generar  # noqa: E402
+from modelo import generar, repartir, textura, RAIZ  # noqa: E402
 
 ANIMALES = {
     'jabali': ('JabaliLayer', {'extra': 'cria'}),
@@ -29,6 +29,28 @@ ANIMALES = {
     'lobo_artico': ('LoboArticoLayer', {}),
     'calamar_gigante': ('CalamarGiganteLayer', {}),
     'komodo': ('KomodoLayer', {}),
+    'castor': ('CastorLayer', {}),
+    'leon': ('LeonLayer', {}),
+    'cebra': ('CebraLayer', {'variantes': 3}),
+    'elefante': ('ElefanteLayer', {}),
+    'rinoceronte': ('RinoceronteLayer', {}),
+    'guepardo': ('GuepardoLayer', {}),
+    'suricata': ('SuricataLayer', {}),
+    'escorpion': ('EscorpionLayer', {}),
+    'gorila': ('GorilaLayer', {}),
+    'perezoso': ('PerezosoLayer', {}),
+    'tucan': ('TucanLayer', {}),
+    'camaleon': ('CamaleonLayer', {}),
+    'cocodrilo': ('CocodriloLayer', {}),
+    'capibara': ('CapibaraLayer', {}),
+    'ornitorrinco': ('OrnitorrincoLayer', {}),
+    'tiburon': ('TiburonLayer', {}),
+    'pulpo': ('PulpoLayer', {}),
+    'pinguino': ('PinguinoLayer', {}),
+    'morsa': ('MorsaLayer', {}),
+    'mapache': ('MapacheLayer', {}),
+    'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
+    'panda_rojo': ('PandaRojoLayer', {}),
 }
 
 
@@ -40,6 +62,13 @@ def main():
         extra = {'%s_cria' % i: getattr(mod, op['extra'])} if 'extra' in op else None
         tam = generar(i, clase, mod.modelo(), semilla=hash(i) % 1000, extra=extra,
                       ocultar_preview=getattr(mod, 'OCULTAR', ()))
+        for k in range(1, op.get('variantes', 1)):
+            mod.SEMILLA[0] = k * 13
+            raiz = mod.modelo()
+            repartir(raiz)
+            textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
+                RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
+            mod.SEMILLA[0] = 0
         print(i, tam)
 
 

@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "es.animales.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": ["LivingEntityMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

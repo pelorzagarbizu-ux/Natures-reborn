@@ -1,0 +1,57 @@
+package es.animales.client.model;
+
+import es.animales.client.render.AnimalRenderState;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
+
+/** León: paso pesado con balanceo de hombros, acecho agachado, rugido con la boca abierta, siesta tumbado. */
+public class LeonModel extends AnimalModel {
+	private final ModelPart body, mane, maneBody, tail, tip, head, jaw, rf, lf, rh, lh;
+
+	public LeonModel(final ModelPart root) {
+		super(root);
+		body = p("body"); maneBody = p("body", "mane_body"); tail = p("body", "tail"); tip = p("body", "tail", "tail_tip");
+		head = p("head"); jaw = p("head", "jaw"); mane = p("head", "mane");
+		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
+	}
+
+	@Override
+	public void setupAnim(final AnimalRenderState s) {
+		super.setupAnim(s);
+		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
+		mane.visible = s.macho && !s.isBaby;
+		maneBody.visible = s.macho && !s.isBaby;
+		cabezaCria(head, s, 1.35F);
+		andar(pos, vel, 1.0F, 0.75F, rf, lf, rh, lh);
+		body.zRot += Mth.sin(pos * 0.75F) * 0.04F * vel;
+		head.y += Mth.sin(pos * 1.5F) * 0.4F * vel;
+		mirar(head, s, 25, 45);
+		tail.yRot += Mth.sin(t * 0.08F) * 0.35F; tail.xRot += Mth.sin(t * 0.06F) * 0.1F;
+		tip.xRot += Mth.sin(t * 0.08F + 1) * 0.3F;
+		float ag = s.valor[0];
+		if (ag > 0) {   // acecho: pecho al suelo, cabeza baja y estirada
+			body.y += 2.5F * ag; head.y += 3.0F * ag; head.z -= 1.0F * ag;
+			rf.xRot -= 0.3F * ag; lf.xRot -= 0.3F * ag; rh.xRot += 0.4F * ag; lh.xRot += 0.4F * ag;
+			rf.y += 1.5F * ag; lf.y += 1.5F * ag; tail.xRot += 0.6F * ag;
+		}
+		float r = progreso(s.especial[es.animales.entity.Leon.ESP_RUGIDO], t, 40);
+		if (r >= 0) {
+			float k = entrada(r);
+			head.xRot -= 0.45F * k; jaw.xRot += 0.9F * k; head.zRot += Mth.sin(t * 1.5F) * 0.05F * k;
+		}
+		float ty = progreso(s.especial[es.animales.entity.Leon.ESP_TUMBARSE], t, 400);
+		if (ty >= 0) {   // tumbado al sol, patas delanteras estiradas, cola dando golpes
+			float k = Mth.clamp(Math.min(ty, 1 - ty) * 20F, 0F, 1F);
+			body.y += 5.5F * k; head.y += 5.0F * k;
+			rf.xRot -= 1.5F * k; lf.xRot -= 1.5F * k; rf.y += 5F * k; lf.y += 5F * k; rf.z -= 2F * k; lf.z -= 2F * k;
+			rh.xRot += 1.4F * k; lh.xRot += 1.4F * k; rh.y += 5F * k; lh.y += 5F * k;
+			jaw.xRot += Math.max(0, Mth.sin(t * 0.05F)) * 0.6F * k;   // bostezos
+			tail.xRot += 0.9F * k;
+		}
+		float a = progreso(s.ataque, t, 10);
+		if (a >= 0) {
+			float c = campana(a);
+			rf.xRot -= 1.6F * c; rf.y -= 2F * c; jaw.xRot += 0.7F * c; head.xRot += 0.2F * c;
+		}
+	}
+}

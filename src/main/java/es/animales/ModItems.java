@@ -13,11 +13,62 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import es.animales.item.BolsaCanguro;
+import es.animales.item.CanaNutria;
+import es.animales.item.FlechaAguilaItem;
+import java.util.Optional;
+import java.util.function.Function;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.component.BlocksAttacks;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class ModItems {
 	private static final List<Item> HUEVOS = new ArrayList<>();
 	private static final List<Item> MATERIALES = new ArrayList<>();
 	private static final List<Item> COMIDA = new ArrayList<>();
+	private static final List<Item> COMBATE = new ArrayList<>();
+	private static final List<Item> HERRAMIENTAS = new ArrayList<>();
+
+	// ---- materiales de armadura y herramientas ----
+	private static TagKey<Item> etiqueta(final String n) { return TagKey.create(Registries.ITEM, AnimalesMod.id(n)); }
+
+	private static ResourceKey<EquipmentAsset> aspecto(final String n) { return ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalesMod.id(n)); }
+
+	private static java.util.Map<ArmorType, Integer> defensa(final int botas, final int pantalon, final int peto, final int casco) {
+		return java.util.Map.of(ArmorType.BOOTS, botas, ArmorType.LEGGINGS, pantalon, ArmorType.CHESTPLATE, peto, ArmorType.HELMET, casco,
+			ArmorType.BODY, peto);
+	}
+
+	public static final ArmorMaterial POLAR = new ArmorMaterial(14, defensa(1, 3, 4, 2), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 0.5F, 0.0F,
+		etiqueta("repara_polar"), aspecto("polar"));
+	public static final ArmorMaterial SABANA = new ArmorMaterial(13, defensa(1, 3, 4, 2), 16, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
+		etiqueta("repara_sabana"), aspecto("sabana"));
+	public static final ArmorMaterial ESCAMAS = new ArmorMaterial(18, defensa(2, 4, 5, 2), 12, SoundEvents.ARMOR_EQUIP_TURTLE, 1.0F, 0.0F,
+		etiqueta("repara_escamas"), aspecto("escamas"));
+	public static final ArmorMaterial COLOSO = new ArmorMaterial(26, defensa(3, 6, 7, 3), 9, SoundEvents.ARMOR_EQUIP_IRON, 2.5F, 0.15F,
+		etiqueta("repara_coloso"), aspecto("coloso"));
+	public static final ArmorMaterial PLUMAS = new ArmorMaterial(9, defensa(1, 1, 1, 1), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
+		etiqueta("repara_plumas"), aspecto("plumas"));
+	public static final ToolMaterial MAT_CASTOR = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 500, 9.0F, 2.0F, 14, etiqueta("repara_diente"));
+	public static final ToolMaterial MAT_TIBURON = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 300, 6.0F, 2.0F, 14, etiqueta("repara_diente"));
 
 	// ---- lo que sueltan los animales (su uso se decidirá más adelante) ----
 	public static final Item PUAS_ERIZO = material("puas_erizo");
@@ -37,6 +88,75 @@ public final class ModItems {
 	public static final Item CARNE_BISONTE = comida("carne_bisonte", 4, 0.35F);
 	public static final Item CARNE_ALCE = comida("carne_alce", 4, 0.35F);
 	public static final Item TENTACULO_CALAMAR = comida("tentaculo_calamar", 3, 0.3F);
+
+	// ---- segunda tanda: lo que sueltan ----
+	public static final Item DIENTE_CASTOR = material("diente_castor");
+	public static final Item BIGOTE_NUTRIA = material("bigote_nutria");
+	public static final Item PIEL_CANGURO = material("piel_canguro");
+	public static final Item PIEL_LEON = material("piel_leon");
+	public static final Item PIEL_CEBRA = material("piel_cebra");
+	public static final Item PIEL_GUEPARDO = material("piel_guepardo");
+	public static final Item PIEL_ELEFANTE = material("piel_elefante");
+	public static final Item PIEL_RINOCERONTE = material("piel_rinoceronte");
+	public static final Item PIEL_MORSA = material("piel_morsa");
+	public static final Item COLMILLO_MORSA = material("colmillo_morsa");
+	public static final Item ESCAMA_COCODRILO = material("escama_cocodrilo");
+	public static final Item DIENTE_TIBURON = material("diente_tiburon");
+	public static final Item TINTA_PULPO = material("tinta_pulpo");
+	public static final Item PLUMA_TUCAN = material("pluma_tucan");
+	public static final Item AGUIJON_ESCORPION = material("aguijon_escorpion");
+	public static final Item PIEL_CURTIDA_POLAR = material("piel_curtida_polar");
+	public static final Item PIEL_CURTIDA_SABANA = material("piel_curtida_sabana");
+	public static final Item ESCAMAS_CURTIDAS = material("escamas_curtidas");
+	public static final Item PIEL_CURTIDA_GRUESA = material("piel_curtida_gruesa");
+
+	// ---- comida ----
+	public static final Item GRILLO = comida("grillo", 1, 0.1F);
+	public static final Item GUSANO = comida("gusano", 1, 0.1F);
+	public static final Item CARNE_COCODRILO = comida("carne_cocodrilo", 3, 0.3F);
+	public static final Item CARNE_COCODRILO_COCINADA = comida("carne_cocodrilo_cocinada", 7, 0.7F);
+	public static final Item CARNE_JABALI_COCINADA = comida("carne_jabali_cocinada", 7, 0.75F);
+	public static final Item CARNE_BISONTE_COCINADA = comida("carne_bisonte_cocinada", 8, 0.8F);
+	public static final Item CARNE_ALCE_COCINADA = comida("carne_alce_cocinada", 8, 0.8F);
+	public static final Item TENTACULO_CALAMAR_COCINADO = comida("tentaculo_calamar_cocinado", 6, 0.6F);
+	public static final Item PESCADO_AHUMADO = comida("pescado_ahumado", 7, 0.8F);
+
+	// ---- herramientas y armas ----
+	public static final Item HACHA_CASTOR = herramienta("hacha_castor", Item::new, p -> p.axe(MAT_CASTOR, 6.0F, -3.0F));
+	public static final Item CANA_NUTRIA = herramienta("cana_nutria", CanaNutria::new, p -> p.durability(160).enchantable(1));
+	public static final Item DAGA_TIBURON = arma("daga_tiburon", Item::new, p -> p.sword(MAT_TIBURON, 2.0F, -1.6F));
+	public static final Item ARPON_MORSA = arma("arpon_morsa", TridentItem::new, p -> p.rarity(Rarity.UNCOMMON).durability(200)
+		.attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()).enchantable(1));
+	public static final Item FLECHA_AGUILA = arma("flecha_aguila", FlechaAguilaItem::new, p -> p);
+	public static final Item BOLSA_CANGURO = herramienta("bolsa_canguro", BolsaCanguro::new, p -> p.stacksTo(1));
+	public static final Item ESCUDO_CAPARAZON = arma("escudo_caparazon", Item::new, p -> p.durability(600).repairable(etiqueta("repara_caparazon"))
+		.equippable(EquipmentSlot.OFFHAND).enchantable(1)
+		.component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.25F, 0.8F,
+			List.of(new BlocksAttacks.DamageReduction(100.0F, Optional.empty(), 0.0F, 1.0F)),
+			new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 0.6F), Optional.empty(),
+			Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK))));
+
+	// ---- armaduras ----
+	public static final Item CASCO_POLAR = armadura("casco_polar", POLAR, ArmorType.HELMET, null, 0);
+	public static final Item PETO_POLAR = armadura("peto_polar", POLAR, ArmorType.CHESTPLATE, null, 0);
+	public static final Item PANTALON_POLAR = armadura("pantalon_polar", POLAR, ArmorType.LEGGINGS, null, 0);
+	public static final Item BOTAS_POLAR = armadura("botas_polar", POLAR, ArmorType.BOOTS, null, 0);
+	public static final Item CASCO_SABANA = armadura("casco_sabana", SABANA, ArmorType.HELMET, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item PETO_SABANA = armadura("peto_sabana", SABANA, ArmorType.CHESTPLATE, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item PANTALON_SABANA = armadura("pantalon_sabana", SABANA, ArmorType.LEGGINGS, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item BOTAS_SABANA = armadura("botas_sabana", SABANA, ArmorType.BOOTS, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item CASCO_ESCAMAS = armadura("casco_escamas", ESCAMAS, ArmorType.HELMET, Attributes.OXYGEN_BONUS, 1.0);
+	public static final Item PETO_ESCAMAS = armadura("peto_escamas", ESCAMAS, ArmorType.CHESTPLATE, Attributes.OXYGEN_BONUS, 1.0);
+	public static final Item PANTALON_ESCAMAS = armadura("pantalon_escamas", ESCAMAS, ArmorType.LEGGINGS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
+	public static final Item BOTAS_ESCAMAS = armadura("botas_escamas", ESCAMAS, ArmorType.BOOTS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
+	public static final Item CASCO_COLOSO = armadura("casco_coloso", COLOSO, ArmorType.HELMET, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item PETO_COLOSO = armadura("peto_coloso", COLOSO, ArmorType.CHESTPLATE, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item PANTALON_COLOSO = armadura("pantalon_coloso", COLOSO, ArmorType.LEGGINGS, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item BOTAS_COLOSO = armadura("botas_coloso", COLOSO, ArmorType.BOOTS, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item BOTAS_PLUMAS = armadura("botas_plumas", PLUMAS, ArmorType.BOOTS, null, 0);
+
+	// ---- bloques ----
+	public static final Item MESA_CURTIDO = registrarCon("mesa_curtido", p -> new BlockItem(ModBlocks.MESA_CURTIDO, p.useBlockDescriptionPrefix()), p -> p);
 
 	// ---- huevos ----
 	public static final Item ERIZO_SPAWN_EGG = huevo("erizo", ModEntities.ERIZO);
@@ -62,6 +182,29 @@ public final class ModItems {
 	public static final Item LOBO_ARTICO_SPAWN_EGG = huevo("lobo_artico", ModEntities.LOBO_ARTICO);
 	public static final Item CALAMAR_GIGANTE_SPAWN_EGG = huevo("calamar_gigante", ModEntities.CALAMAR_GIGANTE);
 	public static final Item KOMODO_SPAWN_EGG = huevo("komodo", ModEntities.KOMODO);
+	public static final Item CASTOR_SPAWN_EGG = huevo("castor", ModEntities.CASTOR);
+	public static final Item LEON_SPAWN_EGG = huevo("leon", ModEntities.LEON);
+	public static final Item CEBRA_SPAWN_EGG = huevo("cebra", ModEntities.CEBRA);
+	public static final Item ELEFANTE_SPAWN_EGG = huevo("elefante", ModEntities.ELEFANTE);
+	public static final Item RINOCERONTE_SPAWN_EGG = huevo("rinoceronte", ModEntities.RINOCERONTE);
+	public static final Item GUEPARDO_SPAWN_EGG = huevo("guepardo", ModEntities.GUEPARDO);
+	public static final Item SURICATA_SPAWN_EGG = huevo("suricata", ModEntities.SURICATA);
+	public static final Item ESCORPION_SPAWN_EGG = huevo("escorpion", ModEntities.ESCORPION);
+	public static final Item GORILA_SPAWN_EGG = huevo("gorila", ModEntities.GORILA);
+	public static final Item PEREZOSO_SPAWN_EGG = huevo("perezoso", ModEntities.PEREZOSO);
+	public static final Item TUCAN_SPAWN_EGG = huevo("tucan", ModEntities.TUCAN);
+	public static final Item CAMALEON_SPAWN_EGG = huevo("camaleon", ModEntities.CAMALEON);
+	public static final Item COCODRILO_SPAWN_EGG = huevo("cocodrilo", ModEntities.COCODRILO);
+	public static final Item CAPIBARA_SPAWN_EGG = huevo("capibara", ModEntities.CAPIBARA);
+	public static final Item ORNITORRINCO_SPAWN_EGG = huevo("ornitorrinco", ModEntities.ORNITORRINCO);
+	public static final Item TIBURON_SPAWN_EGG = huevo("tiburon", ModEntities.TIBURON);
+	public static final Item PULPO_SPAWN_EGG = huevo("pulpo", ModEntities.PULPO);
+	public static final Item PINGUINO_SPAWN_EGG = huevo("pinguino", ModEntities.PINGUINO);
+	public static final Item MORSA_SPAWN_EGG = huevo("morsa", ModEntities.MORSA);
+	public static final Item MAPACHE_SPAWN_EGG = huevo("mapache", ModEntities.MAPACHE);
+	public static final Item PINGUINO_MACARONI_SPAWN_EGG = huevo("pinguino_macaroni", ModEntities.PINGUINO_MACARONI);
+	public static final Item PANDA_ROJO_SPAWN_EGG = huevo("panda_rojo", ModEntities.PANDA_ROJO);
+
 
 	private ModItems() {}
 
@@ -69,6 +212,51 @@ public final class ModItems {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AnimalesMod.id(name));
 		Item.Properties p = props.apply(new Item.Properties()).setId(key);
 		return Registry.register(BuiltInRegistries.ITEM, key, esHuevo ? new SpawnEggItem(p) : new Item(p));
+	}
+
+	private static Item registrarCon(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AnimalesMod.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, fabrica.apply(props.apply(new Item.Properties()).setId(key)));
+	}
+
+	private static Item herramienta(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
+		Item i = registrarCon(name, fabrica, props);
+		HERRAMIENTAS.add(i);
+		return i;
+	}
+
+	private static Item arma(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
+		Item i = registrarCon(name, fabrica, props);
+		COMBATE.add(i);
+		return i;
+	}
+
+	/** Pieza de armadura con un atributo extra opcional (velocidad, aire bajo el agua...). */
+	private static Item armadura(final String name, final ArmorMaterial mat, final ArmorType tipo, final Holder<Attribute> extra, final double valor) {
+		return arma(name, Item::new, p -> {
+			Item.Properties q = p.humanoidArmor(mat, tipo);
+			if (extra != null) {
+				ItemAttributeModifiers mods = mat.createAttributes(tipo).withModifierAdded(extra,
+					new AttributeModifier(AnimalesMod.id(name), valor, extra == Attributes.MOVEMENT_SPEED
+						? AttributeModifier.Operation.ADD_MULTIPLIED_BASE : AttributeModifier.Operation.ADD_VALUE),
+					EquipmentSlotGroup.bySlot(tipo.getSlot()));
+				q = q.attributes(mods);
+			}
+			return q;
+		});
+	}
+
+	public static int piezasPuestas(final net.minecraft.world.entity.LivingEntity e, final Item... piezas) {
+		int n = 0;
+		for (EquipmentSlot s : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET }) {
+			ItemStack st = e.getItemBySlot(s);
+			for (Item i : piezas) {
+				if (st.is(i)) {
+					n++;
+				}
+			}
+		}
+		return n;
 	}
 
 	private static Item material(final String name) {
@@ -93,5 +281,8 @@ public final class ModItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> HUEVOS.forEach(tab::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> MATERIALES.forEach(tab::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> COMIDA.forEach(tab::accept));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> COMBATE.forEach(tab::accept));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> HERRAMIENTAS.forEach(tab::accept));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> tab.accept(MESA_CURTIDO));
 	}
 }

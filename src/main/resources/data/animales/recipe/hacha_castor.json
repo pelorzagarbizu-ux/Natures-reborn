@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_axe",
+    "animales:diente_castor",
+    "animales:diente_castor"
+  ],
+  "result": {
+    "id": "animales:hacha_castor",
+    "count": 1
+  }
+}

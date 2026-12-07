@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalRenderState, AnimalModel> {
 	private final Identifier textura;
 	private final Identifier texturaCria;
+	private final Identifier[] variantes;
 	private final float escala;
 
 	public AnimalRenderer(final EntityRendererProvider.Context ctx, final String id, final ModelLayerLocation capa,
@@ -22,6 +23,8 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		super(ctx, modelo.apply(ctx.bakeLayer(capa)), sombra);
 		this.textura = AnimalesMod.id("textures/entity/" + id + "/" + id + ".png");
 		this.texturaCria = conCria ? AnimalesMod.id("textures/entity/" + id + "/" + id + "_cria.png") : this.textura;
+		this.variantes = new Identifier[] { this.textura, AnimalesMod.id("textures/entity/" + id + "/" + id + "_1.png"),
+			AnimalesMod.id("textures/entity/" + id + "/" + id + "_2.png") };
 		this.escala = escala;
 	}
 
@@ -41,6 +44,26 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 			s.valor[i] = e.valorRender(i, pt);
 		}
 		s.agresivo = e.isAggressive();
+		s.variante = e.variantes() > 1 ? Math.min(2, e.variante()) : 0;
+		s.tinte = e.tinte();
+		s.sentado = e.isInSittingPose();
+		s.subido = e.subidoAlDueno();
+		s.macho = e instanceof es.animales.entity.Leon l && l.macho();
+	}
+
+	@Override
+	protected int getModelTint(final AnimalRenderState s) {
+		return s.tinte == -1 ? super.getModelTint(s) : s.tinte;
+	}
+
+	/** Si lo llevas en el hombro y miras en primera persona, no se dibuja (no te tapa la vista). */
+	@Override
+	public boolean shouldRender(final T e, final net.minecraft.client.renderer.culling.Frustum f, final double x, final double y, final double z, final float pt) {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (e.getVehicle() != null && e.getVehicle() == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) {
+			return false;
+		}
+		return super.shouldRender(e, f, x, y, z, pt);
 	}
 
 	@Override
@@ -53,6 +76,6 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 
 	@Override
 	public Identifier getTextureLocation(final AnimalRenderState s) {
-		return s.isBaby ? this.texturaCria : this.textura;
+		return s.isBaby ? this.texturaCria : this.variantes[s.variante];
 	}
 }

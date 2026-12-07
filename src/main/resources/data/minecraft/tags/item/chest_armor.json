@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "animales:peto_polar",
+    "animales:peto_sabana",
+    "animales:peto_escamas",
+    "animales:peto_coloso"
+  ]
+}

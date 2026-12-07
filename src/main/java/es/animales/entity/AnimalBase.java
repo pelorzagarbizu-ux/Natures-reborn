@@ -30,6 +30,13 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -45,6 +52,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -53,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * comida para criar, animación de ataque y hasta tres animaciones especiales propias.
  * Cada animal concreto añade encima su aspecto y su comportamiento particular.
  */
-public abstract class AnimalBase extends Animal {
+public abstract class AnimalBase extends TamableAnimal {
 	public enum Caracter { PACIFICO, NEUTRAL, AGRESIVO }
 
 	/** Sonidos del juego elegidos para cada animal, con su tono. */
@@ -64,6 +72,10 @@ public abstract class AnimalBase extends Animal {
 	public static final byte EVENTO_ESPECIAL_0 = 60;
 
 	private static final EntityDataAccessor<Boolean> DATA_ACECHO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> DATA_VARIANTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> DATA_TINTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
+	private int ticksMontado;
+	private boolean duenoAgachado;
 	private static final AttributeModifier LENTO_ACECHO = new AttributeModifier(AnimalesMod.id("acecho"), -0.55, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 	private @Nullable LivingEntity ultimoObjetivo;
 	private float acechoAnim, acechoAnimO;
@@ -75,6 +87,10 @@ public abstract class AnimalBase extends Animal {
 
 	protected AnimalBase(final EntityType<? extends AnimalBase> type, final Level level) {
 		super(type, level);
+		this.setTame(false, false);
+		if (!level.isClientSide() && this.variantes() > 1) {
+			this.entityData.set(DATA_VARIANTE, this.random.nextInt(this.variantes()));
+		}
 		if (this.anfibio() || this.acuatico()) {
 			this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.1F, 0.5F, true);
 			this.lookControl = new SmoothSwimmingLookControl(this, 20);
@@ -159,6 +175,140 @@ public abstract class AnimalBase extends Animal {
 	protected void defineSynchedData(final SynchedEntityData.Builder entityData) {
 		super.defineSynchedData(entityData);
 		entityData.define(DATA_ACECHO, false);
+		entityData.define(DATA_VARIANTE, 0);
+		entityData.define(DATA_TINTE, -1);
+	}
+
+	// ---- variantes de aspecto y tinte ----
+
+	/** Cuántas texturas distintas tiene (la cebra tiene varias). */
+	public int variantes() { return 1; }
+
+	public int variante() { return this.entityData.get(DATA_VARIANTE); }
+
+	/** Color con el que se tiñe el modelo (camaleón, pulpo), o -1 si no se tiñe. */
+	public int tinte() { return this.entityData.get(DATA_TINTE); }
+
+	protected void ponerTinte(final int color) { this.entityData.set(DATA_TINTE, color); }
+
+	@Override
+	protected void addAdditionalSaveData(final ValueOutput out) {
+		super.addAdditionalSaveData(out);
+		out.putInt("variante", this.variante());
+		this.guardarPropio(out);
+	}
+
+	@Override
+	protected void readAdditionalSaveData(final ValueInput in) {
+		super.readAdditionalSaveData(in);
+		this.entityData.set(DATA_VARIANTE, in.getIntOr("variante", this.variante()));
+		this.leerPropio(in);
+	}
+
+	/** Para que cada animal guarde lo suyo. */
+	protected void guardarPropio(final ValueOutput out) {}
+	protected void leerPropio(final ValueInput in) {}
+
+	// ---- domesticación ----
+
+	/** Si se puede domesticar con comida (false para la mayoría). */
+	public boolean domesticable() { return false; }
+
+	/** Comida que lo domestica. */
+	public boolean comidaDomesticar(final ItemStack s) { return false; }
+
+	/** Una de cada N veces que se le da la comida queda domesticado. */
+	protected int dificultadDomesticar() { return 3; }
+
+	/** Lo que hace por su dueño cada tick mientras está domesticado (en el servidor). */
+	protected void ayudarDueno(final ServerLevel level, final LivingEntity dueno) {}
+
+	/** Si se le puede subir al hombro o al cuello del dueño (agachado y con la mano vacía). */
+	public boolean seSubeAlDueno() { return false; }
+
+	/** Altura sobre los pies del jugador y desplazamiento lateral (bloques) al ir subido. */
+	protected Vec3 posicionEnDueno() { return new Vec3(0, 1.3, 0); }
+
+	public boolean subidoAlDueno() { return this.getVehicle() instanceof Player; }
+
+	@Override
+	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
+		if (!this.domesticable()) {
+			return super.mobInteract(player, hand);
+		}
+		ItemStack stack = player.getItemInHand(hand);
+		if (this.isTame()) {
+			if (this.isOwnedBy(player) && this.seSubeAlDueno() && stack.isEmpty() && player.isShiftKeyDown() && !this.isBaby()) {
+				if (!this.level().isClientSide() && player.getPassengers().isEmpty()) {
+					this.setOrderedToSit(false);
+					this.startRiding(player, true, true);
+					this.ticksMontado = 0;
+					this.duenoAgachado = true;
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if ((this.isFood(stack) || this.comidaDomesticar(stack)) && this.getHealth() < this.getMaxHealth()) {
+				this.feed(player, hand, stack, 2.0F, 2.0F);
+				return InteractionResult.SUCCESS;
+			}
+			InteractionResult result = super.mobInteract(player, hand);
+			if (!result.consumesAction() && this.isOwnedBy(player)) {
+				this.setOrderedToSit(!this.isOrderedToSit());
+				this.jumping = false;
+				this.navigation.stop();
+				this.setTarget(null);
+				return InteractionResult.SUCCESS.withoutItem();
+			}
+			return result;
+		}
+		if (this.comidaDomesticar(stack) && !this.isBaby()) {
+			if (!this.level().isClientSide()) {
+				stack.consume(1, player);
+				if (this.random.nextInt(this.dificultadDomesticar()) == 0) {
+					this.tame(player);
+					this.navigation.stop();
+					this.setTarget(null);
+					this.setOrderedToSit(true);
+					this.level().broadcastEntityEvent(this, (byte) 7);
+				} else {
+					this.level().broadcastEntityEvent(this, (byte) 6);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+		return super.mobInteract(player, hand);
+	}
+
+	@Override
+	public void rideTick() {
+		super.rideTick();
+		if (this.getVehicle() instanceof Player p) {
+			Vec3 o = this.posicionEnDueno();
+			float a = p.yBodyRot * Mth.DEG_TO_RAD;
+			double x = p.getX() - Math.cos(a) * o.x, z = p.getZ() - Math.sin(a) * o.x;
+			this.setPos(x, p.getY() + o.y + (p.isShiftKeyDown() ? -0.3 : 0.0), z);
+			this.setYRot(p.yBodyRot);
+			this.yBodyRot = p.yBodyRot;
+			this.yHeadRot = p.getYHeadRot();
+			this.setDeltaMovement(Vec3.ZERO);
+			this.fallDistance = 0;
+			if (!this.level().isClientSide()) {
+				this.ticksMontado++;
+				boolean agachado = p.isShiftKeyDown();
+				// se baja cuando el dueño vuelve a agacharse (un momento después de subirse)
+				if (agachado && !this.duenoAgachado && this.ticksMontado > 20 || !p.isAlive() || p.isSpectator()) {
+					this.stopRiding();
+				}
+				this.duenoAgachado = agachado;
+			}
+		}
+	}
+
+	@Override
+	public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
+		// subido al dueño no le afectan los golpes que recibe el jugador alrededor
+		return this.subidoAlDueno() && (source.getEntity() == this.getVehicle() || source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
+			|| source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)) || super.isInvulnerableTo(level, source);
 	}
 
 	@Override
@@ -169,6 +319,9 @@ public abstract class AnimalBase extends Animal {
 			this.alVerObjetivo(objetivo);
 		}
 		this.ultimoObjetivo = objetivo;
+		if (this.isTame() && this.getOwner() instanceof LivingEntity dueno && dueno.isAlive()) {
+			this.ayudarDueno(level, dueno);
+		}
 		if (this.acecha()) {
 			boolean acechar = objetivo != null && objetivo.isAlive() && this.distanceTo(objetivo) > this.distanciaAtaque();
 			this.entityData.set(DATA_ACECHO, acechar);
@@ -211,10 +364,14 @@ public abstract class AnimalBase extends Animal {
 		}
 		if (this.caracter() == Caracter.AGRESIVO) {
 			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-				(objetivo, level) -> level.getDifficulty() != Difficulty.PEACEFUL && !this.isBaby() && this.quiereCazar(objetivo, level)));
+				(objetivo, level) -> level.getDifficulty() != Difficulty.PEACEFUL && !this.isBaby() && !this.isTame() && this.quiereCazar(objetivo, level)));
+		}
+		if (this.domesticable()) {
+			this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+			this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.15, 8.0F, 2.5F));
 		}
 		this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
-		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, this::isFood, false));
+		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, st -> this.isFood(st) || this.comidaDomesticar(st), false));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1));
 		this.objetivosPropios();
 		if (this.vuela()) {
@@ -300,7 +457,17 @@ public abstract class AnimalBase extends Animal {
 	@SuppressWarnings("unchecked")
 	@Override
 	public @Nullable AgeableMob getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
-		return ((EntityType<? extends AgeableMob>) this.getType()).create(level, EntitySpawnReason.BREEDING);
+		AgeableMob cria = ((EntityType<? extends AgeableMob>) this.getType()).create(level, EntitySpawnReason.BREEDING);
+		if (cria instanceof AnimalBase a && this.isTame()) {
+			a.setOwnerReference(this.getOwnerReference());
+			a.setTame(true, true);
+		}
+		return cria;
+	}
+
+	@Override
+	public boolean canMate(final Animal other) {
+		return other instanceof AnimalBase o && o.isTame() == this.isTame() && super.canMate(other);
 	}
 
 	@Override

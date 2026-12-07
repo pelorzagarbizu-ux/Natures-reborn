@@ -33,6 +33,21 @@ public class Nutria extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean anfibio() { return true; }
+	@Override public boolean domesticable() { return true; }
+	@Override public boolean comidaDomesticar(final ItemStack s) { return s.is(Items.COD) || s.is(Items.SALMON); }
+
+	/** Domesticada: cuando nada cerca de su dueño pesca de vez en cuando y le lleva el pez. */
+	@Override
+	protected void ayudarDueno(final ServerLevel level, final net.minecraft.world.entity.LivingEntity dueno) {
+		if (this.llevaPez() && this.distanceTo(dueno) < 2.5) {
+			level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, dueno.getX(), dueno.getY() + 0.3, dueno.getZ(),
+				new ItemStack(this.random.nextInt(4) == 0 ? Items.SALMON : Items.COD)));
+			this.entityData.set(DATA_PEZ, false);
+			this.playSound(SoundEvents.FOX_AMBIENT, 1.0F, 1.8F);
+		} else if (this.llevaPez() && !this.isOrderedToSit() && this.tickCount % 20 == 0) {
+			this.getNavigation().moveTo(dueno, 1.3);
+		}
+	}
 
 	@Override
 	protected void defineSynchedData(final SynchedEntityData.Builder b) {
@@ -45,7 +60,7 @@ public class Nutria extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
-		if (this.isInWater() && !this.llevaPez() && !this.isBaby() && this.random.nextInt(500) == 0) {
+		if (this.isInWater() && !this.llevaPez() && !this.isBaby() && this.random.nextInt(this.isTame() ? 300 : 500) == 0) {
 			this.entityData.set(DATA_PEZ, true);
 			this.playSound(SoundEvents.FISHING_BOBBER_SPLASH, 0.6F, 1.4F);
 			level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.4, this.getZ(), 12, 0.3, 0.1, 0.3, 0.1);
@@ -60,7 +75,7 @@ public class Nutria extends AnimalBase {
 				this.entityData.set(DATA_PEZ, false);
 				this.heal(4.0F);
 			}
-		} else if (this.llevaPez() && this.onGround() && !this.isInWater() && this.random.nextInt(120) == 0) {
+		} else if (this.llevaPez() && !this.isTame() && this.onGround() && !this.isInWater() && this.random.nextInt(120) == 0) {
 			this.comiendo = 50;
 			this.getNavigation().stop();
 			this.animacionEspecial(ESP_COMER);

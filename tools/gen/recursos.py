@@ -7,7 +7,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image  # noqa: E402
 
-from datos import ANIMALES, OBJETOS  # noqa: E402
+from datos import ANIMALES, OBJETOS, HERRAMIENTAS  # noqa: E402
+from plantillas2 import P2  # noqa: E402
 from pintura import hx, aclarar, oscurecer  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -217,6 +218,9 @@ PLANTILLAS = {
 }
 
 
+PLANTILLAS.update(P2)
+
+
 def icono(plantilla, colores, semilla):
     rng = random.Random(semilla)
     c = [hx(x) for x in colores] + [hx(colores[-1])] * 3
@@ -273,7 +277,8 @@ def escribir(ruta, datos):
 
 def modelo_objeto(nombre):
     escribir(os.path.join(A, 'items/%s.json' % nombre), {'model': {'type': 'minecraft:model', 'model': 'animales:item/%s' % nombre}})
-    escribir(os.path.join(A, 'models/item/%s.json' % nombre), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'animales:item/%s' % nombre}})
+    padre = 'minecraft:item/handheld' if nombre in HERRAMIENTAS else 'minecraft:item/generated'
+    escribir(os.path.join(A, 'models/item/%s.json' % nombre), {'parent': padre, 'textures': {'layer0': 'animales:item/%s' % nombre}})
 
 
 def tabla_botin(botin):
@@ -295,7 +300,7 @@ def main(solo=None):
             continue
         es['entity.animales.%s' % i] = n_es
         en['entity.animales.%s' % i] = n_en
-        es['item.animales.%s_spawn_egg' % i] = 'Huevo de %s' % n_es.lower() if not n_es.startswith('Dragón') else 'Huevo de dragón de Komodo'
+        es['item.animales.%s_spawn_egg' % i] = 'Huevo de %s' % (n_es[0].lower() + n_es[1:]) if not n_es.startswith('Dragón') else 'Huevo de dragón de Komodo'
         en['item.animales.%s_spawn_egg' % i] = '%s Spawn Egg' % n_en
         huevo(c1, c2, hash(i) % 997).save(os.path.join(A, 'textures/item/%s_spawn_egg.png' % i))
         modelo_objeto('%s_spawn_egg' % i)
@@ -307,6 +312,8 @@ def main(solo=None):
         en['item.animales.%s' % o] = n_en
         icono(plantilla, colores, hash(o) % 997).save(os.path.join(A, 'textures/item/%s.png' % o))
         modelo_objeto(o)
+    import extras
+    extras.generar(es, en, escribir, A, D)
     escribir(os.path.join(A, 'lang/es_es.json'), dict(sorted(es.items())))
     escribir(os.path.join(A, 'lang/en_us.json'), dict(sorted(en.items())))
     # hoja de iconos para revisar

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "C": "animales:colmillo_morsa",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animales:arpon_morsa",
+    "count": 1
+  }
+}

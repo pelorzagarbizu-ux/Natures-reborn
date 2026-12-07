@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animales:sabana"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animales:sabana"
+      }
+    ]
+  }
+}

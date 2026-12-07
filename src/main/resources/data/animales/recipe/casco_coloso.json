@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "animales:piel_curtida_gruesa"
+  },
+  "result": {
+    "id": "animales:casco_coloso",
+    "count": 1
+  }
+}

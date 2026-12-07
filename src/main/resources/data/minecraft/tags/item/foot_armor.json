@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "animales:botas_polar",
+    "animales:botas_sabana",
+    "animales:botas_escamas",
+    "animales:botas_coloso",
+    "animales:botas_plumas"
+  ]
+}

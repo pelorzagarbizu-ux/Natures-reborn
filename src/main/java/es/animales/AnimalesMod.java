@@ -15,8 +15,11 @@ public class AnimalesMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModEffects.init();
+		ModBlocks.init();
 		ModEntities.init();
 		ModItems.init();
+		ModEventos.init();
 		LOGGER.info("Animales cargado");
 	}
 }
