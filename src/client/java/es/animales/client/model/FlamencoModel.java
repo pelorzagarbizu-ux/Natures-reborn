@@ -36,9 +36,10 @@ public class FlamencoModel extends AnimalModel {
 
 		// descansando sobre una pata: la otra recogida y el cuello encogido
 		if (unaPata > 0) {
-			this.lLeg.xRot -= 1.9F * unaPata;
-			this.lLeg.y -= 4.0F * unaPata;
-			this.lLeg.z -= 1.0F * unaPata;
+			// la pata se dobla hacia atrás y queda recogida bajo el plumaje
+			this.lLeg.yScale = 1.0F - 0.6F * unaPata;
+			this.lLeg.xRot += 0.9F * unaPata;
+			this.lLeg.y -= 1.0F * unaPata;
 			this.neck.xRot -= 0.35F * unaPata;
 			this.neckUp.xRot += 0.4F * unaPata;
 			this.body.y += 0.5F * unaPata;

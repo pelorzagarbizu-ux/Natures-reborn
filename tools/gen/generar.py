@@ -14,6 +14,12 @@ ANIMALES = {
     'koala': ('KoalaLayer', {}),
     'canguro': ('CanguroLayer', {}),
     'jirafa': ('JirafaLayer', {}),
+    'ardilla': ('ArdillaLayer', {}),
+    'foca': ('FocaLayer', {}),
+    'tortuga_gigante': ('TortugaGiganteLayer', {}),
+    'bisonte': ('BisonteLayer', {}),
+    'hipopotamo': ('HipopotamoLayer', {}),
+    'tejon': ('TejonLayer', {}),
 }
 
 
