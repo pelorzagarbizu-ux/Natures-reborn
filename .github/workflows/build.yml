@@ -4,6 +4,11 @@ on: [push, workflow_dispatch]
 permissions:
   contents: write
 
+# si se lanzan dos compilaciones a la vez, la vieja se cancela (así no chocan al publicar)
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-24.04
