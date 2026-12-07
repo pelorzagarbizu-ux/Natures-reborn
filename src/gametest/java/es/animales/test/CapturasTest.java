@@ -26,7 +26,6 @@ public class CapturasTest implements FabricClientGameTest {
 	public void runTest(final ClientGameTestContext context) {
 		try (TestSingleplayerContext sp = context.worldBuilder().create()) {
 			TestServerContext server = sp.getServer();
-			context.runOnClient(mc -> mc.options.hideGui = true);
 			server.runCommand("time set 6000");
 			server.runCommand("weather clear");
 			server.runCommand("gamemode spectator @a");
