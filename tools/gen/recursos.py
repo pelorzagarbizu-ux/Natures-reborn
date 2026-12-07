@@ -367,10 +367,11 @@ def main(solo=None):
     for o, (n_es, n_en, plantilla, colores, _comida) in OBJETOS.items():
         es['item.animales.%s' % o] = n_es
         en['item.animales.%s' % o] = n_en
-        img = icono(plantilla, colores, hash(o) % 997)
-        clave = o if o in DIBUJO else o.split('_')[-1]
-        if clave in DIBUJO:
-            dibujo_material(img, *DIBUJO[clave], hash(o) % 991)
+        import iconos
+        if o in iconos.OBJ:
+            img = iconos.icono(o, hash(o) % 991)
+        else:
+            img = icono(plantilla, colores, hash(o) % 997)
         img.save(os.path.join(A, 'textures/item/%s.png' % o))
         modelo_objeto(o)
     import extras

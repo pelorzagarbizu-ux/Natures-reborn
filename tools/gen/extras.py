@@ -119,6 +119,74 @@ def pat_plumas(rng):
     return f
 
 
+RIBETE = {'polar': ('ffffff', 'd7dfe3'), 'sabana': ('6a4220', 'd8c070'), 'escamas': ('3a4527', 'cdc59a'),
+          'coloso': ('efe6cf', 'c8bb98'), 'plumas': ('7a5a3a', 'd8c070')}
+
+
+def bisel(img, region, filas=None):
+    """Relieve de cada cara: arriba e izquierda más claras, abajo y derecha más oscuras (como una placa)."""
+    px = img.load()
+    for nombre, (u, v, w, h) in region.items():
+        y0, y1 = (filas if filas and nombre not in ('arriba', 'abajo') else (0, h))
+        for y in range(y0, y1):
+            for x in range(w):
+                c = px[u + x, v + y]
+                if c[3] == 0:
+                    continue
+                if nombre == 'abajo':
+                    px[u + x, v + y] = oscurecer(c, 0.18)
+                elif y == y0 and nombre != 'arriba':
+                    px[u + x, v + y] = aclarar(c, 0.18)
+                elif y == y1 - 1 or x == w - 1:
+                    px[u + x, v + y] = oscurecer(c, 0.22)
+                elif x == 0:
+                    px[u + x, v + y] = aclarar(c, 0.08)
+
+
+def ribetes(img, nombre):
+    """Detalles fijos: borde alrededor de la cara del casco, cuello y cinturón con hebilla en el peto,
+    puños en las mangas y caña de las botas."""
+    px = img.load()
+    rib, hebilla = (hx(c) for c in RIBETE[nombre])
+    # casco: marco alrededor del hueco de la cara
+    u, v, w, h = CABEZA['frente']
+    for x in range(w):
+        for y in range(h):
+            if px[u + x, v + y][3] and (x in (0, w - 1) or y in (1, h - 1)):
+                px[u + x, v + y] = rib
+    # peto: cuello arriba, cinturón y hebilla abajo
+    for cara in ('frente', 'detras', 'der', 'izq'):
+        u, v, w, h = CUERPO[cara]
+        for x in range(w):
+            if px[u + x, v][3]:
+                px[u + x, v] = rib
+            if px[u + x, v + h - 2][3]:
+                px[u + x, v + h - 2] = oscurecer(rib, 0.25) if nombre != 'polar' else hx('8a6a4a')
+        if cara == 'frente':
+            px[u + w // 2, v + h - 2] = hebilla
+            px[u + w // 2 - 1, v + h - 2] = hebilla
+    # mangas: puños
+    for cara in ('frente', 'detras', 'der', 'izq'):
+        u, v, w, h = BRAZO[cara]
+        for x in range(w):
+            for y in (h - 1, h - 2):
+                if px[u + x, v + y][3]:
+                    px[u + x, v + y] = rib if y == h - 2 or nombre != 'polar' else aclarar(rib, 0.1)
+    # botas: caña con ribete
+    for cara in ('frente', 'detras', 'der', 'izq'):
+        u, v, w, h = PIERNA[cara]
+        for x in range(w):
+            if px[u + x, v + 7][3]:
+                px[u + x, v + 7] = rib
+    if nombre == 'coloso':   # hombreras de marfil
+        for cara in ('arriba', 'der', 'izq', 'frente', 'detras'):
+            u, v, w, h = BRAZO[cara]
+            for x in range(w):
+                for y in range(0 if cara == 'arriba' else 0, h if cara == 'arriba' else 3):
+                    if px[u + x, v + y][3]:
+                        px[u + x, v + y] = hx('efe6cf') if (x + y) % 3 else hx('c8bb98')
+
+
 def armadura(nombre, patron, semilla, capa1=True, capa2=True, solo_botas=False):
     rng = random.Random(semilla)
     f = patron(rng)
@@ -143,6 +211,15 @@ def armadura(nombre, patron, semilla, capa1=True, capa2=True, solo_botas=False):
         pintar(l1, PIERNA, f, filas=(7, 12))
         pintar(l2, CUERPO, f, filas=(8, 12))
         pintar(l2, PIERNA, f, filas=(0, 9))
+        ribetes(l1, nombre)
+        for reg in (CABEZA, CUERPO, BRAZO):
+            bisel(l1, reg)
+        bisel(l1, PIERNA, (7, 12))
+        bisel(l2, CUERPO, (8, 12))
+        bisel(l2, PIERNA, (0, 9))
+    if solo_botas:
+        u, v, w, h = PIERNA['frente']
+        bisel(l1, PIERNA, (7, 12))
     return l1, l2
 
 

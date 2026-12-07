@@ -157,6 +157,12 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 151.6 -4.5 facing %.1f 150.8 0.5", ax + 0.5, ax + 0.5));
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-1");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 151.4 -1.8 facing %.1f 151.0 0.5", ax - 2.0, ax - 2.0));
+			ctx.waitTicks(15);
+			ctx.takeScreenshot("armaduras-2-cerca");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 151.4 -1.8 facing %.1f 151.0 0.5", ax + 2.0, ax + 2.0));
+			ctx.waitTicks(15);
+			ctx.takeScreenshot("armaduras-3-cerca");
 
 			// panda rojo enroscado en el cuello (vista en tercera persona desde delante)
 			server.runCommand("tp @a " + ax + " 150 -9 facing " + ax + " 150 -20");
