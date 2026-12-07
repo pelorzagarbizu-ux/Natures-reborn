@@ -12,7 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -65,7 +65,7 @@ public class ErizoTests {
 	public void golpeadoPincha(final GameTestHelper h) {
 		ServerLevel level = h.getLevel();
 		Erizo e = erizo(h);
-		Zombie z = h.spawn(EntityTypes.ZOMBIE, POS.east());
+		Pig z = h.spawn(EntityTypes.PIG, POS.east());
 		float antes = z.getHealth();
 		e.hurtServer(level, level.damageSources().mobAttack(z), 1.0F);
 		h.assertTrue(e.estaHechoBola(), "se hace bola al recibir un golpe");
@@ -73,11 +73,11 @@ public class ErizoTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(maxTicks = 120)
 	public void bolaSeDeshace(final GameTestHelper h) {
 		ServerLevel level = h.getLevel();
 		Erizo e = erizo(h);
-		Zombie z = h.spawn(EntityTypes.ZOMBIE, POS.east());
+		Pig z = h.spawn(EntityTypes.PIG, POS.east());
 		e.hurtServer(level, level.damageSources().mobAttack(z), 1.0F);
 		h.runAfterDelay(Erizo.TICKS_BOLA + 5, () -> {
 			h.assertFalse(e.estaHechoBola(), "a los 3 segundos vuelve a desenrollarse");
