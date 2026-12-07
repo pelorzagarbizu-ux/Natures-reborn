@@ -6,17 +6,18 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 public class JirafaModel extends AnimalModel {
-	private final ModelPart body, neck, head, jaw, tail, rEar, lEar, rf, lf, rh, lh;
+	private final ModelPart body, neck, neckUp, head, jaw, tail, rEar, lEar, rf, lf, rh, lh;
 
 	public JirafaModel(final ModelPart root) {
 		super(root);
 		this.body = p("body");
 		this.neck = p("body", "neck");
-		this.head = p("body", "neck", "head");
-		this.jaw = p("body", "neck", "head", "jaw");
+		this.neckUp = p("body", "neck", "neck_upper");
+		this.head = p("body", "neck", "neck_upper", "head");
+		this.jaw = p("body", "neck", "neck_upper", "head", "jaw");
 		this.tail = p("body", "tail");
-		this.rEar = p("body", "neck", "head", "right_ear");
-		this.lEar = p("body", "neck", "head", "left_ear");
+		this.rEar = p("body", "neck", "neck_upper", "head", "right_ear");
+		this.lEar = p("body", "neck", "neck_upper", "head", "left_ear");
 		this.rf = p("right_front_leg");
 		this.lf = p("left_front_leg");
 		this.rh = p("right_hind_leg");
@@ -35,6 +36,7 @@ public class JirafaModel extends AnimalModel {
 		this.lf.xRot -= a; this.lh.xRot -= a;
 		// el cuello hace de péndulo al andar
 		this.neck.xRot += Mth.sin(pos * 0.5F) * 0.1F * vel + Mth.sin(t * 0.03F) * 0.03F;
+		this.neckUp.xRot += Mth.sin(pos * 0.5F + 0.6F) * 0.05F * vel;
 		this.head.yRot += Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD;
 		this.neck.yRot += Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD * 0.3F;
 		this.head.xRot += Mth.clamp(s.xRot, -20, 20) * Mth.DEG_TO_RAD;
@@ -49,7 +51,8 @@ public class JirafaModel extends AnimalModel {
 		float c = progreso(s.especial[Jirafa.ESP_COMER], t, 70);
 		if (c >= 0) {
 			float e = entrada(c);
-			this.neck.xRot -= 0.35F * e;
+			this.neck.xRot -= 0.25F * e;
+			this.neckUp.xRot -= 0.15F * e;
 			this.head.xRot -= 0.6F * e;
 			this.jaw.xRot += Mth.abs(Mth.sin(t * 0.6F)) * 0.3F * e;
 			this.head.yRot += Mth.sin(t * 0.15F) * 0.2F * e;

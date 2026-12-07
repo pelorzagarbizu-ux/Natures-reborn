@@ -302,4 +302,5 @@ def generar(id_animal, clase, raiz, semilla=1, preview=True, ocultar_preview=(),
         for i, im in enumerate((a, b, c)):
             hoja.paste(im, (i * 480, 0))
         hoja.save(os.path.join(out, '%s.png' % id_animal))
+        render(raiz, tex, math.radians(-38), math.radians(20), tam=(900, 640), ocultar=ocultar_preview).save(os.path.join(out, '%s_grande.png' % id_animal))
     return tam

@@ -79,7 +79,7 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.ARDILLA, "ardilla", ArdillaLayer::create, ArdillaModel::new, 0.25F, 1.0F, false);
 		animal(ModEntities.FOCA, "foca", FocaLayer::create, FocaModel::new, 0.55F, 1.0F, false);
 		animal(ModEntities.TORTUGA_GIGANTE, "tortuga_gigante", TortugaGiganteLayer::create, TortugaGiganteModel::new, 0.75F, 1.0F, false);
-		animal(ModEntities.BISONTE, "bisonte", BisonteLayer::create, BisonteModel::new, 0.9F, 1.0F, false);
+		animal(ModEntities.BISONTE, "bisonte", BisonteLayer::create, BisonteModel::new, 1.2F, 1.0F, false);
 		animal(ModEntities.HIPOPOTAMO, "hipopotamo", HipopotamoLayer::create, HipopotamoModel::new, 0.95F, 1.0F, false);
 		animal(ModEntities.TEJON, "tejon", TejonLayer::create, TejonModel::new, 0.45F, 1.0F, false);
 		animal(ModEntities.ALCE, "alce", AlceLayer::create, AlceModel::new, 0.9F, 1.0F, false);

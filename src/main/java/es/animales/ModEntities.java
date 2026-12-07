@@ -70,13 +70,13 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<TortugaGigante> TORTUGA_GIGANTE = animal("tortuga_gigante", TortugaGigante::new, MobCategory.CREATURE, 1.0F, 1.0F, TortugaGigante::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
-	public static final EntityType<Bisonte> BISONTE = animal("bisonte", Bisonte::new, MobCategory.CREATURE, 1.4F, 1.7F, Bisonte::createAttributes,
+	public static final EntityType<Bisonte> BISONTE = animal("bisonte", Bisonte::new, MobCategory.CREATURE, 1.9F, 2.1F, Bisonte::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Hipopotamo> HIPOPOTAMO = animal("hipopotamo", Hipopotamo::new, MobCategory.CREATURE, 1.5F, 1.4F, Hipopotamo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
-	public static final EntityType<Tejon> TEJON = animal("tejon", Tejon::new, MobCategory.CREATURE, 0.7F, 0.6F, Tejon::createAttributes,
+	public static final EntityType<Tejon> TEJON = animal("tejon", Tejon::new, MobCategory.CREATURE, 0.75F, 0.55F, Tejon::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Alce> ALCE = animal("alce", Alce::new, MobCategory.CREATURE, 1.4F, 2.2F, Alce::createAttributes,
+	public static final EntityType<Alce> ALCE = animal("alce", Alce::new, MobCategory.CREATURE, 1.4F, 2.5F, Alce::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Aguila> AGUILA = animal("aguila", Aguila::new, MobCategory.CREATURE, 0.8F, 0.8F, Aguila::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);

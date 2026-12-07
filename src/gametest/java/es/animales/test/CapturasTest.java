@@ -17,7 +17,7 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.5" }, { "koala", "0.9" }, { "canguro", "1.5" }, { "jirafa", "2.8" }, { "ardilla", "0.6" }, { "foca", "0.9" }, { "tortuga_gigante", "1.1" }, { "bisonte", "1.6" }, { "hipopotamo", "1.6" }, { "tejon", "0.8" }, { "alce", "2.2" }, { "aguila", "0.9" }, { "mofeta", "0.7" }, { "oso_pardo", "1.6" }, { "leopardo_nieves", "1.3" }, { "serpiente", "0.8" }, { "lobo_artico", "1.1" }, { "calamar_gigante", "1.8" }, { "komodo", "1.4" } };
+	private static final String[][] OTROS = { { "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.5" }, { "koala", "0.9" }, { "canguro", "1.5" }, { "jirafa", "2.8" }, { "ardilla", "0.6" }, { "foca", "0.9" }, { "tortuga_gigante", "1.1" }, { "bisonte", "2.0" }, { "hipopotamo", "1.6" }, { "tejon", "0.8" }, { "alce", "2.5" }, { "aguila", "0.9" }, { "mofeta", "0.7" }, { "oso_pardo", "1.6" }, { "leopardo_nieves", "1.3" }, { "serpiente", "0.8" }, { "lobo_artico", "1.1" }, { "calamar_gigante", "1.8" }, { "komodo", "1.4" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
