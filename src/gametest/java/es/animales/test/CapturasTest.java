@@ -16,6 +16,8 @@ import net.minecraft.world.phys.AABB;
 public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
+	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
+	private static final String[][] OTROS = { { "jabali", "1.0" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
@@ -46,8 +48,8 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("time set 6000");
 			server.runCommand("weather clear");
 			server.runCommand("gamemode spectator @a");
-			server.runCommand("fill -6 149 -6 200 149 6 minecraft:grass_block");
-			server.runCommand("fill -6 150 -6 200 156 6 minecraft:air");
+			server.runCommand("fill -6 149 -6 260 149 8 minecraft:grass_block");
+			server.runCommand("fill -6 150 -6 260 158 8 minecraft:air");
 			server.runCommand("tp @a 0.5 152 -3");
 			sp.getConnection().waitForChunksRender();
 
@@ -76,6 +78,32 @@ public class CapturasTest implements FabricClientGameTest {
 			foto(ctx, server, 2, 1.5, 0.6, "erizo-5-sentado");
 			server.runOnServer(s -> en(s, Erizo.class, 3).hacerseBola(400));
 			foto(ctx, server, 3, 1.5, 0.6, "erizo-6-bola");
+
+			// resto de animales: adulto en su estación y cría al lado
+			for (int i = 0; i < OTROS.length; i++) {
+				String id = OTROS[i][0];
+				double tam = Double.parseDouble(OTROS[i][1]);
+				int est = 5 + i;
+				invocar(server, "animales:" + id, est, "");
+				server.runCommand(String.format(java.util.Locale.ROOT,
+					"summon animales:%s %.2f 150 3.0 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]}", id, est * SEP + 0.5 - tam));
+			}
+			ctx.waitTicks(30);
+			for (int i = 0; i < OTROS.length; i++) {
+				String id = OTROS[i][0];
+				double tam = Double.parseDouble(OTROS[i][1]);
+				int est = 5 + i;
+				foto(ctx, server, est, 2.2 * tam, 0.6 * tam, id + "-1-adulto");
+				double x = est * SEP + 0.5;
+				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f 0.5 facing %.2f %.2f 0.5",
+					x - 2.6 * tam, 150 + 0.3 * tam, x, 150 + 0.4 * tam - 1.55));
+				ctx.waitTicks(10);
+				ctx.takeScreenshot(id + "-2-perfil");
+				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing %.2f 148.75 3.0",
+					x - tam + 1.2, 150.6, 3.0 - 1.6, x - tam));
+				ctx.waitTicks(10);
+				ctx.takeScreenshot(id + "-3-cria");
+			}
 		}
 	}
 }

@@ -5,7 +5,7 @@
   "name": "Animales (pruebas)",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["es.animales.test.ErizoTests"],
+    "fabric-gametest": ["es.animales.test.ErizoTests", "es.animales.test.AnimalesTests"],
     "fabric-client-gametest": ["es.animales.test.CapturasTest"]
   }
 }

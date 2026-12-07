@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/flamenco_spawn_egg"
+  }
+}

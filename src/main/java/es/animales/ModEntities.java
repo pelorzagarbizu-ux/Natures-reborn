@@ -1,7 +1,11 @@
 package es.animales;
 
 import es.animales.entity.Erizo;
+import es.animales.entity.Jabali;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -10,33 +14,43 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
-	public static final ResourceKey<EntityType<?>> ERIZO_KEY = key("erizo");
-
-	public static final EntityType<Erizo> ERIZO = Registry.register(BuiltInRegistries.ENTITY_TYPE, ERIZO_KEY,
-		FabricEntityType.Builder.createMob(Erizo::new, MobCategory.CREATURE, mob -> mob
-				.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules)
-				.defaultAttributes(Erizo::createAttributes))
-			.sized(0.6F, 0.5F)
-			.eyeHeight(0.3F)
-			.clientTrackingRange(10)
-			.build(ERIZO_KEY));
+	public static final EntityType<Erizo> ERIZO = animal("erizo", Erizo::new, MobCategory.CREATURE, 0.6F, 0.5F, Erizo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Jabali> JABALI = animal("jabali", Jabali::new, MobCategory.CREATURE, 1.0F, 1.0F, Jabali::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 
 	private ModEntities() {}
 
-	private static ResourceKey<EntityType<?>> key(final String name) {
-		return ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id(name));
+	private static <T extends Mob> EntityType<T> animal(final String name, final EntityType.EntityFactory<T> factory,
+			final MobCategory cat, final float ancho, final float alto, final Supplier<AttributeSupplier.Builder> atributos,
+			final SpawnPlacementType colocacion, final SpawnPlacements.SpawnPredicate<T> reglas) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id(name));
+		Heightmap.Types altura = colocacion == SpawnPlacementTypes.IN_WATER ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+			FabricEntityType.Builder.createMob(factory, cat, mob -> mob.spawnPlacement(colocacion, altura, reglas).defaultAttributes(atributos))
+				.sized(ancho, alto)
+				.eyeHeight(alto * 0.8F)
+				.clientTrackingRange(10)
+				.build(key));
+	}
+
+	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<?> tipo, final int peso, final int min, final int max) {
+		BiomeModifications.addSpawn(donde, tipo.getCategory(), tipo, peso, min, max);
 	}
 
 	public static void init() {
-		BiomeModifications.addSpawn(
-			BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)),
-			MobCategory.CREATURE, ERIZO, 8, 1, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
 	}
 }
