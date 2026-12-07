@@ -1,0 +1,15 @@
+# patrones (grep -E) de nombres de clase a listar; lineas "javap <clase>" para ver firmas
+world/entity/(TamableAnimal|EntityTypes?|Mob|PathfinderMob|AgeableMob)\.class
+world/entity/animal/(Animal|wolf/Wolf|Fox|pig/Pig)[^$]*\.class
+world/entity/ai/goal/[A-Za-z]+Goal\.class
+client/model/[^/]*/?[A-Za-z]*(Wolf|Pig|Fox)[A-Za-z]*Model\.class
+client/renderer/entity/(EntityRenderers|MobRenderer|AgeableMobRenderer|WolfRenderer|PigRenderer)\.class
+client/renderer/entity/state/(Wolf|Pig|LivingEntity)RenderState\.class
+client/model/geom/(ModelLayers|ModelLayerLocation|PartPose|builders/[A-Za-z]+)\.class
+client/animation/[A-Za-z/]+\.class
+fabricmc/fabric/api/object/builder/v1/entity/[A-Za-z]+\.class
+fabricmc/fabric/api/client/rendering/v1/[A-Za-z]*(Entity|Model)[A-Za-z]*\.class
+fabricmc/fabric/api/biome/v1/[A-Za-z]+\.class
+javap net.minecraft.world.entity.TamableAnimal
+javap net.minecraft.world.entity.EntityType$Builder
+javap net.minecraft.client.renderer.entity.EntityRenderers

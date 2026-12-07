@@ -1,0 +1,21 @@
+name: investigar
+on:
+  push:
+    paths: ['tools/investigar.txt', '.github/workflows/investigar.yml']
+  workflow_dispatch:
+jobs:
+  investigar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: 'microsoft' }
+      - run: chmod +x ./gradlew && ./gradlew genSourcesWithVineflower -q || ./gradlew build -x test -q
+      - name: buscar
+        run: |
+          JARS=$( (find ~/.gradle/caches/fabric-loom -name 'minecraft-*.jar' ! -name '*sources*'; find ~/.gradle/caches/modules-2 -path '*fabric*' -name '*.jar' ! -name '*sources*') | sort -u)
+          CP=$(echo $JARS | tr ' ' ':')
+          for f in $JARS; do unzip -Z1 "$f" 2>/dev/null; done | grep '\.class$' | sort -u > todas.txt
+          echo "TOTAL $(wc -l < todas.txt)"
+          grep -v '^#' tools/investigar.txt | grep -v '^javap ' | while read -r p; do [ -z "$p" ] && continue; echo "=== $p"; grep -E "$p" todas.txt | grep -v '\$' ; done
+          grep '^javap ' tools/investigar.txt | while read -r _ c; do echo "=== JAVAP $c"; javap -cp "$CP" "$c" || true; done
