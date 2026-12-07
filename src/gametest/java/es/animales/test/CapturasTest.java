@@ -38,7 +38,7 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("tp @a 1.6 151.0 -1.2 25 32");
 			sp.getConnection().waitForChunksRender();
 			context.waitTicks(40);
-			context.takeScreenshot("erizo-1-tres-cuartos");
+			System.out.println("CAPTURA_RUTA " + context.takeScreenshot("erizo-1-tres-cuartos"));
 
 			// 2) perfil
 			server.runCommand("tp @a -2.2 150.7 0.5 -90 18");

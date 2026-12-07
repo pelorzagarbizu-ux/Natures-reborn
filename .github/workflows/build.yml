@@ -26,7 +26,8 @@ jobs:
       - name: mostrar capturas
         if: always()
         run: |
-          for f in $(find . -path ./node_modules -prune -o -name 'erizo-*.png' -print | sort); do
+          find . -iname '*.png' -newer build.gradle -path '*creen*' | head -20
+          for f in $(find . -iname '*erizo-*.png' | sort); do
             convert "$f" -resize 960x -quality 82 /tmp/c.jpg
             echo "CAPTURA_INICIO $(basename $f)"
             base64 -w 0 /tmp/c.jpg; echo
