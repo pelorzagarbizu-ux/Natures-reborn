@@ -46,4 +46,14 @@ public class AnimalesTests {
 		h.assertValueEqual(30.0, t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH), "vida del tigre");
 		h.succeed();
 	}
+
+	@GameTest(maxTicks = 40)
+	public void koalaNoSeQuedaFlotandoAlCargar(final GameTestHelper h) {
+		es.animales.entity.Koala k = h.spawn(ModEntities.KOALA, POS.above(2));
+		k.setNoGravity(true);   // como si se hubiera guardado abrazado a un tronco
+		h.runAfterDelay(20, () -> {
+			h.assertFalse(k.isNoGravity(), "el koala vuelve a tener gravedad");
+			h.succeed();
+		});
+	}
 }

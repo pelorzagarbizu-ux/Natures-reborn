@@ -66,6 +66,10 @@ public class Koala extends AnimalBase {
 		if (this.durmiendo() && this.tickCount % 40 == 0) {
 			level.sendParticles(ParticleTypes.WHITE_SMOKE, this.getX(), this.getY() + 0.9, this.getZ(), 1, 0.1, 0.1, 0.1, 0.0);
 		}
+		// tras cargar la partida no recuerda que estaba abrazado: que no se quede flotando
+		if (!this.abrazado() && this.isNoGravity()) {
+			this.setNoGravity(false);
+		}
 		if (this.abrazado()) {
 			this.setDeltaMovement(Vec3.ZERO);
 			if (!this.tocaTronco()) {
