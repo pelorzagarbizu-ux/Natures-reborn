@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "animales-test",
+  "version": "1.0.0",
+  "name": "Animales (pruebas)",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["es.animales.test.ErizoTests"],
+    "fabric-client-gametest": ["es.animales.test.CapturasTest"]
+  }
+}
