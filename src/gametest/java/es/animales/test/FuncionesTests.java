@@ -53,7 +53,7 @@ public class FuncionesTests {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		h.setBlock(POS.east(), ModBlocks.COMEDERO.defaultBlockState().setValue(Comedero.COMIDA, 2));
 		es.animales.entity.Suricata e = h.spawn(ModEntities.SURICATA, POS);
-		e.tame(p);
+		e.setTame(true, false);   // domesticada pero sin dueño cerca que seguir
 		e.setOrderedToSit(false);
 		e.setHealth(e.getMaxHealth() - 3.0F);
 		float antes = e.getHealth();
