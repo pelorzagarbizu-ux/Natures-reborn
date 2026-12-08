@@ -391,6 +391,8 @@ def generar_recetas(D, escribir):
     tercera.recetas(R, coccion, receta_libre, receta_forma)
     import funciones
     funciones.recetas(R, receta_forma, receta_libre)
+    import cuarta
+    cuarta.recetas(R, coccion, receta_libre, receta_forma)
     for nombre, r in R.items():
         escribir(os.path.join(D, 'recipe/%s.json' % nombre), r)
 
@@ -399,9 +401,12 @@ def generar_etiquetas(D, escribir):
     MC = os.path.join(os.path.dirname(D), 'minecraft')
     escribir(os.path.join(D, 'tags/item/plumas.json'), {'values': ['minecraft:feather', 'animales:pluma_aguila', 'animales:pluma_flamenco',
                                                                     'animales:pluma_tucan', 'animales:pluma_pavo_real',
-                                                                    'animales:pluma_buho', 'animales:pluma_avestruz']})
+                                                                    'animales:pluma_buho', 'animales:pluma_avestruz',
+                                                                    'animales:pluma_condor', 'animales:pluma_cisne']})
     import tercera
     tercera.etiquetas(D, MC, escribir)
+    import cuarta
+    cuarta.etiquetas(D, MC, escribir)
     polar = ['animales:%s_polar' % p for p in ('casco', 'peto', 'pantalon', 'botas')]
     escribir(os.path.join(MC, 'tags/item/freeze_immune_wearables.json'), {'replace': False, 'values': polar})
     escribir(os.path.join(MC, 'tags/item/arrows.json'), {'replace': False, 'values': ['animales:flecha_aguila']})
@@ -445,6 +450,8 @@ def generar(es, en, escribir, A, D):
     generar_etiquetas(D, escribir)
     import funciones
     funciones.generar(A, D, escribir, es, en)
+    import cuarta
+    TEXTOS.update(cuarta.TEXTOS)
     for k, (a, b) in TEXTOS.items():
         es[k] = a
         en[k] = b

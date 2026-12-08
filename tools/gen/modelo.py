@@ -49,6 +49,12 @@ class Parte:
         for h in self.hijos:
             yield from h.todas()
 
+    def buscar(self, nombre):
+        for p in self.todas():
+            if p.nombre == nombre:
+                return p
+        raise KeyError(nombre)
+
 
 def C(origen, tam, pintar, **kw):
     return Caja(origen, tam, pintar, **kw)

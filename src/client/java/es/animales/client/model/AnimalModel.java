@@ -22,6 +22,15 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		return m;
 	}
 
+	/** Como p(), pero devuelve null si la parte no existe en este modelo. */
+	protected ModelPart op(final String... ruta) {
+		try {
+			return this.p(ruta);
+		} catch (java.util.NoSuchElementException e) {
+			return null;
+		}
+	}
+
 	/** Las crías tienen la cabeza proporcionalmente más grande. */
 	protected static void cabezaCria(final ModelPart cabeza, final AnimalRenderState s, final float factor) {
 		if (s.isBaby) {

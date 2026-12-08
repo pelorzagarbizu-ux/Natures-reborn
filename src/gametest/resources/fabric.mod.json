@@ -5,7 +5,8 @@
   "name": "Animales (pruebas)",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["es.animales.test.ErizoTests", "es.animales.test.AnimalesTests", "es.animales.test.SegundaTandaTests", "es.animales.test.TerceraTandaTests", "es.animales.test.FuncionesTests"],
+    "fabric-gametest": ["es.animales.test.ErizoTests", "es.animales.test.AnimalesTests", "es.animales.test.SegundaTandaTests", "es.animales.test.TerceraTandaTests",
+			"es.animales.test.CuartaTandaTests", "es.animales.test.FuncionesTests"],
     "fabric-client-gametest": ["es.animales.test.CapturasTest"]
   }
 }

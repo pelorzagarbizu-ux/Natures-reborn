@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "animales:carne_ciervo",
+  "result": {
+    "id": "animales:carne_ciervo_cocinada"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -74,12 +74,17 @@ for i in PECES:
                 'pez_luna': 'El pez óseo más pesado del mundo.', 'rape': 'Atrae a sus presas con una lucecita.'}.get(i, 'Se puede coger con un cubo de agua.')
     D[i] = (HAB[i], 'Plancton y pececillos', 'Pacífico' if i != 'pirana' else 'Agresiva', especial)
 
+import cuarta as _c4
+D.update(_c4.CUADERNO)
+
 
 def nombre(o):
     if o.startswith('minecraft:'):
         return {'minecraft:bone': 'Huesos', 'minecraft:salmon': 'Salmón', 'minecraft:cod': 'Bacalao', 'minecraft:leather': 'Cuero',
                 'minecraft:ink_sac': 'Tinta', 'minecraft:stick': 'Palos', 'minecraft:bone_meal': 'Polvo de hueso',
-                'minecraft:prismarine_crystals': 'Cristales de prismarina'}.get(o, o.split(':')[1])
+                'minecraft:prismarine_crystals': 'Cristales de prismarina', 'minecraft:apple': 'Manzanas',
+                'minecraft:porkchop': 'Chuletas', 'minecraft:beef': 'Ternera', 'minecraft:mutton': 'Cordero', 'minecraft:rabbit_hide': 'Piel de conejo',
+                'minecraft:rabbit': 'Conejo', 'minecraft:feather': 'Plumas', 'minecraft:chicken': 'Pollo'}.get(o, o.split(':')[1])
     return OBJETOS[o][0]
 
 

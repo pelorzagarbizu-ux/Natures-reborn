@@ -17,11 +17,19 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "lince", "1.0" }, { "reno", "1.7", ",variante:0", "reno" }, { "reno", "1.7", ",variante:1", "reno_nariz_roja" },
-		{ "hiena", "1.1" }, { "pavo_real", "1.2", ",variante:0", "pavo_real" }, { "pavo_real", "1.0", ",variante:1", "pava_real" }, { "buho", "0.8" },
-		{ "oso_hormiguero", "1.3" }, { "oso_polar", "1.7" }, { "jaguar", "1.2", ",variante:0", "jaguar" }, { "jaguar", "1.2", ",variante:1", "jaguar_negro" },
-		{ "avestruz", "2.2", ",variante:0", "avestruz" }, { "avestruz", "2.2", ",variante:1", "avestruz_hembra" }, { "manta_raya", "1.6" },
-		{ "pez_payaso", "0.4" }, { "atun", "0.9" }, { "koi", "0.6" }, { "pez_espada", "1.2" }, { "pez_leon", "0.5" }, { "lenguado", "0.6" } };
+	private static final String[][] OTROS = {
+		{ "orangutan", "1.4" }, { "chimpance", "1.1" }, { "lemur", "0.7" }, { "okapi", "1.7" },
+		{ "tapir", "1.3" }, { "nu", "1.6" }, { "bufalo", "1.8" }, { "gacela", "1.1" },
+		{ "ciervo", "1.6", ",variante:0", "ciervo" }, { "ciervo", "1.5", ",variante:1", "cierva" }, { "cabra_montes", "1.2" }, { "yak", "1.8" },
+		{ "lobo_iberico", "1.1" }, { "puma", "1.2" }, { "caracal", "1.0" }, { "fenec", "0.6" },
+		{ "pangolin", "0.8" }, { "puercoespin", "0.8" }, { "demonio_tasmania", "0.8" }, { "wombat", "0.9" },
+		{ "equidna", "0.6" }, { "tejon_miel", "0.9" }, { "marmota", "0.7" }, { "liebre_artica", "0.7", ",variante:0", "liebre_artica" },
+		{ "liebre_artica", "0.7", ",variante:1", "liebre_parda" }, { "kiwi", "0.6" }, { "casuario", "2.0" }, { "pelicano", "1.2" },
+		{ "ciguena", "1.5" }, { "condor", "1.3" }, { "frailecillo", "0.6" }, { "colibri", "0.4" },
+		{ "martin_pescador", "0.5" }, { "cisne", "1.3" }, { "iguana_marina", "0.9" }, { "anaconda", "1.5" },
+		{ "cobra", "1.0" }, { "orca", "2.6" }, { "ballena", "5.0" }, { "narval", "2.2" },
+		{ "medusa", "1.0" }, { "cangrejo", "0.7" } };
+	private static final java.util.Set<String> AGUA = java.util.Set.of("orca", "ballena", "narval", "medusa", "manta_raya");
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
@@ -30,7 +38,7 @@ public class CapturasTest implements FabricClientGameTest {
 	}
 
 	private static void invocar(final TestServerContext server, final String id, final int estacion, final String nbt) {
-		server.runCommand("summon " + id + " " + (estacion * SEP + 0.5) + " 150 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f]" + nbt + "}");
+		server.runCommand("summon " + id + " " + (estacion * SEP + 0.5) + " 150 0.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[150f,0f]" + nbt + "}");
 	}
 
 	private static void foto(final ClientGameTestContext ctx, final TestServerContext server, final int estacion,
@@ -61,6 +69,10 @@ public class CapturasTest implements FabricClientGameTest {
 				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -5 %d 149 7 minecraft:grass_block", x - 4, x + 4));
 				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -5 %d 158 7 minecraft:air", x - 4, x + 4));
 				server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -12 %d 149 -6 minecraft:grass_block", x - 4, x + 4));
+				if (est >= 5 && AGUA.contains(OTROS[est - 5][0])) {   // los de agua, en una pecera de cristal
+					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -3 %d 154 6 minecraft:glass hollow", x - 4, x + 4));
+					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -2 %d 153 5 minecraft:water", x - 3, x + 3));
+				}
 			}
 			server.runCommand("tp @a 0.5 152 -3");
 			sp.getConnection().waitForChunksRender();
@@ -98,14 +110,9 @@ public class CapturasTest implements FabricClientGameTest {
 				String nom = OTROS[i].length > 3 ? OTROS[i][3] : id;
 				double tam = Double.parseDouble(OTROS[i][1]);
 				int est = 5 + i;
-				if (id.equals("manta_raya") || es.animales.ModPeces.TODOS.containsKey(id)) {   // los de agua, en una pecera de cristal
-					int x = est * SEP;
-					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -3 %d 153 5 minecraft:glass hollow", x - 3, x + 3));
-					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -2 %d 152 4 minecraft:water", x - 2, x + 2));
-				}
 				invocar(server, "animales:" + id, est, nbt);
 				server.runCommand(String.format(java.util.Locale.ROOT,
-					"summon animales:%s %.2f 150 3.0 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]%s}", id, est * SEP + 0.5 - tam, nbt));
+					"summon animales:%s %.2f 150 3.0 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]%s}", id, est * SEP + 0.5 - tam, nbt));
 			}
 			ctx.waitTicks(30);
 			for (int i = 0; i < OTROS.length; i++) {
