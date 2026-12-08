@@ -122,7 +122,7 @@ public class Medusa extends AnimalBase {
 			level.sendParticles(ParticleTypes.GLOW, this.getX(), this.getY() + 0.4, this.getZ(), 2, 0.3, 0.3, 0.3, 0.01);
 		}
 		if (this.tickCount % 10 == 0) {   // pica a quien la toque
-			for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2), x -> !(x instanceof Medusa))) {
+			for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2), x -> !(x instanceof Medusa) && !(x instanceof Orca) && !(x instanceof Ballena) && !(x instanceof Narval))) {
 				if (v instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
 				v.hurtServer(level, this.damageSources().mobAttack(this), 1.0F);
 				v.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
