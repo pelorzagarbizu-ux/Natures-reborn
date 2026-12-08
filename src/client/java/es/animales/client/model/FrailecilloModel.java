@@ -10,7 +10,7 @@ public class FrailecilloModel extends Ave4Model {
 
 	public FrailecilloModel(final ModelPart root) {
 		super(root);
-		peces = p("beak", "fish"); ritmo = 1.6F;
+		peces = p("head", "beak", "fish"); ritmo = 1.6F;
 	}
 
 	@Override
