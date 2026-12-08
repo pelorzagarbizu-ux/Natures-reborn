@@ -52,6 +52,11 @@ public class FuncionesTests {
 	public void comederoCuraAUnAnimalHerido(final GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		h.setBlock(POS.east(), ModBlocks.COMEDERO.defaultBlockState().setValue(Comedero.COMIDA, 2));
+		for (BlockPos b : new BlockPos[] { POS.west(), POS.north(), POS.south(), POS.below() }) {   // un corralito para que no se vaya
+			h.setBlock(b, net.minecraft.world.level.block.Blocks.GLASS);
+			h.setBlock(b.above(), net.minecraft.world.level.block.Blocks.GLASS);
+		}
+		h.setBlock(POS.east().below(), net.minecraft.world.level.block.Blocks.GLASS);
 		es.animales.entity.Suricata e = h.spawn(ModEntities.SURICATA, POS);
 		e.setTame(true, false);   // domesticada pero sin dueño cerca que seguir
 		e.setOrderedToSit(false);
