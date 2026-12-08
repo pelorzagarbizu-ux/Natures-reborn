@@ -236,9 +236,9 @@ public class Erizo extends TamableAnimal {
 
 	/** Comedero: domesticado y herido, busca uno con comida cerca. */
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
-		if (this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit()) {
+	public void baseTick() {
+		super.baseTick();
+		if (this.level() instanceof ServerLevel level && this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit()) {
 			es.animales.block.Comedero.comerCerca(this, level);
 		}
 	}
