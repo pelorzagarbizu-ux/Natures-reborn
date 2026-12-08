@@ -36,7 +36,13 @@ public class CuartaTandaTests {
 		java.util.List<net.minecraft.world.entity.Entity> todos = new java.util.ArrayList<>();
 		int k = 0;
 		for (EntityType<?> t : TIERRA) { todos.add(h.spawn(t, new BlockPos(k % 7, 2, k / 7))); k++; }   // separados, para que no se pinchen entre ellos
-		for (EntityType<?> t : AGUA) { todos.add(h.spawn(t, new BlockPos(k % 7, 2, k / 7))); k++; }
+		for (EntityType<?> t : AGUA) {   // los de mar, en su charco
+			BlockPos b = new BlockPos(k % 7, 2, k / 7);
+			h.setBlock(b, net.minecraft.world.level.block.Blocks.WATER);
+			h.setBlock(b.above(), net.minecraft.world.level.block.Blocks.WATER);
+			todos.add(h.spawn(t, b));
+			k++;
+		}
 		h.assertTrue(todos.size() == 40, "son 40");
 		h.runAfterDelay(40, () -> {
 			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity), "sigue vivo tras 2 segundos: " + e.getType());
