@@ -393,6 +393,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		if (this.isTame() && this.getOwner() instanceof LivingEntity dueno && dueno.isAlive()) {
 			this.ayudarDueno(level, dueno);
 		}
+		if (this.tickCount % 20 == 0 && this.isTame()) es.animales.AnimalesMod.LOGGER.info("COMEDERO-DEBUG {} t={} vida={} sit={} sub={}", this.getType(), this.tickCount, this.getHealth(), this.isOrderedToSit(), this.subidoAlDueno());
 		// comedero: los domesticados heridos buscan uno con comida cerca
 		if (this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit() && !this.subidoAlDueno()) {
 			es.animales.block.Comedero.comerCerca(this, level);
