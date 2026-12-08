@@ -1,11 +1,9 @@
-buscar new FishingHook\(
-fuente net/minecraft/world/item/FishingRodItem
-firmas net/minecraft/world/item/SpyglassItem
-firmas net/minecraft/world/item/component/WrittenBookContent
-firmas net/minecraft/server/level/ServerPlayer
-lista (SimpleWaterloggedBlock|LiquidBlockContainer|BucketPickup|/HalfTransparentBlock|/TransparentBlock|/GlassBlock)
-fuente net/minecraft/world/level/block/SimpleWaterloggedBlock
-buscar class .* extends .*Block implements SimpleWaterloggedBlock
-fuente net/minecraft/world/level/block/LanternBlock
-firmas net/minecraft/server/network/Filterable
-buscar registerSpawnEgg|BlockItem\(
+lista (VillagerProfession|PoiType|PoiTypes|VillagerTrades|TradeOfferHelper|VillagerProfessions)
+fuente net/minecraft/world/entity/npc/villager/VillagerProfession
+buscar register\(.*VillagerProfession|static .*VillagerProfession register
+firmas net/fabricmc/fabric/api/object/builder/v1/trade/TradeOfferHelper
+firmas net/fabricmc/fabric/api/object/builder/v1/world/poi/PointOfInterestHelper
+buscar ChestMenu threeRows|public static ChestMenu
+firmas net/minecraft/world/level/storage/ValueOutput
+firmas net/minecraft/world/level/storage/ValueInput
+buscar class VillagerTrades|ItemListing
