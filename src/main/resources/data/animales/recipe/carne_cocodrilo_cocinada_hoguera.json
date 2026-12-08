@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "animales:carne_cocodrilo",
+  "result": {
+    "id": "animales:carne_cocodrilo_cocinada"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

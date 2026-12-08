@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G G",
+    "G G",
+    "GSG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "minecraft:sand"
+  },
+  "result": {
+    "id": "animales:pecera",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "animales:carne_alce",
+  "result": {
+    "id": "animales:carne_alce_cocinada"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

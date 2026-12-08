@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "animales:block/mesa_curtido_arriba",
+    "side": "animales:block/mesa_curtido_lado",
+    "bottom": "animales:block/mesa_curtido_abajo"
+  }
+}

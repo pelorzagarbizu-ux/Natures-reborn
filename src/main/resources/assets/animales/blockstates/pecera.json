@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "animales:block/pecera"
+    },
+    "waterlogged=true": {
+      "model": "animales:block/pecera"
+    }
+  }
+}

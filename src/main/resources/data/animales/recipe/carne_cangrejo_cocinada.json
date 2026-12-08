@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "animales:carne_cangrejo",
+  "result": {
+    "id": "animales:carne_cangrejo_cocinada"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,49 @@
+package es.animales.client.model;
+
+import es.animales.client.render.AnimalRenderState;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
+
+/** Lince: paso sigiloso, orejas que se mueven, cola corta inquieta, salto de emboscada y acicalarse la zarpa. */
+public class LinceModel extends AnimalModel {
+	private final ModelPart body, tail, head, jaw, re, le, rf, lf, rh, lh;
+
+	public LinceModel(final ModelPart root) {
+		super(root);
+		body = p("body"); tail = p("body", "tail"); head = p("head"); jaw = p("head", "jaw");
+		re = p("head", "right_ear"); le = p("head", "left_ear");
+		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
+	}
+
+	@Override
+	public void setupAnim(final AnimalRenderState s) {
+		super.setupAnim(s);
+		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed, ag = s.valor[0], salto = s.valor[1];
+		cabezaCria(head, s, 1.4F);
+		mirar(head, s, 25, 50);
+		andar(pos, vel, 1.0F, 0.8F, rf, lf, rh, lh);
+		tail.xRot += Mth.sin(t * 0.15F) * 0.15F;
+		re.zRot -= Mth.sin(t * 0.07F) > 0.95F ? 0.4F : 0; le.zRot += Mth.sin(t * 0.09F + 1) > 0.95F ? 0.4F : 0;
+		if (ag > 0) {   // acecho: muy pegado al suelo, orejas hacia delante
+			body.y += 3F * ag; head.y += 3.5F * ag; head.xRot -= 0.2F * ag;
+			rf.y += 2F * ag; lf.y += 2F * ag; rf.xRot -= 0.5F * ag; lf.xRot -= 0.5F * ag; rh.xRot += 0.5F * ag; lh.xRot += 0.5F * ag;
+			re.xRot -= 0.3F * ag; le.xRot -= 0.3F * ag; tail.xRot += 0.4F * ag;
+		}
+		if (salto > 0) {   // en el aire: patas estiradas delante y detrás
+			rf.xRot -= 1.2F * salto; lf.xRot -= 1.2F * salto; rh.xRot += 1.0F * salto; lh.xRot += 1.0F * salto;
+			body.xRot -= 0.2F * salto; jaw.xRot += 0.4F * salto;
+		}
+		float a = progreso(s.especial[0], t, 50);
+		if (a >= 0) {   // se lame la zarpa
+			float e = entrada(a);
+			body.y += 2F * e; rh.xRot += 1.2F * e; lh.xRot += 1.2F * e; rh.y -= 1F * e; lh.y -= 1F * e;
+			rf.xRot -= 1.4F * e; rf.y -= 2F * e; head.xRot += 0.7F * e; head.yRot -= 0.3F * e;
+			jaw.xRot += (0.25F + Mth.sin(t * 1.2F) * 0.2F) * e;
+		}
+		float g = progreso(s.ataque, t, 8);
+		if (g >= 0) {
+			float c = campana(g);
+			rf.xRot -= 1.3F * c; jaw.xRot += 0.6F * c;
+		}
+	}
+}

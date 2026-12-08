@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "animales:tinta_pulpo",
+    "#animales:plumas"
+  ],
+  "result": {
+    "id": "minecraft:writable_book",
+    "count": 1
+  }
+}

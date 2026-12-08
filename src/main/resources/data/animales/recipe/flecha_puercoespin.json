@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "S",
+    "P"
+  ],
+  "key": {
+    "F": "minecraft:flint",
+    "S": "minecraft:stick",
+    "P": "animales:pua_puercoespin"
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 4
+  }
+}

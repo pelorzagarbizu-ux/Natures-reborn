@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "animales",
+	"version": "${version}",
+	"name": "Animales",
+	"description": "Añade muchos animales actuales: erizo, castor con sus presas, león, elefante, panda rojo y decenas más, con armaduras de piel y herramientas.",
+	"authors": [
+		"pelorzagarbizu-ux"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/animales/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"es.animales.AnimalesMod"
+		],
+		"client": [
+			"es.animales.client.AnimalesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"animales.mixins.json"
+	]
+}

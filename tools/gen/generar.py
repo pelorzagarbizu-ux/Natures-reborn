@@ -1,0 +1,179 @@
+"""Genera modelo, textura y vista previa de los animales: python3 tools/gen/generar.py [id ...]"""
+import importlib
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from modelo import generar, repartir, textura, RAIZ  # noqa: E402
+
+ANIMALES = {
+    'jabali': ('JabaliLayer', {'extra': 'cria'}),
+    'tigre': ('TigreLayer', {}),
+    'nutria': ('NutriaLayer', {}),
+    'flamenco': ('FlamencoLayer', {}),
+    'koala': ('KoalaLayer', {}),
+    'canguro': ('CanguroLayer', {}),
+    'jirafa': ('JirafaLayer', {}),
+    'ardilla': ('ArdillaLayer', {}),
+    'foca': ('FocaLayer', {}),
+    'tortuga_gigante': ('TortugaGiganteLayer', {}),
+    'bisonte': ('BisonteLayer', {}),
+    'hipopotamo': ('HipopotamoLayer', {}),
+    'tejon': ('TejonLayer', {}),
+    'alce': ('AlceLayer', {}),
+    'aguila': ('AguilaLayer', {}),
+    'mofeta': ('MofetaLayer', {}),
+    'oso_pardo': ('OsoPardoLayer', {}),
+    'leopardo_nieves': ('LeopardoNievesLayer', {}),
+    'serpiente': ('SerpienteLayer', {}),
+    'lobo_artico': ('LoboArticoLayer', {}),
+    'calamar_gigante': ('CalamarGiganteLayer', {}),
+    'komodo': ('KomodoLayer', {}),
+    'castor': ('CastorLayer', {}),
+    'leon': ('LeonLayer', {'hembra': True}),
+    'cebra': ('CebraLayer', {'variantes': 3}),
+    'elefante': ('ElefanteLayer', {}),
+    'rinoceronte': ('RinoceronteLayer', {}),
+    'guepardo': ('GuepardoLayer', {}),
+    'suricata': ('SuricataLayer', {}),
+    'escorpion': ('EscorpionLayer', {}),
+    'gorila': ('GorilaLayer', {}),
+    'perezoso': ('PerezosoLayer', {}),
+    'tucan': ('TucanLayer', {}),
+    'camaleon': ('CamaleonLayer', {}),
+    'cocodrilo': ('CocodriloLayer', {}),
+    'capibara': ('CapibaraLayer', {}),
+    'ornitorrinco': ('OrnitorrincoLayer', {}),
+    'tiburon': ('TiburonLayer', {}),
+    'pulpo': ('PulpoLayer', {}),
+    'pinguino': ('PinguinoLayer', {}),
+    'morsa': ('MorsaLayer', {}),
+    'mapache': ('MapacheLayer', {}),
+    'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
+    'panda_rojo': ('PandaRojoLayer', {}),
+    # ---- tercera tanda ----
+    'lince': ('LinceLayer', {}),
+    'reno': ('RenoLayer', {'variantes': 2}),   # reno_1 = nariz roja (rara, 1/40)
+    'hiena': ('HienaLayer', {}),
+    'pavo_real': ('PavoRealLayer', {'hembra': True}),
+    'buho': ('BuhoLayer', {}),
+    'oso_hormiguero': ('OsoHormigueroLayer', {}),
+    'oso_polar': ('OsoPolarLayer', {}),
+    'jaguar': ('JaguarLayer', {'variantes': 2}),
+    'avestruz': ('AvestruzLayer', {'hembra': True}),
+    'manta_raya': ('MantaRayaLayer', {}),
+    # ---- peces (40) ----
+    'atun': ('AtunLayer', {}),
+    'sardina': ('SardinaLayer', {}),
+    'caballa': ('CaballaLayer', {}),
+    'pez_espada': ('PezEspadaLayer', {}),
+    'pez_luna': ('PezLunaLayer', {}),
+    'pez_leon': ('PezLeonLayer', {}),
+    'pez_payaso': ('PezPayasoLayer', {}),
+    'mero': ('MeroLayer', {}),
+    'trucha': ('TruchaLayer', {}),
+    'carpa': ('CarpaLayer', {}),
+    'lucio': ('LucioLayer', {}),
+    'perca': ('PercaLayer', {}),
+    'siluro': ('SiluroLayer', {}),
+    'pirana': ('PiranaLayer', {}),
+    'anchoa': ('AnchoaLayer', {}),
+    'lubina': ('LubinaLayer', {}),
+    'dorada': ('DoradaLayer', {}),
+    'merluza': ('MerluzaLayer', {}),
+    'rape': ('RapeLayer', {}),
+    'lenguado': ('LenguadoLayer', {}),
+    'besugo': ('BesugoLayer', {}),
+    'salmonete': ('SalmoneteLayer', {}),
+    'pez_cirujano': ('PezCirujanoLayer', {}),
+    'pez_angel': ('PezAngelLayer', {}),
+    'pez_loro': ('PezLoroLayer', {}),
+    'barracuda': ('BarracudaLayer', {}),
+    'anguila': ('AnguilaLayer', {}),
+    'esturion': ('EsturionLayer', {}),
+    'tilapia': ('TilapiaLayer', {}),
+    'carpin': ('CarpinLayer', {}),
+    'koi': ('KoiLayer', {}),
+    'betta': ('BettaLayer', {}),
+    'guppy': ('GuppyLayer', {}),
+    'tetra_neon': ('TetraNeonLayer', {}),
+    'pez_mariposa': ('PezMariposaLayer', {}),
+    'pez_volador': ('PezVoladorLayer', {}),
+    'arenque': ('ArenqueLayer', {}),
+    'rodaballo': ('RodaballoLayer', {}),
+    'pez_napoleon': ('PezNapoleonLayer', {}),
+    'lampuga': ('LampugaLayer', {}),
+    # ---- cuarta tanda ----
+    'orangutan': ('OrangutanLayer', {}),
+    'chimpance': ('ChimpanceLayer', {}),
+    'lemur': ('LemurLayer', {}),
+    'okapi': ('OkapiLayer', {}),
+    'tapir': ('TapirLayer', {}),
+    'nu': ('NuLayer', {}),
+    'bufalo': ('BufaloLayer', {}),
+    'gacela': ('GacelaLayer', {}),
+    'ciervo': ('CiervoLayer', {'hembra': True}),
+    'cabra_montes': ('CabraMontesLayer', {}),
+    'yak': ('YakLayer', {}),
+    'lobo_iberico': ('LoboIbericoLayer', {}),
+    'puma': ('PumaLayer', {}),
+    'caracal': ('CaracalLayer', {}),
+    'fenec': ('FenecLayer', {}),
+    'pangolin': ('PangolinLayer', {}),
+    'puercoespin': ('PuercoespinLayer', {}),
+    'demonio_tasmania': ('DemonioTasmaniaLayer', {}),
+    'wombat': ('WombatLayer', {}),
+    'equidna': ('EquidnaLayer', {}),
+    'tejon_miel': ('TejonMielLayer', {}),
+    'marmota': ('MarmotaLayer', {}),
+    'liebre_artica': ('LiebreArticaLayer', {'hembra': True}),
+    'kiwi': ('KiwiLayer', {}),
+    'casuario': ('CasuarioLayer', {}),
+    'pelicano': ('PelicanoLayer', {}),
+    'ciguena': ('CiguenaLayer', {}),
+    'condor': ('CondorLayer', {}),
+    'frailecillo': ('FrailecilloLayer', {}),
+    'colibri': ('ColibriLayer', {}),
+    'martin_pescador': ('MartinPescadorLayer', {}),
+    'cisne': ('CisneLayer', {}),
+    'iguana_marina': ('IguanaMarinaLayer', {}),
+    'anaconda': ('AnacondaLayer', {}),
+    'cobra': ('CobraLayer', {}),
+    'orca': ('OrcaLayer', {}),
+    'ballena': ('BallenaLayer', {}),
+    'narval': ('NarvalLayer', {}),
+    'medusa': ('MedusaLayer', {}),
+    'cangrejo': ('CangrejoLayer', {}),
+}
+
+
+def main():
+    ids = sys.argv[1:] or list(ANIMALES)
+    for i in ids:
+        clase, op = ANIMALES[i]
+        mod = importlib.import_module('animales.' + i)
+        extra = {'%s_cria' % i: getattr(mod, op['extra'])} if 'extra' in op else None
+        tam = generar(i, clase, mod.modelo(), semilla=hash(i) % 1000, extra=extra,
+                      ocultar_preview=getattr(mod, 'OCULTAR', ()))
+        for k in range(1, op.get('variantes', 1)):
+            mod.SEMILLA[0] = k * 13
+            raiz = mod.modelo()
+            repartir(raiz)
+            textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
+                RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
+            mod.SEMILLA[0] = 0
+        if op.get('hembra'):
+            antes = {k: getattr(mod, k) for k in mod.HEMBRA}
+            for k, val in mod.HEMBRA.items():
+                setattr(mod, k, val)
+            raiz = mod.modelo()
+            repartir(raiz)
+            textura(raiz, tam, hash(i) % 1000 + 5).save(os.path.join(
+                RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_1.png' % (i, i)))
+            for k, val in antes.items():
+                setattr(mod, k, val)
+        print(i, tam)
+
+
+if __name__ == '__main__':
+    main()
