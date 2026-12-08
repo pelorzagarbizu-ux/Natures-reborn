@@ -30,7 +30,6 @@ public class FuncionesTests {
 	public void jaulaAtrapaYSueltaUnErizo(final GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		Erizo e = h.spawn(ModEntities.ERIZO, POS);
-		e.fijarVariante(0);
 		ItemStack jaula = new ItemStack(ModItems.JAULA);
 		p.setItemInHand(InteractionHand.MAIN_HAND, jaula);
 		jaula.interactLivingEntity(p, e, InteractionHand.MAIN_HAND);
