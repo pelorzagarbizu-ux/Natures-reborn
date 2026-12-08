@@ -57,7 +57,9 @@ public class Jaula extends Item {
 			ItemStack llena = stack.split(1);
 			llena.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
 			llena.set(DataComponents.ITEM_NAME, Component.translatable("item.animales.jaula_con", a.getName()));
-			player.getInventory().placeItemBackInInventory(llena);
+			if (!player.getInventory().add(llena) && player.level() instanceof ServerLevel sl) {
+				player.spawnAtLocation(sl, llena);
+			}
 			a.playSound(SoundEvents.CHAIN_PLACE, 1.0F, 1.2F);
 			a.discard();
 		}

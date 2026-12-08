@@ -16,8 +16,7 @@ public final class ModBlocks {
 		new MesaCurtido(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava().setId(CLAVE_MESA)));
 
 	public static final Block PECERA = bloque("pecera", es.animales.block.Pecera::new,
-		BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.4F).sound(SoundType.GLASS).noOcclusion()
-			.isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
+		BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.4F).sound(SoundType.GLASS).noOcclusion());
 	public static final Block NASA = bloque("nasa", es.animales.block.Nasa::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.BAMBOO_WOOD).noOcclusion().ignitedByLava());
 	public static final Block COMEDERO = bloque("comedero", es.animales.block.Comedero::new,
