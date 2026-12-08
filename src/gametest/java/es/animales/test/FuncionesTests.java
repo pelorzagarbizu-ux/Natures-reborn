@@ -52,10 +52,11 @@ public class FuncionesTests {
 	public void comederoCuraAUnAnimalHerido(final GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		h.setBlock(POS.east(), ModBlocks.COMEDERO.defaultBlockState().setValue(Comedero.COMIDA, 2));
-		Erizo e = h.spawn(ModEntities.ERIZO, POS);
+		es.animales.entity.Suricata e = h.spawn(ModEntities.SURICATA, POS);
 		e.tame(p);
+		e.setOrderedToSit(false);
 		e.setHealth(2.0F);
-		h.succeedWhen(() -> h.assertTrue(e.getHealth() > 2.0F, "el erizo come del comedero y se cura"));
+		h.succeedWhen(() -> h.assertTrue(e.getHealth() > 2.0F, "la suricata come del comedero y se cura"));
 	}
 
 	@GameTest(maxTicks = 20)
