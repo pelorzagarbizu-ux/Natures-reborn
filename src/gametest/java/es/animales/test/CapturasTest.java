@@ -17,10 +17,10 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "lince", "1.0" }, { "reno", "1.7" }, { "reno", "1.7", ",variante:1", "reno_nariz_roja" },
-		{ "hiena", "1.1" }, { "pavo_real", "1.2" }, { "pavo_real", "1.0", ",variante:1", "pava_real" }, { "buho", "0.8" },
-		{ "oso_hormiguero", "1.3" }, { "oso_polar", "1.7" }, { "jaguar", "1.2" }, { "jaguar", "1.2", ",variante:1", "jaguar_negro" },
-		{ "avestruz", "2.2" }, { "avestruz", "2.2", ",variante:1", "avestruz_hembra" }, { "manta_raya", "1.6" },
+	private static final String[][] OTROS = { { "lince", "1.0" }, { "reno", "1.7", ",variante:0", "reno" }, { "reno", "1.7", ",variante:1", "reno_nariz_roja" },
+		{ "hiena", "1.1" }, { "pavo_real", "1.2", ",variante:0", "pavo_real" }, { "pavo_real", "1.0", ",variante:1", "pava_real" }, { "buho", "0.8" },
+		{ "oso_hormiguero", "1.3" }, { "oso_polar", "1.7" }, { "jaguar", "1.2", ",variante:0", "jaguar" }, { "jaguar", "1.2", ",variante:1", "jaguar_negro" },
+		{ "avestruz", "2.2", ",variante:0", "avestruz" }, { "avestruz", "2.2", ",variante:1", "avestruz_hembra" }, { "manta_raya", "1.6" },
 		{ "pez_payaso", "0.4" }, { "atun", "0.9" }, { "koi", "0.6" }, { "pez_espada", "1.2" }, { "pez_leon", "0.5" }, { "lenguado", "0.6" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
@@ -98,6 +98,11 @@ public class CapturasTest implements FabricClientGameTest {
 				String nom = OTROS[i].length > 3 ? OTROS[i][3] : id;
 				double tam = Double.parseDouble(OTROS[i][1]);
 				int est = 5 + i;
+				if (id.equals("manta_raya") || es.animales.ModPeces.TODOS.containsKey(id)) {   // los de agua, en una pecera de cristal
+					int x = est * SEP;
+					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -3 %d 153 5 minecraft:glass hollow", x - 3, x + 3));
+					server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -2 %d 152 4 minecraft:water", x - 2, x + 2));
+				}
 				invocar(server, "animales:" + id, est, nbt);
 				server.runCommand(String.format(java.util.Locale.ROOT,
 					"summon animales:%s %.2f 150 3.0 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]%s}", id, est * SEP + 0.5 - tam, nbt));
