@@ -775,6 +775,8 @@ for _set, (_cols, _dec) in ARMADURA.items():
 OBJ['botas_plumas'] = ('botas', ('f1ead8', '6a4a2c', '7a5a3a'), [('plumas', '6a4a2c', 0)])
 import tercera as _t
 _t.iconos_extra(P, OBJ, _n)
+import funciones as _fu
+_fu.iconos_extra(P, OBJ, _n)
 
 
 def icono(nombre, semilla=0):

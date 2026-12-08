@@ -157,6 +157,17 @@ public final class ModItems {
 
 	// ---- bloques ----
 	public static final Item MESA_CURTIDO = registrarCon("mesa_curtido", p -> new BlockItem(ModBlocks.MESA_CURTIDO, p.useBlockDescriptionPrefix()), p -> p);
+	public static final Item PECERA = registrarCon("pecera", p -> new BlockItem(ModBlocks.PECERA, p.useBlockDescriptionPrefix()), p -> p);
+	public static final Item NASA = registrarCon("nasa", p -> new BlockItem(ModBlocks.NASA, p.useBlockDescriptionPrefix()), p -> p);
+	public static final Item COMEDERO = registrarCon("comedero", p -> new BlockItem(ModBlocks.COMEDERO, p.useBlockDescriptionPrefix()), p -> p);
+
+	// ---- funciones para cuidar animales ----
+	public static final Item SILBATO = herramienta("silbato", es.animales.item.Silbato::new, p -> p.stacksTo(1));
+	public static final Item COLLAR = herramienta("collar", es.animales.item.Collar::new, p -> p.stacksTo(16));
+	public static final Item JAULA = herramienta("jaula", es.animales.item.Jaula::new, p -> p.stacksTo(16));
+	public static final Item PRISMATICOS = herramienta("prismaticos", net.minecraft.world.item.SpyglassItem::new, p -> p.stacksTo(1));
+	public static final Item GUANTE_CETRERIA = herramienta("guante_cetreria", Item::new, p -> p.stacksTo(1));
+	public static final Item CUADERNO = herramienta("cuaderno", es.animales.item.Cuaderno::new, p -> p.stacksTo(1));
 
 	// ---- huevos ----
 	public static final Item ERIZO_SPAWN_EGG = huevo("erizo", ModEntities.ERIZO);
@@ -344,6 +355,11 @@ public final class ModItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> COMIDA.forEach(tab::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> COMBATE.forEach(tab::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> HERRAMIENTAS.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> tab.accept(MESA_CURTIDO));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> {
+			tab.accept(MESA_CURTIDO);
+			tab.accept(PECERA);
+			tab.accept(NASA);
+			tab.accept(COMEDERO);
+		});
 	}
 }

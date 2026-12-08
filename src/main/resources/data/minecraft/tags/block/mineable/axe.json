@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "animales:nasa",
+    "animales:comedero",
     "animales:mesa_curtido"
   ]
 }

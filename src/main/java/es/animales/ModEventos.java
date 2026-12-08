@@ -87,6 +87,15 @@ public final class ModEventos {
 				});
 			}
 		});
+		// cebo: con un gusano o un grillo en la otra mano, la caña normal pesca más rápido
+		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
+			net.minecraft.world.item.ItemStack s = player.getItemInHand(hand);
+			if (s.is(net.minecraft.world.item.Items.FISHING_ROD) && player.fishing == null && es.animales.item.Cebo.tieneCebo(player, hand)) {
+				es.animales.item.Cebo.lanzar(level, player, hand, 0, 0);
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
 		CommandRegistrationCallback.EVENT.register((disp, ctx, sel) -> PresaComando.registrar(disp));
 	}
 }

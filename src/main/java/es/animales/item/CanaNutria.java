@@ -27,15 +27,7 @@ public class CanaNutria extends FishingRodItem {
 		if (player.fishing != null) {
 			return super.use(level, player, hand);
 		}
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F,
-			0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-		if (level instanceof ServerLevel sl) {
-			int atraccion = (int) (EnchantmentHelper.getFishingTimeReduction(sl, caña, player) * 20.0F) + 200;
-			int suerte = EnchantmentHelper.getFishingLuckBonus(sl, caña, player) + 1;
-			Projectile.spawnProjectile(new FishingHook(player, level, suerte, atraccion), sl, caña);
-		}
-		player.awardStat(Stats.ITEM_USED.get(this));
-		caña.causeUseVibration(player, GameEvent.ITEM_INTERACT_START);
+		Cebo.lanzar(level, player, hand, 200, 1);
 		return InteractionResult.SUCCESS;
 	}
 }

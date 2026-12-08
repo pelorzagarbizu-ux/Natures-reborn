@@ -138,3 +138,5 @@ HERRAMIENTAS = {'hacha_castor', 'cana_nutria', 'daga_tiburon', 'arpon_morsa'}
 import tercera as _t
 ANIMALES.update(_t.ANIMALES)
 OBJETOS.update(_t.OBJETOS)
+import funciones as _f
+OBJETOS.update(_f.OBJETOS)

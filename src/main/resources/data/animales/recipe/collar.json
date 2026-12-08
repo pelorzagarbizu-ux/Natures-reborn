@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " L ",
+    "L L",
+    " G "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "animales:collar",
+    "count": 1
+  }
+}

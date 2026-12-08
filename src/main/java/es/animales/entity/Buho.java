@@ -30,14 +30,26 @@ public class Buho extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
-	@Override protected boolean vuela() { return !this.durmiendo(); }
+	// ---- cetrería: domesticable con conejo; con el guante en la mano se posa en tu brazo y caza lo que tú atacas ----
+	@Override public boolean domesticable() { return true; }
+	@Override public boolean comidaDomesticar(final ItemStack s) { return s.is(Items.RABBIT); }
+	@Override protected int dificultadDomesticar() { return 4; }
+	@Override public boolean seSubeAlDueno() {
+		return this.getOwner() instanceof net.minecraft.world.entity.player.Player p
+			&& (p.getOffhandItem().is(es.animales.ModItems.GUANTE_CETRERIA) || p.getMainHandItem().is(es.animales.ModItems.GUANTE_CETRERIA));
+	}
+	@Override protected net.minecraft.world.phys.Vec3 posicionEnDueno() { return new net.minecraft.world.phys.Vec3(-0.42, 1.05, 0); }
 
-	public boolean durmiendo() { return Util.esDeDia(this.level()) && this.getTarget() == null && this.getLastHurtByMob() == null; }
+	@Override protected boolean vuela() { return !this.durmiendo() && !this.subidoAlDueno(); }
+
+	public boolean durmiendo() { return Util.esDeDia(this.level()) && this.getTarget() == null && this.getLastHurtByMob() == null && !this.isTame(); }
 
 	@Override
 	protected void objetivosPropios() {
+		this.targetSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal(this));
+		this.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal(this));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Rabbit.class, 30, true, false,
-			(t, level) -> !Util.esDeDia(level)));
+			(t, level) -> !Util.esDeDia(level) && !this.isTame()));
 	}
 
 	@Override

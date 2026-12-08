@@ -191,6 +191,16 @@ public abstract class AnimalBase extends TamableAnimal {
 	/** Qué variante sale al nacer o aparecer (por defecto, todas igual de probables; las raras lo cambian). */
 	protected int elegirVariante() { return this.random.nextInt(this.variantes()); }
 
+	/** Para la trampa-jaula: conserva el aspecto del animal al soltarlo. */
+	public void fijarVariante(final int v) { this.entityData.set(DATA_VARIANTE, Math.max(0, Math.min(this.variantes() - 1, v))); }
+
+	// ---- collar con nombre: el dueño no le hace daño ----
+	private boolean collar;
+
+	public boolean tieneCollar() { return this.collar; }
+
+	public void ponerCollar() { this.collar = true; }
+
 	/** Color con el que se tiñe el modelo (camaleón, pulpo), o -1 si no se tiñe. */
 	public int tinte() { return this.entityData.get(DATA_TINTE); }
 
@@ -200,6 +210,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	protected void addAdditionalSaveData(final ValueOutput out) {
 		super.addAdditionalSaveData(out);
 		out.putInt("variante", this.variante());
+		out.putBoolean("collar", this.collar);
 		this.guardarPropio(out);
 	}
 
@@ -207,6 +218,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	protected void readAdditionalSaveData(final ValueInput in) {
 		super.readAdditionalSaveData(in);
 		this.entityData.set(DATA_VARIANTE, in.getIntOr("variante", this.variante()));
+		this.collar = in.getBooleanOr("collar", false);
 		this.leerPropio(in);
 	}
 
@@ -292,6 +304,10 @@ public abstract class AnimalBase extends TamableAnimal {
 
 	/** Pegado al cuello u hombro del dueño: se coloca cada tick (en servidor y cliente) donde toca, sin físicas. */
 	private void seguirEnDueno() {
+		if (!this.level().isClientSide() && !this.seSubeAlDueno()) {   // p. ej. el dueño soltó el guante de cetrería
+			this.bajarDelDueno();
+			return;
+		}
 		if (!(this.getOwner() instanceof Player p) || !p.isAlive() || p.isSpectator() || p.level() != this.level()) {
 			if (!this.level().isClientSide()) {
 				this.bajarDelDueno();
@@ -361,7 +377,9 @@ public abstract class AnimalBase extends TamableAnimal {
 		// subido al dueño no le afectan los golpes que recibe el jugador alrededor
 		return this.subidoAlDueno() && (source.getEntity() == this.getOwner() || source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
 			|| source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
-			|| source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)) || super.isInvulnerableTo(level, source);
+			|| source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING))
+			|| (this.collar && this.getOwner() != null && source.getEntity() == this.getOwner())
+			|| super.isInvulnerableTo(level, source);
 	}
 
 	@Override
@@ -374,6 +392,10 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.ultimoObjetivo = objetivo;
 		if (this.isTame() && this.getOwner() instanceof LivingEntity dueno && dueno.isAlive()) {
 			this.ayudarDueno(level, dueno);
+			// comedero: si está herido busca uno con comida cerca
+			if (this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit() && !this.subidoAlDueno()) {
+				es.animales.block.Comedero.comerCerca(this, level);
+			}
 		}
 		if (this.acecha()) {
 			boolean acechar = objetivo != null && objetivo.isAlive() && this.distanceTo(objetivo) > this.distanciaAtaque();

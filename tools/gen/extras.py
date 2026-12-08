@@ -389,6 +389,8 @@ def generar_recetas(D, escribir):
     R['pescado_ahumado'] = coccion('smoking', 'minecraft:cooked_cod', 'animales:pescado_ahumado', 0.2, 200)
     import tercera
     tercera.recetas(R, coccion, receta_libre, receta_forma)
+    import funciones
+    funciones.recetas(R, receta_forma, receta_libre)
     for nombre, r in R.items():
         escribir(os.path.join(D, 'recipe/%s.json' % nombre), r)
 
@@ -441,6 +443,8 @@ def generar(es, en, escribir, A, D):
     generar_flecha_y_efectos(A)
     generar_recetas(D, escribir)
     generar_etiquetas(D, escribir)
+    import funciones
+    funciones.generar(A, D, escribir, es, en)
     for k, (a, b) in TEXTOS.items():
         es[k] = a
         en[k] = b
