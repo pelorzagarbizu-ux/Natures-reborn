@@ -305,9 +305,9 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<Cobra> COBRA = animal("cobra", Cobra::new, MobCategory.CREATURE, 0.6F, 0.4F, Cobra::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
-	public static final EntityType<Orca> ORCA = animal("orca", Orca::new, MobCategory.WATER_CREATURE, 2.4F, 1.7F, Orca::createAttributes,
+	public static final EntityType<Orca> ORCA = animal("orca", Orca::new, MobCategory.WATER_CREATURE, 2.0F, 1.4F, Orca::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
-	public static final EntityType<Ballena> BALLENA = animal("ballena", Ballena::new, MobCategory.WATER_CREATURE, 5.6F, 4.8F, Ballena::createAttributes,
+	public static final EntityType<Ballena> BALLENA = animal("ballena", Ballena::new, MobCategory.WATER_CREATURE, 2.8F, 2.4F, Ballena::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
 	public static final EntityType<Narval> NARVAL = animal("narval", Narval::new, MobCategory.WATER_CREATURE, 1.4F, 1.0F, Narval::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
@@ -330,7 +330,7 @@ public final class ModEntities {
 	}
 
 	/** El calamar gigante solo aparece en agua profunda, lejos de la superficie. */
-	private static boolean reglasProfundo(final EntityType<CalamarGigante> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
+	private static <T extends Mob> boolean reglasProfundo(final EntityType<T> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
 			final net.minecraft.world.entity.EntitySpawnReason razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
 		return nivel.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() < nivel.getSeaLevel() - 15;
 	}

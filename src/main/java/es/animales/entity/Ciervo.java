@@ -139,7 +139,7 @@ public class Ciervo extends AnimalBase {
 				if (o != this && !o.hembra() && !o.isBaby()) {
 					this.getLookControl().setLookAt(o); o.getLookControl().setLookAt(this);
 					this.animacionEspecial(ESP_PELEA); o.animacionEspecial(ESP_PELEA);
-					this.playSound(SoundEvents.SHIELD_BLOCK, 1.0F, 0.6F);
+					this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.0F, 0.6F);
 					Vec3 d = o.position().subtract(this.position()).normalize().scale(0.3);
 					o.push(d.x, 0.1, d.z);
 					break;

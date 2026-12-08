@@ -148,6 +148,6 @@ public class Colibri extends AnimalBase {
 
 	@Override
 	public boolean isFood(final ItemStack s) {
-		return s.is(ItemTags.SMALL_FLOWERS);
+		return s.is(Items.POPPY) || s.is(Items.DANDELION) || s.is(Items.CORNFLOWER) || s.is(Items.ALLIUM);
 	}
 }

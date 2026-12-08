@@ -144,7 +144,7 @@ public class TejonMiel extends AnimalBase {
 				this.animacionEspecial(ESP_COLMENA);
 				level.setBlockAndUpdate(this.colmena, b.setValue(BeehiveBlock.HONEY_LEVEL, 0));
 				this.spawnAtLocation(level, new ItemStack(Items.HONEYCOMB, 1 + this.random.nextInt(2)));
-				this.playSound(SoundEvents.AXE_STRIP, 1.0F, 0.8F);
+				this.playSound(SoundEvents.AXE_STRIP.value(), 1.0F, 0.8F);
 				this.heal(6.0F);
 				this.colmena = null;
 			}
