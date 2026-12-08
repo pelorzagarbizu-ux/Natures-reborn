@@ -13,4 +13,5 @@ def modelo():
     cab = raiz.buscar('head')
     cab.hijos.append(P('horn_tips', (0, -4, -3.5), cajas=[C((-5, -3, 0), (1, 3, 1), cuerno('2a2622', '6a625a'), clave='punta'),
                                                           C((4, -3, 0), (1, 3, 1), cuerno('2a2622', '6a625a'), clave='punta')]))
+    raiz.buscar('body').cajas.append(C((-3.5, 4.5, -8.5), (7, 2, 5), piel(C_), clave='papada'))
     return raiz

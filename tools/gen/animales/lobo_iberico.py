@@ -9,4 +9,8 @@ def modelo():
                       dib_pata=[('franja_pecho', '2a2420', ('pata',))], pies='zarpa', mandibula=True)
     raiz.buscar('head').cajas.append(C((-3.6, -1, -5), (7.2, 4, 3), flecos('c8b898', 'a89878')))
     raiz.buscar('tail').cajas.append(C((-1.5, -1.5, 7), (3, 3, 2), liso('1e1a16'), inflar=0.05))
+    # gorguera de pelo en el cuello y el pecho
+    raiz.buscar('body').cajas += [C((-4, -4.5, -8), (8, 6, 3), flecos('7a6a56', '5a4e42'), inflar=0.2, clave='gorguera'),
+                                 C((-3, -1, -8.3), (6, 4, 1), flecos('d8ccb8', 'c8b898'), clave='pechera')]
+    raiz.buscar('tail').cajas.append(C((-2, -1.5, 2), (4, 3, 5), flecos('6a5c4c', '4a4036'), inflar=0.1, clave='cola_tupida'))
     return raiz

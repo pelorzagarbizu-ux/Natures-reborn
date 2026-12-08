@@ -16,4 +16,5 @@ def modelo():
             P(n + '_t2', (0, -6, 0), (30, 0, s * 20), cajas=[C((-0.5, -4, -0.5), (1, 4, 1), asta, clave='punta')]),
             P(n + '_t3', (0, -8, 0), (-10, 0, -s * 30), cajas=[C((-0.5, -3, -0.5), (1, 3, 1), asta, clave='punta2')])])
     cab.hijos += [P('antlers', (0, 0, 0), hijos=[lado(-1, 'right_antler'), lado(1, 'left_antler')])]
+    raiz.buscar('tail').cajas.append(C((-2, -1, -0.5), (4, 3, 1), liso('f0e6d0'), clave='espejo'))
     return raiz

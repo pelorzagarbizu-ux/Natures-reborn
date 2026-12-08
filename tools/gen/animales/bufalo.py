@@ -12,4 +12,7 @@ def modelo():
                     hijos=[P('right_horn_tip', (-4, 1, 0), (0, 0, 70), cajas=[C((-3, -1, -1), (3, 2, 2), cuerno('4a443e', '7a7066'), clave='cu2')])]),
                   P('left_horn', (5, -4, -4), cajas=[C((0, 0, -1.5), (4, 2, 3), cuerno('3a3430'), clave='cu1')],
                     hijos=[P('left_horn_tip', (4, 1, 0), (0, 0, -70), cajas=[C((0, -1, -1), (3, 2, 2), cuerno('4a443e', '7a7066'), clave='cu2')])])]
+    for n in ('right_ear', 'left_ear'):
+        raiz.buscar(n).cajas.append(C((-1.5, -0.5, -0.5), (3, 2, 0), flecos('3a3430', '5a4a40'), clave='fleco_oreja'))
+    raiz.buscar('body').cajas.append(C((-3, 4, -9.5), (6, 3, 4), piel(C_), clave='papada'))
     return raiz
