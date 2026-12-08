@@ -110,4 +110,17 @@ public class Nutria extends AnimalBase {
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.COD) || s.is(Items.SALMON);
 	}
+
+	// guarda si estaba comiéndose un pez (al volver a entrar al mundo sigue con él)
+	@Override
+	protected void guardarPropio(final net.minecraft.world.level.storage.ValueOutput out) {
+		out.putBoolean("lleva_pez", this.llevaPez());
+		out.putInt("comiendo", this.comiendo);
+	}
+
+	@Override
+	protected void leerPropio(final net.minecraft.world.level.storage.ValueInput in) {
+		this.entityData.set(DATA_PEZ, in.getBooleanOr("lleva_pez", false));
+		this.comiendo = in.getIntOr("comiendo", 0);
+	}
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/manta_raya_spawn_egg"
+  }
+}

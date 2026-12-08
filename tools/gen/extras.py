@@ -387,6 +387,8 @@ def generar_recetas(D, escribir):
         R[asado + '_ahumador'] = coccion('smoking', 'animales:' + crudo, 'animales:' + asado, tiempo=100)
         R[asado + '_hoguera'] = coccion('campfire_cooking', 'animales:' + crudo, 'animales:' + asado, tiempo=600)
     R['pescado_ahumado'] = coccion('smoking', 'minecraft:cooked_cod', 'animales:pescado_ahumado', 0.2, 200)
+    import tercera
+    tercera.recetas(R, coccion, receta_libre, receta_forma)
     for nombre, r in R.items():
         escribir(os.path.join(D, 'recipe/%s.json' % nombre), r)
 
@@ -394,7 +396,10 @@ def generar_recetas(D, escribir):
 def generar_etiquetas(D, escribir):
     MC = os.path.join(os.path.dirname(D), 'minecraft')
     escribir(os.path.join(D, 'tags/item/plumas.json'), {'values': ['minecraft:feather', 'animales:pluma_aguila', 'animales:pluma_flamenco',
-                                                                    'animales:pluma_tucan']})
+                                                                    'animales:pluma_tucan', 'animales:pluma_pavo_real',
+                                                                    'animales:pluma_buho', 'animales:pluma_avestruz']})
+    import tercera
+    tercera.etiquetas(D, MC, escribir)
     polar = ['animales:%s_polar' % p for p in ('casco', 'peto', 'pantalon', 'botas')]
     escribir(os.path.join(MC, 'tags/item/freeze_immune_wearables.json'), {'replace': False, 'values': polar})
     escribir(os.path.join(MC, 'tags/item/arrows.json'), {'replace': False, 'values': ['animales:flecha_aguila']})
@@ -415,6 +420,9 @@ TEXTOS = {
     'block.animales.mesa_curtido': ('Mesa de curtido', 'Tanning Table'),
     'item.animales.mesa_curtido': ('Mesa de curtido', 'Tanning Table'),
     'entity.animales.leona': ('Leona', 'Lioness'),
+    'entity.animales.pava_real': ('Pava real', 'Peahen'),
+    'entity.animales.reno_nariz_roja': ('Reno de nariz roja', 'Red-Nosed Reindeer'),
+    'entity.animales.avestruz_hembra': ('Avestruz hembra', 'Female Ostrich'),
     'effect.animales.sangrado': ('Sangrado', 'Bleeding'),
     'effect.animales.camuflaje': ('Camuflaje', 'Camouflage'),
     'entity.animales.flecha_aguila': ('Flecha de pluma de águila', 'Eagle Feather Arrow'),

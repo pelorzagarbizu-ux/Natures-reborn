@@ -75,4 +75,16 @@ public class TortugaGigante extends AnimalBase {
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.CACTUS) || s.is(Items.MELON_SLICE);
 	}
+
+	// guarda si estaba escondida en el caparazón y cuánto le queda
+	@Override
+	protected void guardarPropio(final net.minecraft.world.level.storage.ValueOutput out) {
+		out.putInt("escondida", this.escondida);
+	}
+
+	@Override
+	protected void leerPropio(final net.minecraft.world.level.storage.ValueInput in) {
+		this.escondida = in.getIntOr("escondida", 0);
+		this.entityData.set(DATA_ESCONDIDA, this.escondida > 0);
+	}
 }

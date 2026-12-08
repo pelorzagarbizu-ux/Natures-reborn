@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "animales:huevo_avestruz",
+  "result": {
+    "id": "animales:tortilla_avestruz"
+  },
+  "experience": 0.5,
+  "cookingtime": 300
+}

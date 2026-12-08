@@ -133,3 +133,8 @@ OBJETOS = {
 
 # Objetos que se sostienen como herramienta (modelo 'handheld').
 HERRAMIENTAS = {'hacha_castor', 'cana_nutria', 'daga_tiburon', 'arpon_morsa'}
+
+# ---- tercera tanda (animales nuevos y peces) ----
+import tercera as _t
+ANIMALES.update(_t.ANIMALES)
+OBJETOS.update(_t.OBJETOS)

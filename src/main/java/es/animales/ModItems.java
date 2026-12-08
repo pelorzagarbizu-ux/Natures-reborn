@@ -205,6 +205,67 @@ public final class ModItems {
 	public static final Item PINGUINO_MACARONI_SPAWN_EGG = huevo("pinguino_macaroni", ModEntities.PINGUINO_MACARONI);
 	public static final Item PANDA_ROJO_SPAWN_EGG = huevo("panda_rojo", ModEntities.PANDA_ROJO);
 
+	// ---- tercera tanda ----
+	public static final Item LINCE_SPAWN_EGG = huevo("lince", ModEntities.LINCE);
+	public static final Item RENO_SPAWN_EGG = huevo("reno", ModEntities.RENO);
+	public static final Item HIENA_SPAWN_EGG = huevo("hiena", ModEntities.HIENA);
+	public static final Item PAVO_REAL_SPAWN_EGG = huevo("pavo_real", ModEntities.PAVO_REAL);
+	public static final Item BUHO_SPAWN_EGG = huevo("buho", ModEntities.BUHO);
+	public static final Item OSO_HORMIGUERO_SPAWN_EGG = huevo("oso_hormiguero", ModEntities.OSO_HORMIGUERO);
+	public static final Item OSO_POLAR_SPAWN_EGG = huevo("oso_polar", ModEntities.OSO_POLAR);
+	public static final Item JAGUAR_SPAWN_EGG = huevo("jaguar", ModEntities.JAGUAR);
+	public static final Item AVESTRUZ_SPAWN_EGG = huevo("avestruz", ModEntities.AVESTRUZ);
+	public static final Item MANTA_RAYA_SPAWN_EGG = huevo("manta_raya", ModEntities.MANTA_RAYA);
+	public static final Item PIEL_LINCE = material("piel_lince");
+	public static final Item ASTA_RENO = material("asta_reno");
+	public static final Item PIEL_HIENA = material("piel_hiena");
+	public static final Item PLUMA_PAVO_REAL = material("pluma_pavo_real");
+	public static final Item PLUMA_BUHO = material("pluma_buho");
+	public static final Item GARRA_OSO_HORMIGUERO = material("garra_oso_hormiguero");
+	public static final Item PIEL_OSO_POLAR = material("piel_oso_polar");
+	public static final Item PIEL_JAGUAR = material("piel_jaguar");
+	public static final Item PLUMA_AVESTRUZ = material("pluma_avestruz");
+	public static final Item HUEVO_AVESTRUZ = material("huevo_avestruz");
+	public static final Item CARNE_RENO = comida("carne_reno", 4, 0.35F);
+	public static final Item CARNE_RENO_COCINADA = comida("carne_reno_cocinada", 8, 0.8F);
+	public static final Item CARNE_AVESTRUZ = comida("carne_avestruz", 3, 0.3F);
+	public static final Item CARNE_AVESTRUZ_COCINADA = comida("carne_avestruz_cocinada", 7, 0.75F);
+	public static final Item TORTILLA_AVESTRUZ = comida("tortilla_avestruz", 10, 0.9F);
+	public static final Item PESCADO_ASADO = comida("pescado_asado", 5, 0.6F);
+
+	// ---- peces: huevo, cubo y (si se come) pescado crudo de cada uno ----
+	public static final java.util.Map<String, Item> CUBOS = new java.util.LinkedHashMap<>();
+	public static final java.util.Map<String, Item> PESCADOS = new java.util.LinkedHashMap<>();
+	private static final java.util.Map<String, float[]> COMESTIBLES = java.util.Map.ofEntries(
+		java.util.Map.entry("atun", new float[] { 3, 0.3F }), java.util.Map.entry("sardina", new float[] { 1, 0.1F }),
+		java.util.Map.entry("caballa", new float[] { 2, 0.2F }), java.util.Map.entry("pez_espada", new float[] { 3, 0.3F }),
+		java.util.Map.entry("mero", new float[] { 3, 0.3F }), java.util.Map.entry("trucha", new float[] { 2, 0.2F }),
+		java.util.Map.entry("carpa", new float[] { 2, 0.2F }), java.util.Map.entry("lucio", new float[] { 2, 0.2F }),
+		java.util.Map.entry("perca", new float[] { 2, 0.2F }), java.util.Map.entry("siluro", new float[] { 3, 0.3F }),
+		java.util.Map.entry("pirana", new float[] { 1, 0.1F }), java.util.Map.entry("anchoa", new float[] { 1, 0.1F }),
+		java.util.Map.entry("lubina", new float[] { 2, 0.2F }), java.util.Map.entry("dorada", new float[] { 2, 0.2F }),
+		java.util.Map.entry("merluza", new float[] { 2, 0.2F }), java.util.Map.entry("rape", new float[] { 3, 0.3F }),
+		java.util.Map.entry("lenguado", new float[] { 2, 0.2F }), java.util.Map.entry("besugo", new float[] { 2, 0.2F }),
+		java.util.Map.entry("salmonete", new float[] { 1, 0.1F }), java.util.Map.entry("barracuda", new float[] { 2, 0.2F }),
+		java.util.Map.entry("anguila", new float[] { 2, 0.2F }), java.util.Map.entry("esturion", new float[] { 3, 0.3F }),
+		java.util.Map.entry("tilapia", new float[] { 2, 0.2F }), java.util.Map.entry("arenque", new float[] { 1, 0.1F }),
+		java.util.Map.entry("rodaballo", new float[] { 2, 0.2F }), java.util.Map.entry("lampuga", new float[] { 2, 0.2F }),
+		java.util.Map.entry("pez_volador", new float[] { 1, 0.1F }));
+	static {
+		for (java.util.Map.Entry<String, EntityType<es.animales.entity.Pez>> e : ModPeces.TODOS.entrySet()) {
+			String id = e.getKey();
+			huevo(id, e.getValue());
+			CUBOS.put(id, registrarCon("cubo_" + id, p -> new net.minecraft.world.item.MobBucketItem(e.getValue(),
+				net.minecraft.world.level.material.Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, p),
+				p -> p.stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
+			HERRAMIENTAS.add(CUBOS.get(id));
+			float[] c = COMESTIBLES.get(id);
+			if (c != null) {
+				PESCADOS.put(id, comida("pescado_" + id, (int) c[0], c[1]));
+			}
+		}
+	}
+
 
 	private ModItems() {}
 

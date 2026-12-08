@@ -90,7 +90,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		super(type, level);
 		this.setTame(false, false);
 		if (!level.isClientSide() && this.variantes() > 1) {
-			this.entityData.set(DATA_VARIANTE, this.random.nextInt(this.variantes()));
+			this.entityData.set(DATA_VARIANTE, this.elegirVariante());
 		}
 		if (this.anfibio() || this.acuatico()) {
 			this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.1F, 0.5F, true);
@@ -187,6 +187,9 @@ public abstract class AnimalBase extends TamableAnimal {
 	public int variantes() { return 1; }
 
 	public int variante() { return this.entityData.get(DATA_VARIANTE); }
+
+	/** Qué variante sale al nacer o aparecer (por defecto, todas igual de probables; las raras lo cambian). */
+	protected int elegirVariante() { return this.random.nextInt(this.variantes()); }
 
 	/** Color con el que se tiñe el modelo (camaleón, pulpo), o -1 si no se tiñe. */
 	public int tinte() { return this.entityData.get(DATA_TINTE); }

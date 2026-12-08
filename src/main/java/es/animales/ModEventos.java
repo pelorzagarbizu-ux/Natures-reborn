@@ -77,6 +77,14 @@ public final class ModEventos {
 			});
 		});
 
+		// pesca: los peces comestibles del mod salen también con la caña (dentro del grupo de 'pescado')
+		net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((clave, tabla, origen, registros) -> {
+			if (clave.equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH)) {
+				tabla.modifyPools(pool -> pool.add(net.minecraft.world.level.storage.loot.entries.NestedLootTable.lootTableReference(
+					net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+						AnimalesMod.id("gameplay/peces_animales"))).setWeight(60)));
+			}
+		});
 		CommandRegistrationCallback.EVENT.register((disp, ctx, sel) -> PresaComando.registrar(disp));
 	}
 }

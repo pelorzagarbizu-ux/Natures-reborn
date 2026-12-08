@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "animales:pescado_atun",
+    "animales:pescado_sardina",
+    "animales:pescado_caballa",
+    "animales:pescado_pez_espada",
+    "animales:pescado_mero",
+    "animales:pescado_trucha",
+    "animales:pescado_carpa",
+    "animales:pescado_lucio",
+    "animales:pescado_perca",
+    "animales:pescado_siluro",
+    "animales:pescado_pirana",
+    "animales:pescado_anchoa",
+    "animales:pescado_lubina",
+    "animales:pescado_dorada",
+    "animales:pescado_merluza",
+    "animales:pescado_rape",
+    "animales:pescado_lenguado",
+    "animales:pescado_besugo",
+    "animales:pescado_salmonete",
+    "animales:pescado_barracuda",
+    "animales:pescado_anguila",
+    "animales:pescado_esturion",
+    "animales:pescado_tilapia",
+    "animales:pescado_arenque",
+    "animales:pescado_rodaballo",
+    "animales:pescado_lampuga",
+    "animales:pescado_pez_volador",
+    "animales:pescado_asado"
+  ]
+}

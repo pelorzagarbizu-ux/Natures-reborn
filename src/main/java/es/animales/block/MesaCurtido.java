@@ -40,7 +40,10 @@ public class MesaCurtido extends Block {
 			Map.entry(ModItems.ESCAMA_COCODRILO, ModItems.ESCAMAS_CURTIDAS), Map.entry(ModItems.ESCAMA_KOMODO, ModItems.ESCAMAS_CURTIDAS),
 			Map.entry(ModItems.PIEL_SERPIENTE, ModItems.ESCAMAS_CURTIDAS),
 			Map.entry(ModItems.PIEL_ELEFANTE, ModItems.PIEL_CURTIDA_GRUESA), Map.entry(ModItems.PIEL_RINOCERONTE, ModItems.PIEL_CURTIDA_GRUESA),
-			Map.entry(ModItems.PIEL_OSO, ModItems.PIEL_CURTIDA_GRUESA));
+			Map.entry(ModItems.PIEL_OSO, ModItems.PIEL_CURTIDA_GRUESA),
+			Map.entry(ModItems.PIEL_OSO_POLAR, ModItems.PIEL_CURTIDA_POLAR),
+			Map.entry(ModItems.PIEL_LINCE, ModItems.PIEL_CURTIDA_SABANA), Map.entry(ModItems.PIEL_HIENA, ModItems.PIEL_CURTIDA_SABANA),
+			Map.entry(ModItems.PIEL_JAGUAR, ModItems.PIEL_CURTIDA_SABANA));
 	}
 
 	@Override

@@ -17,7 +17,11 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = { { "castor", "0.8" }, { "leon", "1.4" }, { "cebra", "1.6" }, { "elefante", "2.8" }, { "rinoceronte", "1.9" }, { "guepardo", "1.1" }, { "suricata", "0.6" }, { "escorpion", "0.7" }, { "gorila", "1.9" }, { "perezoso", "0.8" }, { "tucan", "0.7" }, { "camaleon", "0.5" }, { "cocodrilo", "1.5" }, { "capibara", "1.0" }, { "ornitorrinco", "0.6" }, { "tiburon", "1.8" }, { "pulpo", "1.0" }, { "pinguino", "1.2" }, { "morsa", "1.6" }, { "mapache", "0.7" }, { "pinguino_macaroni", "0.9" }, { "panda_rojo", "0.7" } };
+	private static final String[][] OTROS = { { "lince", "1.0" }, { "reno", "1.7" }, { "reno", "1.7", ",variante:1", "reno_nariz_roja" },
+		{ "hiena", "1.1" }, { "pavo_real", "1.2" }, { "pavo_real", "1.0", ",variante:1", "pava_real" }, { "buho", "0.8" },
+		{ "oso_hormiguero", "1.3" }, { "oso_polar", "1.7" }, { "jaguar", "1.2" }, { "jaguar", "1.2", ",variante:1", "jaguar_negro" },
+		{ "avestruz", "2.2" }, { "avestruz", "2.2", ",variante:1", "avestruz_hembra" }, { "manta_raya", "1.6" },
+		{ "pez_payaso", "0.4" }, { "atun", "0.9" }, { "koi", "0.6" }, { "pez_espada", "1.2" }, { "pez_leon", "0.5" }, { "lenguado", "0.6" } };
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
@@ -90,29 +94,33 @@ public class CapturasTest implements FabricClientGameTest {
 			// resto de animales: adulto en su estación y cría al lado
 			for (int i = 0; i < OTROS.length; i++) {
 				String id = OTROS[i][0];
+				String nbt = OTROS[i].length > 2 ? OTROS[i][2] : "";
+				String nom = OTROS[i].length > 3 ? OTROS[i][3] : id;
 				double tam = Double.parseDouble(OTROS[i][1]);
 				int est = 5 + i;
-				invocar(server, "animales:" + id, est, "");
+				invocar(server, "animales:" + id, est, nbt);
 				server.runCommand(String.format(java.util.Locale.ROOT,
-					"summon animales:%s %.2f 150 3.0 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]}", id, est * SEP + 0.5 - tam));
+					"summon animales:%s %.2f 150 3.0 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[200f,0f]%s}", id, est * SEP + 0.5 - tam, nbt));
 			}
 			ctx.waitTicks(30);
 			for (int i = 0; i < OTROS.length; i++) {
 				String id = OTROS[i][0];
+				String nbt = OTROS[i].length > 2 ? OTROS[i][2] : "";
+				String nom = OTROS[i].length > 3 ? OTROS[i][3] : id;
 				double tam = Double.parseDouble(OTROS[i][1]);
 				int est = 5 + i;
 				server.runCommand("tp @a " + (est * SEP) + " 152 -3");
 				sp.getConnection().waitForChunksRender();
-				foto(ctx, server, est, 1.5 * tam + 0.6, 0.5 * tam, id + "-1-adulto");
+				foto(ctx, server, est, 1.5 * tam + 0.6, 0.5 * tam, nom + "-1-adulto");
 				double x = est * SEP + 0.5;
 				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f 0.5 facing %.2f %.2f 0.5",
 					x - 1.9 * tam - 0.4, 150 + 0.2 * tam, x, 150 + 0.4 * tam - 1.55));
 				ctx.waitTicks(10);
-				ctx.takeScreenshot(id + "-2-perfil");
+				ctx.takeScreenshot(nom + "-2-perfil");
 				server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing %.2f 148.75 3.0",
 					x - tam + 1.2, 150.6, 3.0 - 1.6, x - tam));
 				ctx.waitTicks(10);
-				ctx.takeScreenshot(id + "-3-cria");
+				ctx.takeScreenshot(nom + "-3-cria");
 			}
 
 			// presa de castor hecha con el comando, en un terreno de tierra

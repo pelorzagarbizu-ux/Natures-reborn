@@ -45,6 +45,16 @@ import es.animales.entity.Flamenco;
 import es.animales.entity.Koala;
 import es.animales.entity.Canguro;
 import es.animales.entity.Jirafa;
+import es.animales.entity.Lince;
+import es.animales.entity.Reno;
+import es.animales.entity.Hiena;
+import es.animales.entity.PavoReal;
+import es.animales.entity.Buho;
+import es.animales.entity.OsoHormiguero;
+import es.animales.entity.OsoPolar;
+import es.animales.entity.Jaguar;
+import es.animales.entity.Avestruz;
+import es.animales.entity.MantaRaya;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -162,6 +172,28 @@ public final class ModEntities {
 	public static final EntityType<PandaRojo> PANDA_ROJO = animal("panda_rojo", PandaRojo::new, MobCategory.CREATURE, 0.6F, 0.6F, PandaRojo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 
+	// ---- tercera tanda ----
+	public static final EntityType<Lince> LINCE = animal("lince", Lince::new, MobCategory.CREATURE, 0.8F, 0.9F, Lince::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Reno> RENO = animal("reno", Reno::new, MobCategory.CREATURE, 1.1F, 1.6F, Reno::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Hiena> HIENA = animal("hiena", Hiena::new, MobCategory.CREATURE, 0.9F, 1.0F, Hiena::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<PavoReal> PAVO_REAL = animal("pavo_real", PavoReal::new, MobCategory.CREATURE, 0.6F, 1.1F, PavoReal::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Buho> BUHO = animal("buho", Buho::new, MobCategory.CREATURE, 0.5F, 0.8F, Buho::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<OsoHormiguero> OSO_HORMIGUERO = animal("oso_hormiguero", OsoHormiguero::new, MobCategory.CREATURE, 1.0F, 1.0F,
+		OsoHormiguero::createAttributes, SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<OsoPolar> OSO_POLAR = animal("oso_polar", OsoPolar::new, MobCategory.CREATURE, 1.5F, 1.5F, OsoPolar::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Jaguar> JAGUAR = animal("jaguar", Jaguar::new, MobCategory.CREATURE, 1.0F, 1.0F, Jaguar::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Avestruz> AVESTRUZ = animal("avestruz", Avestruz::new, MobCategory.CREATURE, 1.0F, 2.4F, Avestruz::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<MantaRaya> MANTA_RAYA = animal("manta_raya", MantaRaya::new, MobCategory.WATER_CREATURE, 2.2F, 0.5F,
+		MantaRaya::createAttributes, SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+
 	public static final ResourceKey<EntityType<?>> CLAVE_FLECHA = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id("flecha_aguila"));
 	public static final EntityType<es.animales.entity.FlechaAguila> FLECHA_AGUILA = Registry.register(BuiltInRegistries.ENTITY_TYPE, CLAVE_FLECHA,
 		EntityType.Builder.<es.animales.entity.FlechaAguila>of(es.animales.entity.FlechaAguila::new, MobCategory.MISC).noLootTable()
@@ -246,5 +278,18 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST), MAPACHE, 5, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.STONY_SHORE, Biomes.SNOWY_BEACH), PINGUINO_MACARONI, 5, 3, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BAMBOO_JUNGLE, Biomes.CHERRY_GROVE), PANDA_ROJO, 4, 1, 2);
+
+		// ---- tercera tanda ----
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.FOREST, Biomes.MEADOW), LINCE, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.TAIGA), RENO, 6, 3, 6);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), HIENA, 3, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), PAVO_REAL, 4, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.TAIGA, Biomes.WINDSWEPT_FOREST), BUHO, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE), OSO_HORMIGUERO, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.ICE_SPIKES, Biomes.FROZEN_OCEAN, Biomes.SNOWY_PLAINS), OSO_POLAR, 2, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), JAGUAR, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.DESERT), AVESTRUZ, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), MANTA_RAYA, 2, 1, 1);
+		ModPeces.init();
 	}
 }

@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "animales:sardina",
+    "animales:pez_leon",
+    "animales:pez_payaso",
+    "animales:pirana",
+    "animales:anchoa",
+    "animales:salmonete",
+    "animales:pez_cirujano",
+    "animales:pez_angel",
+    "animales:carpin",
+    "animales:betta",
+    "animales:guppy",
+    "animales:tetra_neon",
+    "animales:pez_mariposa"
+  ]
+}

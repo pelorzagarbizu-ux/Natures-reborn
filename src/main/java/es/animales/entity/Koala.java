@@ -174,4 +174,17 @@ public class Koala extends AnimalBase {
 			}
 		}
 	}
+
+	// guarda si estaba abrazado al tronco o dormido
+	@Override
+	protected void guardarPropio(final net.minecraft.world.level.storage.ValueOutput out) {
+		out.putBoolean("abrazado", this.abrazado());
+		out.putBoolean("durmiendo", this.durmiendo());
+	}
+
+	@Override
+	protected void leerPropio(final net.minecraft.world.level.storage.ValueInput in) {
+		this.entityData.set(DATA_ABRAZADO, in.getBooleanOr("abrazado", false));
+		this.entityData.set(DATA_DURMIENDO, in.getBooleanOr("durmiendo", false));
+	}
 }
