@@ -69,17 +69,17 @@ public class CuartaTandaTests {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 40)
+	@GameTest(maxTicks = 60)
 	public void pangolinSeHaceBolaYAguanta(final GameTestHelper h) {
 		Pangolin pg = h.spawn(ModEntities.PANGOLIN, POS);
-		float antes = pg.getHealth();
-		pg.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 4.0F);
+		pg.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1.0F);
 		h.assertTrue(pg.enrollado(), "se enrolla al recibir un golpe");
-		pg.invulnerableTime = 0;
-		float medio = pg.getHealth();
-		pg.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 10.0F);
-		h.assertTrue(medio - pg.getHealth() <= 2.5F, "en bola casi no le hace daño (" + (medio - pg.getHealth()) + ")");
-		h.succeed();
+		h.runAfterDelay(25, () -> {
+			float medio = pg.getHealth();
+			pg.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 10.0F);
+			h.assertTrue(pg.enrollado() && medio - pg.getHealth() <= 2.5F, "en bola casi no le hace daño (" + (medio - pg.getHealth()) + ")");
+			h.succeed();
+		});
 	}
 
 	@GameTest(maxTicks = 20)
