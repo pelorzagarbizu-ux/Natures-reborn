@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 public class PavoReal extends AnimalBase {
 	public static final int VARIANTE_HEMBRA = 1;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH,
-		SoundEvents.CHICKEN_STEP, 0.6F, 0.1F);
+		null, 0.6F, 0.1F);
 	private int abanico;
 
 	public PavoReal(final EntityType<? extends PavoReal> type, final Level level) {

@@ -27,7 +27,7 @@ public class Avestruz extends AnimalBase {
 	public static final int VARIANTE_HEMBRA = 1;
 	public static final int ESP_PICOTEAR = 0;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH,
-		SoundEvents.CHICKEN_STEP, 1.2F, 0.1F);
+		null, 1.2F, 0.1F);
 	private int huevo = 6000 + this.random.nextInt(6000);
 
 	public Avestruz(final EntityType<? extends Avestruz> type, final Level level) {

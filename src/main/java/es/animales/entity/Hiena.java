@@ -19,8 +19,8 @@ import net.minecraft.world.level.Level;
  */
 public class Hiena extends AnimalBase {
 	public static final int ESP_REIR = 0;
-	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.WOLF_AMBIENT, SoundEvents.WOLF_HURT, SoundEvents.WOLF_DEATH,
-		SoundEvents.WOLF_STEP, 0.9F, 0.15F);
+	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.FOX_AGGRO, SoundEvents.FOX_HURT, SoundEvents.FOX_DEATH,
+		null, 0.9F, 0.15F);
 	private int risa;
 
 	public Hiena(final EntityType<? extends Hiena> type, final Level level) {
