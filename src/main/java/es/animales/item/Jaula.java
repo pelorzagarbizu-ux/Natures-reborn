@@ -38,15 +38,16 @@ public class Jaula extends Item {
 
 	@Override
 	public InteractionResult interactLivingEntity(final ItemStack stack, final Player player, final LivingEntity objetivo, final InteractionHand hand) {
-		if (llena(stack) || !(objetivo instanceof AnimalBase a) || a.getBbWidth() > TAMANO_MAX || a.subidoAlDueno()
-				|| (a.isTame() && !a.isOwnedBy(player))) {
+		if (llena(stack) || !(objetivo instanceof net.minecraft.world.entity.TamableAnimal a) || a.getBbWidth() > TAMANO_MAX
+				|| !BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).getNamespace().equals("animales")
+				|| (a instanceof AnimalBase ab && ab.subidoAlDueno()) || (a.isTame() && !a.isOwnedBy(player))) {
 			return InteractionResult.PASS;
 		}
 		if (!player.level().isClientSide()) {
 			CompoundTag t = new CompoundTag();
 			t.putString("animal", BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).toString());
 			t.putFloat("vida", a.getHealth());
-			t.putInt("variante", a.variante());
+			t.putInt("variante", a instanceof AnimalBase ab ? ab.variante() : 0);
 			t.putBoolean("cria", a.isBaby());
 			if (a.isTame()) {
 				t.putBoolean("tuyo", true);
@@ -76,9 +77,11 @@ public class Jaula extends Item {
 			CompoundTag t = stack.get(DataComponents.CUSTOM_DATA).copyTag();
 			Optional<EntityType<?>> tipo = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(t.getStringOr("animal", "")));
 			BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
-			if (tipo.isPresent() && tipo.get().create(sl, EntitySpawnReason.BUCKET) instanceof AnimalBase a) {
+			if (tipo.isPresent() && tipo.get().create(sl, EntitySpawnReason.BUCKET) instanceof net.minecraft.world.entity.TamableAnimal a) {
 				a.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, ctx.getRotation() + 180, 0);
-				a.fijarVariante(t.getIntOr("variante", 0));
+				if (a instanceof AnimalBase ab) {
+					ab.fijarVariante(t.getIntOr("variante", 0));
+				}
 				if (t.getBooleanOr("cria", false)) {
 					a.setAge(-24000);
 				}

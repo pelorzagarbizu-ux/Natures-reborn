@@ -55,7 +55,8 @@ public class Cuaderno extends Item {
 		Set<String> vistos = vistos(s);
 		int antes = vistos.size();
 		for (Entity e : level.getEntities(player, new AABB(player.blockPosition()).inflate(24),
-				e -> e instanceof AnimalBase || e instanceof Pez)) {
+				e -> e instanceof net.minecraft.world.entity.Mob && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace().equals("animales")
+				&& CuadernoDatos.DATOS.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()))) {
 			vistos.add(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath());
 		}
 		CompoundTag t = s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();

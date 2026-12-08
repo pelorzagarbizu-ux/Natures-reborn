@@ -1,6 +1,5 @@
 package es.animales.block;
 
-import es.animales.entity.AnimalBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -60,7 +59,7 @@ public class Comedero extends Block {
 	}
 
 	/** Lo llama cada animal domesticado de vez en cuando: si hay un comedero con comida cerca y está herido, come. */
-	public static boolean comerCerca(final AnimalBase a, final ServerLevel level) {
+	public static boolean comerCerca(final net.minecraft.world.entity.TamableAnimal a, final ServerLevel level) {
 		BlockPos centro = a.blockPosition();
 		for (BlockPos p : BlockPos.betweenClosed(centro.offset(-6, -2, -6), centro.offset(6, 2, 6))) {
 			BlockState s = level.getBlockState(p);
