@@ -1,9 +1,6 @@
-jar (villager_trade|trade_set|poi_type|worldgen/.*naturalist|villager/profession)
-fuente net/minecraft/world/item/trading/TradeSet
-fuente net/minecraft/world/item/trading/VillagerTrade
-fuente net/minecraft/world/item/trading/TradeSets
-fuente net/minecraft/world/entity/ai/village/poi/PoiTypes
-fuente net/minecraft/world/entity/ai/village/poi/PoiType
-buscar TYPE_BY_STATE|registerBlockStates
-archivo data/minecraft/villager_trade/fisherman/1/cod_emerald.json
-archivo data/minecraft/trade_set/fisherman/level_1.json
+fuente net/minecraft/world/item/trading/TradeCost
+fuente net/minecraft/world/item/ItemStackTemplate
+buscar VILLAGER_TRADE|TRADE_SET
+fuente net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer
+buscar static Holder<PoiType> register|private static PoiType register|public static .* register\(final Registry<PoiType>
+archivo data/minecraft/tags/point_of_interest_type/acquirable_job_site.json
