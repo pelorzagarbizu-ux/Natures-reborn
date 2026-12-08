@@ -51,6 +51,17 @@ ANIMALES = {
     'mapache': ('MapacheLayer', {}),
     'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
     'panda_rojo': ('PandaRojoLayer', {}),
+    # ---- tercera tanda ----
+    'lince': ('LinceLayer', {}),
+    'reno': ('RenoLayer', {'variantes': 2}),   # reno_1 = nariz roja (rara, 1/40)
+    'hiena': ('HienaLayer', {}),
+    'pavo_real': ('PavoRealLayer', {'hembra': True}),
+    'buho': ('BuhoLayer', {}),
+    'oso_hormiguero': ('OsoHormigueroLayer', {}),
+    'oso_polar': ('OsoPolarLayer', {}),
+    'jaguar': ('JaguarLayer', {'variantes': 2}),
+    'avestruz': ('AvestruzLayer', {'hembra': True}),
+    'manta_raya': ('MantaRayaLayer', {}),
 }
 
 

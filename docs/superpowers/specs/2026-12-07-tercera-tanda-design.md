@@ -18,3 +18,6 @@ Propuesta aceptada por el usuario el 7 dic 2026 (cambió el murciélago de la fr
 Peces sencillos estilo vanilla, en bancos, pescables, en cubo, algunos comestibles:
 - Salados: atún, sardina, caballa, pez espada, pez luna, pez león, pez payaso, mero.
 - Dulces: trucha, carpa, lucio, perca, siluro, piraña (jungla, muerde).
+
+## Añadido (2026-12-08)
+- Reno: variante rara **nariz roja** (`reno_1`), probabilidad 1/40 al aparecer. Pedido del usuario.
