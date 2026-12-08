@@ -1,9 +1,9 @@
-lista (VillagerProfession|PoiType|PoiTypes|VillagerTrades|TradeOfferHelper|VillagerProfessions)
-fuente net/minecraft/world/entity/npc/villager/VillagerProfession
-buscar register\(.*VillagerProfession|static .*VillagerProfession register
-firmas net/fabricmc/fabric/api/object/builder/v1/trade/TradeOfferHelper
-firmas net/fabricmc/fabric/api/object/builder/v1/world/poi/PointOfInterestHelper
-buscar ChestMenu threeRows|public static ChestMenu
-firmas net/minecraft/world/level/storage/ValueOutput
-firmas net/minecraft/world/level/storage/ValueInput
-buscar class VillagerTrades|ItemListing
+jar (villager_trade|trade_set|poi_type|worldgen/.*naturalist|villager/profession)
+fuente net/minecraft/world/item/trading/TradeSet
+fuente net/minecraft/world/item/trading/VillagerTrade
+fuente net/minecraft/world/item/trading/TradeSets
+fuente net/minecraft/world/entity/ai/village/poi/PoiTypes
+fuente net/minecraft/world/entity/ai/village/poi/PoiType
+buscar TYPE_BY_STATE|registerBlockStates
+archivo data/minecraft/villager_trade/fisherman/1/cod_emerald.json
+archivo data/minecraft/trade_set/fisherman/level_1.json

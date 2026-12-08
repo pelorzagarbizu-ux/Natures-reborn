@@ -12,4 +12,14 @@ def modelo():
     cab = raiz.buscar('head')
     cab.cajas += [C((-5.6, -4, -5), (0, 2, 4), mancha, clave='mancha'), C((5.6, -4, -5), (0, 2, 4), mancha, clave='mancha')]
     raiz.buscar('body').cajas.append(C((-3, -6.1, 3), (6, 0, 5), liso('6a6a70'), clave='silla'))
+    cab = raiz.buscar('head')
+    def boca(p, cara, r):
+        u, v, w, h = r
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                p.put(x, y, hx('f4f4f2') if cara != 'arriba' else hx('c86a7a'))
+        if cara == 'arriba':
+            for x in range(u, u + w, 2):
+                p.put(x, v, hx('fffcf0'))   # dientes
+    cab.hijos.append(P('jaw', (0, 4, -1), cajas=[C((-4.5, 0, -7), (9, 1, 7), boca)]))
     return raiz

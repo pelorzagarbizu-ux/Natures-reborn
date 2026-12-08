@@ -121,6 +121,12 @@ public class Orca extends AnimalBase {
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Pinguino.class, 40, false, false, null));
 		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, AbstractFish.class, 60, false, false, null));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_ESPIAR, 60, 900, m -> m.isInWater(), m -> {}));
+		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, 2, 30, 700, m -> m.isInWater(), m -> {
+			if (m.tickCount % 30 == 15 && m.level() instanceof ServerLevel sl) {
+				sl.sendParticles(ParticleTypes.SPLASH, m.getX(), m.getY() + 1, m.getZ(), 40, 1.0, 0.3, 1.0, 0.2);
+				m.playSound(SoundEvents.GENERIC_SPLASH, 1.5F, 0.7F);
+			}
+		}));
 	}
 
 	@Override
@@ -144,6 +150,11 @@ public class Orca extends AnimalBase {
 		if (this.tickCount % 200 == 0 && this.isInWater() && level.getBlockState(this.blockPosition().above()).isAir()) {   // resopla
 			level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 1.4, this.getZ(), 5, 0.1, 0.3, 0.1, 0.02);
 		}
+	}
+
+	@Override
+	protected float objetivoValor(final int i) {
+		return i == 1 && this.getTarget() != null ? 1.0F : 0.0F;
 	}
 
 	@Override

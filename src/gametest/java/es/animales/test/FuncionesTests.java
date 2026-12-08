@@ -48,7 +48,7 @@ public class FuncionesTests {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 200)
 	public void comederoCuraAUnAnimalHerido(final GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		h.setBlock(POS.east(), ModBlocks.COMEDERO.defaultBlockState().setValue(Comedero.COMIDA, 2));
@@ -57,10 +57,11 @@ public class FuncionesTests {
 		e.setOrderedToSit(false);
 		e.setHealth(e.getMaxHealth() - 3.0F);
 		float antes = e.getHealth();
-		Comedero.comerCerca(e, h.getLevel());
-		h.assertTrue(e.getHealth() > antes, "la suricata come del comedero y se cura");
-		h.assertTrue(h.getBlockState(POS.east()).getValue(Comedero.COMIDA) == 1, "y gasta una ración");
-		h.succeed();
+		h.succeedWhen(() -> {   // la suricata va sola al comedero y come (antes moría al saltar junto a un dueño lejano)
+			h.assertTrue(e.isAlive(), "sigue viva");
+			h.assertTrue(e.getHealth() > antes, "la suricata come del comedero y se cura");
+			h.assertTrue(h.getBlockState(POS.east()).getValue(Comedero.COMIDA) == 1, "y gasta una ración");
+		});
 	}
 
 	@GameTest(maxTicks = 20)

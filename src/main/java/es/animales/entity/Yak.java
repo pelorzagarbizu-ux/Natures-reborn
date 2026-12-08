@@ -121,6 +121,18 @@ public class Yak extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PASTAR, 60, 300, m -> !m.isVehicle(), m -> {}));
+		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, 1, 24, 600, m -> true, m -> {
+			if (m.tickCount % 6 == 0 && m.level() instanceof ServerLevel sl) {
+				sl.sendParticles(ParticleTypes.SNOWFLAKE, m.getX(), m.getY() + 1.4, m.getZ(), 6, 0.6, 0.3, 0.6, 0.02);
+			}
+		}));
+		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, 2, 30, 400, m -> true, m -> {
+			if (m.tickCount % 30 == 10 && m.level() instanceof ServerLevel sl) {
+				Vec3 d = m.getLookAngle();
+				sl.sendParticles(ParticleTypes.CLOUD, m.getX() + d.x * 1.2, m.getY() + 1.0, m.getZ() + d.z * 1.2, 4, 0.1, 0.05, 0.1, 0.01);
+				m.playSound(SoundEvents.RAVAGER_STEP, 0.4F, 1.6F);
+			}
+		}));
 	}
 
 	@Override

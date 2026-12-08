@@ -39,6 +39,7 @@ jobs:
                    rm -rf cls out; mkdir -p cls out; decomp "$arg"
                    java -jar vf.jar --silent $(sed 's/^/-e=/' cp.txt) cls out > /dev/null 2>&1
                    find out -name "$(basename $arg).java" -exec cat {} \; ; fi;;
+              jar) echo "=== JAR $arg"; for f in $(grep -v sources jars-mc.txt); do unzip -Z1 "$f" | grep -E "$arg"; done | sort -u | head -60;;
               archivo) echo "=== ARCHIVO $arg"; for f in $(grep -v sources jars-mc.txt); do unzip -p "$f" "$arg" 2>/dev/null; done; echo;;
             esac
           done

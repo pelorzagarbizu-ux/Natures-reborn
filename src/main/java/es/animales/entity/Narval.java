@@ -120,6 +120,22 @@ public class Narval extends AnimalBase {
 	}
 
 	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		// dos narvales juntos: a veces cruzan los colmillos ("tusking")
+		if (this.tickCount % 200 == 0 && this.random.nextInt(3) == 0) {
+			for (Narval o : Util.cerca(this, Narval.class, 4)) {
+				if (o != this) {
+					this.getLookControl().setLookAt(o); o.getLookControl().setLookAt(this);
+					this.animacionEspecial(2); o.animacionEspecial(2);
+					this.playSound(SoundEvents.SHIELD_BLOCK.value(), 0.5F, 1.6F);
+					break;
+				}
+			}
+		}
+	}
+
+	@Override
 	public boolean isFood(final ItemStack s) {
 		return false;
 	}

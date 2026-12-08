@@ -48,6 +48,32 @@ public class SeguirDuenoGoal extends Goal {
 		this.mob.getNavigation().stop();
 	}
 
+	/** Salta junto al dueño solo a un sitio seguro (antes podía aparecer dentro de un bloque o en otra dimensión y morir). */
+	private void teletransportar(final LivingEntity d) {
+		if (d.level() != this.mob.level()) {
+			return;
+		}
+		var level = this.mob.level();
+		for (int i = 0; i < 12; i++) {
+			int dx = this.mob.getRandom().nextIntBetweenInclusive(-3, 3), dz = this.mob.getRandom().nextIntBetweenInclusive(-3, 3);
+			if (Math.abs(dx) < 2 && Math.abs(dz) < 2) {
+				continue;
+			}
+			for (int dy = 1; dy >= -1; dy--) {
+				net.minecraft.core.BlockPos p = d.blockPosition().offset(dx, dy, dz);
+				if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) {
+					continue;
+				}
+				net.minecraft.world.phys.Vec3 destino = new net.minecraft.world.phys.Vec3(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+				if (level.noCollision(this.mob, this.mob.getBoundingBox().move(destino.subtract(this.mob.position())))) {
+					this.mob.snapTo(destino.x, destino.y, destino.z, this.mob.getYRot(), this.mob.getXRot());
+					this.mob.getNavigation().stop();
+					return;
+				}
+			}
+		}
+	}
+
 	@Override
 	public void tick() {
 		LivingEntity d = this.dueno();
@@ -58,8 +84,7 @@ public class SeguirDuenoGoal extends Goal {
 		if (--this.recalcular <= 0) {
 			this.recalcular = 10;
 			if (this.mob.distanceToSqr(d) > 144.0) {
-				this.mob.snapTo(d.getX(), d.getY(), d.getZ(), this.mob.getYRot(), this.mob.getXRot());
-				this.mob.getNavigation().stop();
+				this.teletransportar(d);
 			} else {
 				this.mob.getNavigation().moveTo(d, this.velocidad);
 			}

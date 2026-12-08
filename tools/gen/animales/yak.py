@@ -16,4 +16,16 @@ def modelo():
                     hijos=[P('right_horn_tip', (-3, 0, 0), (-20, 0, 60), cajas=[C((-1, -4, -0.5), (1.5, 4, 1), hueso, clave='c2')])]),
                   P('left_horn', (3.5, -3, -4), (0, 0, 10), cajas=[C((0, -1, -1), (3, 2, 2), hueso, clave='c1')],
                     hijos=[P('left_horn_tip', (3, 0, 0), (-20, 0, -60), cajas=[C((-0.5, -4, -0.5), (1.5, 4, 1), hueso, clave='c2')])])]
+    # alforjas (se ven cuando lleva cofre)
+    def alforja(p, cara, r):
+        u, v, w, h = r
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                c = hx('8a5a2e') if (y - v) % 3 else hx('6a4220')
+                if y == v + 1:
+                    c = hx('c8a040')   # hebilla / correa
+                p.put(x, y, c)
+    raiz.buscar('body').hijos.append(P('bags', (0, -3, 0), cajas=[C((-8, 0, -3), (2, 6, 7), alforja, clave='alforja'),
+                                                                 C((6, 0, -3), (2, 6, 7), alforja, clave='alforja'),
+                                                                 C((-6, -1, -2), (12, 1, 2), liso('5a3a1c'), clave='correa')]))
     return raiz

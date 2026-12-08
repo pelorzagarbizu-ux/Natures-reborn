@@ -142,17 +142,47 @@ public class Equidna extends AnimalBase {
 		return super.hurtServer(level, source, ya ? damage * 0.4F : damage);
 	}
 
+	private int huevo;   // ticks que le quedan al huevo en la bolsa
+
 	@Override
 	public void spawnChildFromBreeding(final ServerLevel level, final Animal partner) {
-		// pone un huevo: la cría sale después con una nube de cáscara
-		level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.2, this.getZ(), 8, 0.2, 0.1, 0.2, 0.01);
+		// pone un huevo y lo guarda en su bolsa; la cría sale al rato
+		this.setAge(6000);
+		partner.setAge(6000);
+		this.resetLove();
+		partner.resetLove();
+		this.huevo = 1200;
+		level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 0.5, this.getZ(), 5, 0.3, 0.2, 0.3, 0.0);
 		this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, 0.7F);
-		super.spawnChildFromBreeding(level, partner);
 	}
 
 	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		if (this.huevo > 0 && --this.huevo == 0) {   // eclosiona
+			Equidna cria = ModEntities_EQUIDNA().create(level, EntitySpawnReason.BREEDING);
+			if (cria != null) {
+				cria.setAge(-24000);
+				cria.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+				level.addFreshEntity(cria);
+				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.EGG), this.getX(), this.getY() + 0.3, this.getZ(), 10, 0.2, 0.1, 0.2, 0.05);
+				this.playSound(SoundEvents.TURTLE_DEATH, 0.5F, 2.0F);
+			}
+		}
+	}
+
+	private static EntityType<Equidna> ModEntities_EQUIDNA() {
+		return es.animales.ModEntities.EQUIDNA;
+	}
+
+	@Override
+	protected void guardarPropio(final ValueOutput out) { out.putInt("huevo", this.huevo); }
+	@Override
+	protected void leerPropio(final ValueInput in) { this.huevo = in.getIntOr("huevo", 0); }
+
+	@Override
 	protected float objetivoValor(final int i) {
-		return i == 1 && this.escondida > 0 ? 1.0F : 0.0F;
+		return i == 1 ? (this.escondida > 0 ? 1.0F : 0.0F) : i == 2 ? (this.huevo > 0 ? 1.0F : 0.0F) : 0.0F;
 	}
 
 	@Override

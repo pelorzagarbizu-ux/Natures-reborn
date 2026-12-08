@@ -19,4 +19,10 @@ def modelo():
     b = raiz.buscar('body'); b.cajas[0].pintar = puas_cortas
     b.cajas.append(C((-3, -2.5, -4), (6, 1, 8), puas_cortas, inflar=0.3, clave='lomo'))
     raiz.buscar('head').hijos.append(P('tongue', (0, 0.5, -7.5), cajas=[C((-0.5, 0, -3), (1, 0, 3), liso('d86a7a'))]))
+    def huevo(p, cara, r):
+        u, v, w, h = r
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                p.put(x, y, hx('f0e8d4') if (x + y) % 3 else hx('d8ccb0'))
+    raiz.buscar('body').hijos.append(P('egg', (0, 2, 0), cajas=[C((-1, 0, -1.5), (2, 1.5, 3), huevo)]))
     return raiz
