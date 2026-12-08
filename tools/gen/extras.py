@@ -452,6 +452,8 @@ def generar(es, en, escribir, A, D):
     funciones.generar(A, D, escribir, es, en)
     import cuarta
     TEXTOS.update(cuarta.TEXTOS)
+    import naturalista
+    TEXTOS.update(naturalista.TEXTOS)
     for k, (a, b) in TEXTOS.items():
         es[k] = a
         en[k] = b

@@ -135,6 +135,27 @@ public class CapturasTest implements FabricClientGameTest {
 				ctx.takeScreenshot(nom + "-3-cria");
 			}
 
+			// bloques nuevos (pecera, nasa y comedero) y el aldeano naturalista junto a su pecera
+			int bx = -120;
+			server.runCommand("tp @a " + bx + " 152 -3");
+			ctx.waitTicks(10);
+			sp.getConnection().waitForChunksRender();
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 -6 %d 149 6 minecraft:grass_block", bx - 6, bx + 6));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 150 -6 %d 156 6 minecraft:air", bx - 6, bx + 6));
+			server.runCommand(String.format(java.util.Locale.ROOT, "fill %d 149 1 %d 149 3 minecraft:water", bx + 2, bx + 4));
+			server.runCommand("setblock " + (bx - 2) + " 150 1 animales:pecera");
+			server.runCommand("setblock " + bx + " 150 1 animales:comedero[comida=4]");
+			server.runCommand("setblock " + (bx + 3) + " 149 2 animales:nasa[waterlogged=true,peces=3]");
+			server.runCommand(String.format(java.util.Locale.ROOT,
+				"summon villager %d 150 -1.5 {NoAI:1b,Invulnerable:1b,Rotation:[160f,0f],VillagerData:{profession:\"animales:naturalista\",level:3,type:\"minecraft:plains\"}}", bx - 2));
+			ctx.waitTicks(20);
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 152.2 -5.5 facing %d 150 1", bx + 1.5, bx));
+			ctx.waitTicks(30);
+			ctx.takeScreenshot("bloques-y-naturalista");
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 151.4 -4.2 facing %d 151.2 -1.5", bx - 1.0, bx - 2));
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("naturalista-cerca");
+
 			// presa de castor hecha con el comando, en un terreno de tierra
 			int px = -80;
 			server.runCommand("tp @a " + px + " 160 0");

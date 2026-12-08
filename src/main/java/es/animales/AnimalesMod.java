@@ -19,6 +19,7 @@ public class AnimalesMod implements ModInitializer {
 		ModBlocks.init();
 		ModEntities.init();
 		ModItems.init();
+		ModAldeanos.init();
 		ModEventos.init();
 		LOGGER.info("Animales cargado");
 	}
