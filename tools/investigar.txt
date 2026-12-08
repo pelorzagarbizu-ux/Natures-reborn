@@ -1,7 +1,11 @@
-fuente net/minecraft/world/entity/Bucketable
-fuente net/minecraft/world/entity/animal/pig/Pig
-protegidas net/minecraft/world/entity/LivingEntity
-protegidas net/minecraft/world/entity/Mob
-firmas net/minecraft/world/entity/ai/goal/GoalSelector
-lista (TypedEntityData|CustomData|/Pig$|ItemBasedSteering|FollowFlockLeaderGoal)
-fuente net/minecraft/world/item/MobBucketItem
+buscar new FishingHook\(
+fuente net/minecraft/world/item/FishingRodItem
+firmas net/minecraft/world/item/SpyglassItem
+firmas net/minecraft/world/item/component/WrittenBookContent
+firmas net/minecraft/server/level/ServerPlayer
+lista (SimpleWaterloggedBlock|LiquidBlockContainer|BucketPickup|/HalfTransparentBlock|/TransparentBlock|/GlassBlock)
+fuente net/minecraft/world/level/block/SimpleWaterloggedBlock
+buscar class .* extends .*Block implements SimpleWaterloggedBlock
+fuente net/minecraft/world/level/block/LanternBlock
+firmas net/minecraft/server/network/Filterable
+buscar registerSpawnEgg|BlockItem\(
