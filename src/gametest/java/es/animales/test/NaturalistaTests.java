@@ -30,7 +30,9 @@ public class NaturalistaTests {
 
 	@GameTest(maxTicks = 20)
 	public void elNaturalistaOfreceCosas(final GameTestHelper h) {
-		Villager v = h.spawn(EntityType.VILLAGER, POS);
+		@SuppressWarnings("unchecked")
+		EntityType<Villager> tipo = (EntityType<Villager>) BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("villager"));
+		Villager v = h.spawn(tipo, POS);
 		var prof = BuiltInRegistries.VILLAGER_PROFESSION.getOrThrow(ModAldeanos.NATURALISTA);
 		v.setVillagerData(v.getVillagerData().withProfession(prof));
 		h.assertTrue(!v.getOffers().isEmpty(), "el naturalista tiene ofertas (" + v.getOffers().size() + ")");
