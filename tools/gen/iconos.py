@@ -19,8 +19,21 @@ def _n(filas):
     return (filas + ['.' * 16] * 16)[:16]
 
 
+VANILLA = True   # estilo de los objetos de Minecraft: pocos tonos, limpio, sin ruido
+
+
 def rampa(base):
     """6 tonos: 0 contorno, 1 sombra fuerte, 2 sombra, 3 base, 4 luz, 5 brillo."""
+    if VANILLA:
+        r, g, b = [c / 255 for c in base[:3]]
+        h, s, v = colorsys.hsv_to_rgb and colorsys.rgb_to_hsv(r, g, b)
+        def t(dv, ds=0.0):
+            vv = min(1, max(0, v * (1 + dv) if dv < 0 else v + (1 - v) * dv))
+            ss = min(1, max(0, s + ds))
+            rr, gg, bb = colorsys.hsv_to_rgb(h, ss, vv)
+            return (int(rr * 255), int(gg * 255), int(bb * 255), 255)
+        cont, somb, luz = t(-0.55, 0.08), t(-0.22, 0.04), t(0.28, -0.06)
+        return [cont, somb, somb, t(0), luz, luz]
     r, g, b = [c / 255 for c in base[:3]]
     h, s, v = colorsys.rgb_to_hsv(r, g, b)
     out = []
@@ -70,13 +83,25 @@ def pintar(plantilla, colores, decor=(), semilla=0):
             x0, y0, x1, y1 = cajas[r]
             d = ((x - x0) / max(1, x1 - x0) + (y - y0) / max(1, y1 - y0)) / 2
             t = 3 + (1 if d < 0.3 else 0) - (1 if d > 0.72 else 0)
+            if VANILLA:
+                t = 3
+                if not misma(x, y + 1, r) or not misma(x + 1, y, r):
+                    t = 1
+                elif not misma(x, y - 1, r) or not misma(x - 1, y, r):
+                    t = 4
+                if any(not lleno(x + dx, y + dy) for dx, dy in ((0, -1), (-1, 0), (0, 1), (1, 0))):
+                    t = 0
+                tono[y][x] = t
+                continue
             if not misma(x, y - 1, r) or not misma(x - 1, y, r):
                 t += 1
             if not misma(x, y + 1, r) or not misma(x + 1, y, r):
                 t -= 1
             # contorno: borde con el vacío
             vac = [not lleno(x + dx, y + dy) for dx, dy in ((0, -1), (-1, 0), (0, 1), (1, 0))]
-            if vac[2] or vac[3]:
+            if VANILLA and any(vac):
+                t = 0
+            elif vac[2] or vac[3]:
                 t = 0
             elif vac[0] or vac[1]:
                 t = 1
@@ -119,7 +144,7 @@ def decorar(px, reg, tono, tipo, rc, region, rampas, rng):
             t = tono[y][x]
             pon = False
             if tipo == 'rayas':
-                pon = (x + y // 2) % 4 == 0 or (x + y // 2) % 4 == 1 and y % 3 == 0
+                pon = (x + y // 2) % 4 == 0 or (not VANILLA and (x + y // 2) % 4 == 1 and y % 3 == 0)
             elif tipo == 'cebra':
                 pon = (x + y // 3) % 3 == 0
             elif tipo == 'manchas':
@@ -128,12 +153,12 @@ def decorar(px, reg, tono, tipo, rc, region, rampas, rng):
                 cx, cy = x % 4, y % 4
                 pon = (cx in (0, 2) and cy == 1) or (cy in (0, 2) and cx == 1) if (x // 4 + y // 4) % 2 == 0 else False
             elif tipo == 'pelo':
-                pon = rng.random() < 0.16
+                pon = (not VANILLA and rng.random() < 0.16) or (VANILLA and (x * 3 + y * 5) % 11 == 0)
                 if pon:
                     px[x, y] = rampas[region][min(5, t + 1)]
                     continue
             elif tipo == 'escamas':
-                pon = y % 2 == 0 and (x + (y // 2) % 2) % 2 == 0
+                pon = y % 2 == 0 and (x + (y // 2) % 2) % (3 if VANILLA else 2) == 0
             elif tipo == 'remaches':
                 if x % 4 == 1 and y % 4 == 1:
                     px[x, y] = rc[5]
@@ -141,7 +166,7 @@ def decorar(px, reg, tono, tipo, rc, region, rampas, rng):
                         px[x + 1, y + 1] = rc[2]
                 continue
             elif tipo == 'marmol':
-                pon = rng.random() < 0.12 or (x + 2 * y) % 9 == 0
+                pon = (not VANILLA and rng.random() < 0.12) or (x + 2 * y) % 9 == 0
             elif tipo == 'parrilla':
                 pon = (x + y) % 4 == 0
             elif tipo == 'plumas':
@@ -149,7 +174,12 @@ def decorar(px, reg, tono, tipo, rc, region, rampas, rng):
             elif tipo == 'placas':
                 pon = y % 3 == 0
             if pon:
-                px[x, y] = rc[max(1, min(4, t))]
+                if VANILLA:   # dibujo más suave y fundido con el material, como en los objetos vanilla
+                    b = rampas[region][max(1, min(4, t))]
+                    c = rc[max(1, min(4, t))]
+                    px[x, y] = tuple(int(b[k] * 0.2 + c[k] * 0.8) for k in range(3)) + (255,)
+                else:
+                    px[x, y] = rc[max(1, min(4, t))]
 
 
 P = {k: _n(v) for k, v in {
