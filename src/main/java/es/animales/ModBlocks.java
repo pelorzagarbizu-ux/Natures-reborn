@@ -17,7 +17,7 @@ public final class ModBlocks {
 
 	public static final Block PECERA = bloque("pecera", es.animales.block.Pecera::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.4F).sound(SoundType.GLASS).noOcclusion()
-			.isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
+			.isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
 	public static final Block NASA = bloque("nasa", es.animales.block.Nasa::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.BAMBOO_WOOD).noOcclusion().ignitedByLava());
 	public static final Block COMEDERO = bloque("comedero", es.animales.block.Comedero::new,
