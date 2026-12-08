@@ -368,7 +368,10 @@ def main(solo=None):
         es['item.animales.%s' % o] = n_es
         en['item.animales.%s' % o] = n_en
         import iconos
-        if o in iconos.OBJ:
+        propio = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'iconos_usuario', o + '.png')
+        if os.path.exists(propio):   # icono dibujado por el usuario: tiene prioridad sobre el generado
+            img = Image.open(propio).convert('RGBA')
+        elif o in iconos.OBJ:
             img = iconos.icono(o, hash(o) % 991)
         else:
             img = icono(plantilla, colores, hash(o) % 997)
@@ -381,7 +384,7 @@ def main(solo=None):
     # hoja de iconos para revisar
     hoja = Image.new('RGBA', (16 * len(OBJETOS) + 16 * len(ANIMALES), 16), (60, 60, 60, 255))
     for k, o in enumerate(OBJETOS):
-        hoja.paste(Image.open(os.path.join(A, 'textures/item/%s.png' % o)), (16 * k, 0))
+        hoja.paste(Image.open(os.path.join(A, 'textures/item/%s.png' % o)).convert('RGBA').resize((16, 16)), (16 * k, 0))
     os.makedirs(os.path.join(RAIZ, 'build/preview'), exist_ok=True)
     hoja.resize((hoja.width * 4, 64), Image.NEAREST).save(os.path.join(RAIZ, 'build/preview/objetos.png'))
     print('objetos', len(OBJETOS), 'animales', len(es) // 2)
