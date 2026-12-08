@@ -49,7 +49,7 @@ public class Cuaderno extends Item {
 	@Override
 	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
 		ItemStack s = player.getItemInHand(hand);
-		if (!(player instanceof ServerPlayer sp)) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		Set<String> vistos = vistos(s);
@@ -70,7 +70,9 @@ public class Cuaderno extends Item {
 		}
 		s.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("Cuaderno de naturalista"),
 			player.getName().getString(), 0, paginas(vistos), true));
-		sp.openItemGui(s, hand);
+		if (player instanceof ServerPlayer sp) {
+			sp.openItemGui(s, hand);
+		}
 		return InteractionResult.SUCCESS;
 	}
 

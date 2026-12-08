@@ -392,10 +392,10 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.ultimoObjetivo = objetivo;
 		if (this.isTame() && this.getOwner() instanceof LivingEntity dueno && dueno.isAlive()) {
 			this.ayudarDueno(level, dueno);
-			// comedero: si está herido busca uno con comida cerca
-			if (this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit() && !this.subidoAlDueno()) {
-				es.animales.block.Comedero.comerCerca(this, level);
-			}
+		}
+		// comedero: los domesticados heridos buscan uno con comida cerca
+		if (this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth() && !this.isOrderedToSit() && !this.subidoAlDueno()) {
+			es.animales.block.Comedero.comerCerca(this, level);
 		}
 		if (this.acecha()) {
 			boolean acechar = objetivo != null && objetivo.isAlive() && this.distanceTo(objetivo) > this.distanciaAtaque();

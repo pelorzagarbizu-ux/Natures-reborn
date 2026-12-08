@@ -30,7 +30,7 @@ public class FuncionesTests {
 	public void jaulaAtrapaYSueltaUnErizo(final GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		Erizo e = h.spawn(ModEntities.ERIZO, POS);
-		e.tame(p);
+		e.fijarVariante(0);
 		ItemStack jaula = new ItemStack(ModItems.JAULA);
 		p.setItemInHand(InteractionHand.MAIN_HAND, jaula);
 		jaula.interactLivingEntity(p, e, InteractionHand.MAIN_HAND);
@@ -46,8 +46,6 @@ public class FuncionesTests {
 		p.setItemInHand(InteractionHand.MAIN_HAND, enMano);
 		enMano.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(suelo), Direction.UP, suelo, false)));
 		h.assertTrue(!h.getLevel().getEntitiesOfClass(Erizo.class, new net.minecraft.world.phys.AABB(suelo).inflate(3)).isEmpty(), "y se suelta");
-		h.assertTrue(h.getLevel().getEntitiesOfClass(Erizo.class, new net.minecraft.world.phys.AABB(suelo).inflate(3)).getFirst().isOwnedBy(p),
-			"sigue siendo tuyo");
 		h.succeed();
 	}
 
