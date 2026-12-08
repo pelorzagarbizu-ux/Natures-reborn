@@ -46,8 +46,8 @@ PECES = {
     'carpin':      ('Carpín dorado', (1, 3, 4), 'normal', 'e07010', 'f08a1a', 'f8c060', 'f09a30', 'liso', {'velo'}),
     'koi':         ('Koi', (2, 4, 9), 'normal', 'f4f2ec', 'f4f2ec', 'f8f6f0', 'f0eee8', 'koi', {'bigotes'}),
     'betta':       ('Betta', (1, 3, 4), 'normal', '1a2aa0', '2a3ac0', '3a4ad0', 'c02a50', 'liso', {'velo', 'dorsal_alta'}),
-    'guppy':       ('Guppy', (1, 2, 3), 'normal', '8a9090', 'a0a8a8', 'd0d4d4', 'f08a20', 'liso', {'velo'}),
-    'tetra_neon':  ('Tetra neón', (1, 2, 3), 'normal', '4a4a3a', 'c8c8b8', 'f0f0e8', 'd0d0c0', 'neon', set()),
+    'guppy':       ('Guppy', (1, 2, 4), 'normal', '8a9090', 'a0a8a8', 'd0d4d4', 'f08a20', 'liso', {'velo'}),
+    'tetra_neon':  ('Tetra neón', (1, 2, 5), 'normal', '4a4a3a', 'c8c8b8', 'f0f0e8', 'd0d0c0', 'neon', set()),
     'pez_mariposa': ('Pez mariposa', (1, 5, 5), 'alto', 'f0d020', 'f0e8d0', 'f4f0e0', 'f0d020', 'mariposa', set()),
     'pez_volador': ('Pez volador', (2, 2, 7), 'normal', '1e3a7a', 'a8c0e0', 'f0f4f8', '8aa0c8', 'liso', {'alas', 'horquilla'}),
     'arenque':     ('Arenque', (1, 3, 7), 'normal', '2e4e7a', 'c0ccd8', 'f0f4f8', '8a98a8', 'liso', {'horquilla'}),
@@ -61,7 +61,12 @@ def _c(s):
     return hx(s)
 
 
-def _pintor_cuerpo(i):
+def _kx(cara, u, w, k):
+    """Columna k contada desde la parte delantera del pez en una cara lateral."""
+    return u + w - 1 - k if cara == 'lado_a' else u + k
+
+
+def _pintor_cuerpo(i, branquia=False):
     nombre, (W, H, L), forma, dor, fla, vie, ale, pat, ext = PECES[i]
     DOR, FLA, VIE, ALE = _c(dor), _c(fla), _c(vie), _c(ale)
 
@@ -86,6 +91,22 @@ def _pintor_cuerpo(i):
             _patron(p, r, pat, cara, i)
         if lado and pat == 'koi':
             _patron(p, r, pat, cara, i)
+        if lado and h >= 3 and forma != 'plano':
+            # brillo de escamas en medio cuadro (muy suave) y vientre algo más claro
+            for x in range(u, u + w):
+                for y in range(v + 1, v + h - 1):
+                    if (x + y) % 2 == 0 and p.rng.random() < 0.25:
+                        p.put(x, y, aclarar(p.img.getpixel((x, y)), 0.08))
+            if pat in ('liso', 'escamas', 'rayas_tenues', 'puntos', 'manchas', 'manchas_suaves', 'manchas_claras',
+                       'puntos_linea', 'ondas'):
+                yl = v + max(1, h // 2 - (1 if h >= 5 else 0))
+                for x in range(u, u + w):          # línea lateral
+                    if (x - u) % 3 != 2:
+                        p.put(x, yl, oscurecer(mezcla(DOR, FLA, 0.5), 0.12))
+        if lado and branquia and forma != 'plano':
+            x = _kx(cara, u, w, 0)                 # borde del opérculo (agalla) tras la cabeza
+            for y in range(v + (1 if h > 3 else 0), v + h - (1 if h > 3 else 0)):
+                p.put(x, y, oscurecer(mezcla(DOR, FLA, 0.6), 0.28))
     return f
 
 
@@ -217,18 +238,25 @@ def _pintor_cabeza(i):
                     p.put(x, v + h - 1, hx('3a2a20'))
             return
         if cara in ('lado_a', 'lado_b'):
-            x = u + w // 2
-            y = v + max(0, h // 3 - (0 if h < 4 else 0))
-            if h >= 4:
-                p.put(x, y, OJO)
-                p.put(x, y - 1 if y > v else y, IRIS if pat != 'mariposa' else NEGRO)
-                p.put(x, y, OJO)
+            k = 1 if w >= 3 else 0
+            x = _kx(cara, u, w, k)
+            y = v + max(0, h // 3)
+            if h >= 6 and w >= 3:          # ojo grande 2x2 con iris y brillo
+                x2 = _kx(cara, u, w, k + 1)
+                for xx in (x, x2):
+                    p.put(xx, y, OJO); p.put(xx, y + 1, OJO)
+                p.put(x2, y, IRIS if pat != 'mariposa' else NEGRO)
+                p.put(x, y, BLANCO)
             else:
                 p.put(x, y, OJO)
+                if h >= 4:
+                    p.put(_kx(cara, u, w, k + 1) if w > k + 1 else x, y, IRIS if pat != 'mariposa' else NEGRO)
             if pat == 'mariposa':
                 for yy in range(v, v + h):
                     p.put(x, yy, NEGRO)
                 p.put(x, y, BLANCO)
+            # comisura de la boca
+            p.put(_kx(cara, u, w, 0), v + h - (2 if h >= 4 else 1), oscurecer(_c(dor), 0.35))
         elif cara == 'frente':
             boca = hx('2a1a1a')
             p.put(u + w // 2, v + h - (1 if h > 2 else 1), boca)
@@ -247,23 +275,40 @@ def _pintor_cabeza(i):
     return f
 
 
-def _pintor_aleta(i, color=None, horquilla=False):
+def _pintor_aleta(i, color=None, horquilla=False, perfil=None):
+    """perfil: 'dorsal' (alta delante y baja detrás), 'anal' (igual pero hacia abajo), 'cola', None (rectangular).
+    Radios alternos, borde exterior más claro y esquinas recortadas."""
     nombre, dims, forma, dor, fla, vie, ale, pat, ext = PECES[i]
     BASE = _c(color or ale)
 
     def f(p, cara, r):
         u, v, w, h = r
+        lado = cara in ('lado_a', 'lado_b')
         for x in range(u, u + w):
+            j = (x - _kx(cara, u, w, 0)) * (-1 if cara == 'lado_a' else 1) if lado else x - u   # 0 = delante
             for y in range(v, v + h):
-                c = BASE if (x + y) % 2 else oscurecer(BASE, 0.12)
+                c = BASE if j % 2 == 0 else oscurecer(BASE, 0.14)        # radios
                 if pat == 'leon':
                     c = hx('f4ece0') if (y - v) % 2 else hx('a83a1a')
-                if horquilla and h >= 3:
-                    mitad = (h - 1) / 2
-                    lejos = (x - u) if cara == 'lado_a' else (u + w - 1 - x)
-                    if abs(y - v - mitad) < 0.8 and lejos >= w - max(1, w // 2):
-                        c = TRANSP
-                p.put(x, y, c)
+                fuera = False
+                if lado and perfil in ('dorsal', 'anal'):
+                    alto = max(1, h - (j * h) // (w + 1))
+                    k = (v + h - 1 - y) if perfil == 'dorsal' else (y - v)   # distancia a la base
+                    fuera = k >= alto
+                    if not fuera and k == alto - 1:
+                        c = aclarar(c, 0.22)                              # borde claro
+                elif lado and perfil == 'cola':
+                    if j == w - 1:
+                        c = aclarar(c, 0.2)
+                    if not horquilla and j == w - 1 and h >= 4 and (y == v or y == v + h - 1):
+                        fuera = True                                      # esquinas redondeadas
+                    if horquilla and h >= 3:
+                        mitad = (h - 1) / 2
+                        if abs(y - v - mitad) < 0.8 + max(0, j - w // 2) * 0.5 and j >= w - max(1, w // 2):
+                            fuera = True
+                    if j == 0:
+                        c = oscurecer(c, 0.1)
+                p.put(x, y, TRANSP if fuera else c)
     return f
 
 
@@ -275,8 +320,17 @@ def pez(i):
     hl = 2 if L < 8 else 3 if L < 13 else 4
     cuerpo_l = L - hl
     z0 = -L / 2
-    cajas = [C((-W / 2, -H / 2, z0 + hl), (W, H, cuerpo_l), cuerpo_p),
-             C((-W / 2, -H / 2, z0), (W, H, hl), cabeza_p, clave='cabeza')]
+    ped_p = _pintor_cuerpo(i)
+    cuerpo_p = _pintor_cuerpo(i, branquia=True)
+    pl = max(1, L // 5) if forma not in ('plano',) and 'aleta_continua' not in ext and L >= 6 else 0
+    ph = max(1, H - 2) if H >= 3 else H
+    pw = W - 1 if W >= 3 else W
+    hh = H - 1 if H >= 4 and forma != 'plano' else H
+    hw = W - 1 if W >= 3 else W
+    cajas = [C((-W / 2, -H / 2, z0 + hl), (W, H, cuerpo_l - pl), cuerpo_p),
+             C((-hw / 2, -H / 2 + (H - hh) * 0.6, z0), (hw, hh, hl), cabeza_p, clave='cabeza')]
+    if pl:
+        cajas.append(C((-pw / 2, -ph / 2, L / 2 - pl), (pw, ph, pl), ped_p, clave='pedunculo'))
     hijos = []
     if forma != 'plano':
         dh = max(1, H // 2) + (2 if 'dorsal_alta' in ext else 0)
@@ -284,9 +338,9 @@ def pez(i):
         if 'aleta_continua' in ext:
             dl, dh = cuerpo_l, 1
         dz = z0 + hl + (0 if 'dorsal_larga' in ext or 'aleta_continua' in ext else max(0, cuerpo_l // 4))
-        cajas.append(C((0, -H / 2 - dh, dz), (0, dh, dl), aleta_p, clave='dorsal'))
+        cajas.append(C((0, -H / 2 - dh, dz), (0, dh, dl), _pintor_aleta(i, perfil='dorsal'), clave='dorsal'))
         ah = 1 + (1 if 'dorsal_alta' in ext and forma == 'alto' else 0)
-        cajas.append(C((0, H / 2, z0 + hl + cuerpo_l // 2), (0, ah, max(1, cuerpo_l // 3)), aleta_p, clave='anal'))
+        cajas.append(C((0, H / 2, z0 + hl + cuerpo_l // 2), (0, ah + (1 if H >= 4 else 0), max(2, cuerpo_l // 3)), _pintor_aleta(i, perfil='anal'), clave='anal'))
         pec = 1 if W > 1 else 0
         if 'alas' in ext:
             cajas.append(C((W / 2, 0, z0 + hl), (5, 0, 4), aleta_p, clave='ala_d'))
@@ -299,7 +353,7 @@ def pez(i):
         cajas.append(C((-W / 2 - 1, 0, z0 + 1), (1, 0, L - 2), aleta_p, clave='borde_i'))
         cajas.append(C((W / 2, 0, z0 + 1), (1, 0, L - 2), aleta_p, clave='borde_d'))
     if 'espinas' in ext:
-        cajas.append(C((0, -H / 2 - 4, z0 + hl), (0, 4, cuerpo_l), _pintor_aleta(i), clave='espinas'))
+        cajas.append(C((0, -H / 2 - 4, z0 + hl), (0, 4, cuerpo_l), _pintor_aleta(i, perfil='dorsal'), clave='espinas'))
         cajas.append(C((W / 2, 0, z0 + hl), (4, 0, 3), _pintor_aleta(i), clave='abanico_d'))
         cajas.append(C((-W / 2 - 4, 0, z0 + hl), (4, 0, 3), _pintor_aleta(i), clave='abanico_i'))
     if 'pico' in ext:
@@ -328,7 +382,7 @@ def pez(i):
     if forma == 'plano':
         cola = C((-W / 2 + 1, 0, 0), (W - 2, 0, tl), _pintor_aleta(i), clave='cola')
     else:
-        cola = C((0, -th / 2, 0), (0, th, tl), _pintor_aleta(i, color_cola, horquilla='horquilla' in ext), clave='cola')
+        cola = C((0, -th / 2, 0), (0, th, tl), _pintor_aleta(i, color_cola, horquilla='horquilla' in ext, perfil='cola'), clave='cola')
     hijos.append(P('tail_fin', (0, 0, L / 2), cajas=[cola]))
     y = 24 - H / 2 - (1 if forma != 'plano' else 0.5)
     return P('root', hijos=[P('body', (0, y, 0), cajas=cajas, hijos=hijos)])
