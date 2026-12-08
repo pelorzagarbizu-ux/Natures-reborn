@@ -59,7 +59,9 @@ public class FuncionesTests {
 		float antes = e.getHealth();
 		h.succeedWhen(() -> {   // la suricata va sola al comedero y come (antes moría al saltar junto a un dueño lejano)
 			h.assertTrue(e.isAlive(), "sigue viva");
-			h.assertTrue(e.getHealth() > antes, "la suricata come del comedero y se cura");
+			h.assertTrue(e.getHealth() > antes, "la suricata come del comedero y se cura (vida " + e.getHealth() + ", domesticada " + e.isTame()
+				+ ", sentada " + e.isOrderedToSit() + ", tick " + e.tickCount + ", pos " + h.relativePos(e.blockPosition()) + ", comedero "
+				+ h.getBlockState(POS.east()) + ")");
 			h.assertTrue(h.getBlockState(POS.east()).getValue(Comedero.COMIDA) == 1, "y gasta una ración");
 		});
 	}
