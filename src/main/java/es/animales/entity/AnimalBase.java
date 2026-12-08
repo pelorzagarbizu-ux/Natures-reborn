@@ -465,6 +465,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.tickCount % 20 == 0 && this instanceof Suricata) es.animales.AnimalesMod.LOGGER.info("COMEDERO-DEBUG suricata t={} tame={} vida={}/{} sit={}", this.tickCount, this.isTame(), this.getHealth(), this.getMaxHealth(), this.isOrderedToSit());
 		// comedero: los domesticados heridos buscan uno con comida cerca (aunque estén quietos haciendo algo)
 		if (this.level() instanceof ServerLevel sl && this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth()
 				&& !this.isOrderedToSit() && !this.subidoAlDueno()) {

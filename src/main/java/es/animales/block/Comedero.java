@@ -61,8 +61,12 @@ public class Comedero extends Block {
 	/** Lo llama cada animal domesticado de vez en cuando: si hay un comedero con comida cerca y está herido, come. */
 	public static boolean comerCerca(final net.minecraft.world.entity.TamableAnimal a, final ServerLevel level) {
 		BlockPos centro = a.blockPosition();
+		es.animales.AnimalesMod.LOGGER.info("COMEDERO-DEBUG {} en {} tame={} vida={}", a.getType(), centro, a.isTame(), a.getHealth());
 		for (BlockPos p : BlockPos.betweenClosed(centro.offset(-6, -2, -6), centro.offset(6, 2, 6))) {
 			BlockState s = level.getBlockState(p);
+			if (s.getBlock() instanceof Comedero) {
+				es.animales.AnimalesMod.LOGGER.info("COMEDERO-DEBUG encontrado {} comida={}", p, s.getValue(COMIDA));
+			}
 			if (s.getBlock() instanceof Comedero && s.getValue(COMIDA) > 0) {
 				if (a.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) > 4.0) {
 					a.getNavigation().moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 1.1);
