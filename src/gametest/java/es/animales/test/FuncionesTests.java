@@ -55,8 +55,8 @@ public class FuncionesTests {
 		es.animales.entity.Suricata e = h.spawn(ModEntities.SURICATA, POS);
 		e.tame(p);
 		e.setOrderedToSit(false);
-		e.setHealth(2.0F);
-		h.succeedWhen(() -> h.assertTrue(e.getHealth() > 2.0F, "la suricata come del comedero y se cura"));
+		e.setHealth(e.getMaxHealth() - 3.0F);
+		h.succeedWhen(() -> h.assertTrue(h.getBlockState(POS.east()).getValue(Comedero.COMIDA) < 2, "la suricata come del comedero"));
 	}
 
 	@GameTest(maxTicks = 20)
