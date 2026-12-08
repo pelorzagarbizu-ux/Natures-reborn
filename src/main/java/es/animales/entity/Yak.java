@@ -105,6 +105,17 @@ public class Yak extends AnimalBase {
 	public static final int ESP_PASTAR = 0;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH, SoundEvents.RAVAGER_STEP, 1.8F, 0.1F);
 	private int lana = 0;
+	private static final EntityDataAccessor<Boolean> DATA_COFRE = SynchedEntityData.defineId(Yak.class, EntityDataSerializers.BOOLEAN);
+	private final net.minecraft.world.SimpleContainer carga = new net.minecraft.world.SimpleContainer(27);
+
+	@Override
+	protected void defineSynchedData(final SynchedEntityData.Builder b) {
+		super.defineSynchedData(b);
+		b.define(DATA_COFRE, false);
+	}
+
+	public boolean tieneCofre() { return this.entityData.get(DATA_COFRE); }
+	public net.minecraft.world.SimpleContainer carga() { return this.carga; }
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 40.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.ATTACK_DAMAGE, 5.0)
@@ -159,6 +170,19 @@ public class Yak extends AnimalBase {
 			return InteractionResult.SUCCESS;
 		}
 		if (this.isTame() && this.isOwnedBy(player) && !this.isBaby()) {
+			if (!this.tieneCofre() && stack.is(Items.CHEST)) {   // le pone las alforjas
+				if (!player.getAbilities().instabuild) stack.shrink(1);
+				this.entityData.set(DATA_COFRE, true);
+				this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 0.8F);
+				return InteractionResult.SUCCESS;
+			}
+			if (this.tieneCofre() && player.isSecondaryUseActive()) {   // agachado: abre la carga
+				if (!this.level().isClientSide()) {
+					player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+						(id, inv, p) -> net.minecraft.world.inventory.ChestMenu.threeRows(id, inv, this.carga), this.getDisplayName()));
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (!this.isSaddled() && this.isEquippableInSlot(stack, EquipmentSlot.SADDLE)) {
 				return stack.interactLivingEntity(player, this, hand);
 			}
@@ -207,13 +231,37 @@ public class Yak extends AnimalBase {
 	}
 
 	@Override
-	protected void guardarPropio(final ValueOutput out) { out.putInt("lana", this.lana); }
+	protected void guardarPropio(final ValueOutput out) {
+		out.putInt("lana", this.lana);
+		out.putBoolean("cofre", this.tieneCofre());
+		java.util.List<ItemStack> l = new java.util.ArrayList<>();
+		for (int i = 0; i < this.carga.getContainerSize(); i++) l.add(this.carga.getItem(i));
+		out.store("carga", ItemStack.OPTIONAL_CODEC.listOf(), l);
+	}
+
 	@Override
-	protected void leerPropio(final ValueInput in) { this.lana = in.getIntOr("lana", 0); }
+	protected void leerPropio(final ValueInput in) {
+		this.lana = in.getIntOr("lana", 0);
+		this.entityData.set(DATA_COFRE, in.getBooleanOr("cofre", false));
+		in.read("carga", ItemStack.OPTIONAL_CODEC.listOf()).ifPresent(l -> {
+			for (int i = 0; i < l.size() && i < this.carga.getContainerSize(); i++) this.carga.setItem(i, l.get(i));
+		});
+	}
+
+	@Override
+	public void die(final DamageSource fuente) {
+		if (this.level() instanceof ServerLevel sl && this.tieneCofre()) {   // suelta la carga y el cofre
+			for (int i = 0; i < this.carga.getContainerSize(); i++) {
+				if (!this.carga.getItem(i).isEmpty()) this.spawnAtLocation(sl, this.carga.removeItemNoUpdate(i));
+			}
+			this.spawnAtLocation(sl, new ItemStack(Items.CHEST));
+		}
+		super.die(fuente);
+	}
 
 	@Override
 	protected float objetivoValor(final int i) {
-		return i == 2 && this.isVehicle() ? 1.0F : 0.0F;
+		return i == 2 ? (this.isVehicle() ? 1.0F : 0.0F) : i == 1 ? (this.tieneCofre() ? 1.0F : 0.0F) : 0.0F;
 	}
 
 	@Override

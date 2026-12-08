@@ -69,6 +69,11 @@ public class CuartaTandaTests {
 		h.assertTrue(p.getInventory().contains(new ItemStack(Items.MILK_BUCKET)) || p.getMainHandItem().isEmpty(), "da leche");
 		y.tame(p);
 		y.setOrderedToSit(false);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CHEST));
+		y.mobInteract(p, InteractionHand.MAIN_HAND);
+		h.assertTrue(y.tieneCofre(), "lleva alforjas con cofre");
+		y.carga().setItem(0, new ItemStack(Items.DIAMOND));
+		h.assertTrue(y.carga().getItem(0).is(Items.DIAMOND), "y guarda cosas");
 		y.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
 		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		y.mobInteract(p, InteractionHand.MAIN_HAND);
@@ -87,6 +92,16 @@ public class CuartaTandaTests {
 			h.assertTrue(pg.enrollado() && medio - pg.getHealth() <= 2.5F, "en bola casi no le hace daño (" + (medio - pg.getHealth()) + ")");
 			h.succeed();
 		});
+	}
+
+	@GameTest(maxTicks = 1300)
+	public void equidnaGuardaElHuevoYNaceLaCria(final GameTestHelper h) {
+		es.animales.entity.Equidna a = h.spawn(ModEntities.EQUIDNA, POS), b = h.spawn(ModEntities.EQUIDNA, POS.east());
+		a.spawnChildFromBreeding(h.getLevel(), b);
+		h.assertTrue(h.getLevel().getEntitiesOfClass(es.animales.entity.Equidna.class, new net.minecraft.world.phys.AABB(h.absolutePos(POS)).inflate(4)).size() == 2,
+			"al principio solo hay huevo, no cría");
+		h.succeedWhen(() -> h.assertTrue(h.getLevel().getEntitiesOfClass(es.animales.entity.Equidna.class,
+			new net.minecraft.world.phys.AABB(h.absolutePos(POS)).inflate(6), e -> e.isBaby()).size() == 1, "y luego nace la cría"));
 	}
 
 	@GameTest(maxTicks = 20)
