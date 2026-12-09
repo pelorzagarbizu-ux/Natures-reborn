@@ -7,6 +7,13 @@ from modelo import C, P
 from comun import *
 from pintura import mezcla, oscurecer, aclarar
 
+def _px_(p, x, y):
+    try:
+        return p.img.getpixel((x, y))
+    except Exception:
+        return (0, 0, 0, 0)
+
+
 OJO = hx('0a0a0a'); IRIS = hx('e8d080'); BLANCO = hx('f4f4f0'); NEGRO = hx('141414')
 
 # id: (nombre, (ancho, alto, largo), forma, dorso, flanco, vientre, aletas, patron, extras)
@@ -245,7 +252,10 @@ def _pintor_cabeza(i):
                 x2 = _kx(cara, u, w, k + 1)
                 for xx in (x, x2):
                     p.put(xx, y, OJO); p.put(xx, y + 1, OJO)
-                p.put(x2, y, IRIS if pat != 'mariposa' else NEGRO)
+                    if y > v:
+                        p.put(xx, y - 1, oscurecer(_px_(p, xx, y - 1), 0.22))   # párpado
+                if pat != 'mariposa':
+                    p.put(x2, y, IRIS); p.put(x2, y + 1, oscurecer(IRIS, 0.35))
                 p.put(x, y, BLANCO)
             else:
                 p.put(x, y, OJO)

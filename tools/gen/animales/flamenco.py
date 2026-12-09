@@ -27,10 +27,13 @@ def pico(p, cara, r):
             p.put(x, v + h - 1, PUNTA)
 
 
+OJOS = dict(modo='lado', iris='f0d040', desde=1, brillo=False)
+
+
 def modelo():
     cuerpo = P('body', (0, 7, 0), (-10, 0, 0), cajas=[
-        C((-3, -3, -4.5), (6, 6, 9), lambda p, c, r: p.plumas(r, c, ROSA, ROSA_OS, ROSA_CL)),
-        C((-2, -2, 4.5), (4, 3, 3), lambda p, c, r: p.plumas(r, c, ROSA_CL, ROSA)),
+        C((-3.5, -3.5, -4.5), (7, 7, 10), lambda p, c, r: p.plumas(r, c, ROSA, ROSA_OS, ROSA_CL)),
+        C((-2.5, -2.5, 5.5), (5, 4, 4), lambda p, c, r: p.plumas(r, c, ROSA_CL, ROSA)),
     ], hijos=[
         P('right_wing', (-3, -2, -3), cajas=[C((-1, 0, 0), (1, 5, 9), ala)]),
         P('left_wing', (3, -2, -3), cajas=[C((0, 0, 0), (1, 5, 9), ala)]),
@@ -40,7 +43,7 @@ def modelo():
                     C((-1.5, -2.5, -2.5), (3, 3, 4), lambda p, c, r: p.plumas(r, c, ROSA_CL, ROSA_CL),
                       detalle=ojos_lado(OJO, desde_frente=1, fila=1)),
                 ], hijos=[
-                    P('beak', (0, -1, -2.5), (35, 0, 0), cajas=[C((-1, -0.5, -3), (2, 2, 3), pico)]),
+                    P('beak', (0, -1, -2.5), (35, 0, 0), cajas=[C((-1, -0.5, -3), (2, 2, 3), pico), C((-1, -0.3, -4), (2, 1, 1), liso(hx('141212')), clave='punta_pico')]),
                 ]),
             ]),
         ]),

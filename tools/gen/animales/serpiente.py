@@ -28,15 +28,19 @@ def cascabel(p, cara, r):
             p.put(x, y, CASC if (y - v) % 2 == 0 else CASC_OS)
 
 
+OJOS = dict(modo='lado', iris='f0c020', desde=1, fila=0)
+
+
 def modelo():
     hijo = P('rattle', (0, 0, 4), cajas=[C((-0.5, -0.5, 0), (1, 1, 1), cascabel), C((-0.5, -0.5, 1), (1, 1, 1), cascabel), C((-0.5, -0.5, 2), (1, 1, 1), cascabel)])
-    anchos = [3, 3, 3, 2, 2, 1]
+    anchos = [4, 4, 4, 3, 3, 2]
     for i in reversed(range(6)):
         w = anchos[i]
-        hijo = P('seg%d' % i, (0, 0, 4 if i > 0 else 0), cajas=[C((-w / 2, -1, 0), (w, 2, 4), escamas, clave='seg%d' % w)], hijos=[hijo])
+        hijo = P('seg%d' % i, (0, 0, 4 if i > 0 else 0), cajas=[C((-w / 2, -1.5, 0), (w, 3, 4), escamas, clave='seg%d' % w), C((-w / 2 + 0.5, -2, 0.5), (max(1, w - 1), 1, 3), escamas, clave='lomo%d' % w)], hijos=[hijo])
     cuerpo = P('body', (0, 23, -4), cajas=[], hijos=[hijo])
-    cabeza = P('head', (0, 22.5, -4), cajas=[
-        C((-2, -1.5, -4), (4, 2, 4), escamas, detalle=ojos_lado(OJO, desde_frente=1, fila=0)),
+    cabeza = P('head', (0, 22.8, -4), cajas=[
+        C((-2.5, -2, -4), (5, 3, 5), escamas, detalle=ojos_lado(OJO, desde_frente=1, fila=0, alto=2, brillo=hx('fff2b0'))),
+        C((-1.5, -1.5, -6), (3, 2, 2), escamas, clave='hocico'),
     ], hijos=[
         P('tongue', (0, -0.5, -4), cajas=[C((-0.5, 0, -2), (1, 0, 2), color(LENGUA))]),
     ])
