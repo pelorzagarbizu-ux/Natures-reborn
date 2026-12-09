@@ -42,12 +42,33 @@ public final class AnacondaLayer {
 				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = p9.addOrReplaceChild("seg6", CubeListBuilder.create()
-				.texOffs(0, 12).addBox(-3.0F, -6.0F, 0.0F, 6.0F, 6.0F, 5.0F),
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p11 = p10.addOrReplaceChild("seg7", CubeListBuilder.create()
-				.texOffs(22, 12).addBox(-2.5F, -5.0F, 0.0F, 5.0F, 5.0F, 5.0F),
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p12 = p11.addOrReplaceChild("seg8", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p13 = p12.addOrReplaceChild("seg9", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p14 = p13.addOrReplaceChild("seg10", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p15 = p14.addOrReplaceChild("seg11", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p16 = p15.addOrReplaceChild("seg12", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-3.5F, -7.0F, 0.0F, 7.0F, 7.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p17 = p16.addOrReplaceChild("seg13", CubeListBuilder.create()
+				.texOffs(0, 12).addBox(-3.0F, -6.0F, 0.0F, 6.0F, 6.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p18 = p17.addOrReplaceChild("seg14", CubeListBuilder.create()
+				.texOffs(22, 12).addBox(-2.5F, -5.0F, 0.0F, 5.0F, 5.0F, 5.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p19 = p18.addOrReplaceChild("seg15", CubeListBuilder.create()
 				.texOffs(42, 12).addBox(-2.0F, -4.0F, 0.0F, 4.0F, 4.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);
