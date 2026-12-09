@@ -4,7 +4,7 @@ from molde4 import *
 C_ = {'flanco': '868a8e', 'lomo': '7c8084', 'claro': '92969a', 'vientre': 'd8d8d2', 'cara': 'b4b6b6', 'hocico': '1c1c20', 'nariz': '121214',
       'ojo': '1a1a1c', 'pata': '70747a', 'unas': 'e0dccc', 'pezuna': '2a2a2e'}
 def modelo():
-    raiz = cuadrupedo(C_, cuerpo=(8, 8, 9), pata=(3, 8), cabeza=(8, 7, 6), hocico=(2, 3, 2), oreja=(5, 4, 1), orejas_rot=28,
+    raiz = cuadrupedo(C_, ojos='frente', cuerpo=(8, 8, 9), pata=(3, 8), cabeza=(8, 7, 6), hocico=(2, 3, 2), oreja=(5, 4, 1), orejas_rot=28,
                       interior_oreja='ece8e0', punta_oreja='f2efe8', cola=('nada', 0, 0), pies='zarpa', mandibula=False,
                       ojo_grande=False, inclinacion=-4)
     cab = raiz.buscar('head')
