@@ -4,22 +4,18 @@ from pintura import hx, oscurecer, aclarar
 PUPILA = hx('0a0808'); BRILLO = hx('f6f2e8')
 
 
-def _ojo(img, x, y, sentido, iris, brillo=True):
-    """sentido = +1 si el frente de la cabeza queda a la derecha del ojo (-1 a la izquierda)."""
-    f = x            # columna de delante
-    t = x - sentido  # columna de detrás
-    if brillo:
-        img.putpixel((f, y), hx(iris))
-    else:
-        img.putpixel((f, y), hx(iris))
+def _ojo(img, x, y, sentido, iris, brillo=False):
+    """2x2: pupila, iris de color y (si brillo) un destello blanco en la esquina de dentro."""
+    f = x            # columna de delante / de dentro
+    t = x - sentido  # columna de detrás / de fuera
+    ir = hx(iris)
     img.putpixel((t, y), PUPILA)
-    img.putpixel((f, y + 1), PUPILA)
-    img.putpixel((t, y + 1), oscurecer(hx(iris), 0.35))
-    if brillo:
-        img.putpixel((f, y), BRILLO if False else hx(iris))
+    img.putpixel((t, y + 1), PUPILA)
+    img.putpixel((f, y + 1), ir)
+    img.putpixel((f, y), BRILLO if brillo else PUPILA)
 
 
-def poner(raiz, img, modo='lado', iris='c8902a', fila=None, desde=1, parpado=None):
+def poner(raiz, img, modo='lado', iris='c8902a', fila=None, desde=1, parpado=None, brillo=False):
     cab = [p for p in raiz.todas() if p.nombre == 'head'][0]
     c = cab.cajas[0]
     caras = c.caras()
@@ -31,15 +27,15 @@ def poner(raiz, img, modo='lado', iris='c8902a', fila=None, desde=1, parpado=Non
             if parpado:
                 for dx in (0, -sentido):
                     img.putpixel((x + dx, y - 1), hx(parpado))
-            _ojo(img, x, y, sentido, iris)
+            _ojo(img, x, y, sentido, iris, brillo)
     else:
         u, v, w, h = caras['frente']
         y = v + (fila if fila is not None else max(0, h // 2 - 1))
         # ojo izquierdo del animal (a la derecha en la imagen): su delante está hacia el centro
         xa = u + desde
         xb = u + w - 1 - desde
-        _ojo(img, xa, y, -1, iris)
-        _ojo(img, xb, y, 1, iris)
+        _ojo(img, xa, y, -1, iris, brillo)
+        _ojo(img, xb, y, 1, iris, brillo)
         if parpado:
             for x in (xa, xa + 1, xb, xb - 1):
                 img.putpixel((x, y - 1), hx(parpado))
