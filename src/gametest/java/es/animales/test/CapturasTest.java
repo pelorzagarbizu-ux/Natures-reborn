@@ -17,7 +17,21 @@ public class CapturasTest implements FabricClientGameTest {
 	/** Cada animal se coloca en su propia "estación" a lo largo del eje x, separadas 8 bloques. */
 	private static final int SEP = 8;
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
-	private static final String[][] OTROS = {
+	private static final String[][] OTROS = "antiguos".equals(System.getenv("CAPTURAS_LOTE")) ? new String[][] {
+		{ "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.3" },
+		{ "koala", "0.8" }, { "canguro", "1.6" }, { "jirafa", "3.6" }, { "ardilla", "0.4" },
+		{ "foca", "1.2" }, { "tortuga_gigante", "1.2" }, { "bisonte", "1.8" }, { "hipopotamo", "1.7" },
+		{ "tejon", "0.8" }, { "alce", "2.0" }, { "aguila", "0.9" }, { "mofeta", "0.5" },
+		{ "oso_pardo", "1.6" }, { "leopardo_nieves", "1.2" }, { "serpiente", "1.2" }, { "lobo_artico", "1.0" },
+		{ "calamar_gigante", "3.0" }, { "komodo", "1.2" }, { "castor", "0.7" }, { "leon", "1.4" },
+		{ "cebra", "1.4" }, { "elefante", "3.0" }, { "rinoceronte", "2.0" }, { "guepardo", "1.2" },
+		{ "suricata", "0.5" }, { "escorpion", "0.4" }, { "gorila", "1.6" }, { "perezoso", "0.8" },
+		{ "tucan", "0.6" }, { "camaleon", "0.5" }, { "cocodrilo", "1.8" }, { "capibara", "0.9" },
+		{ "ornitorrinco", "0.6" }, { "tiburon", "2.5" }, { "pulpo", "1.0" }, { "pinguino", "0.9" },
+		{ "morsa", "1.8" }, { "mapache", "0.7" }, { "pinguino_macaroni", "0.8" }, { "panda_rojo", "0.7" },
+		{ "lince", "1.0" }, { "reno", "1.6" }, { "hiena", "1.2" }, { "pavo_real", "1.1" },
+		{ "buho", "0.6" }, { "oso_hormiguero", "1.4" }, { "oso_polar", "2.2" }, { "jaguar", "1.3" },
+		{ "avestruz", "2.0" }, { "manta_raya", "2.0" } } : new String[][] {
 		{ "orangutan", "1.4" }, { "chimpance", "1.1" }, { "lemur", "0.7" }, { "okapi", "1.7" },
 		{ "tapir", "1.3" }, { "nu", "1.6" }, { "bufalo", "1.8" }, { "gacela", "1.1" },
 		{ "ciervo", "1.6", ",variante:0", "ciervo" }, { "ciervo", "1.5", ",variante:1", "cierva" }, { "cabra_montes", "1.2" }, { "yak", "1.8" },
@@ -29,7 +43,7 @@ public class CapturasTest implements FabricClientGameTest {
 		{ "martin_pescador", "0.5" }, { "cisne", "1.3" }, { "iguana_marina", "0.9" }, { "anaconda", "1.5" },
 		{ "cobra", "1.0" }, { "orca", "2.6" }, { "ballena", "5.0" }, { "narval", "2.2" },
 		{ "medusa", "1.0" }, { "cangrejo", "0.7" } };
-	private static final java.util.Set<String> AGUA = java.util.Set.of("orca", "ballena", "narval", "medusa", "manta_raya");
+	private static final java.util.Set<String> AGUA = java.util.Set.of("orca", "ballena", "narval", "medusa", "manta_raya", "calamar_gigante", "tiburon", "pulpo");
 
 	private static <T extends Mob> T en(final MinecraftServer s, final Class<T> clase, final int estacion) {
 		double x = estacion * SEP + 0.5;
