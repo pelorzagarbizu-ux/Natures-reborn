@@ -147,17 +147,29 @@ ANIMALES = {
 }
 
 
+ANTIGUOS = ['jabali', 'tigre', 'nutria', 'flamenco', 'koala', 'canguro', 'jirafa', 'ardilla', 'foca', 'tortuga_gigante', 'bisonte', 'hipopotamo', 'tejon', 'alce', 'aguila', 'mofeta', 'oso_pardo', 'leopardo_nieves', 'serpiente', 'lobo_artico', 'calamar_gigante', 'komodo', 'castor', 'leon', 'cebra', 'elefante', 'rinoceronte', 'guepardo', 'suricata', 'escorpion', 'gorila', 'perezoso', 'tucan', 'camaleon', 'cocodrilo', 'capibara', 'ornitorrinco', 'tiburon', 'pulpo', 'pinguino', 'morsa', 'mapache', 'pinguino_macaroni', 'panda_rojo', 'lince', 'reno', 'hiena', 'pavo_real', 'buho', 'oso_hormiguero', 'oso_polar', 'jaguar', 'avestruz', 'manta_raya']
+
+
+def _forma(i, mod):
+    """Modelo del animal; los de la primera tanda reciben volumen (lomo, pecho, mejillas, muslos)."""
+    raiz = mod.modelo()
+    if i in ANTIGUOS and getattr(mod, 'REDONDEAR', True):
+        import volumen
+        volumen.redondear(raiz)
+    return raiz
+
+
 def main():
     ids = sys.argv[1:] or list(ANIMALES)
     for i in ids:
         clase, op = ANIMALES[i]
         mod = importlib.import_module('animales.' + i)
         extra = {'%s_cria' % i: getattr(mod, op['extra'])} if 'extra' in op else None
-        tam = generar(i, clase, mod.modelo(), semilla=hash(i) % 1000, extra=extra,
+        tam = generar(i, clase, _forma(i, mod), semilla=hash(i) % 1000, extra=extra,
                       ocultar_preview=getattr(mod, 'OCULTAR', ()))
         for k in range(1, op.get('variantes', 1)):
             mod.SEMILLA[0] = k * 13
-            raiz = mod.modelo()
+            raiz = _forma(i, mod)
             repartir(raiz)
             textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
@@ -166,7 +178,7 @@ def main():
             antes = {k: getattr(mod, k) for k in mod.HEMBRA}
             for k, val in mod.HEMBRA.items():
                 setattr(mod, k, val)
-            raiz = mod.modelo()
+            raiz = _forma(i, mod)
             repartir(raiz)
             textura(raiz, tam, hash(i) % 1000 + 5).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_1.png' % (i, i)))

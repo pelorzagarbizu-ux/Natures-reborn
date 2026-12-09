@@ -26,15 +26,18 @@ public final class CastorLayer {
 		PartDefinition p3 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(32, 15).addBox(-2.5F, -2.5F, -4.0F, 5.0F, 5.0F, 4.0F)
 				.texOffs(0, 33).addBox(-2.0F, -0.5F, -6.0F, 4.0F, 3.0F, 2.0F)
-				.texOffs(20, 33).addBox(-1.0F, 2.3F, -5.6F, 2.0F, 2.0F, 1.0F)
+				.texOffs(40, 33).addBox(-1.0F, 2.3F, -5.6F, 2.0F, 2.0F, 1.0F)
 				.texOffs(52, 25).addBox(-3.0F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F)
-				.texOffs(52, 25).addBox(2.0F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F),
+				.texOffs(52, 25).addBox(2.0F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F)
+				.texOffs(20, 33).addBox(-2.0F, -3.0F, -3.5F, 4.0F, 1.0F, 3.0F)
+				.texOffs(34, 33).addBox(-2.9F, -0.5F, -3.0F, 1.0F, 2.0F, 2.0F)
+				.texOffs(34, 33).addBox(1.9F, -0.5F, -3.0F, 1.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 17.0F, -6.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("right_ear", CubeListBuilder.create()
-				.texOffs(26, 33).addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
+				.texOffs(46, 33).addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(-2.3F, -2.2F, -1.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p3.addOrReplaceChild("left_ear", CubeListBuilder.create()
-				.texOffs(26, 33).addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
+				.texOffs(46, 33).addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(2.3F, -2.2F, -1.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(12, 33).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),

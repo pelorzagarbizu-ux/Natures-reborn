@@ -1,54 +1,11 @@
-"""Hipopótamo: cuerpo de barril, cabeza enorme con morro ancho, ojos y orejas arriba, colmillos al bostezar."""
-from modelo import C, P
-from comun import *
-
-PIEL = hx('7e6a72'); PIEL_CL = hx('957f86'); PIEL_OS = hx('5e4e55'); ROSA = hx('d4999a'); ROSA_OS = hx('a8686c')
-BOCA = hx('b45a62'); COLMILLO = hx('f0ead8'); OJO = hx('120a0c')
-
-
-def piel(p, cara, r):
-    p.pelo(r, cara, PIEL, PIEL_CL, PIEL_OS, ruido=0.08)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b', 'frente', 'detras') and h >= 4:
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, ROSA if p.rng.random() > 0.3 else ROSA_OS)
-
-
-def morro(p, cara, r):
-    p.pelo(r, cara, PIEL_CL, PIEL, PIEL_OS, ruido=0.06)
-    u, v, w, h = r
-    if cara == 'frente':
-        p.put(u + 2, v + 1, PIEL_OS); p.put(u + w - 3, v + 1, PIEL_OS)
-    if cara == 'abajo':
-        p.liso(r, cara, BOCA)
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    p.pelo(r, cara, PIEL_CL, ruido=0.05)
-    if cara == 'arriba':
-        p.liso(r, cara, BOCA)
-        for x in (u, u + w - 1):
-            p.put(x, v, COLMILLO)
-
-
+"""Hipopótamo: enorme y rechoncho, piel gris rosácea y lisa, patas cortas y gruesas, cabeza gigante con hocico ancho,
+ojos y orejitas en lo alto, colmillos y cola corta."""
+from molde4 import *
+C_ = {'flanco': '8c7c88', 'lomo': '7a6a78', 'claro': 'a08e98', 'vientre': 'c4a8b0', 'cara': '988490', 'hocico': 'a8909c', 'nariz': '4a3a44',
+      'ojo': '1a1214', 'pata': '7a6a76', 'pezuna': '3a2c34'}
 def modelo():
-    cuerpo = P('body', (0, 13, 0), cajas=[C((-6, -5, -8), (12, 10, 16), piel)], hijos=[
-        P('tail', (0, -3, 8), (20, 0, 0), cajas=[C((-0.5, 0, 0), (1, 3, 1), liso(PIEL_OS))]),
-    ])
-    cabeza = P('head', (0, 11, -8), cajas=[
-        C((-4.5, -4.5, -6), (9, 7, 6), piel, detalle=ojos_lado(OJO, desde_frente=1, fila=1)),
-        C((-5, -2.5, -12), (10, 4, 6), morro),
-        C((-3.5, -5.5, -4), (2, 1, 2), liso(PIEL)), C((1.5, -5.5, -4), (2, 1, 2), liso(PIEL)),   # bultos de los ojos
-    ], hijos=[
-        P('jaw', (0, 1.5, -6), cajas=[C((-4.5, 0, -6), (9, 2, 6), mandibula),
-                                      C((-4, -2, -5.5), (1, 2, 1), liso(COLMILLO)), C((3, -2, -5.5), (1, 2, 1), liso(COLMILLO))]),
-        P('right_ear', (-3, -4.5, -2), cajas=[C((-1, -1.5, 0), (1, 2, 1), liso(PIEL_OS), clave='oreja')]),
-        P('left_ear', (3, -4.5, -2), cajas=[C((0, -1.5, 0), (1, 2, 1), liso(PIEL_OS), clave='oreja')]),
-    ])
-    p = lambda n, x, z: P(n, (x, 18, z), cajas=[C((-2, 0, -2), (4, 6, 4), piel, clave='pata')])
-    return P('root', hijos=[
-        cuerpo, cabeza,
-        p('right_front_leg', -3.5, -5), p('left_front_leg', 3.5, -5),
-        p('right_hind_leg', -3.5, 5), p('left_hind_leg', 3.5, 5),
-    ])
+    raiz = cuadrupedo(C_, cuerpo=(14, 11, 22), pata=(5, 7), cabeza=(10, 8, 8), hocico=(10, 5, 5), oreja=(2, 2, 1), orejas_rot=15,
+                      interior_oreja='c4a0a8', cola=('normal', 1, 4), mandibula=True, ojos='lado', inclinacion=0,
+                      extras_cabeza=[C((-2.2, 2.5, -13), (1, 2, 1), liso('f0e8d4'), clave='colmillo'), C((1.2, 2.5, -13), (1, 2, 1), liso('f0e8d4'), clave='colmillo'),
+                                     C((-4, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera'), C((1, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera')])
+    return raiz

@@ -2,10 +2,56 @@
 from pintura import hx, aclarar, oscurecer, mezcla, TRANSP
 
 
+def _px(p, x, y):
+    try:
+        return p.img.getpixel((x, y))
+    except Exception:
+        return TRANSP
+
+
+def luz(p, r, cara, fuerza=1.0):
+    """Sombreado suave: borde superior con brillo, base con sombra, y la cara de abajo más oscura."""
+    u, v, w, h = r
+    if cara in ('arriba', 'abajo') or h < 2:
+        if cara == 'abajo':
+            for x in range(u, u + w):
+                for y in range(v, v + h):
+                    c = _px(p, x, y)
+                    if c[3]:
+                        p.put(x, y, oscurecer(c, 0.10 * fuerza))
+        return
+    for x in range(u, u + w):
+        c = _px(p, x, v)
+        if c[3]:
+            p.put(x, v, aclarar(c, 0.08 * fuerza))
+        for k, t in ((1, 0.20), (2, 0.08)):
+            y = v + h - k
+            if y > v:
+                c = _px(p, x, y)
+                if c[3]:
+                    p.put(x, y, oscurecer(c, t * fuerza))
+
+
+def vetas(p, r, cara, color, prob=0.12, largo=3):
+    """Mechones de pelo más largos y orientados hacia abajo."""
+    u, v, w, h = r
+    if cara in ('arriba', 'abajo'):
+        return
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            if p.rng.random() < prob:
+                for k in range(p.rng.randrange(1, largo + 1)):
+                    if y + k < v + h:
+                        p.put(x, y + k, color)
+
+
 def pelo(base, claro=None, oscuro=None, ruido=0.16, vientre=None):
     """Pintor de pelaje. Con `vientre`, la cara de abajo y la franja inferior de los lados se aclaran."""
     def f(p, cara, r):
         p.pelo(r, cara, base, claro, oscuro, ruido)
+        if cara not in ('arriba', 'abajo') and r[3] >= 3:
+            vetas(p, r, cara, oscurecer(base, 0.13), prob=0.05)
+            vetas(p, r, cara, aclarar(claro or base, 0.08), prob=0.04, largo=2)
         if vientre:
             u, v, w, h = r
             if cara == 'abajo':
@@ -14,6 +60,7 @@ def pelo(base, claro=None, oscuro=None, ruido=0.16, vientre=None):
                 for x in range(u, u + w):
                     for y in range(v + h - max(1, h // 4), v + h):
                         p.put(x, y, vientre if p.rng.random() > 0.15 else oscurecer(vientre, 0.08))
+        luz(p, r, cara, 0.8)
     return f
 
 
