@@ -156,6 +156,8 @@ def _forma(i, mod):
     if i in ANTIGUOS and getattr(mod, 'REDONDEAR', True):
         import volumen
         volumen.redondear(raiz)
+    if getattr(mod, 'OJOS', None):
+        raiz.ojos = mod.OJOS
     return raiz
 
 

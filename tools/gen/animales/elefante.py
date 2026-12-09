@@ -100,6 +100,9 @@ def pincel(p, cara, r):
             p.put(x, y, NEGRO if p.rng.random() > 0.25 else hx('47403b'))
 
 
+OJOS = dict(modo='lado', iris='d8b860', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 0, 0), cajas=[
         C((-9, -12, -13), (18, 21, 25), piel()),

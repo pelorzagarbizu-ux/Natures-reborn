@@ -84,6 +84,9 @@ def cola(p, cara, r):
     arrugas(p, r, cara, GRIS_OS, NEGRO, None, densidad=0.2, semilla=4)
 
 
+OJOS = dict(modo='lado', iris='c8a050', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 10, 0), cajas=[
         C((-6.5, -7, -11), (13, 13, 22), piel([0.3, 0.72])),

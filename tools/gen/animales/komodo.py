@@ -21,6 +21,9 @@ def pata(p, cara, r):
             p.put(x, v + h - 1, GARRA)
 
 
+OJOS = dict(modo='lado', iris='e8c830', desde=1, fila=0)
+
+
 def modelo():
     cuerpo = P('body', (0, 19.5, 0), cajas=[C((-3.5, -2.5, -8), (7, 5, 16), escamas)], hijos=[
         P('tail', (0, -0.5, 8), (-5, 0, 0), cajas=[C((-2.5, -1.5, 0), (5, 4, 9), escamas)], hijos=[

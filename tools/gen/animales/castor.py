@@ -72,6 +72,9 @@ def oreja(p, cara, r):
     pelaje(p, r, cara, MAR_OS, MAR_OS)
 
 
+OJOS = dict(modo='lado', iris='c89a40', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 18, 0), cajas=[
         C((-3.5, -3, -6), (7, 6, 6), piel()),

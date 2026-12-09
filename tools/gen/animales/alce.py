@@ -80,6 +80,9 @@ def palma(lado):
     return cajas
 
 
+OJOS = dict(modo='lado', iris='c89a40', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 2, 0), cajas=[
         C((-5, -6, -12), (10, 12, 11), piel),                 # pecho profundo

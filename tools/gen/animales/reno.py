@@ -140,6 +140,9 @@ def ASTA(x):
     ]
 
 
+OJOS = dict(modo='lado', iris='c8a050', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 11, 0), cajas=[
         C((-4, -4, -9), (8, 8, 9), piel()),

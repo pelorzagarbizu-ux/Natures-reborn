@@ -72,6 +72,9 @@ def pata(p, cara, r):
     escamas(False)(p, cara, r)
 
 
+OJOS = dict(modo='lado', iris='e8c830', desde=1, fila=0)
+
+
 def modelo():
     tramo = lambda n, z0, tam, hijos=(): P(n, (0, 0, z0), cajas=[C((-tam[0] / 2, -tam[1] / 2, 0), tam, escamas())], hijos=hijos)
     cuerpo = P('body', (0, 20.5, 0), cajas=[

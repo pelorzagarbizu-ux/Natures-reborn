@@ -73,6 +73,9 @@ def pie(p, cara, r):
     mano(p, cara, r)
 
 
+OJOS = dict(modo='frente', iris='b08038', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 11, 2), (-18, 0, 0), cajas=[
         C((-6, -7, -8), (12, 13, 9), pecho),

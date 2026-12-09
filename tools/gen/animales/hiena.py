@@ -109,6 +109,9 @@ def borla(p, cara, r):
             p.put(x, y, (NEGRO if p.rng.random() > 0.2 else MANCHA) if y - v < largo else TRANSP)
 
 
+OJOS = dict(modo='lado', iris='d8a830', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 11.5, 0), (-12, 0, 0), cajas=[
         C((-3.5, -4, -8), (7, 8, 8), piel(2, 1)),

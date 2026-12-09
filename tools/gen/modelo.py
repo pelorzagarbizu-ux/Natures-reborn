@@ -156,6 +156,10 @@ def textura(raiz, tam, semilla=1):
                 volumen(img, caras)
             if c.detalle:
                 c.detalle(pin, caras)
+    ojos = getattr(raiz, 'ojos', None)
+    if ojos:
+        import ojos_bonitos
+        ojos_bonitos.poner(raiz, img, **ojos)
     return img
 
 

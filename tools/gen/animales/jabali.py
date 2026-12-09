@@ -25,6 +25,9 @@ def colmillo(p, cara, r):
             p.put(x, y, MARFIL if y < v + h - 1 else MARFIL_OS)
 
 
+OJOS = dict(modo='lado', iris='c8902a', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 13, 1), cajas=[
         C((-4.5, -4.5, -8), (9, 9, 15), pelo(PELO, PELO_CL, PELO_OS, vientre=hx('3c3027'))),

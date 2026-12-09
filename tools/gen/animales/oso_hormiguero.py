@@ -104,6 +104,9 @@ def lengua(p, cara, r):
     p.liso(r, cara, LENGUA)
 
 
+OJOS = dict(modo='lado', iris='b89040', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 12, 0), cajas=[
         C((-3.5, -4, -8), (7, 8, 9), lomo),

@@ -40,6 +40,9 @@ def pata(p, cara, r):
     pelaje(p, r, cara, MAR_OS, PATA, mechon=0.05)
 
 
+OJOS = dict(modo='lado', iris='c8a050', desde=1)
+
+
 def modelo():
     cuerpo = P('body', (0, 15, 0), cajas=[
         C((-4.5, -5, -8), (9, 9, 15), pelo),
