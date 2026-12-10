@@ -72,18 +72,18 @@ def cola(p, cara, r):
 
 def modelo():
     cuerpo = P('body', (0, 21, 0), cajas=[
-        C((-5, -1.5, -6), (10, 3, 12), lomo(True)),
+        C((-6, -2, -7), (12, 4, 14), lomo(True)),
     ], hijos=[
-        P('head', (0, 0.5, -6), cajas=[C((-4, -1.5, -2), (8, 2, 2), cabeza_p)], hijos=[
+        P('head', (0, 0.5, -7), cajas=[C((-5, -1.5, -2), (10, 3, 2), cabeza_p)], hijos=[
             P('right_horn', (-3.5, 0, -2), (0, 15, 0), cajas=[C((-1, -0.5, -3), (1, 1, 3), cuerno, clave='cuerno')]),
             P('left_horn', (3.5, 0, -2), (0, -15, 0), cajas=[C((0, -0.5, -3), (1, 1, 3), cuerno, clave='cuerno')]),
         ]),
-        P('right_wing', (-5, 0, 0), cajas=[C((-7, -1, -6), (7, 1, 11), aleta, clave='ala')], hijos=[
-            P('right_wing_tip', (-7, 0, -1), (0, 28, 0), cajas=[C((-6, -0.5, -3), (6, 1, 5), aleta, clave='punta')]),
+        P('right_wing', (-6, 0, 0), cajas=[C((-8, -1, -7), (8, 2, 13), aleta, clave='ala')], hijos=[
+            P('right_wing_tip', (-8, 0, -1), (0, 28, 0), cajas=[C((-7, -0.5, -3), (7, 1, 7), aleta, clave='punta')]),
         ]),
-        P('left_wing', (5, 0, 0), cajas=[C((0, -1, -6), (7, 1, 11), aleta, clave='ala')], hijos=[
-            P('left_wing_tip', (7, 0, -1), (0, -28, 0), cajas=[C((0, -0.5, -3), (6, 1, 5), aleta, clave='punta')]),
+        P('left_wing', (6, 0, 0), cajas=[C((0, -1, -7), (8, 2, 13), aleta, clave='ala')], hijos=[
+            P('left_wing_tip', (8, 0, -1), (0, -28, 0), cajas=[C((0, -0.5, -3), (7, 1, 7), aleta, clave='punta')]),
         ]),
-        P('tail', (0, 0, 6), cajas=[C((-0.5, -0.5, 0), (1, 1, 8), cola)]),
+        P('tail', (0, 0, 7), cajas=[C((-1, -1, 0), (2, 2, 11), cola)]),
     ])
     return P('root', hijos=[cuerpo])
