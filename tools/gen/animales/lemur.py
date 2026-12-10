@@ -23,9 +23,14 @@ def antifaz(p, cara, r):
             for y in range(v, v + h):
                 p.put(x0, y, hx('1a1616'))
         p.put(u + 1, v + 1, hx('e88a1a')); p.put(u + w - 2, v + 1, hx('e88a1a'))
+ANG_PUNTA = -65
+
+
 def modelo():
     raiz = primate(C_, cuerpo=(5, 6, 5), cabeza=(5, 4, 4), hocico=(3, 2, 3), brazo=(2, 8), pierna=(2, 7), oreja=(1, 2, 1),
                    cara_color='1a1616', cola=(2, 16), inclinacion=55)
     raiz.buscar('head').cajas.append(C((-2.5, -3, -2.1), (5, 3, 0), antifaz))
-    raiz.buscar('tail').cajas[0].pintar = anillos_cola
+    cola = raiz.buscar('tail')
+    cola.cajas[0] = C((-1, -1, 0), (2, 2, 10), anillos_cola, clave='cola_base')
+    cola.hijos.append(P('tail_tip', (0, 0, 10), (ANG_PUNTA, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 7), anillos_cola, clave='cola_punta')]))
     return raiz
