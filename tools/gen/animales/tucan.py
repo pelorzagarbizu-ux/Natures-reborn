@@ -79,13 +79,13 @@ def pata(p, cara, r):
 
 
 def modelo():
-    cuerpo = P('body', (0, 18.5, 0), (-15, 0, 0), cajas=[C((-2, -2, -3), (4, 4, 6), cuerpo_p)], hijos=[
-        P('tail', (0, -1, 3), (25, 0, 0), cajas=[C((-1.5, -0.5, 0), (3, 1, 5), cola)]),
-        P('right_wing', (-2, -1.5, -2), cajas=[C((-1, 0, 0), (1, 3, 6), ala, clave='ala'), C((-1, 1, 5.5), (1, 2, 3), ala, clave='primarias')]),
-        P('left_wing', (2, -1.5, -2), cajas=[C((0, 0, 0), (1, 3, 6), ala, clave='ala'), C((0, 1, 5.5), (1, 2, 3), ala, clave='primarias')]),
+    cuerpo = P('body', (0, 18.5, 0), (-15, 0, 0), cajas=[C((-2.5, -2.5, -4), (5, 5, 8), cuerpo_p)], hijos=[
+        P('tail', (0, -1, 4), (25, 0, 0), cajas=[C((-1.5, -0.5, 0), (3, 1, 5), cola)]),
+        P('right_wing', (-2.5, -2, -3), cajas=[C((-1, 0, 0), (1, 4, 8), ala, clave='ala'), C((-1, 1, 7.5), (1, 3, 3), ala, clave='primarias')]),
+        P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 8), ala, clave='ala'), C((0, 1, 7.5), (1, 3, 3), ala, clave='primarias')]),
     ])
-    cabeza = P('head', (0, 16.5, -3), cajas=[
-        C((-1.5, -2, -2.5), (3, 3, 3), cabeza_p),
-    ], hijos=[P('beak', (0, -0.5, -2.5), (8, 0, 0), cajas=[C((-1, -1, -5), (2, 2, 5), pico)])])
+    cabeza = P('head', (0, 16, -4), cajas=[
+        C((-2, -2.5, -3), (4, 4, 4), cabeza_p),
+    ], hijos=[P('beak', (0, -0.5, -3), (8, 0, 0), cajas=[C((-1.5, -1.5, -6), (3, 3, 6), pico)])])
     pata_p = lambda n, x: P(n, (x, 21, 0.5), cajas=[C((-0.5, 0, -0.5), (1, 3, 1), pata, clave='pata'), C((-1, 2.5, -1.2), (2, 1, 2), pata, clave='dedos')])
     return P('root', hijos=[cuerpo, cabeza, pata_p('right_leg', -1), pata_p('left_leg', 1)])

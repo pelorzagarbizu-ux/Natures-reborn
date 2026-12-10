@@ -44,8 +44,8 @@ def aleta(p, cara, r):
 
 def modelo():
     cuerpo = P('body', (0, 15, 0), cajas=[
-        C((-6, -7, -8), (12, 13, 13), piel),
-        C((-5, -8, -6), (10, 1, 9), piel, clave='lomo'),
+        C((-6, -6, -8), (12, 12, 13), piel),
+        C((-5, -7, -6), (10, 1, 9), piel, clave='lomo'),
         C((-6.5, -2, -7), (13, 2, 11), piel, clave='rollo'),
         C((-5, -6, -9.5), (10, 11, 2), piel, clave='papada'),
     ], hijos=[
@@ -54,14 +54,14 @@ def modelo():
             P('left_hind_flipper', (2, 3, 6), (0, -25, 0), cajas=[C((-1, 0, 0), (3, 1, 5), aleta, clave='aleta_t')]),
         ]),
     ])
-    cab = P('head', (0, 11, -8), cajas=[
-        C((-4, -4, -5), (8, 7, 6), cabeza),
-        C((-3.5, 0, -7), (7, 4, 2), bigotera),
-        C((-2, -1, -7.4), (4, 1, 1), cabeza, clave='nariz'),
-        C((-4.5, -2, -3), (9, 6, 3), cabeza, clave='nuca'),
+    cab = P('head', (0, 11, -9), cajas=[
+        C((-4.5, -4, -6), (9, 8, 7), cabeza),
+        C((-4, 0, -9), (8, 5, 3), bigotera),
+        C((-2, -1.5, -9.6), (4, 1, 1), cabeza, clave='nariz'),
+        C((-5, -2, -3), (10, 7, 4), cabeza, clave='nuca'),
     ], hijos=[
-        P('right_tusk', (-1.8, 3.5, -6), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
-        P('left_tusk', (1.8, 3.5, -6), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
+        P('right_tusk', (-2, 4.5, -8), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
+        P('left_tusk', (2, 4.5, -8), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
     ])
     aleta_d = lambda n, x, sgn: P(n, (x, 17, -5), (0, 0, 20 * sgn), cajas=[C((-1.5, 0, -2), (3, 7, 5), aleta, clave='aleta_d')])
     return P('root', hijos=[cuerpo, cab, aleta_d('right_front_leg', -5.5, 1), aleta_d('left_front_leg', 5.5, -1)])
