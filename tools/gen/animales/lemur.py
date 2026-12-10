@@ -12,6 +12,11 @@ def anillos_cola(p, cara, r):
             p.put(x, y, hx('141212') if (k // 2) % 2 else hx('f0ece6'))
 def antifaz(p, cara, r):
     u, v, w, h = r
+    if cara != 'frente':
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                p.put(x, y, TRANSP)
+        return
     p.liso(r, cara, hx('f0ece6'))
     if cara == 'frente':
         for x0 in (u, u + 1, u + w - 2, u + w - 1):

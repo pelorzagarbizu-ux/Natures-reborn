@@ -35,7 +35,7 @@ PECES = {
     'siluro':      ('Siluro', (4, 4, 16), 'largo', '2e2e26', '4e4e40', 'b0a890', '3a3a30', 'manchas', {'bigotes', 'bocazas'}),
     'pirana':      ('Piraña', (1, 4, 5), 'normal', '5a6a6a', 'a0a8a8', 'd8402a', '6a6a6a', 'puntos', {'dientes'}),
     # ---- 26 más ----
-    'anchoa':      ('Anchoa', (1, 2, 5), 'normal', '2e5a6a', 'c8d4dc', 'f0f4f4', '9aa8b0', 'franja_plata', {'horquilla'}),
+    'anchoa':      ('Anchoa', (2, 3, 8), 'normal', '2e5a6a', 'c8d4dc', 'f0f4f4', '9aa8b0', 'franja_plata', {'horquilla'}),
     'lubina':      ('Lubina', (2, 4, 9), 'normal', '3e4e5e', 'b8c0c8', 'f0f2f2', '6a7480', 'linea', {'dorsal_alta'}),
     'dorada':      ('Dorada', (2, 5, 8), 'normal', '4a5a6a', 'b0b8c0', 'e8ecec', '7a8490', 'dorada', set()),
     'merluza':     ('Merluza', (2, 3, 10), 'largo', '3e3e46', 'a8acb0', 'e8e8ea', '6a6a72', 'liso', {'dientes'}),
