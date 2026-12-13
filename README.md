@@ -1,4 +1,4 @@
-# Mod Animales
+# Nature's Reborn (mod Animales)
 
 Mod para **Minecraft Java 26.3** con **Fabric** que añade **95 animales y 40 peces**, cada uno con su modelo, animaciones, comportamiento, sonidos y botín, además de objetos, bloques y un aldeano nuevo.
 

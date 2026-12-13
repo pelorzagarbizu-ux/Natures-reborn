@@ -33,7 +33,7 @@ jobs:
         run: |
           gh release delete ultima -y --cleanup-tag || true
           gh release create ultima build/libs/animales-*[0-9].jar --prerelease --target "$GITHUB_SHA" \
-            --title "Mod Animales (última versión)" \
+            --title "Nature's Reborn (última versión)" \
             --notes "Para Minecraft Java 26.3 con Fabric. Pon el .jar en la carpeta mods junto con Fabric API."
       - name: preparar pantalla virtual
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers imagemagick
