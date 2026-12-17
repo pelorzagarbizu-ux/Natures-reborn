@@ -177,7 +177,7 @@ public class Ciervo extends AnimalBase {
 		}
 		if (accion == FROTAR) {
 			if (pasados % 18 == 6) {
-				this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.2F);
+				this.playSound(SoundEvents.AXE_STRIP.value(), 0.6F, 1.2F);
 			}
 			if (pasados % 7 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
