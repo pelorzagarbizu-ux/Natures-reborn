@@ -20,7 +20,7 @@ D = {
  'bisonte': ('Llanuras', 'Hierba', 'Neutral', 'Va en manadas; si cargan, apártate. Se revuelca en la tierra, barre la nieve con la cabeza y, muy raras veces, nace blanco.'),
  'hipopotamo': ('Pantanos', 'Hierba', 'Neutral', 'Pasta, chapotea, duerme y hace girar la cola para marcar territorio. Mucho más peligroso de lo que parece.'),
  'tejon': ('Bosques', 'Gusanos y raíces', 'Neutral', 'Excava madrigueras y se defiende con fiereza.'),
- 'alce': ('Taigas', 'Hojas y trigo', 'Neutral', 'Enorme; brama y carga con sus astas.'),
+ 'alce': ('Taigas', 'Hojas y trigo', 'Neutral', 'Enorme; brama y carga con sus astas. Bucea a por plantas, se rasca las astas en los árboles y alguno nace blanco.'),
  'aguila': ('Montañas', 'Conejos y gallinas', 'Neutral, domesticable', 'Caza en picado. Con un guante se posa en tu brazo.'),
  'mofeta': ('Bosques y llanuras', 'Insectos y bayas', 'Pacífica', 'Si la asustas, suelta un olor horrible.'),
  'oso_pardo': ('Taigas', 'Salmón y bayas', 'Agresivo', 'Pesca, escarba, se rasca la espalda en los árboles y se pone de pie.'),

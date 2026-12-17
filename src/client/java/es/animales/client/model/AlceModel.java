@@ -53,5 +53,50 @@ public class AlceModel extends AnimalModel {
 			this.head.y -= 1.5F * e;
 			this.head.z -= 1.0F * e;
 		}
+
+		if (s.accion != 0) {
+			this.accion(s);
+		}
+	}
+
+	/** Las posturas propias. Si se cambian, cambiar también tools/gen/poses.py (la vista previa). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		this.head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Alce.CHAPUZON -> {   // mete la cabeza en el agua a por plantas y la saca masticando
+				float hondo = Mth.clamp(0.6F + Mth.sin(t * 0.09F) * 1.2F, 0F, 1F);
+				this.head.y += 7.0F * hondo * e;
+				this.head.xRot += (0.85F * hondo - 0.1F * (1 - hondo)) * e;
+				this.head.zRot += Mth.sin(t * 0.8F) * 0.08F * (1 - hondo) * e;
+				this.body.xRot += 0.1F * hondo * e;
+			}
+			case Alce.FROTAR -> {   // restriega las astas contra un tronco
+				float v = Mth.sin(t * 0.55F);
+				this.head.y += 1.5F * e;
+				this.head.xRot += 0.35F * e;
+				this.head.yRot += v * 0.45F * e;
+				this.head.zRot += v * 0.4F * e;
+				this.body.z += Mth.sin(t * 0.28F) * 0.8F * e;
+			}
+			case Alce.TUMBARSE -> {   // tumbado con las patas dobladas, rumiando
+				this.body.y += 14.0F * e;
+				this.head.y += 14.0F * e;
+				rf.y += 14.0F * e; lf.y += 14.0F * e; rh.y += 14.0F * e; lh.y += 14.0F * e;
+				rf.yScale = lf.yScale = rh.yScale = lh.yScale = 1.0F - 0.45F * e;
+				rf.xRot -= 1.57F * e; lf.xRot -= 1.57F * e;
+				rh.xRot += 1.57F * e; lh.xRot += 1.57F * e;
+				this.head.xRot -= 0.15F * e;
+				this.head.zRot += Mth.sin(t * 0.35F) * 0.07F * e;
+			}
+			case Alce.SACUDIRSE -> {   // se sacude entero, de la cabeza a la cola
+				float v = Mth.sin(t * 1.7F);
+				this.head.zRot += v * 0.55F * e;
+				this.body.zRot += Mth.sin(t * 1.7F - 1.0F) * 0.14F * e;
+				this.tail.zRot += v * 0.5F * e;
+				this.rEar.zRot -= Math.abs(v) * 0.5F * e; this.lEar.zRot += Math.abs(v) * 0.5F * e;
+			}
+			default -> {}
+		}
 	}
 }

@@ -371,6 +371,35 @@ def bisonte(accion, t):
     return raiz
 
 
+def alce(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Alce'))
+    n = ('body', 'head', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, head, rf, lf, rh, lh = partes
+    if accion == 'chapuzon':
+        head.pivote[1] += 7
+        head.rot[0] += 0.85
+        body.rot[0] += 0.1
+    elif accion == 'frotar':
+        head.pivote[1] += 1.5
+        head.rot[0] += 0.35
+        head.rot[1] += 0.45
+        head.rot[2] += 0.4
+    elif accion == 'tumbarse':
+        for p in partes:
+            p.pivote[1] += 14
+        for p, a in ((rf, -1.57), (lf, -1.57), (rh, 1.57), (lh, 1.57)):
+            p.rot[0] += a
+            p.largo = 0.55
+        head.rot[0] -= 0.15
+    elif accion == 'sacudirse':
+        head.rot[2] += 0.55
+        body.rot[2] -= 0.14
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -400,6 +429,7 @@ def main():
     hoja_de('gorila_posturas', gorila, (('aseo', 0), ('nido', 0), ('siesta', 0), ('otear', 0)), 'gorila')
     hoja_de('jirafa_posturas', jirafa, (('beber', 0), ('dormir', 0), ('cuello', 0), ('lengua', 0)), 'jirafa')
     hoja_de('bisonte_posturas', bisonte, (('revolcarse', 0), ('nieve', 0), ('bramar', 0), ('topetazo', 0)), 'bisonte')
+    hoja_de('alce_posturas', alce, (('chapuzon', 0), ('frotar', 0), ('tumbarse', 0), ('sacudirse', 0)), 'alce')
 
 
 if __name__ == '__main__':

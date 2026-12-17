@@ -14,7 +14,7 @@ EN = {
  'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way. It rolls in dust, sweeps snow with its head and, very rarely, is born white.'),
  'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
  'tejon': ('Forests', 'Worms and roots', 'Neutral', 'Digs burrows and defends itself fiercely.'),
- 'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers.'),
+ 'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers. It dips for water plants, rubs its antlers on trees and a few are born white.'),
  'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Hunts in a dive. With a glove it perches on your arm.'),
  'mofeta': ('Forests and plains', 'Insects and berries', 'Passive', 'Scare it and it lets out an awful smell.'),
  'oso_pardo': ('Taigas', 'Salmon and berries', 'Aggressive', 'Fishes, digs, scratches its back on trees and stands upright.'),
