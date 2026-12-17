@@ -13,7 +13,6 @@ D = {
  'nutria': ('Ríos', 'Pescado crudo', 'Pacífica, domesticable', 'Flota boca arriba y se come el pez sobre la tripa.'),
  'flamenco': ('Pantanos y manglares', 'Gambas y algas', 'Pacífico', 'Duerme sobre una sola pata.'),
  'koala': ('Selva dispersa y meseta', 'Hojas', 'Pacífico', 'Se abraza a los troncos y duerme casi todo el día.'),
- 'canguro': ('Sabanas', 'Hierba', 'Neutral', 'Da saltos enormes y boxea si le atacas.'),
  'jirafa': ('Sabanas', 'Hojas de acacia', 'Pacífica', 'El animal más alto del mundo.'),
  'ardilla': ('Bosques y taigas', 'Bellotas y semillas', 'Pacífica', 'Roe bellotas y trepa a toda velocidad.'),
  'foca': ('Playas frías', 'Pescado', 'Pacífica', 'Torpe en tierra, muy ágil nadando.'),

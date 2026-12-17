@@ -13,7 +13,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
-import es.animales.item.BolsaCanguro;
 import es.animales.item.CanaNutria;
 import es.animales.item.FlechaAguilaItem;
 import java.util.Optional;
@@ -92,7 +91,6 @@ public final class ModItems {
 	// ---- segunda tanda: lo que sueltan ----
 	public static final Item DIENTE_CASTOR = material("diente_castor");
 	public static final Item BIGOTE_NUTRIA = material("bigote_nutria");
-	public static final Item PIEL_CANGURO = material("piel_canguro");
 	public static final Item PIEL_LEON = material("piel_leon");
 	public static final Item PIEL_CEBRA = material("piel_cebra");
 	public static final Item PIEL_GUEPARDO = material("piel_guepardo");
@@ -128,7 +126,6 @@ public final class ModItems {
 	public static final Item ARPON_MORSA = arma("arpon_morsa", TridentItem::new, p -> p.rarity(Rarity.UNCOMMON).durability(200)
 		.attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()).enchantable(1));
 	public static final Item FLECHA_AGUILA = arma("flecha_aguila", FlechaAguilaItem::new, p -> p);
-	public static final Item BOLSA_CANGURO = herramienta("bolsa_canguro", BolsaCanguro::new, p -> p.stacksTo(1));
 	public static final Item ESCUDO_CAPARAZON = arma("escudo_caparazon", Item::new, p -> p.durability(600).repairable(etiqueta("repara_caparazon"))
 		.equippable(EquipmentSlot.OFFHAND).enchantable(1)
 		.component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.25F, 0.8F,
@@ -176,7 +173,6 @@ public final class ModItems {
 	public static final Item NUTRIA_SPAWN_EGG = huevo("nutria", ModEntities.NUTRIA);
 	public static final Item FLAMENCO_SPAWN_EGG = huevo("flamenco", ModEntities.FLAMENCO);
 	public static final Item KOALA_SPAWN_EGG = huevo("koala", ModEntities.KOALA);
-	public static final Item CANGURO_SPAWN_EGG = huevo("canguro", ModEntities.CANGURO);
 	public static final Item JIRAFA_SPAWN_EGG = huevo("jirafa", ModEntities.JIRAFA);
 	public static final Item ARDILLA_SPAWN_EGG = huevo("ardilla", ModEntities.ARDILLA);
 	public static final Item FOCA_SPAWN_EGG = huevo("foca", ModEntities.FOCA);
@@ -405,17 +401,29 @@ public final class ModItems {
 		return i;
 	}
 
+	public static final ResourceKey<net.minecraft.world.item.CreativeModeTab> PESTANA =
+		ResourceKey.create(Registries.CREATIVE_MODE_TAB, AnimalesMod.id("animales"));
+
 	public static void init() {
+		// pestaña propia en el modo creativo, con todo ordenado por tipo
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PESTANA,
+			net.minecraft.world.item.CreativeModeTab.builder(net.minecraft.world.item.CreativeModeTab.Row.TOP, 0)
+				.title(net.minecraft.network.chat.Component.translatable("itemGroup.animales"))
+				.icon(() -> new ItemStack(CUADERNO))
+				.displayItems((params, out) -> {
+					MATERIALES.forEach(out::accept);
+					COMIDA.forEach(out::accept);
+					HERRAMIENTAS.stream().filter(i -> !CUBOS.containsValue(i)).forEach(out::accept);
+					COMBATE.forEach(out::accept);
+					out.accept(MESA_CURTIDO);
+					out.accept(PECERA);
+					out.accept(NASA);
+					out.accept(COMEDERO);
+					HUEVOS.forEach(out::accept);
+					CUBOS.values().forEach(out::accept);
+				})
+				.build());
+		// los huevos generadores también en la pestaña de huevos de Minecraft
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> HUEVOS.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> MATERIALES.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> COMIDA.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> COMBATE.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> HERRAMIENTAS.forEach(tab::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> {
-			tab.accept(MESA_CURTIDO);
-			tab.accept(PECERA);
-			tab.accept(NASA);
-			tab.accept(COMEDERO);
-		});
 	}
 }

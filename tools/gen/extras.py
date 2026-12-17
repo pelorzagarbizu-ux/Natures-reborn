@@ -375,7 +375,6 @@ def generar_recetas(D, escribir):
     R['arpon_morsa'] = receta_forma(['  C', ' S ', 'S  '], {'C': 'animales:colmillo_morsa', 'S': 'minecraft:stick'}, 'animales:arpon_morsa')
     R['flecha_aguila'] = receta_forma(['F', 'S', 'P'], {'F': 'minecraft:flint', 'S': 'minecraft:stick', 'P': 'animales:pluma_aguila'},
                                       'animales:flecha_aguila', 4)
-    R['bolsa_canguro'] = receta_forma(['SLS', 'L L', 'LLL'], {'S': 'minecraft:string', 'L': 'animales:piel_canguro'}, 'animales:bolsa_canguro')
     R['escudo_caparazon'] = receta_forma(['TIT', 'TTT', ' T '], {'T': 'animales:trozo_caparazon', 'I': 'minecraft:iron_ingot'},
                                          'animales:escudo_caparazon')
     R['tinta_pulpo_a_tinte'] = receta_libre(['animales:tinta_pulpo'], 'minecraft:black_dye', 2)

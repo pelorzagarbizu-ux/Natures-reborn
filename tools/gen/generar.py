@@ -12,7 +12,6 @@ ANIMALES = {
     'nutria': ('NutriaLayer', {}),
     'flamenco': ('FlamencoLayer', {}),
     'koala': ('KoalaLayer', {}),
-    'canguro': ('CanguroLayer', {}),
     'jirafa': ('JirafaLayer', {}),
     'ardilla': ('ArdillaLayer', {}),
     'foca': ('FocaLayer', {}),
@@ -147,7 +146,7 @@ ANIMALES = {
 }
 
 
-ANTIGUOS = ['jabali', 'tigre', 'nutria', 'flamenco', 'koala', 'canguro', 'jirafa', 'ardilla', 'foca', 'tortuga_gigante', 'bisonte', 'hipopotamo', 'tejon', 'alce', 'aguila', 'mofeta', 'oso_pardo', 'leopardo_nieves', 'serpiente', 'lobo_artico', 'calamar_gigante', 'komodo', 'castor', 'leon', 'cebra', 'elefante', 'rinoceronte', 'guepardo', 'suricata', 'escorpion', 'gorila', 'perezoso', 'tucan', 'camaleon', 'cocodrilo', 'capibara', 'ornitorrinco', 'tiburon', 'pulpo', 'pinguino', 'morsa', 'mapache', 'pinguino_macaroni', 'panda_rojo', 'lince', 'reno', 'hiena', 'pavo_real', 'buho', 'oso_hormiguero', 'oso_polar', 'jaguar', 'avestruz', 'manta_raya']
+ANTIGUOS = ['jabali', 'tigre', 'nutria', 'flamenco', 'koala', 'jirafa', 'ardilla', 'foca', 'tortuga_gigante', 'bisonte', 'hipopotamo', 'tejon', 'alce', 'aguila', 'mofeta', 'oso_pardo', 'leopardo_nieves', 'serpiente', 'lobo_artico', 'calamar_gigante', 'komodo', 'castor', 'leon', 'cebra', 'elefante', 'rinoceronte', 'guepardo', 'suricata', 'escorpion', 'gorila', 'perezoso', 'tucan', 'camaleon', 'cocodrilo', 'capibara', 'ornitorrinco', 'tiburon', 'pulpo', 'pinguino', 'morsa', 'mapache', 'pinguino_macaroni', 'panda_rojo', 'lince', 'reno', 'hiena', 'pavo_real', 'buho', 'oso_hormiguero', 'oso_polar', 'jaguar', 'avestruz', 'manta_raya']
 
 
 def _forma(i, mod):

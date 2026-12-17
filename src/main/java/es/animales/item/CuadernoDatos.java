@@ -17,7 +17,6 @@ public final class CuadernoDatos {
 		ORDEN.add("nutria");
 		ORDEN.add("flamenco");
 		ORDEN.add("koala");
-		ORDEN.add("canguro");
 		ORDEN.add("jirafa");
 		ORDEN.add("ardilla");
 		ORDEN.add("foca");

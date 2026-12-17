@@ -7,7 +7,6 @@ EN = {
  'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),
  'flamenco': ('Swamps and mangroves', 'Shrimp and algae', 'Passive', 'Sleeps standing on one leg.'),
  'koala': ('Sparse jungle and plateaus', 'Leaves', 'Passive', 'Hugs tree trunks and sleeps most of the day.'),
- 'canguro': ('Savannas', 'Grass', 'Neutral', 'Makes huge jumps and boxes if you attack it.'),
  'jirafa': ('Savannas', 'Acacia leaves', 'Passive', 'The tallest animal in the world.'),
  'ardilla': ('Forests and taigas', 'Acorns and seeds', 'Passive', 'Gnaws acorns and climbs at full speed.'),
  'foca': ('Cold beaches', 'Fish', 'Passive', 'Clumsy on land, very agile in the water.'),

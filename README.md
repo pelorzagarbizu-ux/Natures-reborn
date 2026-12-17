@@ -1,6 +1,6 @@
 # Nature's Reborn (mod Animales)
 
-Mod para **Minecraft Java 26.3** con **Fabric** que añade **95 animales y 40 peces**, cada uno con su modelo, animaciones, comportamiento, sonidos y botín, además de objetos, bloques y un aldeano nuevo.
+Mod para **Minecraft Java 26.3** con **Fabric** que añade **94 animales y 40 peces**, cada uno con su modelo, animaciones, comportamiento, sonidos y botín, además de objetos, bloques y un aldeano nuevo.
 
 ## Descargar e instalar
 
@@ -16,7 +16,7 @@ Mod para **Minecraft Java 26.3** con **Fabric** que añade **95 animales y 40 pe
 | Nutria (pesca, flota boca arriba) | Bisonte (pasta; carga en manada) | Oso pardo (se alza y ruge) |
 | Flamenco (descansa sobre una pata, filtra en el agua) | Hipopótamo (bosteza, territorial en el agua) | Leopardo de las nieves (acecha, salta, sin daño por caída) |
 | Koala (trepa a los troncos, duerme de día) | Tejón (escarba, bufa y muerde) | Serpiente de cascabel (avisa con el cascabel, veneno) |
-| Canguro (se mueve a saltos) | Alce (brama, carga con las astas) | Lobo ártico (manada, caza de noche, aúlla) |
+| | Alce (brama, carga con las astas) | Lobo ártico (manada, caza de noche, aúlla) |
 | Jirafa (come hojas de las copas) | Águila real (vuela, caza conejos y gallinas) | Calamar gigante (océano profundo, tentáculos, tinta) |
 | Ardilla roja (roe bellotas) | | Dragón de Komodo (mordisco venenoso) |
 | Foca (aplaude si le enseñas un pez) | | |
@@ -91,7 +91,6 @@ Oficio nuevo cuyo puesto de trabajo es la **pecera**. Compra grillos, gusanos, p
   - daga de diente de tiburón: hace sangrar
   - arpón de morsa: se lanza como un tridente
   - flechas de pluma de águila: más rápidas y rectas
-  - bolsa de canguro: 9 huecos portátiles
   - escudo de caparazón
   - tinta de pulpo: sirve como tinte negro y para el libro con pluma
 - **Comida**: carnes asadas, filetes, tentáculo a la plancha y pescado ahumado.

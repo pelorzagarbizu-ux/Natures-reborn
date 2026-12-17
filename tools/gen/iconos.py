@@ -729,7 +729,6 @@ OBJ = {
     'escama_komodo': ('escama', ('6b6650',), [('escamas', '3e3b2c', 0)]),
     'diente_castor': ('diente', ('e8821e', 'f1e6d0'), ()),
     'bigote_nutria': ('bigote', ('efe6d4',), ()),
-    'piel_canguro': ('piel', ('b47a48',), [('pelo', None, 0)]),
     'piel_leon': ('piel', ('cfa05a',), [('pelo', None, 0)]),
     'piel_cebra': ('piel', ('f1eee6',), [('cebra', '1d1a1a', 0)]),
     'piel_guepardo': ('piel', ('dcaa58',), [('manchas', '17120e', 0)]),
@@ -760,7 +759,6 @@ OBJ = {
     'daga_tiburon': ('daga', ('f6f4ec', '4a3a2a', '7a6a5a'), ()),
     'arpon_morsa': ('arpon', ('f2e9d2', '5a3c24', '8a6038'), ()),
     'flecha_aguila': ('flecha', ('a0a4a8', '7a5232', '8a6a40'), ()),
-    'bolsa_canguro': ('bolsa', ('b47a48', 'd8a878', '6a4a2a'), [('pelo', None, 0)]),
     'escudo_caparazon': ('escudo', ('6d5b3e', 'a89060', 'c8b890'), ()),
 }
 ARMADURA = {   # set -> (colores, decoraciones)

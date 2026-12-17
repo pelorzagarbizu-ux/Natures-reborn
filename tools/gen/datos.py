@@ -12,7 +12,6 @@ ANIMALES = {
     'nutria': ('Nutria', 'Otter', '6a4a30', 'c9a27c', [('minecraft:cod', 0, 1, 0), ('bigote_nutria', 0, 1, 1)]),
     'flamenco': ('Flamenco', 'Flamingo', 'f08aa0', '2a2a2a', [('pluma_flamenco', 0, 2, 1)]),
     'koala': ('Koala', 'Koala', '8f9396', 'f2f0ea', []),
-    'canguro': ('Canguro', 'Kangaroo', 'b07a4a', 'ead2b0', [('piel_canguro', 0, 2, 1)]),
     'jirafa': ('Jirafa', 'Giraffe', 'e2b65c', '8a4a1e', [('minecraft:leather', 1, 3, 1)]),
     'ardilla': ('Ardilla roja', 'Red Squirrel', 'b5461c', 'f2e3c8', [('bellota', 0, 1, 1)]),
     'foca': ('Foca', 'Seal', '7c7f86', 'cfd2d6', [('minecraft:cod', 0, 2, 1)]),
@@ -76,7 +75,6 @@ OBJETOS = {
     # ---- segunda tanda: materiales ----
     'diente_castor': ('Diente de castor', 'Beaver Tooth', 'diente', ('e8821e', 'b85e12'), None),
     'bigote_nutria': ('Bigote de nutria', 'Otter Whisker', 'bigote', ('efe6d4', 'c9bfa8'), None),
-    'piel_canguro': ('Piel de canguro', 'Kangaroo Hide', 'piel', ('b07a4a', '8a5a32', 'd4a77a'), None),
     'piel_leon': ('Piel de león', 'Lion Pelt', 'piel', ('c99a55', '9a6a2c', 'ecd9b0'), None),
     'piel_cebra': ('Piel de cebra', 'Zebra Hide', 'piel', ('f1eee6', '1d1a1a', 'ffffff'), None),
     'piel_guepardo': ('Piel de guepardo', 'Cheetah Pelt', 'piel', ('d9a856', '17120e', 'f1ead9'), None),
@@ -109,7 +107,6 @@ OBJETOS = {
     'daga_tiburon': ('Daga de diente de tiburón', 'Shark Tooth Dagger', 'daga', ('f6f4ec', '5a4a3a', '3a2a1a'), None),
     'arpon_morsa': ('Arpón de morsa', 'Walrus Harpoon', 'arpon', ('efe5cc', 'cbbb98', '7a5232'), None),
     'flecha_aguila': ('Flecha de pluma de águila', 'Eagle Feather Arrow', 'flecha', ('9a9a9a', '6a4a2c', '8a6a40'), None),
-    'bolsa_canguro': ('Bolsa de canguro', 'Kangaroo Pouch', 'bolsa', ('b07a4a', 'd4a77a'), None),
     'escudo_caparazon': ('Escudo de caparazón', 'Shell Shield', 'escudo', ('6d5b3e', 'a89060', '3e3426'), None),
     # ---- armaduras ----
     'casco_polar': ('Capucha polar', 'Polar Hood', 'casco', ('e9eef0', 'b9c3c9'), None),

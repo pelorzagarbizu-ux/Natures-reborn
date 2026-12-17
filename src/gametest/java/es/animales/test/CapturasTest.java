@@ -19,7 +19,7 @@ public class CapturasTest implements FabricClientGameTest {
 	/** id y tamaño aproximado (en bloques) de cada animal que se fotografía. */
 	private static final String[][] OTROS = "antiguos".equals(System.getenv("CAPTURAS_LOTE")) ? new String[][] {
 		{ "jabali", "1.0" }, { "tigre", "1.4" }, { "nutria", "0.8" }, { "flamenco", "1.3" },
-		{ "koala", "0.8" }, { "canguro", "1.6" }, { "jirafa", "3.6" }, { "ardilla", "0.4" },
+		{ "koala", "0.8" }, { "jirafa", "3.6" }, { "ardilla", "0.4" },
 		{ "foca", "1.2" }, { "tortuga_gigante", "1.2" }, { "bisonte", "1.8" }, { "hipopotamo", "1.7" },
 		{ "tejon", "0.8" }, { "alce", "2.0" }, { "aguila", "0.9" }, { "mofeta", "0.5" },
 		{ "oso_pardo", "1.6" }, { "leopardo_nieves", "1.2" }, { "serpiente", "1.2" }, { "lobo_artico", "1.0" },
