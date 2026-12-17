@@ -44,7 +44,7 @@ def arrugas(p, r, cara, base, oscuro, claro=None, densidad=0.5, semilla=0, direc
                     p.put(xx, yy - 1, claro)
 
 
-def rayas_cebra(p, r, cara, negro, blanco, sep=2, semilla=0, verticales=True):
+def rayas_cebra(p, r, cara, negro, blanco, sep=2, semilla=0, verticales=True, grosores=(1, 1, 2, 2, 3)):
     """Rayas de cebra: bandas negras gruesas y finas que se bifurcan; cada semilla da un dibujo distinto."""
     u, v, w, h = r
     rnd = random.Random(semilla * 97 + u * 3 + v * 11)
@@ -56,7 +56,7 @@ def rayas_cebra(p, r, cara, negro, blanco, sep=2, semilla=0, verticales=True):
     largo, ancho = (w, h) if verticales else (h, w)
     pos = rnd.randrange(sep)
     while pos < largo:
-        grosor = rnd.choice((1, 1, 2, 2, 3))
+        grosor = rnd.choice(grosores)
         deriva = 0.0
         pend = rnd.uniform(-0.35, 0.35)
         corte = ancho if rnd.random() < 0.7 else rnd.randrange(ancho // 2, ancho + 1)

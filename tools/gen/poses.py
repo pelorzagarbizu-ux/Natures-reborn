@@ -400,6 +400,51 @@ def alce(accion, t):
     return raiz
 
 
+def cebra(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Cebra'))
+    n = ('body', 'neck', 'head', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, neck, head, rf, lf, rh, lh = partes
+    if accion == 'revolcarse':
+        ang = 2.3
+        for p in (body, neck, rf, lf, rh, lh):
+            p.pivote[1] += 7
+        for p in (neck, rf, lf, rh, lh):
+            dx, dy = p.pivote[0] - body.pivote[0], p.pivote[1] - body.pivote[1]
+            p.pivote[0] = body.pivote[0] + dx * math.cos(ang) - dy * math.sin(ang)
+            p.pivote[1] = body.pivote[1] + dx * math.sin(ang) + dy * math.cos(ang)
+            p.rot[2] += ang
+        body.rot[2] += ang
+        neck.rot[0] += 0.5
+        for p, a in ((rf, -1.0), (lf, -0.3), (rh, 1.0), (lh, 0.3)):
+            p.rot[0] += a
+    elif accion == 'acicalar':
+        neck.rot[0] += 0.5
+        neck.rot[2] += 0.18
+    elif accion == 'siesta':
+        neck.rot[0] += 0.55
+        head.rot[0] += 0.55
+        lh.rot[0] -= 0.3
+    elif accion == 'encabritarse':
+        ang = -0.85
+        base = list(body.pivote)
+        body.pivote[1] -= 4
+        body.rot[0] += ang
+        for p in (neck, rf, lf):
+            dy, dz = p.pivote[1] - base[1], p.pivote[2] - base[2]
+            p.pivote[1] = body.pivote[1] + dy * math.cos(ang) - dz * math.sin(ang)
+            p.pivote[2] = body.pivote[2] + dy * math.sin(ang) + dz * math.cos(ang)
+        neck.rot[0] -= 0.5
+        head.rot[0] += 0.4
+        rf.rot[0] -= 1.5
+        lf.rot[0] -= 0.7
+        rh.rot[0] += 0.15
+        lh.rot[0] += 0.15
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -430,6 +475,7 @@ def main():
     hoja_de('jirafa_posturas', jirafa, (('beber', 0), ('dormir', 0), ('cuello', 0), ('lengua', 0)), 'jirafa')
     hoja_de('bisonte_posturas', bisonte, (('revolcarse', 0), ('nieve', 0), ('bramar', 0), ('topetazo', 0)), 'bisonte')
     hoja_de('alce_posturas', alce, (('chapuzon', 0), ('frotar', 0), ('tumbarse', 0), ('sacudirse', 0)), 'alce')
+    hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
 if __name__ == '__main__':

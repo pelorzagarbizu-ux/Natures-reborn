@@ -31,7 +31,7 @@ D = {
  'komodo': ('Selva y sabana', 'Carne', 'Agresivo', 'El lagarto más grande. Su mordisco es venenoso.'),
  'castor': ('Ríos', 'Palos y corteza', 'Neutral', 'Construye presas y las repara de noche.'),
  'leon': ('Sabanas', 'Carne', 'Agresivo', 'Vive en manada. Los machos tienen melena.'),
- 'cebra': ('Sabanas', 'Hierba', 'Pacífica', 'Huye en manada y da coces.'),
+ 'cebra': ('Sabanas', 'Hierba', 'Pacífica', 'Huye en manada y da coces. Cada especie tiene sus rayas; se revuelca en el polvo, se acicala con otra y duerme de pie.'),
  'elefante': ('Sabanas', 'Hierba y frutas', 'Neutral', 'Come hierba con la trompa, se ducha, se echa polvo encima y abanica las orejas. Lanza por los aires.'),
  'rinoceronte': ('Sabanas', 'Hierba', 'Neutral', 'Pasta, se reboza en el barro, se lima el cuerno y duerme tumbado. Si le atacas, carga en línea recta.'),
  'guepardo': ('Sabanas', 'Conejos', 'Agresivo de día', 'El más rápido, pero solo unos segundos.'),

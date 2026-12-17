@@ -25,7 +25,7 @@ EN = {
  'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'The largest lizard. Its bite is venomous.'),
  'castor': ('Rivers', 'Sticks and bark', 'Neutral', 'Builds dams and repairs them at night.'),
  'leon': ('Savannas', 'Meat', 'Hostile', 'Lives in prides. Males have a mane.'),
- 'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks.'),
+ 'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks. Each species has its own stripes; it dust-bathes, grooms its friends and sleeps standing up.'),
  'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Grazes with its trunk, showers, dusts itself and fans its ears. Can toss you into the air.'),
  'rinoceronte': ('Savannas', 'Grass', 'Neutral', 'Grazes, wallows in mud, rubs its horn and naps lying down. Attack it and it charges in a straight line.'),
  'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'The fastest of all, but only for a few seconds.'),
