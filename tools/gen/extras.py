@@ -224,6 +224,11 @@ def armadura(nombre, patron, semilla, capa1=True, capa2=True, solo_botas=False):
 
 
 def generar_armaduras(A, escribir):
+    import armaduras2
+    armaduras2.generar(A, escribir)
+
+
+def generar_armaduras_antiguas(A, escribir):
     for nombre, patron, solo in (('polar', pat_polar, False), ('sabana', pat_sabana, False), ('escamas', pat_escamas, False),
                                  ('coloso', pat_coloso, False), ('plumas', pat_plumas, True)):
         l1, l2 = armadura(nombre, patron, hash(nombre) % 999, solo_botas=solo)
