@@ -126,6 +126,38 @@ def polar(accion, t):
     return raiz
 
 
+def elefante(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Elefante'))
+    n = ('head', 'trunk', 'trunk2', 'trunk3', 'right_ear', 'left_ear', 'right_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    head, t1, t2, t3, re_, le, rh = partes
+    if accion in ('cargar', 'lanzar'):
+        a = accion == 'lanzar'
+        t1.rot[0] += -2.3 if a else -0.45
+        t2.rot[0] += -0.9 if a else -0.2
+        t3.rot[0] += -0.7 if a else 0.3
+        head.rot[0] += -0.3 if a else 0.3
+        head.pivote[1] += 0 if a else 2
+        if a:
+            re_.rot[1] -= 0.5
+            le.rot[1] += 0.5
+    elif accion == 'comer':
+        t1.rot[0] -= 0.75
+        t2.rot[0] += 1.5
+        t3.rot[0] += 1.5
+    elif accion == 'abanicar':
+        re_.rot[1] -= 1.1
+        le.rot[1] += 1.1
+        t1.rot[2] += 0.3
+        t2.rot[2] += 0.3
+        t3.rot[0] -= 0.5
+        rh.rot[0] -= 0.22
+        rh.pivote[1] -= 1
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -147,6 +179,8 @@ def main():
     os.makedirs(os.path.join(RAIZ, 'build/preview'), exist_ok=True)
     hoja_de('oso_posturas', postura, (('rascarse', 3), ('escarbar', 2), ('pescar', 32), ('sentarse', 0)), 'oso_pardo')
     hoja_de('oso_polar_posturas', polar, (('acechar', 0), ('romper hielo', 15), ('revolcarse', 0), ('olfatear', 0)), 'oso_polar')
+
+    hoja_de('elefante_posturas', elefante, (('cargar', 0), ('lanzar', 0), ('comer', 0), ('abanicar', 0)), 'elefante')
 
 
 if __name__ == '__main__':

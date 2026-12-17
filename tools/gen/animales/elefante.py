@@ -103,20 +103,27 @@ def pincel(p, cara, r):
 OJOS = dict(modo='lado', iris='d8b860', desde=1)
 
 
+SEMILLA = [0]
+# gris de sabana, rebozado en polvo rojo, oscuro de bosque
+TONOS = [('8a8580', '5f5a56', 'a39e98'), ('a5705a', '74493b', 'bd8a70'), ('5d5955', '3b3836', '77726c')]
+
+
 def modelo():
+    global GRIS, GRIS_OS, GRIS_CL
+    GRIS, GRIS_OS, GRIS_CL = (hx(c) for c in TONOS[SEMILLA[0] // 13])
     cuerpo = P('body', (0, 0, 0), cajas=[
-        C((-9, -12, -13), (18, 21, 25), piel()),
-        C((-8, -11, 12), (16, 18, 3), piel(), clave='grupa'),
-        C((-7.5, -13.5, -11), (15, 2, 12), piel(), clave='cruz'),
-        C((-8.5, 7, -10), (17, 3, 20), piel(), clave='panza'),
-        C((-9.5, -9, -9), (19, 12, 8), piel(), clave='hombros'),
+        C((-9, -12, -19), (18, 21, 37), piel()),
+        C((-8, -11, 18), (16, 18, 3), piel(), clave='grupa'),
+        C((-7.5, -13.5, -16), (15, 2, 17), piel(), clave='cruz'),
+        C((-8.5, 7, -15), (17, 3, 31), piel(), clave='panza'),
+        C((-9.5, -9, -15), (19, 12, 9), piel(), clave='hombros'),
     ], hijos=[
-        P('tail', (0, -8, 15), (-15, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 12, 1), cola)], hijos=[
+        P('tail', (0, -8, 21), (-15, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 12, 1), cola)], hijos=[
             P('tail_tip', (0, 12, 0), cajas=[C((-1, 0, -1), (2, 3, 2), pincel)]),
         ]),
     ])
     tramo = lambda n, y0, w, h, hijos=(), pintar=trompa: P(n, (0, y0, 0), cajas=[C((-w / 2, 0, -w / 2), (w, h, w), pintar)], hijos=hijos)
-    cabeza_p = P('head', (0, -6, -13), cajas=[
+    cabeza_p = P('head', (0, -6, -19), cajas=[
         C((-6, -8, -9), (12, 13, 9), cabeza),
         C((-5, -10, -8), (10, 2, 7), piel(), clave='frente'),
         C((-3, 1, -11), (6, 4, 3), piel('v'), clave='base_trompa'),
@@ -124,8 +131,8 @@ def modelo():
         C((1, -11.5, -7), (4, 2, 5), piel(), clave='bulto'),
         C((-3, 4.5, -8.5), (6, 2, 4), piel(), clave='barbilla'),
     ], hijos=[
-        P('trunk', (0, 4, -9.5), (8, 0, 0), cajas=[C((-2, 0, -2), (4, 6, 4), trompa)], hijos=[
-            tramo('trunk2', 6, 3, 6, hijos=[tramo('trunk3', 6, 2, 5, pintar=punta)]),
+        P('trunk', (0, 4, -9.5), (8, 0, 0), cajas=[C((-2, 0, -2), (4, 8, 4), trompa)], hijos=[
+            tramo('trunk2', 8, 3, 8, hijos=[tramo('trunk3', 8, 2, 7, pintar=punta)]),
         ]),
         P('right_tusk', (-3.5, 3.5, -9), (55, 0, 8), cajas=[C((-0.5, 0, -0.5), (1, 7, 1), colmillo, clave='colmillo')]),
         P('left_tusk', (3.5, 3.5, -9), (55, 0, -8), cajas=[C((-0.5, 0, -0.5), (1, 7, 1), colmillo, clave='colmillo')]),
@@ -134,5 +141,5 @@ def modelo():
     ])
     pierna = lambda n, x, z: P(n, (x, 8, z), cajas=[C((-3, 0, -3), (6, 16, 6), pata, clave='pata'),
                                                    C((-3.5, 12, -3.5), (7, 4, 7), pata, clave='pie')])
-    return P('root', hijos=[cuerpo, cabeza_p, pierna('right_front_leg', -5.5, -8), pierna('left_front_leg', 5.5, -8),
-                            pierna('right_hind_leg', -5.5, 8), pierna('left_hind_leg', 5.5, 8)])
+    return P('root', hijos=[cuerpo, cabeza_p, pierna('right_front_leg', -5.5, -13), pierna('left_front_leg', 5.5, -13),
+                            pierna('right_hind_leg', -5.5, 13), pierna('left_hind_leg', 5.5, 13)])

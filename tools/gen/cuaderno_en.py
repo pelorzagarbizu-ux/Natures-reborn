@@ -26,7 +26,7 @@ EN = {
  'castor': ('Rivers', 'Sticks and bark', 'Neutral', 'Builds dams and repairs them at night.'),
  'leon': ('Savannas', 'Meat', 'Hostile', 'Lives in prides. Males have a mane.'),
  'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks.'),
- 'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Showers with its trunk and can toss you into the air.'),
+ 'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Grazes with its trunk, showers, dusts itself and fans its ears. Can toss you into the air.'),
  'rinoceronte': ('Savannas', 'Grass', 'Neutral', 'Paws the ground and charges in a straight line.'),
  'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'The fastest of all, but only for a few seconds.'),
  'suricata': ('Deserts', 'Crickets', 'Passive, tameable', 'One of them always stands on guard.'),
