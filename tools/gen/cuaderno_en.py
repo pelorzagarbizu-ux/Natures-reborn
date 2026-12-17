@@ -11,7 +11,7 @@ EN = {
  'ardilla': ('Forests and taigas', 'Acorns and seeds', 'Passive', 'Gnaws acorns and climbs at full speed.'),
  'foca': ('Cold beaches', 'Fish', 'Passive', 'Clumsy on land, very agile in the water.'),
  'tortuga_gigante': ('Beaches', 'Grass and fruit', 'Passive', 'Can live over a hundred years. Hides in its shell.'),
- 'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way.'),
+ 'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way. It rolls in dust, sweeps snow with its head and, very rarely, is born white.'),
  'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
  'tejon': ('Forests', 'Worms and roots', 'Neutral', 'Digs burrows and defends itself fiercely.'),
  'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers.'),

@@ -334,6 +334,43 @@ def jirafa(accion, t):
     return raiz
 
 
+def bisonte(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Bisonte'))
+    n = ('body', 'head', 'jaw', 'tail', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, head, jaw, tail, rf, lf, rh, lh = partes
+    if accion == 'revolcarse':
+        ang = 2.0
+        for p in (body, head, rf, lf, rh, lh):
+            p.pivote[1] += 6.5
+        for p in (head, rf, lf, rh, lh):
+            dx, dy = p.pivote[0] - body.pivote[0], p.pivote[1] - body.pivote[1]
+            p.pivote[0] = body.pivote[0] + dx * math.cos(ang) - dy * math.sin(ang)
+            p.pivote[1] = body.pivote[1] + dx * math.sin(ang) + dy * math.cos(ang)
+            p.rot[2] += ang
+        body.rot[2] += ang
+        for p, a in ((rf, -0.9), (lf, -0.3), (rh, 0.9), (lh, 0.3)):
+            p.rot[0] += a
+    elif accion == 'nieve':
+        head.pivote[1] += 4.5
+        head.pivote[0] += 2.0
+        head.rot[0] += 0.75
+        head.rot[1] += 0.8
+    elif accion == 'bramar':
+        head.rot[0] -= 0.3
+        head.pivote[1] += 1.5
+        jaw.rot[0] += 0.6
+        tail.rot[0] -= 0.9
+    elif accion == 'topetazo':
+        head.pivote[1] += 2.5
+        head.rot[0] += 0.6
+        rf.rot[0] -= 0.8
+        tail.rot[0] -= 1.4
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -344,9 +381,10 @@ def hoja_de(nombre_archivo, funcion, posturas, carpeta):
             ImageDraw.Draw(im).text((10, 10), nombre, fill=(0, 0, 0))
             hoja.paste(im, (i * 400, j * 400))
     hoja.save(os.path.join(RAIZ, 'build/preview/%s.png' % nombre_archivo))
-    tres = Image.new('RGB', (1500, 400))
+    sufijos = [s for s in ('', '_1', '_2', '_3') if os.path.exists(base + s + '.png')]
+    tres = Image.new('RGB', (500 * len(sufijos), 400))
     capa = LAYER.replace('OsoPardo', ''.join(x.title() for x in carpeta.split('_')))
-    for i, suf in enumerate(('', '_1', '_2')):
+    for i, suf in enumerate(sufijos):
         tres.paste(render(leer(capa), Image.open(base + suf + '.png').convert('RGBA'), math.radians(-35), math.radians(18), tam=(500, 400), ocultar=('tongue',)), (i * 500, 0))
     tres.save(os.path.join(RAIZ, 'build/preview/%s_variantes.png' % carpeta))
 
@@ -361,6 +399,7 @@ def main():
     hoja_de('hipopotamo_posturas', hipopotamo, (('pastar', 0), ('cola', 0), ('siesta', 0), ('chapoteo', 0)), 'hipopotamo')
     hoja_de('gorila_posturas', gorila, (('aseo', 0), ('nido', 0), ('siesta', 0), ('otear', 0)), 'gorila')
     hoja_de('jirafa_posturas', jirafa, (('beber', 0), ('dormir', 0), ('cuello', 0), ('lengua', 0)), 'jirafa')
+    hoja_de('bisonte_posturas', bisonte, (('revolcarse', 0), ('nieve', 0), ('bramar', 0), ('topetazo', 0)), 'bisonte')
 
 
 if __name__ == '__main__':

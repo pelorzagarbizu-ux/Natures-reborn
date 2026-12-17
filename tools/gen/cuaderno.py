@@ -17,7 +17,7 @@ D = {
  'ardilla': ('Bosques y taigas', 'Bellotas y semillas', 'Pacífica', 'Roe bellotas y trepa a toda velocidad.'),
  'foca': ('Playas frías', 'Pescado', 'Pacífica', 'Torpe en tierra, muy ágil nadando.'),
  'tortuga_gigante': ('Playas', 'Hierba y frutas', 'Pacífica', 'Puede vivir más de cien años. Se esconde en su caparazón.'),
- 'bisonte': ('Llanuras', 'Hierba', 'Neutral', 'Va en manadas; si cargan, apártate.'),
+ 'bisonte': ('Llanuras', 'Hierba', 'Neutral', 'Va en manadas; si cargan, apártate. Se revuelca en la tierra, barre la nieve con la cabeza y, muy raras veces, nace blanco.'),
  'hipopotamo': ('Pantanos', 'Hierba', 'Neutral', 'Pasta, chapotea, duerme y hace girar la cola para marcar territorio. Mucho más peligroso de lo que parece.'),
  'tejon': ('Bosques', 'Gusanos y raíces', 'Neutral', 'Excava madrigueras y se defiende con fiereza.'),
  'alce': ('Taigas', 'Hojas y trigo', 'Neutral', 'Enorme; brama y carga con sus astas.'),
