@@ -19,14 +19,11 @@ jobs:
           [ -z "$MC" ] && MC=$(find ~/.gradle .gradle -path '*minecraft*' -name '*.jar' -size +10M 2>/dev/null | grep -v sources | head -1)
           echo "MC=$MC"
           FR=$(find ~/.gradle -name 'fabric-rendering-v1*.jar' | grep -v sources | head -1); echo "FR=$FR"
-          for c in net.minecraft.client.renderer.entity.layers.RenderLayer net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer \
-                   net.minecraft.client.renderer.SubmitNodeCollector net.minecraft.client.renderer.entity.state.HumanoidRenderState \
-                   net.minecraft.client.renderer.entity.state.AvatarRenderState net.minecraft.client.renderer.entity.player.AvatarRenderer \
-                   net.minecraft.client.model.HumanoidModel net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer \
-                   net.minecraft.client.renderer.entity.LivingEntityRenderer; do
-            echo "=== $c"; javap -p -cp "$MC" $c 2>&1 | head -80
-          done
-          echo "=== HumanoidArmorLayer code"; javap -c -p -cp "$MC" net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer 2>&1 | grep -E "invoke|Method|getfield" | head -80
-          for c in $(unzip -l "$FR" | grep -oE 'net/fabricmc/fabric/api/client/rendering/v1/[A-Za-z]*(Armor|Layer|Feature)[A-Za-z]*\.class' | sed 's/\.class//; s#/#.#g'); do
-            echo "=== $c"; javap -p -cp "$FR:$MC" $c 2>&1 | head -40
-          done
+          echo "=== Factory"; javap -p -cp "$FR:$MC" 'net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer$Factory'
+          echo "=== ArmorRenderer code"; javap -c -p -cp "$FR:$MC" net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer | grep -E "Method|invoke|iload|ifeq" | head -60
+          echo "=== RenderTypes"; javap -p -cp "$MC" net.minecraft.client.renderer.rendertype.RenderTypes 2>&1 | grep -iE "armor|entityCutout|class" | head
+          echo "=== Model"; javap -p -cp "$MC" net.minecraft.client.model.Model | head -30
+          echo "=== OverlayTexture"; javap -p -cp "$MC" net.minecraft.client.renderer.texture.OverlayTexture | grep -E "NO_OVERLAY|class"
+          echo "=== ArmorModelSet"; javap -p -cp "$MC" net.minecraft.client.renderer.entity.ArmorModelSet | head -20
+          echo "=== Ctx"; javap -p -cp "$MC" 'net.minecraft.client.renderer.entity.EntityRendererProvider$Context' | head -30
+          echo "=== Equippable"; javap -p -cp "$MC" net.minecraft.world.item.equipment.Equippable | grep -E "assetId|slot\(" 
