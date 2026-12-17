@@ -359,7 +359,8 @@ def main(solo=None):
         en['entity.animales.%s' % i] = n_en
         es['item.animales.%s_spawn_egg' % i] = 'Huevo generador de %s' % (n_es[0].lower() + n_es[1:]) if not n_es.startswith('Dragón') else 'Huevo generador de dragón de Komodo'
         en['item.animales.%s_spawn_egg' % i] = '%s Spawn Egg' % n_en
-        huevo(c1, c2, hash(i) % 997).save(os.path.join(A, 'textures/item/%s_spawn_egg.png' % i))
+        import iconos16
+        iconos16.huevo(i, c1, c2).save(os.path.join(A, 'textures/item/%s_spawn_egg.png' % i))
         modelo_objeto('%s_spawn_egg' % i)
         t = tabla_botin(botin)
         t['random_sequence'] = 'animales:entities/%s' % i
@@ -367,14 +368,11 @@ def main(solo=None):
     for o, (n_es, n_en, plantilla, colores, _comida) in OBJETOS.items():
         es['item.animales.%s' % o] = n_es
         en['item.animales.%s' % o] = n_en
-        import iconos
-        propio = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'iconos_usuario', o + '.png')
-        if os.path.exists(propio):   # icono dibujado por el usuario: tiene prioridad sobre el generado
-            img = Image.open(propio).convert('RGBA')
-        elif o in iconos.OBJ:
-            img = iconos.icono(o, hash(o) % 991)
-        else:
-            img = icono(plantilla, colores, hash(o) % 997)
+        import iconos16
+        img = iconos16.icono(o)   # iconos nuevos estilo Minecraft (16x16), dibujados por plantillas
+        if img is None:
+            import iconos
+            img = iconos.icono(o, hash(o) % 991) if o in iconos.OBJ else icono(plantilla, colores, hash(o) % 997)
         img.save(os.path.join(A, 'textures/item/%s.png' % o))
         modelo_objeto(o)
     import extras
