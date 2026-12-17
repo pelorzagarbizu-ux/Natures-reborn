@@ -445,6 +445,45 @@ def cebra(accion, t):
     return raiz
 
 
+def bufalo(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Bufalo'))
+    n = ('body', 'head', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n] + [raiz.buscar('tail'), raiz.buscar('bird')]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, head, rf, lf, rh, lh, tail, bird = partes
+    if accion != 'picabueyes':
+        bird.cajas = []
+    if accion in ('barro', 'rumiar'):
+        body.pivote[1] += 5.5
+        head.pivote[1] += 4.5
+        for p, dx in ((rf, -0.6), (lf, 0.6), (rh, -1.2), (lh, 1.2)):
+            p.pivote[0] += dx
+            p.pivote[1] += 6
+            p.rot[0] -= 1.5
+    if accion == 'barro':
+        ang = 0.8
+        for p in (rf, lf, rh, lh):
+            dx, dy = p.pivote[0] - body.pivote[0], p.pivote[1] - body.pivote[1]
+            p.pivote[0] = body.pivote[0] + dx * math.cos(ang) - dy * math.sin(ang)
+            p.pivote[1] = body.pivote[1] + dx * math.sin(ang) + dy * math.cos(ang)
+            p.rot[2] += ang
+        body.rot[2] += ang
+        head.rot[2] += ang * 0.4
+        head.rot[0] += 0.1
+    elif accion == 'picabueyes':
+        head.rot[1] += 0.75
+        head.rot[0] -= 0.15
+        bird.rot[0] += 0.3
+    elif accion == 'amenazar':
+        head.rot[0] += 0.45
+        head.pivote[1] += 1.5
+        head.rot[2] += 0.15
+        rf.rot[0] -= 0.8
+        tail.rot[0] -= 0.9
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -475,6 +514,7 @@ def main():
     hoja_de('jirafa_posturas', jirafa, (('beber', 0), ('dormir', 0), ('cuello', 0), ('lengua', 0)), 'jirafa')
     hoja_de('bisonte_posturas', bisonte, (('revolcarse', 0), ('nieve', 0), ('bramar', 0), ('topetazo', 0)), 'bisonte')
     hoja_de('alce_posturas', alce, (('chapuzon', 0), ('frotar', 0), ('tumbarse', 0), ('sacudirse', 0)), 'alce')
+    hoja_de('bufalo_posturas', bufalo, (('barro', 0), ('rumiar', 0), ('picabueyes', 0), ('amenazar', 0)), 'bufalo')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

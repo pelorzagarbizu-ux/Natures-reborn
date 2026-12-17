@@ -62,7 +62,7 @@ EN = {
  'okapi': ('Jungle', 'Fruit and berries', 'Passive, very shy', 'A relative of the giraffe. Cleans its ears with its tongue.'),
  'tapir': ('Jungle and mangroves', 'Melon and fruit', 'Passive', 'Loves bathing. Its trunk never keeps still.'),
  'nu': ('Savannas', 'Wheat', 'Passive', 'Travels in huge herds, all in the same direction.'),
- 'bufalo': ('Savannas', 'Wheat', 'Neutral', 'Attack one and the whole herd charges.'),
+ 'bufalo': ('Savannas', 'Wheat', 'Neutral', 'Cape, forest or savanna buffalo. It wallows in mud, chews the cud lying down, sometimes carries an egret and paws the ground as a warning. Attack one and the whole herd charges.'),
  'gacela': ('Savannas', 'Wheat', 'Passive', 'Flees with stiff-legged bounces.'),
  'ciervo': ('Forests', 'Wheat and apples', 'Neutral', 'Stags bellow and fight with their antlers. Hinds have none.'),
  'cabra_montes': ('Hills and peaks', 'Wheat', 'Neutral', 'Climbs almost vertical rock walls.'),

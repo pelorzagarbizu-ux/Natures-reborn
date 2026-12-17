@@ -109,7 +109,7 @@ ANIMALES = {
     'okapi': ('OkapiLayer', {}),
     'tapir': ('TapirLayer', {}),
     'nu': ('NuLayer', {}),
-    'bufalo': ('BufaloLayer', {}),
+    'bufalo': ('BufaloLayer', {'variantes': 3}),
     'gacela': ('GacelaLayer', {}),
     'ciervo': ('CiervoLayer', {'hembra': True}),
     'cabra_montes': ('CabraMontesLayer', {}),

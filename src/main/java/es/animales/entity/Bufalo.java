@@ -92,7 +92,7 @@ import es.animales.ModItems;
 import es.animales.entity.ai.AccionQuietaGoal;
 
 /**
- * Búfalo cafre: parece tranquilo pastando, pero si atacas a uno carga toda la manada con los cuernos por delante.
+ * Búfalo africano (cafre, de bosque y de sabana): parece tranquilo pastando, pero si atacas a uno carga toda la manada con los cuernos por delante.
  */
 @SuppressWarnings("unused")
 public class Bufalo extends AnimalBase {
@@ -102,6 +102,10 @@ public class Bufalo extends AnimalBase {
 
 
 	public static final int ESP_PASTAR = 0;
+	// acciones propias
+	public static final int BARRO = 1, RUMIAR = 2, PICABUEYES = 3, AMENAZAR = 4;
+	// especies
+	public static final int CAFRE = 0, BOSQUE = 1, SABANA = 2;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH, SoundEvents.RAVAGER_STEP, 1.5F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -114,6 +118,64 @@ public class Bufalo extends AnimalBase {
 	@Override protected boolean defiendeEnGrupo() { return true; }
 	@Override protected double velocidadAtaque() { return 1.6; }
 	@Override public int getAmbientSoundInterval() { return 300; }
+	@Override public int variantes() { return 3; }
+
+	/** El cafre es el más común. */
+	@Override
+	protected int elegirVariante() {
+		int dado = this.random.nextInt(10);
+		return dado < 6 ? CAFRE : dado < 8 ? BOSQUE : SABANA;
+	}
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22) {
+			this.empezarAccion(BARRO, 140);
+		} else if (dado < 48) {
+			this.empezarAccion(RUMIAR, 260);
+		} else if (dado < 68 && !this.isBaby()) {
+			this.empezarAccion(PICABUEYES, 160);
+		} else if (dado < 80 && !this.isBaby() && level.getNearestPlayer(this, 8.0) != null) {   // aviso: no carga, solo advierte
+			this.getLookControl().setLookAt(level.getNearestPlayer(this, 8.0));
+			this.empezarAccion(AMENAZAR, 60);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BARRO && pasados % 6 == 0) {
+			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()),
+				this.getX(), this.getY() + 0.2, this.getZ(), 12, 0.8, 0.2, 0.8, 0.15);
+			if (pasados % 36 == 0) {
+				this.playSound(SoundEvents.MUD_STEP, 1.0F, 0.7F);
+			}
+		} else if (accion == RUMIAR && pasados % 45 == 20) {
+			this.playSound(SoundEvents.HORSE_EAT, 0.5F, 0.6F);
+		} else if (accion == PICABUEYES && pasados % 60 == 10) {
+			this.playSound(SoundEvents.PARROT_AMBIENT, 0.5F, 0.7F);
+		} else if (accion == AMENAZAR) {
+			if (pasados == 4 || pasados == 40) {
+				this.playSound(SoundEvents.RAVAGER_ROAR, 0.6F, 1.5F);
+			}
+			if (pasados % 12 == 6) {
+				level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+					this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.05, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == BOSQUE ? 0.8 : this.variante() == SABANA ? 0.92 : 1.0;
+		AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
 
 	@Override
 	protected void objetivosPropios() {
