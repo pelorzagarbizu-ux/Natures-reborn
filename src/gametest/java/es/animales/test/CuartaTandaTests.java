@@ -45,7 +45,8 @@ public class CuartaTandaTests {
 		}
 		h.assertTrue(todos.size() == 40, "son 40");
 		h.runAfterDelay(40, () -> {
-			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity), "sigue vivo tras 2 segundos: " + e.getType());
+			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity), "sigue vivo tras 2 segundos: " + e.getType()
+				+ (e instanceof net.minecraft.world.entity.LivingEntity l && l.getLastDamageSource() != null ? " (" + l.getLastDamageSource().getMsgId() + " de " + l.getLastDamageSource().getEntity() + ")" : ""));
 			h.succeed();
 		});
 	}
