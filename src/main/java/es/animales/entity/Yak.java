@@ -264,6 +264,60 @@ public class Yak extends AnimalBase {
 		return i == 2 ? (this.isVehicle() ? 1.0F : 0.0F) : i == 1 ? (this.tieneCofre() ? 1.0F : 0.0F) : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int RUMIAR = 1, REVOLCARSE = 2, GRUNIR = 3, HOZAR = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && !this.isVehicle()) {
+			this.empezarAccion(RUMIAR, 260);
+		} else if (dado >= 26 && dado < 42 && !this.isVehicle() && !this.tieneCofre()) {
+			this.empezarAccion(REVOLCARSE, 120);
+		} else if (dado >= 42 && dado < 62 && !this.isVehicle()) {
+			this.empezarAccion(GRUNIR, 50);
+		} else if (dado >= 62 && dado < 82 && !this.isVehicle()) {
+			this.empezarAccion(HOZAR, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == RUMIAR) {
+			if (pasados % 45 == 6) {
+				this.playSound(SoundEvents.HORSE_EAT, 0.5F, 0.5F);
+			}
+		}
+		if (accion == REVOLCARSE) {
+			if (pasados % 30 == 6) {
+				this.playSound(SoundEvents.RAVAGER_STEP, 0.6F, 0.8F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == GRUNIR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.RAVAGER_AMBIENT, 0.8F, 1.5F);
+			}
+		}
+		if (accion == HOZAR) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.SNOW_BREAK, 0.7F, 0.8F);
+			}
+			if (pasados % 8 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { return this.random.nextInt(this.variantes()); }
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.WHEAT) || s.is(Items.HAY_BLOCK);

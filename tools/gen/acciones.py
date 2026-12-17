@@ -1,0 +1,232 @@
+"""Animaciones propias descritas como datos: de aquí salen a la vez el Java (modelo y entidad), los textos de
+las pruebas y la vista previa, así no pueden descuadrarse.
+
+pose: (parte, canal, base, amplitud, frecuencia, fase) -> valor = (base + amplitud*sin(t*frec+fase)) * peso.
+canales: x y z (desplaza), rx ry rz (gira), sy (estira). parte '*' con 'rodar' vuelca el cuerpo entero.
+"""
+import math, os, re, json, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+PATAS = ('rf', 'lf', 'rh', 'lh')
+
+
+def P_(parte, canal, base=0.0, amp=0.0, frec=0.0, fase=0.0):
+    return (parte, canal, base, amp, frec, fase)
+
+
+def tumbar(largo, cuello=True):
+    """Echado sobre la barriga con las patas dobladas. largo = altura del pivote de las patas sobre el suelo."""
+    baja = largo - 3.0
+    pose = [P_('body', 'y', baja)]
+    pose.append(P_('neck' if cuello else 'head', 'y', baja - 0.5))
+    for p in PATAS:
+        pose += [P_(p, 'y', baja + 0.5), P_(p, 'rx', -1.5 if p in ('rf', 'lf') else -1.52),
+                 P_(p, 'x', -0.8 if p[0] == 'r' else 0.8)]
+    return pose
+
+
+def rodar(base, amp, frec, fase=0.0):
+    return [P_('*', 'rodar', base, amp, frec, fase)]
+
+
+# ---------------------------------------------------------------- las cinco
+def animales():
+    a = {}
+    a['nu'] = dict(clase='Nu', cuello=True, partes={}, acciones=[
+        dict(n='BRINCAR', peso=18, dur=60, cond='!this.isBaby()', sonido=('GOAT_LONG_JUMP', 20, 0.8, 0.8), polvo=('DIRT', 8), pose=[
+            P_('body', 'y', -3.0, 3.0, 0.55), P_('neck', 'y', -3.0, 3.0, 0.55), P_('body', 'rx', 0.0, 0.3, 0.55, 1.6),
+            P_('neck', 'rx', 0.4, 0.3, 0.55), P_('rf', 'y', -3.0, 3.0, 0.55), P_('lf', 'y', -3.0, 3.0, 0.55),
+            P_('rh', 'y', -3.5, 3.5, 0.55), P_('lh', 'y', -3.5, 3.5, 0.55), P_('rf', 'rx', -0.3, 0.7, 0.55),
+            P_('lf', 'rx', 0.2, 0.7, 0.55, 1.0), P_('rh', 'rx', 0.5, 0.6, 0.55, 3.1), P_('lh', 'rx', 0.3, 0.6, 0.55, 3.6),
+            P_('tail', 'rz', 0.0, 0.9, 0.8), P_('tail', 'rx', 0.7)], vista=2.8),
+        dict(n='BEBER', peso=20, dur=120, cond='true', sonido=('GENERIC_DRINK', 24, 0.5, 0.8), polvo=None, pose=[
+            P_('neck', 'rx', 0.95, 0.04, 0.3), P_('neck', 'y', 2.0), P_('head', 'rx', -0.1, 0.07, 0.6),
+            P_('rf', 'rz', 0.16), P_('lf', 'rz', -0.16), P_('body', 'rx', 0.1), P_('tail', 'rz', 0.0, 0.35, 0.15)], vista=0),
+        dict(n='ARRODILLARSE', peso=18, dur=90, cond='!this.isBaby()', sonido=('GOAT_RAM_IMPACT', 30, 0.6, 1.0), polvo=('DIRT', 10), pose=[
+            P_('body', 'rx', 0.3), P_('body', 'y', 2.5), P_('neck', 'y', 6.0), P_('neck', 'rx', 0.5, 0.12, 0.45),
+            P_('head', 'rz', 0.0, 0.3, 0.45), P_('rf', 'y', 6.0), P_('lf', 'y', 6.0), P_('rf', 'rx', 1.45), P_('lf', 'rx', 1.45),
+            P_('tail', 'rx', 0.8, 0.3, 0.5)], vista=0),
+        dict(n='REVOLCARSE', peso=16, dur=100, cond='true', sonido=('GENERIC_SPLASH', 40, 0.3, 0.6), polvo=('DIRT', 6), pose=
+             tumbar(11) + rodar(1.1, 0.8, 0.25) + [P_('neck', 'rx', 0.2), P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2)], vista=2),
+    ])
+    a['yak'] = dict(clase='Yak', cuello=False, partes={}, acciones=[
+        dict(n='RUMIAR', peso=26, dur=260, cond='!this.isVehicle()', sonido=('HORSE_EAT', 45, 0.5, 0.5), polvo=None, pose=
+             tumbar(8, False) + [P_('head', 'rx', -0.1, 0.06, 0.06), P_('head', 'ry', 0.0, 0.25, 0.04), P_('head', 'z', 0.0, 0.25, 0.5)], vista=0),
+        dict(n='REVOLCARSE', peso=16, dur=120, cond='!this.isVehicle() && !this.tieneCofre()', sonido=('RAVAGER_STEP', 30, 0.6, 0.8), polvo=('DIRT', 6), pose=
+             tumbar(8, False) + rodar(0.9, 0.6, 0.22) + [P_('head', 'rz', 0.4), P_('rf', 'rx', 0.0, 0.4, 0.5), P_('lh', 'rx', 0.0, 0.4, 0.45, 2)], vista=2),
+        dict(n='GRUNIR', peso=20, dur=50, cond='!this.isVehicle()', sonido=('RAVAGER_AMBIENT', 22, 0.8, 1.5), polvo=None, pose=[
+            P_('head', 'rx', -0.75, 0.08, 0.9), P_('head', 'y', -2.0), P_('body', 'rx', -0.04), P_('tail', 'rx', 0.9, 0.2, 0.4)], vista=0),
+        dict(n='HOZAR', peso=20, dur=110, cond='!this.isVehicle()', sonido=('SNOW_BREAK', 14, 0.7, 0.8), polvo=('SNOW_BLOCK', 8), pose=[
+            P_('head', 'rx', 0.55), P_('head', 'y', 2.5), P_('head', 'ry', 0.0, 0.5, 0.2), P_('head', 'rz', 0.0, 0.25, 0.2),
+            P_('rf', 'rx', -0.2, 0.35, 0.4), P_('tail', 'rz', 0.0, 0.4, 0.12)], vista=0),
+    ])
+    a['okapi'] = dict(clase='Okapi', cuello=True, partes={}, acciones=[
+        dict(n='RAMONEAR', peso=28, dur=120, cond='true', sonido=('LLAMA_EAT', 20, 0.5, 1.1), polvo=('OAK_LEAVES', 14), pose=[
+            P_('neck', 'rx', -0.55, 0.06, 0.2), P_('head', 'rx', -0.3, 0.18, 0.7), P_('head', 'rz', 0.0, 0.25, 0.25),
+            P_('tongue', 'z', -1.0, 1.0, 0.5), P_('tail', 'rz', 0.0, 0.3, 0.2)], vista=0, ver=('tongue',)),
+        dict(n='ESCUCHAR', peso=26, dur=80, cond='true', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', -0.45), P_('head', 'rx', 0.25), P_('head', 'ry', 0.0, 0.7, 0.09),
+            P_('re', 'ry', 0.0, 0.8, 0.35), P_('le', 'ry', 0.0, 0.8, 0.29, 1.7), P_('re', 'rz', 0.4), P_('le', 'rz', -0.4),
+            P_('rf', 'rx', -0.35)], vista=0),
+        dict(n='DORMIR', peso=18, dur=300, cond='true', sonido=('LLAMA_AMBIENT', 120, 0.25, 0.6), polvo=None, pose=
+             tumbar(12) + [P_('neck', 'ry', 2.3), P_('neck', 'rx', 0.15, 0.03, 0.08), P_('head', 'rx', 0.45),
+                           P_('re', 'rz', -0.3), P_('le', 'rz', 0.3), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+        dict(n='ACICALAR', peso=18, dur=100, cond='true', sonido=('LLAMA_EAT', 30, 0.3, 1.5), polvo=None, pose=[
+            P_('neck', 'ry', 2.0), P_('neck', 'rx', 0.1, 0.08, 0.5), P_('head', 'rx', 0.2, 0.2, 0.9), P_('head', 'ry', 0.5),
+            P_('tongue', 'z', -0.6, 1.2, 0.9), P_('tail', 'rz', 0.0, 0.6, 0.4)], vista=0, ver=('tongue',)),
+    ])
+    a['ciervo'] = dict(clase='Ciervo', cuello=True, partes={}, acciones=[
+        dict(n='BERREAR', peso=18, dur=80, cond='!this.hembra() && !this.isBaby()', sonido=('RAVAGER_AMBIENT', 34, 1.2, 1.5), polvo=None, pose=[
+            P_('neck', 'rx', -0.15, 0.04, 0.5), P_('head', 'rx', -0.85, 0.07, 1.3), P_('body', 'rx', -0.06),
+            P_('tail', 'rx', 0.5), P_('lf', 'rx', -0.15)], vista=0),
+        dict(n='FROTAR', peso=18, dur=100, cond='!this.hembra() && !this.isBaby()', sonido=('AXE_STRIP', 18, 0.6, 1.2), polvo=('OAK_LOG', 7), pose=[
+            P_('neck', 'rx', 0.55, 0.2, 0.55), P_('head', 'rx', 0.45), P_('head', 'rz', 0.0, 0.45, 0.55), P_('neck', 'ry', 0.0, 0.3, 0.28),
+            P_('rh', 'rx', 0.25), P_('lh', 'rx', 0.25)], vista=0),
+        dict(n='TUMBARSE', peso=24, dur=240, cond='true', sonido=('HORSE_EAT', 50, 0.3, 1.0), polvo=None, pose=
+             tumbar(12) + [P_('neck', 'rx', -0.15), P_('head', 'ry', 0.0, 0.5, 0.035), P_('head', 'z', 0.0, 0.2, 0.55),
+                           P_('re', 'rz', 0.0, 0.25, 0.17)], vista=0),
+        dict(n='SACUDIRSE', peso=16, dur=36, cond='true', sonido=('WOOL_STEP', 6, 0.7, 0.8), polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.2, 1.7), P_('neck', 'rz', 0.0, 0.25, 1.7, 0.9), P_('head', 'rz', 0.0, 0.45, 1.7, 1.8),
+            P_('tail', 'rz', 0.0, 0.8, 1.7, 2.5), P_('neck', 'rx', 0.35), P_('re', 'rz', 0.0, 0.5, 2.1), P_('le', 'rz', 0.0, 0.5, 2.1, 1)], vista=1),
+    ])
+    a['reno'] = dict(clase='Reno', cuello=True, partes={}, acciones=[
+        dict(n='TUMBARSE', peso=24, dur=240, cond='true', sonido=('GOAT_EAT', 50, 0.3, 0.7), polvo=None, pose=
+             tumbar(10) + [P_('neck', 'rx', -0.3), P_('head', 'ry', 0.0, 0.4, 0.035), P_('head', 'z', 0.0, 0.2, 0.55),
+                           P_('re', 'rz', 0.0, 0.3, 0.15)], vista=0),
+        dict(n='SACUDIRSE', peso=18, dur=40, cond='true', sonido=('SNOW_STEP', 6, 0.7, 1.2), polvo=('SNOW_BLOCK', 4), pose=[
+            P_('body', 'rz', 0.0, 0.22, 1.7), P_('neck', 'rz', 0.0, 0.2, 1.7, 0.9), P_('head', 'rz', 0.0, 0.4, 1.7, 1.8),
+            P_('tail', 'rz', 0.0, 0.8, 1.7, 2.5), P_('neck', 'rx', 0.3)], vista=1),
+        dict(n='RETOZAR', peso=18, dur=60, cond='true', sonido=('GOAT_LONG_JUMP', 20, 0.6, 1.2), polvo=('SNOW_BLOCK', 6), pose=[
+            P_('body', 'y', -3.0, 3.0, 0.6), P_('neck', 'y', -3.0, 3.0, 0.6), P_('rf', 'y', -3.0, 3.0, 0.6), P_('lf', 'y', -3.0, 3.0, 0.6),
+            P_('rh', 'y', -3.0, 3.0, 0.6), P_('lh', 'y', -3.0, 3.0, 0.6), P_('rf', 'rx', -0.6, 0.4, 0.6), P_('lf', 'rx', -0.6, 0.4, 0.6, 0.6),
+            P_('rh', 'rx', 0.5, 0.4, 0.6, 3.1), P_('lh', 'rx', 0.5, 0.4, 0.6, 3.7), P_('neck', 'rx', -0.2, 0.2, 0.6), P_('tail', 'rx', 1.1)], vista=2.6),
+        dict(n='RASCARSE', peso=18, dur=80, cond='true', sonido=('GOAT_AMBIENT', 60, 0.4, 0.8), polvo=None, pose=[
+            P_('rh', 'rx', -1.15, 0.28, 1.3), P_('rh', 'x', -1.2), P_('rh', 'rz', -0.15), P_('neck', 'ry', -1.1),
+            P_('neck', 'rx', 0.45), P_('head', 'rz', -0.35, 0.1, 1.3), P_('body', 'rz', 0.07), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
+    ])
+    return a
+
+
+CAMPO = {'x': 'x', 'y': 'y', 'z': 'z', 'rx': 'xRot', 'ry': 'yRot', 'rz': 'zRot', 'sy': 'yScale'}
+
+
+def f(v):
+    return ('%.3f' % v).rstrip('0').rstrip('.') + 'F' if v != int(v) else '%dF' % v
+
+
+def expr(base, amp, frec, fase):
+    e = f(base)
+    if amp:
+        s = 'Mth.sin(t * %s%s)' % (f(frec), (' + ' + f(fase)) if fase else '')
+        e = '%s * %s' % (f(amp), s) if not base else '%s + %s * %s' % (e, f(amp), s)
+    return '(%s) * e' % e
+
+
+def java_modelo(d):
+    out = ['\t/** Las posturas propias (generadas por tools/gen/acciones.py). */',
+           '\tprivate void accion(final AnimalRenderState s) {',
+           '\t\tfloat e = s.pesoAccion, t = s.edadAccion;',
+           '\t\tif (neck != null) neck.yRot *= 1 - e;' if d['cuello'] else '',
+           '\t\thead.yRot *= 1 - e;',
+           '\t\tswitch (s.accion) {']
+    for ac in d['acciones']:
+        out.append('\t\t\tcase %s.%s -> {' % (d['clase'], ac['n']))
+        roll = None
+        for parte, canal, base, amp, frec, fase in ac['pose']:
+            if canal == 'rodar':
+                roll = (base, amp, frec, fase)
+            elif parte == 'tongue':
+                out.append('\t\t\t\tlengua.visible = true; lengua.%s += %s;' % (CAMPO[canal], expr(base, amp, frec, fase)))
+            else:
+                out.append('\t\t\t\t%s.%s += %s;' % (parte, CAMPO[canal], expr(base, amp, frec, fase)))
+        if roll:
+            out.append('\t\t\t\tfloat ang = %s;' % expr(*roll))
+            cab = 'neck' if d['cuello'] else 'head'
+            out.append('\t\t\t\t' + ' '.join('rodar(%s, body, ang);' % p for p in (cab,) + PATAS))
+            out.append('\t\t\t\tbody.zRot += ang; %s.zRot += ang * 0.5F;' % cab)
+        out.append('\t\t\t}')
+    out += ['\t\t\tdefault -> {}', '\t\t}', '\t}']
+    return '\n'.join(x for x in out if x) + '\n'
+
+
+def java_entidad(d, variantes_extra=''):
+    ns = ', '.join('%s = %d' % (ac['n'], i + 1) for i, ac in enumerate(d['acciones']))
+    out = ['\t// ---- acciones propias (generadas por tools/gen/acciones.py) ----',
+           '\tpublic static final int %s;' % ns, '',
+           '\t@Override protected boolean tieneAcciones() { return true; }', '',
+           '\t@Override', '\tprotected void buscarAccion(final ServerLevel level) {',
+           '\t\tint dado = this.random.nextInt(100);']
+    tope = 0
+    for i, ac in enumerate(d['acciones']):
+        ini, tope = tope, tope + ac['peso']
+        cond = 'dado < %d' % tope if i == 0 else 'dado >= %d && dado < %d' % (ini, tope)
+        if ac['cond'] != 'true':
+            cond += ' && ' + ac['cond']
+        out.append('\t\t%sif (%s) {' % ('} else ' if i else '', cond) if i else '\t\tif (%s) {' % cond)
+        out.append('\t\t\tthis.empezarAccion(%s, %d);' % (ac['n'], ac['dur']))
+    out += ['\t\t}', '\t}', '', '\t@Override',
+            '\tprotected void durante(final ServerLevel level, final int accion, final int pasados) {']
+    for ac in d['acciones']:
+        cuerpo = []
+        if ac['sonido']:
+            nombre, cada, vol, tono = ac['sonido']
+            v = '.value()' if nombre in ('GENERIC_DRINK', 'AXE_STRIP_X') else ''
+            if nombre == 'GOAT_RAM_IMPACT' or nombre == 'GOAT_LONG_JUMP' or nombre == 'GOAT_EAT' or True:
+                cuerpo.append('\t\t\tif (pasados %% %d == %d) {\n\t\t\t\tthis.playSound(SoundEvents.%s%s, %s, %s);\n\t\t\t}' % (
+                    cada, min(6, cada - 1), nombre, v, f(vol), f(tono)))
+        if ac['polvo']:
+            bloque, cada = ac['polvo']
+            cuerpo.append('\t\t\tif (pasados %% %d == 0) {\n\t\t\t\tlevel.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,\n'
+                          '\t\t\t\t\tnet.minecraft.world.level.block.Blocks.%s.defaultBlockState()), this.getX(), this.getY() + %s, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);\n\t\t\t}' % (
+                              cada, bloque, '1.6' if bloque.startswith('OAK') else '0.1'))
+        if cuerpo:
+            out.append('\t\tif (accion == %s) {' % ac['n'])
+            out += cuerpo
+            out.append('\t\t}')
+    out += ['\t}', '']
+    return '\n'.join(out) + variantes_extra
+
+
+def pose_vista(raiz, d, accion, partes_nombres):
+    """Aplica la pose a un modelo leído del Java (vista previa), en el momento 'vista'."""
+    ac = next(x for x in d['acciones'] if x['n'] == accion)
+    t = ac['vista']
+    cab = 'neck' if d['cuello'] else 'head'
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue',
+                   rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
+    partes = {}
+    for k, v in nombres.items():
+        p = next((q for q in raiz.todas() if q.nombre == v), None)
+        if p is not None:
+            p.pivote, p.rot = list(p.pivote), list(p.rot)
+            partes[k] = p
+    if 'tongue' in partes and 'tongue' not in ac.get('ver', ()):
+        partes['tongue'].cajas = []
+    roll = 0
+    for parte, canal, base, amp, frec, fase in ac['pose']:
+        v = base + amp * math.sin(t * frec + fase)
+        if canal == 'rodar':
+            roll = v
+            continue
+        if parte not in partes:
+            continue
+        p = partes[parte]
+        i = dict(x=0, y=1, z=2, rx=0, ry=1, rz=2).get(canal)
+        if canal in ('x', 'y', 'z'):
+            p.pivote[i] += v
+        elif canal != 'sy':
+            p.rot[i] += v
+    if roll:
+        b = partes['body']
+        for k in (cab,) + PATAS:
+            p = partes[k]
+            dx, dy = p.pivote[0] - b.pivote[0], p.pivote[1] - b.pivote[1]
+            p.pivote[0] = b.pivote[0] + dx * math.cos(roll) - dy * math.sin(roll)
+            p.pivote[1] = b.pivote[1] + dx * math.sin(roll) + dy * math.cos(roll)
+            if k != cab:
+                p.rot[2] += roll
+        b.rot[2] += roll
+        partes[cab].rot[2] += roll * 1.5
+    return raiz

@@ -121,6 +121,60 @@ public class Okapi extends AnimalBase {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_LENGUA, 50, 600, m -> true, m -> {}));
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int RAMONEAR = 1, ESCUCHAR = 2, DORMIR = 3, ACICALAR = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 28) {
+			this.empezarAccion(RAMONEAR, 120);
+		} else if (dado >= 28 && dado < 54) {
+			this.empezarAccion(ESCUCHAR, 80);
+		} else if (dado >= 54 && dado < 72) {
+			this.empezarAccion(DORMIR, 300);
+		} else if (dado >= 72 && dado < 90) {
+			this.empezarAccion(ACICALAR, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == RAMONEAR) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.LLAMA_EAT, 0.5F, 1.1F);
+			}
+			if (pasados % 14 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState()), this.getX(), this.getY() + 1.6, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == DORMIR) {
+			if (pasados % 120 == 6) {
+				this.playSound(SoundEvents.LLAMA_AMBIENT, 0.25F, 0.6F);
+			}
+		}
+		if (accion == ACICALAR) {
+			if (pasados % 30 == 6) {
+				this.playSound(SoundEvents.LLAMA_EAT, 0.3F, 1.5F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 2; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.06 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES);

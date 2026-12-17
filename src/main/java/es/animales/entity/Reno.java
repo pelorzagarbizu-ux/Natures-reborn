@@ -37,8 +37,6 @@ public class Reno extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
-	@Override public int variantes() { return 2; }
-	@Override protected int elegirVariante() { return this.random.nextInt(40) == 0 ? VARIANTE_NARIZ_ROJA : 0; }
 
 	public boolean narizRoja() { return this.variante() == VARIANTE_NARIZ_ROJA; }
 
@@ -62,11 +60,70 @@ public class Reno extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 3 ? 0.84 : this.variante() == 2 ? 1.06 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.narizRoja() && !Util.esDeDia(level) && this.tickCount % 6 == 0) {
 			Vec3 nariz = this.position().add(this.getLookAngle().scale(1.1)).add(0, this.getBbHeight() * 0.72, 0);
 			level.sendParticles(ROJO, nariz.x, nariz.y, nariz.z, 1, 0.03, 0.03, 0.03, 0.0);
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int TUMBARSE = 1, SACUDIRSE = 2, RETOZAR = 3, RASCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24) {
+			this.empezarAccion(TUMBARSE, 240);
+		} else if (dado >= 24 && dado < 42) {
+			this.empezarAccion(SACUDIRSE, 40);
+		} else if (dado >= 42 && dado < 60) {
+			this.empezarAccion(RETOZAR, 60);
+		} else if (dado >= 60 && dado < 78) {
+			this.empezarAccion(RASCARSE, 80);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == TUMBARSE) {
+			if (pasados % 50 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 0.7F);
+			}
+		}
+		if (accion == SACUDIRSE) {
+			if (pasados % 6 == 5) {
+				this.playSound(SoundEvents.SNOW_STEP, 0.7F, 1.2F);
+			}
+			if (pasados % 4 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == RETOZAR) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.GOAT_LONG_JUMP, 0.6F, 1.2F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == RASCARSE) {
+			if (pasados % 60 == 6) {
+				this.playSound(SoundEvents.GOAT_AMBIENT, 0.4F, 0.8F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { if (this.random.nextInt(40) == 0) { return VARIANTE_NARIZ_ROJA; } int dado = this.random.nextInt(10); return dado < 6 ? 0 : dado < 8 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

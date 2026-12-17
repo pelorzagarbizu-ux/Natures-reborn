@@ -502,6 +502,13 @@ def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     tres.save(os.path.join(RAIZ, 'build/preview/%s_variantes.png' % carpeta))
 
 
+def de_datos(i):
+    import acciones
+    d = acciones.animales()[i]
+    capa = LAYER.replace('OsoPardo', d['clase'])
+    return lambda accion, t: acciones.pose_vista(leer(capa), d, accion, None)
+
+
 def main():
     os.makedirs(os.path.join(RAIZ, 'build/preview'), exist_ok=True)
     hoja_de('oso_posturas', postura, (('rascarse', 3), ('escarbar', 2), ('pescar', 32), ('sentarse', 0)), 'oso_pardo')
@@ -515,6 +522,11 @@ def main():
     hoja_de('bisonte_posturas', bisonte, (('revolcarse', 0), ('nieve', 0), ('bramar', 0), ('topetazo', 0)), 'bisonte')
     hoja_de('alce_posturas', alce, (('chapuzon', 0), ('frotar', 0), ('tumbarse', 0), ('sacudirse', 0)), 'alce')
     hoja_de('bufalo_posturas', bufalo, (('barro', 0), ('rumiar', 0), ('picabueyes', 0), ('amenazar', 0)), 'bufalo')
+    hoja_de('nu_posturas', de_datos('nu'), (('BRINCAR', 0), ('BEBER', 0), ('ARRODILLARSE', 0), ('REVOLCARSE', 0)), 'nu')
+    hoja_de('yak_posturas', de_datos('yak'), (('RUMIAR', 0), ('REVOLCARSE', 0), ('GRUNIR', 0), ('HOZAR', 0)), 'yak')
+    hoja_de('okapi_posturas', de_datos('okapi'), (('RAMONEAR', 0), ('ESCUCHAR', 0), ('DORMIR', 0), ('ACICALAR', 0)), 'okapi')
+    hoja_de('ciervo_posturas', de_datos('ciervo'), (('BERREAR', 0), ('FROTAR', 0), ('TUMBARSE', 0), ('SACUDIRSE', 0)), 'ciervo')
+    hoja_de('reno_posturas', de_datos('reno'), (('TUMBARSE', 0), ('SACUDIRSE', 0), ('RETOZAR', 0), ('RASCARSE', 0)), 'reno')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

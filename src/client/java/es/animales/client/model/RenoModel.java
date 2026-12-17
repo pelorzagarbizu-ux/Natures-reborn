@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Reno;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -31,6 +32,70 @@ public class RenoModel extends AnimalModel {
 			float e = entrada(a);
 			neck.xRot += 0.9F * e; head.xRot += 0.4F * e;
 			rf.xRot += (-0.6F + Mth.sin(t * 0.9F) * 0.6F) * e;
+		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		if (neck != null) neck.yRot *= 1 - e;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Reno.TUMBARSE -> {
+				body.y += (7F) * e;
+				neck.y += (6.5F) * e;
+				rf.y += (7.5F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (7.5F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (7.5F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (7.5F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				neck.xRot += (-0.3F) * e;
+				head.yRot += (0.4F * Mth.sin(t * 0.035F)) * e;
+				head.z += (0.2F * Mth.sin(t * 0.55F)) * e;
+				re.zRot += (0.3F * Mth.sin(t * 0.15F)) * e;
+			}
+			case Reno.SACUDIRSE -> {
+				body.zRot += (0.22F * Mth.sin(t * 1.7F)) * e;
+				neck.zRot += (0.2F * Mth.sin(t * 1.7F + 0.9F)) * e;
+				head.zRot += (0.4F * Mth.sin(t * 1.7F + 1.8F)) * e;
+				tail.zRot += (0.8F * Mth.sin(t * 1.7F + 2.5F)) * e;
+				neck.xRot += (0.3F) * e;
+			}
+			case Reno.RETOZAR -> {
+				body.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				neck.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				rf.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				lf.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				rh.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				lh.y += (-3F + 3F * Mth.sin(t * 0.6F)) * e;
+				rf.xRot += (-0.6F + 0.4F * Mth.sin(t * 0.6F)) * e;
+				lf.xRot += (-0.6F + 0.4F * Mth.sin(t * 0.6F + 0.6F)) * e;
+				rh.xRot += (0.5F + 0.4F * Mth.sin(t * 0.6F + 3.1F)) * e;
+				lh.xRot += (0.5F + 0.4F * Mth.sin(t * 0.6F + 3.7F)) * e;
+				neck.xRot += (-0.2F + 0.2F * Mth.sin(t * 0.6F)) * e;
+				tail.xRot += (1.1F) * e;
+			}
+			case Reno.RASCARSE -> {
+				rh.xRot += (-1.15F + 0.28F * Mth.sin(t * 1.3F)) * e;
+				rh.x += (-1.2F) * e;
+				rh.zRot += (-0.15F) * e;
+				neck.yRot += (-1.1F) * e;
+				neck.xRot += (0.45F) * e;
+				head.zRot += (-0.35F + 0.1F * Mth.sin(t * 1.3F)) * e;
+				body.zRot += (0.07F) * e;
+				tail.zRot += (0.4F * Mth.sin(t * 0.4F)) * e;
+			}
+			default -> {}
 		}
 	}
 }

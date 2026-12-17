@@ -113,7 +113,6 @@ public class Ciervo extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
-	@Override public int variantes() { return 2; }
 
 	public boolean hembra() { return this.variante() == VARIANTE_HEMBRA; }
 
@@ -125,14 +124,16 @@ public class Ciervo extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PASTAR, 60, 300, m -> true, m -> {}));
-		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_BRAMAR, 60, 900, m -> !((Ciervo) m).hembra(), m -> {
-			if (m.tickCount % 30 == 0) m.playSound(SoundEvents.RAVAGER_AMBIENT, 1.2F, 1.5F);
-		}));
 	}
 
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.hembra() ? 0.9 : this.variante() == 3 ? 0.88 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		// dos machos cerca: a veces chocan las astas
 		if (!this.hembra() && !this.isBaby() && this.tickCount % 200 == 0 && this.random.nextInt(4) == 0) {
 			for (Ciervo o : Util.cerca(this, Ciervo.class, 4)) {
@@ -147,6 +148,56 @@ public class Ciervo extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int BERREAR = 1, FROTAR = 2, TUMBARSE = 3, SACUDIRSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 18 && !this.hembra() && !this.isBaby()) {
+			this.empezarAccion(BERREAR, 80);
+		} else if (dado >= 18 && dado < 36 && !this.hembra() && !this.isBaby()) {
+			this.empezarAccion(FROTAR, 100);
+		} else if (dado >= 36 && dado < 60) {
+			this.empezarAccion(TUMBARSE, 240);
+		} else if (dado >= 60 && dado < 76) {
+			this.empezarAccion(SACUDIRSE, 36);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BERREAR) {
+			if (pasados % 34 == 6) {
+				this.playSound(SoundEvents.RAVAGER_AMBIENT, 1.2F, 1.5F);
+			}
+		}
+		if (accion == FROTAR) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.2F);
+			}
+			if (pasados % 7 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState()), this.getX(), this.getY() + 1.6, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 50 == 6) {
+				this.playSound(SoundEvents.HORSE_EAT, 0.3F, 1F);
+			}
+		}
+		if (accion == SACUDIRSE) {
+			if (pasados % 6 == 5) {
+				this.playSound(SoundEvents.WOOL_STEP, 0.7F, 0.8F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 3 ? 0 : dado < 7 ? 1 : dado < 8 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

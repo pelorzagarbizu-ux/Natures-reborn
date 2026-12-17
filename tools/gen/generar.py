@@ -52,7 +52,7 @@ ANIMALES = {
     'panda_rojo': ('PandaRojoLayer', {}),
     # ---- tercera tanda ----
     'lince': ('LinceLayer', {}),
-    'reno': ('RenoLayer', {'variantes': 2}),   # reno_1 = nariz roja (rara, 1/40)
+    'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)
     'hiena': ('HienaLayer', {}),
     'pavo_real': ('PavoRealLayer', {'hembra': True}),
     'buho': ('BuhoLayer', {}),
@@ -106,14 +106,14 @@ ANIMALES = {
     'orangutan': ('OrangutanLayer', {}),
     'chimpance': ('ChimpanceLayer', {}),
     'lemur': ('LemurLayer', {}),
-    'okapi': ('OkapiLayer', {}),
+    'okapi': ('OkapiLayer', {'variantes': 2}),
     'tapir': ('TapirLayer', {}),
-    'nu': ('NuLayer', {}),
+    'nu': ('NuLayer', {'variantes': 3}),
     'bufalo': ('BufaloLayer', {'variantes': 3}),
     'gacela': ('GacelaLayer', {}),
-    'ciervo': ('CiervoLayer', {'hembra': True}),
+    'ciervo': ('CiervoLayer', {'variantes': 4}),
     'cabra_montes': ('CabraMontesLayer', {}),
-    'yak': ('YakLayer', {}),
+    'yak': ('YakLayer', {'variantes': 4}),
     'lobo_iberico': ('LoboIbericoLayer', {}),
     'puma': ('PumaLayer', {}),
     'caracal': ('CaracalLayer', {}),
