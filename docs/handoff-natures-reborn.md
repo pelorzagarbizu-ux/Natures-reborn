@@ -1,0 +1,182 @@
+# active-memory handoff: Nature's Reborn — mod de animales para Minecraft (Fabric 26.3)
+
+**Handoff #4** · 2026-12-17 · Lineage: #1 (2026-12-07): de la idea a 23 animales completos, compilados, probados y publicados; #2 (2026-12-07): segunda tanda, domesticación, mesa de curtido, armaduras, herramientas y propuesta de la tercera; #3 (2026-12-09): tercera y cuarta tandas (135 animales/peces), naturalista, iconos del usuario, todo en `main`, investigación de Modrinth y primera ronda de mejora de diseño; #4 (2026-12-10→17): repaso visual de las 4 tandas, plan de expansión de cuevas (32 animales, sin construir), nombre nuevo "Nature's Reborn", material para Modrinth, auditoría completa, fuera el canguro, animaciones nuevas para todos, vuelo de aves, ataque de osos, tamaños, pestaña propia en el creativo, iconos nuevos 16x16, armaduras con piezas 3D
+
+## 0. Instructions for Claude (read first)
+
+You are continuing work from a previous chat. That chat is gone; this file is the complete context and the source of truth.
+
+1. Read this whole file before replying.
+2. Follow sections 3 (Style), 4 (Hard rules) and 5 (Corrections) in every reply, for the rest of this chat. They override your defaults.
+3. Use the values in section 8 exactly. Never round, re-estimate, or "correct" them.
+4. Do not suggest anything listed in section 7 (Changed / rejected) again unless the user brings it up.
+5. Code word: Start every reply with exactly "Yes Boss!"
+6. Your first reply: at most 5 lines covering the goal, the current state, and the next step (section 11). Mention any files from section 13 that were not attached. Ask the questions in section 12 if there are any. End with "Ready to continue with <next step>?" Then wait for the user's go.
+
+## 1. Mission
+- **Goal:** mod "Nature's Reborn" (id interno `animales`) para Minecraft Java 26.3 con Fabric: muchos animales reales, muy detallados al estilo Alex's Mobs pero con estilo Minecraft, con objetos, armaduras y herramientas hechos con lo que sueltan.
+- **Done looks like:** "mi objetivo con el mod, es que se vea un mod que esta hecho con cariño, y que este gecho hasta el más minimo detalle." El usuario lo instala (Modrinth App), los animales se ven y se comportan bien y le gusta cómo se ven.
+- **Petición activa:** variedad y animaciones propias para cada animal, investigando cada especie, **uno a uno**.
+- **Contexto:** proyecto del usuario para las navidades de 2026.
+
+## 2. About the user (as relevant to this work)
+- Se llama Paul. Dice no saber "absolutamente nada" de programar ni de diseño gráfico: Claude hace todo; el usuario decide y prueba.
+- Juega con la **Modrinth App** en su PC Windows "pcpaul". Zona horaria Europa/Madrid.
+- GitHub: `pelorzagarbizu-ux` (conectado).
+- Escribe informal, rápido y con erratas; a menudo pide cosas nuevas mientras Claude trabaja.
+- **Ya ha probado el `.jar`** (antes del 2026-12-17): dijo que el vuelo de las aves parecía falso, armaduras e iconos no le gustaban, el bisonte era muy pequeño. Sus comentarios son la fuente principal para retocar.
+
+## 3. Style & communication
+- **Language:** español en respuestas, código (nombres, comentarios) y textos del juego (es_es; también en_us, ya completo).
+- **Tone:** cercano, claro, sin tecnicismos.
+- **Reply length:** corta; qué se hizo, qué falta, y las decisiones propias de Claude al final ("Decisiones mías").
+- **Formatting:** listas y negritas moderadas; lee en el móvil.
+- **Working style:** con "adelante", "hazlo", "continua", "sigue" o "ready", trabajar del tirón sin pedir confirmación; con "espera / todavía no", solo planear. Enseñar resultados con imágenes de la vista previa local (no capturas del juego). Antes de trabajos caros y ambiguos, preguntar con opciones (AskUserQuestion).
+- **Avoid:** jerga técnica; diseños pobres o genéricos; parar en cada paso; enseñar capturas in game; animaciones genéricas iguales para todos.
+
+## 4. Hard rules (word for word)
+1. "animales actuales porfa" (nada extinto ni inventado).
+2. "el erizo que se pueda dometicar" (y "si o si un herizo").
+3. "que esten muy guays y detallados, pero manteniendo el estilo minecraft,, hazlos estilo alex's mobs" (modelos y texturas originales, sin copiar).
+4. "no descuides los deralles, esta bien que generes, animales genericos, pero luego les das sus detalles a cada uno, que es lo que van a soltar, para que servira(esto en un futuro, demomento centrate en los animales), sonidos animaciones propias de cada animal etc..."
+5. "Nada olvídalo sigue como antes pls en la nube" (trabajar en la nube y compilar en GitHub, no en su PC).
+6. "acelera un poco".
+7. "los diseños en general mucho más currados, de ambas cosas, animales y objetos porfa".
+8. "las armaduras, y los iconos del inventario, mucho más refinado porfa, con mejor calidad y tal pls".
+9. Peces: "multiple variedad de peces de la vida real, pero como normalitos y simples, los peces". Sobre su forma: "creo q los peces estan bastante bien".
+10. Biomas: "elimina lo de los biomas y tal" (fuera del alcance).
+11. "y de ahora en adelante las capturas in game no son necesarias".
+12. "el diseño general de todo mejoralo" → "Todo, por tandas".
+13. Ojos: "en el bisonte los 2 osos y el koala prefiero los ojos alante porfa"; "pero más bonitos, y de los de arriba, hay varios animales, a los que no se les ven los ojos".
+14. "y la anaconda que sea muy larga". Lémur: cola "curvada".
+15. "cambiale el nombre a natures reborn o algo asi".
+16. "el canguro eliminalo" (y su piel y bolsa también: respuesta "Quitarlas también").
+17. "las animaciones de las aves al volar y tal, eso fallaba cuando lo probe, parecia muy falso".
+18. "crear un propio menu con los objetos".
+19. Iconos: "un rediseño de los icono, porq los otros no me gustan nada" → rehacer **todos** (también los dibujados por él, huevos, cubos, armaduras y herramientas), estilo "Como Minecraft" 16x16.
+20. "el tamaño del bisonte es super pequeño".
+21. "las animaciones de caminar y tal de los animales hay que mejorarlas tmb y añadirles muchas más a todos, que se les mueva la cabeza por ejemlo, etc, ademas de animaciones de ataques, por ejemplo en los osos, que el oso se ponga depie".
+22. "las armaduras mucho mas detallados, sobretodo los cascos, que no parezca una capucha, que tenga variedad de formas".
+23. "mi objetivo con el mod, es que se vea un mod que esta hecho con cariño, y que este gecho hasta el más minimo detalle."
+24. "variedad, y osea, quiero que busques info sobre cada animal, y quiero que añadas las animaciones y variedad, etc".
+25. "las animaciones y tal hazlas uno a uno".
+
+## 5. Corrections log
+| # | Claude did | The user wanted |
+|---|---|---|
+| 1 | Propuso animales extintos o inventados (velociraptor) | Solo animales actuales |
+| 2 | Erizo pacífico sin domesticar | Erizo domesticable |
+| 3 | Iba despacio con el erizo | "acelera un poco" |
+| 4 | Animales genéricos rápidos | Cada uno con botín, sonidos, animaciones y comportamiento propios |
+| 5 | Ofreció trabajar en el PC del usuario | Seguir en la nube |
+| 6 | Diseños de la segunda tanda simples | Mucho más currados |
+| 7 | Camaleón pálido | Más retocado y verde (hecho) |
+| 8 | Panda rojo en el cuello "como mal hecho" | Pose de bufanda (hecho) |
+| 9 | Leona = león sin melena | Versión femenina propia (hecho) |
+| 10 | Murciélago de la fruta en la propuesta | Jaguar (hecho) |
+| 11 | Iconos generados por Claude (tanda 2) | Usar los dibujados por el usuario (hecho en #3); **después (#4) pidió rehacer todos al estilo Minecraft** (hecho) |
+| 12 | Capturas in game tras cada cambio | Ya no se enseñan; revisar con vista previa local |
+| 13 | Ojos laterales en koala, osos y bisonte | Ojos al frente, grandes y bonitos (hecho) |
+| 14 | Animales con ojos casi invisibles | Ojos visibles (hecho en 12 + 11 animales más en #4) |
+| 15 | Anaconda fina y corta | Gruesa y "muy larga" (hecho: 16 tramos) |
+| 16 | Cola del lémur recta hacia arriba | Curvada (hecho) |
+| 17 | Vuelo de aves mecánico | Natural (hecho en #4, sin confirmar por él) |
+| 18 | Armaduras de patrón plano | Detalladas, cascos con formas variadas (hecho: piezas 3D) |
+| 19 | Bisonte de 1,6 bloques | Más grande (hecho: ×1,4) |
+| 20 | Gestos/animaciones comunes para todos | Animaciones propias, investigadas, **uno a uno** (pendiente) |
+
+## 6. Decisions
+| Decision | Why |
+|---|---|
+| Fabric 26.3, animaciones propias sin GeckoLib | menos dependencias |
+| Compilar, probar y publicar en GitHub Actions (`ultima`) | la nube no llega a Fabric/Mojang |
+| Generador Python (`tools/gen`) para modelos, texturas, iconos, recetas, idiomas | rapidez con detalle |
+| Nombre visible "Nature's Reborn"; id interno `animales` sin cambiar | no romper mundos guardados |
+| Canguro eliminado con su piel, bolsa, receta, huevo y ficha | usuario |
+| Orden elegido: animaciones primero, luego tamaños, armaduras, menú, iconos | usuario ("Animaciones primero") |
+| Iconos: todos rehechos 16x16 estilo Minecraft con `iconos16.py`; los dibujos del usuario se guardan pero no se usan | usuario |
+| Armaduras con dibujante propio (Fabric `ArmorRenderer`) y piezas 3D | "que no parezca una capucha" |
+| Pestaña propia en el creativo; huevos también en la pestaña de huevos de Minecraft | usuario + decisión de Claude |
+| Modrinth: subir como **no listado** con aviso "Contains AI-generated content" (sin imágenes de IA en la página) | normas de Modrinth; el usuario quiso preparar la subida |
+| Expansión de cuevas: 32 animales planeados (sección 8), sin construir | usuario ("juntame todos los de las cuevas") |
+
+## 7. Changed / rejected
+- Biomas → eliminados del alcance.
+- Grabar animales en movimiento → cancelado.
+- Capturas in game para enseñar → descartadas (sí se pueden usar capturas de CI solo para revisión interna, como se hizo con las armaduras).
+- Iconos del usuario (64x64) con prioridad → todos rehechos al estilo Minecraft 16x16.
+- Nombre "Animales" → "Nature's Reborn". Repo `mod-animales` → renombrado por el usuario a `Natures-reborn`.
+- Canguro → eliminado (no volver a proponerlo).
+- Armaduras de textura plana → modelo con piezas 3D.
+- Prompt para generar el icono de Modrinth con IA → rechazado por Claude (Modrinth prohíbe imágenes de IA); alternativa: dibujo propio o captura real.
+- ❌ Rehacer a mano cada animal de la primera tanda con los moldes nuevos (se perdían marcas propias).
+- ❌ Cambiar la forma de los peces (el usuario los ve bien).
+
+## 8. Data & facts (exact)
+| Dato | Valor |
+|---|---|
+| Minecraft / Fabric | Java 26.3; Fabric Loader 0.20.1; Fabric API 0.169.0+26.3 (fabric-rendering-v1 27.3.4+12f409e25d); Loom 1.19-SNAPSHOT; Gradle 9.8.2; Java 25 |
+| Mod | id `animales`, paquete `es.animales`, nombre visible "Nature's Reborn", jar `animales-1.0.0.jar` |
+| Repo | `pelorzagarbizu-ux/Natures-reborn` (público); clon en `/home/claude/mod-animales` con `origin` = `https://github.com/pelorzagarbizu-ux/Natures-reborn` |
+| Ramas | `main` y `tercera-tanda` en `60112b8`; también `primera-tanda`, `segunda-tanda`; temporales `sondeo` y `revision-armaduras` (no se pudieron borrar: HTTP 403; el usuario puede borrarlas) |
+| Release | `ultima` → `animales-1.0.0.jar` (2026-12-17) |
+| Cantidad | 134 = 94 animales + 40 peces; 171 objetos; 305 iconos |
+| Pruebas | 37 pruebas de servidor + prueba de cliente (carga modelos); lote `armaduras` en `CapturasTest` con `CAPTURAS_LOTE=armaduras` |
+| Commits | terminan con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` y `Claude-Session: https://claude.ai/code/session_01KY6YmC7bV1Wm5tKgx6PFtC`; autor `-c user.name="Claude" -c user.email="noreply@anthropic.com"` |
+| Subir | trabajar en `tercera-tanda`: `git -c push.negotiate=true push -q origin tercera-tanda`; esperar CI en verde; luego `git push origin tercera-tanda:main` |
+| Esperar CI | `gh run list` falla por el renombrado: usar `gh api "repos/pelorzagarbizu-ux/Natures-reborn/actions/runs?head_sha=SHA&per_page=1"` y `.../actions/runs/ID` (script `/home/claude/esperar_ci.sh SHA`, puede haberse perdido) |
+| Generar | `PYTHONHASHSEED=0 python3 tools/gen/generar.py [ids]` (modelos + `build/preview/<id>_grande.png`); `PYTHONHASHSEED=0 python3 tools/gen/recursos.py` (idiomas, botín, iconos, armaduras); `python3 tools/gen/cuaderno.py` |
+| Comprobar | `python3 tools/gen/verificar_java.py` → "con problemas 0"; auditoría `/home/claude/auditar.py .` (puede haberse perdido; 17-18 avisos son falsos positivos conocidos) |
+| Licencia | aún "All-Rights-Reserved" en `fabric.mod.json`; Claude propuso MIT (sin respuesta) |
+| Modrinth (normas desde 2026-08-13) | aviso de IA obligatorio; imágenes de IA prohibidas en la página; proyectos casi enteramente por IA solo "no listados"; licencia igual que en GitHub; slug propuesto `natures-reborn`; dependencia obligatoria: Fabric API; entorno cliente y servidor |
+| Tamaños aplicados (factor de escala) | bisonte 1.4, bufalo 1.25, cocodrilo 1.25, elefante 1.35, hipopotamo 1.4, jirafa 1.35, oso_pardo 1.25, oso_polar 1.25, rinoceronte 1.35, yak 1.3, morsa 1.3, orca 1.2, tiburon 1.3, alce 1.15, leon 1.1, gorila 1.1, lince 0.8, caracal 0.85 |
+
+**Expansión de cuevas planeada (32, sin construir; hacer en 3 partes: mamíferos y lagartos → anfibios y agua → murciélagos, aves y bichos):**
+- Murciélagos (4): herradura grande, vampiro común, pescador, orejudo.
+- Aves (2): guácharo, salangana.
+- Anfibios (6): olm, salamandra de cueva, salamandra gigante china, cecilia, rana de cueva, sapo partero.
+- Agua (2): pez ciego de cueva, gamba ciega.
+- Bichos (3): araña de cueva, grillo de cueva, ciempiés gigante.
+- Lagartos y reptiles (7): geco leopardo, geco tokay, geco de cueva, chuckwalla, monstruo de Gila, varano de roca, culebra de cuevas.
+- Mamíferos (8): topo de nariz estrellada, rata topo desnuda, armadillo, oso negro, leopardo, cerdo hormiguero, rata de monte, musaraña de cueva.
+- Domesticables (7): murciélago de herradura, armadillo, rata topo desnuda, geco leopardo, cerdo hormiguero, olm, sapo partero.
+- Extras: aldeano Espeleólogo (linterna como puesto); guano, nidos de salangana, seda de cueva, quitina de ciempiés, cuero escamoso, colmillos de gila; armadura de quitina, armadura ligera de lagarto, linterna de seda, flechas de gila. Aparición por oscuridad y bajo tierra, sin biomas nuevos.
+
+## 9. People, terms & names
+- **People:** Paul (el usuario: decide y prueba).
+- **Terms:** tanda = lote de animales; "capturas in game" = imágenes del juego tomadas por CI; Naturalista = aldeano nuevo; `ultima` = versión en GitHub Releases; "uno a uno" = cada animal investigado y animado por separado.
+- **Herramientas del generador (tools/gen):**
+  - `volumen.py`, `ojos_bonitos.py` (`OJOS = dict(modo='lado'|'frente', iris, desde, fila, brillo=True)`), `comun.py`, `molde4.py` (ojos grandes con brillo en pelajes oscuros), `peces_base.py`, `tercera.py` (`PECES_EN`, `LARGO_REAL`), `cuaderno.py` + `cuaderno_en.py` (fichas traducibles `animales.cuaderno.<id>.<campo>`).
+  - `iconos16.py`: plantillas 16x16 a mano (HUEVO con `MOTAS`, CUBO, PEZ por forma, FILETE, PIEL, PLUMA, armaduras, herramientas…); `recursos.py` lo usa para todos los iconos y huevos.
+  - `armaduras2.py` (texturas base 64x32) + `armaduras3d.py` (piezas 3D, textura exterior 128x64, escribe `src/client/.../render/ArmadurasModelos.java`); `ArmaduraRenderer.java` hecho a mano.
+- **Java clave:** `client/model/AnimalModel.java` (vida común: respiración, golpe, gestos en reposo, `andar()` con cabeceo y galope, `volar()`, `ataqueComun` 1 mordisco / 2 coz / 3 cabezazo); `render/AnimalRenderState` (`semilla`, `velY`, `velH`, `enSuelo`, `golpe`); `ModItems.PESTANA` (pestaña creativa); `AnimalesClient` registra renderers con `animal(tipo, id, capa, modelo, sombra, escala, conCria)`.
+- **API de render 26.3 (de un sondeo con javap):** `ArmorRenderer.render(PoseStack, SubmitNodeCollector, ItemStack, HumanoidRenderState, EquipmentSlot, int, HumanoidModel<HumanoidRenderState>)`; `ArmorRenderer.submitTransformCopyingModel(...)`; `RenderTypes.armorCutoutNoCull(Identifier)`; `RenderLayer.submit(PoseStack, SubmitNodeCollector, int, S, float, float)`. Para dudas de API, lanzar un sondeo con `javap` en una rama temporal de CI.
+
+## 10. Work state
+| Item | Status | Version / location | Notes |
+|---|---|---|---|
+| 134 animales/peces | jugables | `main` @ `60112b8` | repasados visualmente; formas de peces sin tocar a propósito |
+| Textos es/en | completos | `assets/animales/lang` | peces en inglés, cuaderno traducible, huevos "Huevo generador de…" |
+| Animaciones comunes + vuelo + osos de pie + ataques comunes | hechas, sin confirmar por el usuario | `AnimalModel.java` y modelos | ahora toca hacerlas **propias, uno a uno** |
+| Tamaños | ajustados (sección 8) | `AnimalesClient`, `ModEntities` | revisar con el usuario |
+| Pestaña creativa | hecha | `ModItems.init()` | |
+| Iconos 16x16 | hechos (305) | `iconos16.py` | |
+| Armaduras 3D | hechas y comprobadas en el juego (CI) | `armaduras3d.py`, `ArmaduraRenderer` | pantalones sin piezas extra a propósito |
+| Material Modrinth | borrador | `/home/claude/Modrinth descripcion y pasos.md` (fuera del repo; puede haberse perdido) | falta licencia; icono y galería con capturas reales o dibujo suyo |
+| Expansión de cuevas | solo plan | sección 8 | |
+| Variedad por animal (variantes de pelaje, macho/hembra) | no empezado | — | siguiente gran trabajo |
+
+## 11. Next steps
+1. **Next action:** erizo, el primero "uno a uno": buscar información real (WebSearch) y añadir variantes (erizo europeo pardo, pigmeo africano blanquecino, uno más oscuro) que se guarden y sincronicen por animal, más animaciones propias (olfatear moviendo el hocico, escarbar buscando gusanos, untarse saliva en las púas, resoplar con las púas erizadas si lo molestan, dormir hecho bola). Comprobar con `verificar_java.py`, vista previa y CI antes de subir.
+2. Seguir animal por animal con el mismo método (investigar → variantes reales → 2-4 animaciones propias → ataque propio si ataca), por tandas: mamíferos grandes, felinos y cánidos, aves, reptiles y anfibios, agua, pequeños.
+3. Pendientes cuando el usuario quiera: licencia (MIT propuesta) y subida a Modrinth; expansión de cuevas.
+
+## 12. Open questions ⚠️
+- Licencia: ¿MIT (propuesta), LGPL/GPL o todos los derechos reservados?
+- ¿Cómo ve en el juego las animaciones nuevas, el vuelo, los tamaños y las armaduras 3D?
+
+## 13. Re-attach checklist
+Nothing to attach. Todo está en el repositorio `pelorzagarbizu-ux/Natures-reborn` (rama `main`), incluido este archivo en `docs/handoff-natures-reborn.md`. Si el clon `/home/claude/mod-animales` no existe, clonarlo con la herramienta de repositorios.
+
+---
+<sub>Audit: 13/13 sections · 25 rules · 20 corrections · 30 data points · secrets removed: none found · generated by active-memory</sub>
