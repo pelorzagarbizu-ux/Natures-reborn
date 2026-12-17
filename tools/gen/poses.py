@@ -158,6 +158,41 @@ def elefante(accion, t):
     return raiz
 
 
+def rinoceronte(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Rinoceronte'))
+    n = ('body', 'head', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, head, rf, lf, rh, lh = partes
+    if accion == 'pastar':
+        head.pivote[1] += 3
+        head.rot[0] += 0.45
+    elif accion == 'barro':
+        ang = 1.4
+        for p in partes:
+            p.pivote[1] += 7
+        for p in partes[1:]:
+            dx, dy = p.pivote[0] - body.pivote[0], p.pivote[1] - body.pivote[1]
+            p.pivote[0] = body.pivote[0] + dx * math.cos(ang) - dy * math.sin(ang)
+            p.pivote[1] = body.pivote[1] + dx * math.sin(ang) + dy * math.cos(ang)
+            p.rot[2] += ang
+        body.rot[2] += ang
+    elif accion == 'frotar':
+        head.pivote[1] += 2.5
+        head.rot[0] += 0.4
+        head.rot[1] += 0.4
+        head.rot[2] += 0.25
+    elif accion == 'siesta':
+        body.pivote[1] += 7
+        head.pivote[1] += 7
+        head.rot[0] -= 0.12
+        for p, s in ((rf, -1), (lf, -1), (rh, 1), (lh, 1)):
+            p.pivote[1] += 6
+            p.rot[0] += 1.57 * s
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -181,6 +216,7 @@ def main():
     hoja_de('oso_polar_posturas', polar, (('acechar', 0), ('romper hielo', 15), ('revolcarse', 0), ('olfatear', 0)), 'oso_polar')
 
     hoja_de('elefante_posturas', elefante, (('cargar', 0), ('lanzar', 0), ('comer', 0), ('abanicar', 0)), 'elefante')
+    hoja_de('rinoceronte_posturas', rinoceronte, (('pastar', 0), ('barro', 0), ('frotar', 0), ('siesta', 0)), 'rinoceronte')
 
 
 if __name__ == '__main__':

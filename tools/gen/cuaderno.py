@@ -33,7 +33,7 @@ D = {
  'leon': ('Sabanas', 'Carne', 'Agresivo', 'Vive en manada. Los machos tienen melena.'),
  'cebra': ('Sabanas', 'Hierba', 'Pacífica', 'Huye en manada y da coces.'),
  'elefante': ('Sabanas', 'Hierba y frutas', 'Neutral', 'Come hierba con la trompa, se ducha, se echa polvo encima y abanica las orejas. Lanza por los aires.'),
- 'rinoceronte': ('Sabanas', 'Hierba', 'Neutral', 'Escarba y carga en línea recta.'),
+ 'rinoceronte': ('Sabanas', 'Hierba', 'Neutral', 'Pasta, se reboza en el barro, se lima el cuerno y duerme tumbado. Si le atacas, carga en línea recta.'),
  'guepardo': ('Sabanas', 'Conejos', 'Agresivo de día', 'El más rápido, pero solo unos segundos.'),
  'suricata': ('Desiertos', 'Grillos', 'Pacífica, domesticable', 'Siempre hay una de guardia, de pie.'),
  'escorpion': ('Desiertos', 'Insectos', 'Agresivo', 'Se entierra en la arena. Su aguijón envenena.'),

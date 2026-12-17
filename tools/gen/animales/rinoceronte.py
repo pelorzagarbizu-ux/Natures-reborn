@@ -87,9 +87,30 @@ def cola(p, cara, r):
 OJOS = dict(modo='lado', iris='c8a050', desde=1)
 
 
+SEMILLA = [0]
+ESPECIE = ['blanco']
+# especie, gris, sombra, luz
+TIPOS = [('blanco', '8b867f', '5e5954', 'a8a39b'), ('negro', '675c53', '433b35', '837669'), ('indio', '76736f', '4a4845', '928f89')]
+
+
+def nada(p, cara, r):
+    """Caja invisible: en esa especie no existe (los tres comparten forma)."""
+
+
+def solo(especies, pintar):
+    def f(p, c, r):
+        (pintar if ESPECIE[0] in especies else nada)(p, c, r)
+    f.invisible = lambda: ESPECIE[0] not in especies
+    return f
+
+
 def modelo():
+    global GRIS, GRIS_OS, GRIS_CL
+    ESPECIE[0], g, o, c = TIPOS[SEMILLA[0] // 13]
+    GRIS, GRIS_OS, GRIS_CL = hx(g), hx(o), hx(c)
+    pliegues = [0.22, 0.45, 0.72] if ESPECIE[0] == 'indio' else [0.3, 0.72]
     cuerpo = P('body', (0, 10, 0), cajas=[
-        C((-6.5, -7, -11), (13, 13, 22), piel([0.3, 0.72])),
+        C((-6.5, -7, -11), (13, 13, 22), piel(pliegues)),
         C((-6, -8.5, -10), (12, 2, 8), piel(), clave='joroba'),
         C((-6, -6.5, 10), (12, 11, 3), piel(), clave='grupa'),
     ], hijos=[
@@ -100,6 +121,7 @@ def modelo():
     cabeza_p = P('head', (0, 8, -11), (25, 0, 0), cajas=[
         C((-3.5, -3, -9), (7, 7, 9), cabeza),
         C((-3, -1.5, -13), (6, 6, 4), morro),
+        C((-1, 4, -13.6), (2, 2, 1), solo(('negro',), morro), clave='labio_gancho'),
         C((-4, -2.5, -1), (8, 8, 2), cabeza, clave='pliegue_cuello'),
         C((-3.8, 1, -8), (1, 3, 5), cabeza, clave='carrillo'),
         C((2.8, 1, -8), (1, 3, 5), cabeza, clave='carrillo'),
@@ -107,9 +129,12 @@ def modelo():
         P('horn', (0, -1.5, -11.5), (-12, 0, 0), cajas=[
             C((-1.5, -4, -1.5), (3, 4, 3), cuerno, clave='cuerno_base'),
             C((-1, -7, -1), (2, 3, 2), cuerno, clave='cuerno_med'),
-            C((-0.5, -9, -0.2), (1, 2, 1), cuerno, clave='cuerno_punta'),
+            C((-0.5, -9, -0.2), (1, 2, 1), solo(('blanco', 'negro'), cuerno), clave='cuerno_punta'),
         ]),
-        P('horn2', (0, -3, -7.5), (-10, 0, 0), cajas=[C((-1, -3, -1), (2, 3, 2), cuerno, clave='cuerno2')]),
+        P('horn2', (0, -3, -7.5), (-10, 0, 0), cajas=[
+            C((-1, -3, -1), (2, 3, 2), solo(('blanco', 'negro'), cuerno), clave='cuerno2'),
+            C((-0.5, -6, -0.5), (1, 3, 1), solo(('negro',), cuerno), clave='cuerno2_punta'),
+        ]),
         P('right_ear', (-2.8, -3, -1), (-15, 0, -25), cajas=[C((-1, -3, -0.5), (2, 3, 1), oreja, clave='oreja')]),
         P('left_ear', (2.8, -3, -1), (-15, 0, 25), cajas=[C((-1, -3, -0.5), (2, 3, 1), oreja, clave='oreja')]),
     ])

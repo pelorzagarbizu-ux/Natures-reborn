@@ -160,6 +160,12 @@ def textura(raiz, tam, semilla=1):
     if ojos:
         import ojos_bonitos
         ojos_bonitos.poner(raiz, img, **ojos)
+    for p in raiz.todas():   # al final, se borran las cajas que esta variante no tiene
+        for c in p.cajas:
+            if getattr(c.pintar, 'invisible', None) and c.pintar.invisible():
+                for u, v, w, h in c.caras().values():
+                    if w > 0 and h > 0:
+                        img.paste(TRANSP, (int(u), int(v), int(u + w), int(v + h)))
     return img
 
 

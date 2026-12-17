@@ -32,7 +32,7 @@ ANIMALES = {
     'leon': ('LeonLayer', {'hembra': True}),
     'cebra': ('CebraLayer', {'variantes': 3}),
     'elefante': ('ElefanteLayer', {'variantes': 3}),
-    'rinoceronte': ('RinoceronteLayer', {}),
+    'rinoceronte': ('RinoceronteLayer', {'variantes': 3}),
     'guepardo': ('GuepardoLayer', {}),
     'suricata': ('SuricataLayer', {}),
     'escorpion': ('EscorpionLayer', {}),

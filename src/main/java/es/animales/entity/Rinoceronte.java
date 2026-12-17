@@ -14,6 +14,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Rinoceronte: neutral y de mal genio. Si le atacas, escarba el suelo, baja la cabeza y carga en línea recta:
@@ -21,6 +24,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public class Rinoceronte extends AnimalBase {
 	public static final int ESP_ESCARBAR = 0;
+	// acciones propias
+	public static final int PASTAR = 1, BARRO = 2, FROTAR = 3, SIESTA = 4;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.HOGLIN_AMBIENT, SoundEvents.HOGLIN_HURT, SoundEvents.HOGLIN_DEATH,
 		SoundEvents.HOGLIN_STEP, 0.6F, 0.3F);
 	private int cargando;
@@ -38,6 +43,48 @@ public class Rinoceronte extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
+
+	/** 0 blanco (dos cuernos, morro ancho), 1 negro (labio de gancho), 2 indio (un solo cuerno). */
+	@Override public int variantes() { return 3; }
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		BlockState suelo = level.getBlockState(this.blockPosition().below());
+		boolean hierba = suelo.is(Blocks.GRASS_BLOCK);
+		boolean barro = suelo.is(Blocks.MUD) || suelo.is(Blocks.DIRT) || suelo.is(Blocks.COARSE_DIRT) || suelo.is(BlockTags.SAND) || hierba;
+		if (hierba && dado < 40) {
+			this.empezarAccion(PASTAR, 200);
+		} else if (barro && !this.isBaby() && dado < 60) {
+			this.empezarAccion(BARRO, 160);
+		} else if (dado < 75) {
+			this.empezarAccion(FROTAR, 90);
+		} else if (dado < 90) {
+			this.empezarAccion(SIESTA, 300);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == PASTAR && pasados % 30 == 15) {
+			this.playSound(SoundEvents.GRASS_BREAK, 1.0F, 0.8F);
+		} else if (accion == BARRO && pasados % 8 == 0) {
+			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()),
+				this.getX(), this.getY() + 0.3, this.getZ(), 14, 1.0, 0.2, 1.0, 0.1);
+			if (pasados % 32 == 0) {
+				this.playSound(SoundEvents.MUD_BREAK, 1.4F, 0.6F);
+			}
+		} else if (accion == FROTAR && pasados % 14 == 7) {
+			double a = this.yBodyRot * (Math.PI / 180.0);
+			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
+				this.getX() - Math.sin(a) * 1.6, this.getY() + 0.2, this.getZ() + Math.cos(a) * 1.6, 8, 0.3, 0.1, 0.3, 0.05);
+			this.playSound(SoundEvents.ROOTED_DIRT_HIT, 1.0F, 0.6F);
+		} else if (accion == SIESTA && pasados % 70 == 35) {
+			this.playSound(SoundEvents.HOGLIN_AMBIENT, 0.4F, 0.4F);
+		}
+	}
 
 	public boolean cargandoAhora() { return this.cargando > 0; }
 
