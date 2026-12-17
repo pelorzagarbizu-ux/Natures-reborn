@@ -22,3 +22,6 @@ def modelo():
     t = raiz.buscar('tail'); t.cajas[0].pintar = escamas; t.cajas[0].tam = (4, 2, 10)
     raiz.buscar('head').cajas[0].pintar = escamas
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='5a3a20', desde=1, fila=0, brillo=True)

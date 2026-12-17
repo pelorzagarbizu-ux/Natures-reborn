@@ -73,7 +73,7 @@ def pie(p, cara, r):
     mano(p, cara, r)
 
 
-OJOS = dict(modo='frente', iris='b08038', desde=1)
+OJOS = dict(modo='frente', iris='b08038', desde=1, fila=2, brillo=True)
 
 
 def modelo():
@@ -88,7 +88,7 @@ def modelo():
         C((-3.5, -4, -5), (7, 8, 6), cara_g),
         C((-2, -6, -3), (4, 2, 4), pelo(), clave='cresta'),
         C((-2.5, 0, -6.5), (5, 4, 2), hocico),
-        C((-3.5, -1.5, -5.8), (7, 1, 1), lambda p, c, r: p.liso(r, c, NEGRO), clave='ceja'),
+        C((-3.5, -3, -5.6), (7, 1, 1), lambda p, c, r: p.liso(r, c, NEGRO), clave='ceja'),
         C((-1.5, 0.3, -7.3), (3, 2, 1), hocico, clave='nariz'),
         C((-4.2, -1, -2.5), (1, 2, 2), cara_g, clave='oreja'),
         C((3.2, -1, -2.5), (1, 2, 2), cara_g, clave='oreja'),

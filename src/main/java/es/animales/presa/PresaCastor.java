@@ -80,7 +80,7 @@ public final class PresaCastor {
 			for (int y = fondo; y <= sup + 1; y++) {
 				BlockPos p = new BlockPos(col.getX(), y, col.getZ());
 				BlockState actual = level.getBlockState(p);
-				if (orilla && !actual.isAir() && !actual.liquid() && !actual.canBeReplaced()) {
+				if (orilla && !actual.isAir() && !(actual.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) && !actual.canBeReplaced()) {
 					continue;   // en la orilla solo rellena lo que falte
 				}
 				int tipo;
@@ -96,7 +96,7 @@ public final class PresaCastor {
 			// troncos sueltos apoyados en la cara de aguas abajo
 			if (!orilla && rnd.nextInt(3) == 0) {
 				BlockPos p = new BlockPos(col.getX(), sup, col.getZ()).relative(eje.getClockWise());
-				if (level.getBlockState(p).liquid() || level.getBlockState(p).isAir()) {
+				if ((level.getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) || level.getBlockState(p).isAir()) {
 					poner(level, p, 4, eje.getClockWise(), antes, plan, tipos);
 				}
 			}

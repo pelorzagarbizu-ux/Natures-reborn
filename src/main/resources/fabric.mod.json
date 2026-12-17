@@ -3,10 +3,15 @@
 	"id": "animales",
 	"version": "${version}",
 	"name": "Nature's Reborn",
-	"description": "Añade muchos animales actuales: erizo, castor con sus presas, león, elefante, panda rojo y decenas más, con armaduras de piel y herramientas.",
+	"description": "Adds 135 real-life animals and fish, each with its own model, animations, sounds and drops, plus taming, armor, tools and a Naturalist villager.",
 	"authors": [
 		"pelorzagarbizu-ux"
 	],
+	"contact": {
+		"homepage": "https://github.com/pelorzagarbizu-ux/Natures-reborn",
+		"sources": "https://github.com/pelorzagarbizu-ux/Natures-reborn",
+		"issues": "https://github.com/pelorzagarbizu-ux/Natures-reborn/issues"
+	},
 	"license": "All-Rights-Reserved",
 	"icon": "assets/animales/icon.png",
 	"environment": "*",

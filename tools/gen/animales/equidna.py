@@ -7,12 +7,16 @@ def puas_cortas(p, cara, r):
     u, v, w, h = r
     pelaje(p, r, cara, hx('4a3a2a'), hx('5a4a38'), mechon=0.1)
     if cara != 'abajo':
+        # púas sueltas al azar: base crema, punta oscura y alguna más corta y amarillenta
         for x in range(u, u + w):
             for y in range(v, v + h):
-                if (x + 2 * y) % 3 == 0:
+                t = p.rng.random()
+                if t < 0.30:
                     p.put(x, y, hx('e8d8a0'))
-                elif (x + 2 * y) % 3 == 1 and p.rng.random() < 0.5:
-                    p.put(x, y, hx('2a2018'))
+                    if y > v and p.rng.random() < 0.7:
+                        p.put(x, y - 1, hx('241a12'))
+                elif t < 0.42:
+                    p.put(x, y, hx('c8b070'))
 def modelo():
     raiz = cuadrupedo(C_, cuerpo=(6, 4, 8), pata=(2, 3), cabeza=(3, 3, 3), hocico=(1, 1, 5), oreja=(0, 0, 0), cola=('nada', 0, 0),
                       pies='zarpa', muslo=False)

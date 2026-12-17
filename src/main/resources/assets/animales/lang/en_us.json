@@ -1152,6 +1152,8 @@
   "item.animales.tucan_spawn_egg": "Toucan Spawn Egg",
   "item.animales.wombat_spawn_egg": "Wombat Spawn Egg",
   "item.animales.yak_spawn_egg": "Yak Spawn Egg",
+  "modmenu.descriptionTranslation.animales": "Adds 135 real-life animals and fish, each with its own model, animations, sounds and drops, plus taming, armor, tools and a Naturalist villager.",
+  "modmenu.nameTranslation.animales": "Nature's Reborn",
   "tag.item.animales.pescado_crudo": "Raw Fish",
   "tag.item.animales.plumas": "Feathers",
   "tag.item.animales.repara_caparazon": "Repairs Shell Armor",

@@ -67,8 +67,11 @@ def ojo(p, cara, u, v, w, h, k, y, c, grande=False):
     pup = hx('0c0a08')
     base = _px(p, kx(cara, u, w, k), y)
     iris = hx(c.get('ojo', '3a2814'))
-    if sum(base[:3]) < 210 and sum(iris[:3]) < 200:   # pelaje oscuro: iris dorado para que se vea
+    oscuro = sum(base[:3]) < 210
+    if oscuro and sum(iris[:3]) < 200:   # pelaje oscuro: iris dorado para que se vea
         iris = hx('c09a3c')
+    if oscuro:                           # y ojo grande con brillo, para que no se pierda en la cara
+        grande = True
     p.put(kx(cara, u, w, k), y, pup)
     if w >= 4:
         p.put(kx(cara, u, w, k + 1), y, iris if grande or c.get('ojo') or sum(base[:3]) < 210 else oscurecer(base, 0.35))
@@ -83,6 +86,8 @@ def ojo(p, cara, u, v, w, h, k, y, c, grande=False):
         p.put(kx(cara, u, w, k + 1), y + 1, iris)
     if k > 0:
         p.put(kx(cara, u, w, k - 1), y, oscurecer(base, 0.2))      # lagrimal
+    if oscuro and w >= 4:
+        p.put(kx(cara, u, w, k + 1), y, hx('f6f2e8'))               # brillo
 
 
 # ---------------------------------------------------------------- pinceles

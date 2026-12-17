@@ -16,3 +16,6 @@ def modelo():
         raiz.buscar(n).cajas.append(C((-1.5, -0.5, -0.5), (3, 2, 0), flecos('3a3430', '5a4a40'), clave='fleco_oreja'))
     raiz.buscar('body').cajas.append(C((-3, 4, -9.5), (6, 3, 4), piel(C_), clave='papada'))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='a87a3a', desde=1, fila=2, brillo=True)

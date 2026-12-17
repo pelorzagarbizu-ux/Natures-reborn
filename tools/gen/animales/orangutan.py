@@ -21,3 +21,6 @@ def modelo():
                     p.put(x, y, hx('3a7a2a') if abs(x - u - (w - 1) / 2) > 0.6 else hx('6aa04a'))
     raiz.buscar('right_arm').hijos.append(P('umbrella', (0, 15, 0), cajas=[C((-6, 0, -6), (12, 0, 12), hoja)]))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='frente', iris='7a4a22', desde=1, fila=1, brillo=True)

@@ -8,3 +8,6 @@ def modelo():
                       pies='zarpa', muslo=False, dib=[('manto', 'd0ccc4', ('cuerpo', 'cola'))], dib_cabeza=[('manto', 'd0ccc4', ('cabeza',))])
     raiz.buscar('head').cajas.append(C((-2, -2.6, -4), (4, 1, 4), liso('d8d4cc'), clave='gorro'))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='8a5a2a', desde=1, fila=1, brillo=True)

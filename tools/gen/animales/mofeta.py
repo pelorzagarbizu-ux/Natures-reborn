@@ -34,6 +34,9 @@ def cabeza(p, cara, r):
             p.put(u + w // 2, y, BLANCO)
 
 
+OJOS = dict(modo='lado', iris='7a5434', desde=1, fila=1, brillo=True)
+
+
 def modelo():
     cuerpo = P('body', (0, 20, 0), cajas=[C((-2.5, -2.5, -4), (5, 5, 8), lomo)], hijos=[
         P('tail', (0, -2, 4), (45, 0, 0), cajas=[C((-2, -1, 0), (4, 3, 5), cola)], hijos=[

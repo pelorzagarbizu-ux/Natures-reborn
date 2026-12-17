@@ -11,3 +11,6 @@ def modelo():
     cab = raiz.buscar('head')
     cab.hijos.append(P('trunk', (0, 1.5, -10), (20, 0, 0), cajas=[C((-1.5, -1, -3), (3, 2, 3), liso('262426'))]))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='8a5a2a', desde=1, fila=2, brillo=True)

@@ -69,7 +69,7 @@ for _i, (_nut, _sat) in COMESTIBLES.items():
     OBJETOS['pescado_' + _i] = (_n, 'Raw ' + PECES_EN[_i], 'pez', (_fla, _ale, _vie), (_nut, _sat))
 for _i in PECES:
     _n = PECES[_i][0]
-    OBJETOS['cubo_' + _i] = ('Cubo con %s' % _n.lower() if _i not in ('koi', 'betta', 'guppy') else 'Cubo con %s' % _n,
+    OBJETOS['cubo_' + _i] = ('Cubo con %s' % _n.lower(),
                              'Bucket of ' + PECES_EN[_i], 'cubo', (PECES[_i][4], PECES[_i][7], PECES[_i][3]), None)
 
 # arreglo de nombres en español (género)

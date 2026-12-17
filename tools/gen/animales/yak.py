@@ -29,3 +29,6 @@ def modelo():
                                                                  C((6, 0, -3), (2, 6, 7), alforja, clave='alforja'),
                                                                  C((-6, -1, -2), (12, 1, 2), liso('5a3a1c'), clave='correa')]))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='a87a3a', desde=1, fila=2, brillo=True)

@@ -4,7 +4,7 @@ Mod para **Minecraft Java 26.3** con **Fabric** que añade **95 animales y 40 pe
 
 ## Descargar e instalar
 
-1. Descarga `animales-1.0.0.jar` desde la página [Releases → ultima](https://github.com/pelorzagarbizu-ux/mod-animales/releases/tag/ultima).
+1. Descarga `animales-1.0.0.jar` desde la página [Releases → ultima](https://github.com/pelorzagarbizu-ux/Natures-reborn/releases/tag/ultima).
 2. Usa una instancia de **Fabric para Minecraft 26.3** que tenga también **Fabric API**.
 3. Pon el `.jar` en la carpeta `mods` de esa instancia.
 
@@ -104,4 +104,4 @@ Oficio nuevo cuyo puesto de trabajo es la **pecera**. Compra grillos, gusanos, p
 
 - `tools/gen/generar.py`: genera modelo, textura y vista previa de cada animal.
 - `tools/gen/recursos.py`: genera iconos, huevos, nombres (es/en) y tablas de botín desde `tools/gen/datos.py`.
-- Cada subida a GitHub compila, pasa las pruebas, hace fotos dentro del juego y publica el `.jar` en Releases.
+- Cada subida a GitHub compila, pasa las pruebas, comprueba que el juego carga los modelos y publica el `.jar` en Releases.

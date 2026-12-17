@@ -185,7 +185,7 @@ public class Castor extends AnimalBase {
 	private int hueco() {
 		for (int i = 0; i < this.presa.size(); i++) {
 			BlockState s = this.level().getBlockState(this.presa.get(i));
-			if (s.isAir() || s.liquid()) {
+			if (s.isAir() || (s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)) {
 				return i;
 			}
 		}

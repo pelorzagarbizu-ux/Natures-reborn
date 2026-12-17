@@ -19,3 +19,6 @@ def modelo():
                       extras_cuerpo=[C((-4.6, 0, 4), (9.2, 5, 5), rayas, inflar=0.1)])
     raiz.buscar('head').hijos.append(P('tongue', (0, 1.5, -9.5), cajas=[C((-0.5, 0, -4), (1, 1, 4), liso('3a3048'))]))
     return raiz
+
+# ojos bien visibles (2x2 con brillo)
+OJOS = dict(modo='lado', iris='8a5a2a', desde=1, fila=1, brillo=True)
