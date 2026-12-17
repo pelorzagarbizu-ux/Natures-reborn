@@ -78,9 +78,9 @@ def main():
     vista([base, pigmeo, oscuro])
 
 
-def modelo():
-    """Lee ErizoLayer.java para que la vista previa use las mismas cajas que el juego."""
-    java = open(os.path.join(RAIZ, 'src/client/java/es/animales/client/model/ErizoLayer.java')).read()
+def modelo(layer='src/client/java/es/animales/client/model/ErizoLayer.java'):
+    """Lee la capa Java (ErizoLayer u otra) para que la vista previa use las mismas cajas que el juego."""
+    java = open(os.path.join(RAIZ, layer)).read()
     raiz = Parte('root')
     partes = {'root': raiz}
     patron = r'(?:PartDefinition (\w+) = )?(\w+)\.addOrReplaceChild\("(\w+)", CubeListBuilder\.create\(\)(.*?)PartPose\.offsetAndRotation\(([^)]*)\)'

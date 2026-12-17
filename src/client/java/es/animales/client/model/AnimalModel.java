@@ -116,7 +116,7 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		}
 		// gestos en reposo: cada animal tiene su propio reloj y orden de gestos
 		float quieto = 1.0F - Mth.clamp(s.walkAnimationSpeed * 6.0F, 0F, 1F);
-		if (quieto <= 0 || s.sentado || s.isBaby && sem < 0.3F || !s.enSuelo && this.vRw != null || s.ataque.isStarted()) {
+		if (quieto <= 0 || s.sentado || s.isBaby && sem < 0.3F || !s.enSuelo && this.vRw != null || s.ataque.isStarted() || s.accion != 0) {
 			return;
 		}
 		for (net.minecraft.world.entity.AnimationState e : s.especial) {
@@ -302,6 +302,15 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	}
 
 	// ------------------------------------------------------------------ utilidades
+
+	/** Mueve una parte suelta (cabeza, patas) para que siga al cuerpo cuando este gira o se desplaza. */
+	protected static void seguir(final ModelPart parte, final ModelPart body) {
+		float ang = body.xRot - body.getInitialPose().xRot();
+		float dy = parte.getInitialPose().y() - body.getInitialPose().y();
+		float dz = parte.getInitialPose().z() - body.getInitialPose().z();
+		parte.y = body.y + dy * Mth.cos(ang) - dz * Mth.sin(ang);
+		parte.z = body.z + dy * Mth.sin(ang) + dz * Mth.cos(ang);
+	}
 
 	/** Las crías tienen la cabeza proporcionalmente más grande. */
 	protected static void cabezaCria(final ModelPart cabeza, final AnimalRenderState s, final float factor) {

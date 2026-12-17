@@ -23,7 +23,7 @@ D = {
  'alce': ('Taigas', 'Hojas y trigo', 'Neutral', 'Enorme; brama y carga con sus astas.'),
  'aguila': ('Montañas', 'Conejos y gallinas', 'Neutral, domesticable', 'Caza en picado. Con un guante se posa en tu brazo.'),
  'mofeta': ('Bosques y llanuras', 'Insectos y bayas', 'Pacífica', 'Si la asustas, suelta un olor horrible.'),
- 'oso_pardo': ('Taigas', 'Salmón y bayas', 'Neutral', 'Pesca salmones y se levanta sobre dos patas.'),
+ 'oso_pardo': ('Taigas', 'Salmón y bayas', 'Agresivo', 'Pesca, escarba, se rasca la espalda en los árboles y se pone de pie.'),
  'leopardo_nieves': ('Cumbres nevadas', 'Carne', 'Neutral', 'Su larga cola le abriga y le ayuda a saltar.'),
  'serpiente': ('Desiertos y badlands', 'Ratones y conejos', 'Agresiva', 'Avisa con el cascabel antes de morder.'),
  'lobo_artico': ('Llanuras nevadas', 'Carne', 'Neutral', 'Caza en manada y aúlla a la luna.'),

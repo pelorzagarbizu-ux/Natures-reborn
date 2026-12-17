@@ -7,6 +7,9 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	public final AnimationState ataque = new AnimationState();
 	public final AnimationState[] especial = { new AnimationState(), new AnimationState(), new AnimationState() };
 	public final float[] valor = new float[4];
+	/** Acción propia en curso (0 ninguna), cuánto pesa la postura (0..1) y ticks desde que empezó. */
+	public int accion;
+	public float pesoAccion, edadAccion;
 	public boolean agresivo;
 	public int variante;
 	public int tinte = -1;

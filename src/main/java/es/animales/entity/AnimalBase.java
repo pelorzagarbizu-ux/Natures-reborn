@@ -69,11 +69,12 @@ public abstract class AnimalBase extends TamableAnimal {
 			@Nullable SoundEvent paso, float tono, float volumenPaso) {}
 
 	public static final byte EVENTO_ATAQUE = 4;
-	public static final byte EVENTO_ESPECIAL_0 = 60;
+	public static final byte EVENTO_ESPECIAL_0 = 90;   // lejos de los eventos del juego (el 60 es el humo al morir)
 
 	private static final EntityDataAccessor<Boolean> DATA_ACECHO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> DATA_VARIANTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> DATA_TINTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> DATA_ACCION = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> DATA_EN_DUENO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
 	private int ticksMontado;
 	private boolean duenoAgachado;
@@ -179,6 +180,82 @@ public abstract class AnimalBase extends TamableAnimal {
 		entityData.define(DATA_VARIANTE, 0);
 		entityData.define(DATA_TINTE, -1);
 		entityData.define(DATA_EN_DUENO, false);
+		entityData.define(DATA_ACCION, 0);
+	}
+
+	// ---- acciones propias: cosas que el animal hace cuando está tranquilo ----
+	private int ticksAccion, duracionAccion, esperaAccion = 100;
+	private int ultimaAccion, edadAccion;
+	private float pesoAccion, pesoAccionO;
+
+	/** Si tiene acciones propias (cada animal las elige en buscarAccion). */
+	protected boolean tieneAcciones() { return false; }
+
+	/** Elige y empieza una acción (0 es ninguna). */
+	protected void buscarAccion(final ServerLevel level) {}
+
+	/** Efectos de la acción en curso: partículas y sonidos. "pasados" son los ticks desde que empezó. */
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {}
+
+	public int accion() { return this.entityData.get(DATA_ACCION); }
+
+	public void empezarAccion(final int accion, final int ticks) {
+		this.entityData.set(DATA_ACCION, accion);
+		this.ticksAccion = this.duracionAccion = ticks;
+		this.getNavigation().stop();
+	}
+
+	public void terminarAccion() {
+		if (this.accion() != 0) {
+			this.entityData.set(DATA_ACCION, 0);
+			this.esperaAccion = 120 + this.random.nextInt(240);
+		}
+	}
+
+	private void tickAccion(final ServerLevel level) {
+		boolean interrumpe = this.getTarget() != null || this.hurtTime > 0 || this.isUnderWater() || this.isPassenger()
+			|| this.isOrderedToSit() || this.isInLove();
+		int accion = this.accion();
+		if (accion != 0) {
+			if (interrumpe || --this.ticksAccion <= 0) {
+				this.terminarAccion();
+			} else {
+				this.durante(level, accion, this.duracionAccion - this.ticksAccion);
+			}
+		} else if (!interrumpe && this.onGround() && this.getNavigation().isDone() && --this.esperaAccion <= 0) {
+			this.esperaAccion = 120 + this.random.nextInt(240);
+			this.buscarAccion(level);
+		}
+	}
+
+	/** En el cliente: la postura entra y sale suavemente. */
+	private void suavizarAccion() {
+		int accion = this.accion();
+		if (accion != 0 && accion != this.ultimaAccion) {
+			this.ultimaAccion = accion;
+			this.edadAccion = 0;
+			this.pesoAccion = 0;
+		} else if (accion != 0 && this.pesoAccion < 0.05F) {
+			this.edadAccion = 0;
+		}
+		this.edadAccion++;
+		this.pesoAccionO = this.pesoAccion;
+		this.pesoAccion += ((accion != 0 ? 1.0F : 0.0F) - this.pesoAccion) * 0.18F;
+	}
+
+	public float pesoAccion(final float pt) { return this.pesoAccionO + (this.pesoAccion - this.pesoAccionO) * pt; }
+	public int ultimaAccion() { return this.ultimaAccion; }
+	public float edadAccion(final float pt) { return this.edadAccion + pt; }
+
+	private final class AccionGoal extends net.minecraft.world.entity.ai.goal.Goal {
+		AccionGoal() {
+			this.setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+		}
+
+		@Override public boolean canUse() { return AnimalBase.this.accion() != 0; }
+		@Override public void start() { AnimalBase.this.getNavigation().stop(); }
+		@Override public void tick() { AnimalBase.this.getNavigation().stop(); }
+		@Override public void stop() { AnimalBase.this.terminarAccion(); }
 	}
 
 	// ---- variantes de aspecto y tinte ----
@@ -444,6 +521,9 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(4, new TemptGoal(this, 1.1, st -> this.isFood(st) || this.comidaDomesticar(st), false));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1));
+		if (this.tieneAcciones()) {
+			this.goalSelector.addGoal(5, new AccionGoal());
+		}
 		this.objetivosPropios();
 		if (this.vuela()) {
 			this.goalSelector.addGoal(7, new WaterAvoidingRandomFlyingGoal(this, 1.0));
@@ -475,7 +555,11 @@ public abstract class AnimalBase extends TamableAnimal {
 		} else if (this.noPhysics && !this.isSpectator()) {
 			this.noPhysics = false;
 		}
+		if (this.level() instanceof ServerLevel sl && this.tieneAcciones() && this.isAlive() && !this.isNoAi()) {
+			this.tickAccion(sl);
+		}
 		if (this.level().isClientSide()) {
+			this.suavizarAccion();
 			this.acechoAnimO = this.acechoAnim;
 			this.acechoAnim += ((this.estaAcechando() ? 1.0F : 0.0F) - this.acechoAnim) * 0.2F;
 			for (int i = 1; i < 4; i++) {
@@ -539,6 +623,11 @@ public abstract class AnimalBase extends TamableAnimal {
 	@Override
 	public @Nullable AgeableMob getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
 		AgeableMob cria = ((EntityType<? extends AgeableMob>) this.getType()).create(level, EntitySpawnReason.BREEDING);
+		// la cría sale a su padre o a su madre
+		if (cria instanceof AnimalBase a && this.variantes() > 1) {
+			AnimalBase de = partner instanceof AnimalBase otro && this.random.nextBoolean() ? otro : this;
+			a.fijarVariante(de.variante());
+		}
 		if (cria instanceof AnimalBase a && this.isTame()) {
 			a.setOwnerReference(this.getOwnerReference());
 			a.setTame(true, true);

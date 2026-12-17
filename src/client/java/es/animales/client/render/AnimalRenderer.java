@@ -17,10 +17,12 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 	private final Identifier texturaCria;
 	private final Identifier[] variantes;
 	private final float escala;
+	private final boolean conCria;
 
 	public AnimalRenderer(final EntityRendererProvider.Context ctx, final String id, final ModelLayerLocation capa,
 			final Function<ModelPart, AnimalModel> modelo, final float sombra, final float escala, final boolean conCria) {
 		super(ctx, modelo.apply(ctx.bakeLayer(capa)), sombra);
+		this.conCria = conCria;
 		this.textura = AnimalesMod.id("textures/entity/" + id + "/" + id + ".png");
 		this.texturaCria = conCria ? AnimalesMod.id("textures/entity/" + id + "/" + id + "_cria.png") : this.textura;
 		this.variantes = new Identifier[] { this.textura, AnimalesMod.id("textures/entity/" + id + "/" + id + "_1.png"),
@@ -43,6 +45,9 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		for (int i = 0; i < s.valor.length; i++) {
 			s.valor[i] = e.valorRender(i, pt);
 		}
+		s.pesoAccion = e.pesoAccion(pt);
+		s.accion = s.pesoAccion > 0.02F ? e.ultimaAccion() : 0;
+		s.edadAccion = e.edadAccion(pt);
 		s.agresivo = e.isAggressive();
 		s.variante = e.variantes() > 1 ? Math.min(2, e.variante()) : 0;
 		s.tinte = e.tinte();
@@ -85,6 +90,6 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 
 	@Override
 	public Identifier getTextureLocation(final AnimalRenderState s) {
-		return s.isBaby ? this.texturaCria : this.variantes[s.variante];
+		return s.isBaby && this.conCria ? this.texturaCria : this.variantes[s.variante];
 	}
 }

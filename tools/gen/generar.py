@@ -22,7 +22,7 @@ ANIMALES = {
     'alce': ('AlceLayer', {}),
     'aguila': ('AguilaLayer', {}),
     'mofeta': ('MofetaLayer', {}),
-    'oso_pardo': ('OsoPardoLayer', {}),
+    'oso_pardo': ('OsoPardoLayer', {'variantes': 3}),
     'leopardo_nieves': ('LeopardoNievesLayer', {}),
     'serpiente': ('SerpienteLayer', {}),
     'lobo_artico': ('LoboArticoLayer', {}),

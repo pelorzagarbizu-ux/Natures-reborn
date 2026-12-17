@@ -17,7 +17,7 @@ EN = {
  'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers.'),
  'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Hunts in a dive. With a glove it perches on your arm.'),
  'mofeta': ('Forests and plains', 'Insects and berries', 'Passive', 'Scare it and it lets out an awful smell.'),
- 'oso_pardo': ('Taigas', 'Salmon and berries', 'Neutral', 'Catches salmon and stands up on two legs.'),
+ 'oso_pardo': ('Taigas', 'Salmon and berries', 'Aggressive', 'Fishes, digs, scratches its back on trees and stands upright.'),
  'leopardo_nieves': ('Snowy peaks', 'Meat', 'Neutral', 'Its long tail keeps it warm and helps it jump.'),
  'serpiente': ('Deserts and badlands', 'Mice and rabbits', 'Hostile', 'Warns with its rattle before it bites.'),
  'lobo_artico': ('Snowy plains', 'Meat', 'Neutral', 'Hunts in packs and howls at the moon.'),
