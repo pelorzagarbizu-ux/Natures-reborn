@@ -357,7 +357,7 @@ def main(solo=None):
             continue
         es['entity.animales.%s' % i] = n_es
         en['entity.animales.%s' % i] = n_en
-        es['item.animales.%s_spawn_egg' % i] = 'Huevo de %s' % (n_es[0].lower() + n_es[1:]) if not n_es.startswith('Dragón') else 'Huevo de dragón de Komodo'
+        es['item.animales.%s_spawn_egg' % i] = 'Huevo generador de %s' % (n_es[0].lower() + n_es[1:]) if not n_es.startswith('Dragón') else 'Huevo generador de dragón de Komodo'
         en['item.animales.%s_spawn_egg' % i] = '%s Spawn Egg' % n_en
         huevo(c1, c2, hash(i) % 997).save(os.path.join(A, 'textures/item/%s_spawn_egg.png' % i))
         modelo_objeto('%s_spawn_egg' % i)
@@ -379,6 +379,25 @@ def main(solo=None):
         modelo_objeto(o)
     import extras
     extras.generar(es, en, escribir, A, D)
+    # nombres de las etiquetas de objetos (los usan los visores de recetas)
+    ETIQUETAS = {
+        'plumas': ('Plumas', 'Feathers'),
+        'pescado_crudo': ('Pescado crudo', 'Raw Fish'),
+        'repara_diente': ('Repara herramientas de colmillo', 'Repairs Tusk Tools'),
+        'repara_polar': ('Repara armadura polar', 'Repairs Polar Armor'),
+        'repara_coloso': ('Repara armadura de coloso', 'Repairs Colossus Armor'),
+        'repara_plumas': ('Repara objetos de plumas', 'Repairs Feather Gear'),
+        'repara_escamas': ('Repara armadura de escamas', 'Repairs Scale Armor'),
+        'repara_sabana': ('Repara armadura de sabana', 'Repairs Savanna Armor'),
+        'repara_caparazon': ('Repara armadura de caparazón', 'Repairs Shell Armor'),
+    }
+    for t, (t_es, t_en) in ETIQUETAS.items():
+        es['tag.item.animales.%s' % t] = t_es
+        en['tag.item.animales.%s' % t] = t_en
+    import cuaderno
+    c_es, c_en = cuaderno.textos()
+    es.update(c_es)
+    en.update(c_en)
     escribir(os.path.join(A, 'lang/es_es.json'), dict(sorted(es.items())))
     escribir(os.path.join(A, 'lang/en_us.json'), dict(sorted(en.items())))
     # hoja de iconos para revisar

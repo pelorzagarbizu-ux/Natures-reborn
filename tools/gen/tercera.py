@@ -25,9 +25,26 @@ COMESTIBLES = {
     'pez_volador': (1, 0.1),
 }
 
+# Nombres en inglés de los peces
+PECES_EN = {
+    'atun': 'Tuna', 'sardina': 'Sardine', 'caballa': 'Mackerel', 'pez_espada': 'Swordfish', 'pez_luna': 'Ocean Sunfish',
+    'pez_leon': 'Lionfish', 'pez_payaso': 'Clownfish', 'mero': 'Grouper', 'trucha': 'Trout', 'carpa': 'Carp',
+    'lucio': 'Pike', 'perca': 'Perch', 'siluro': 'Wels Catfish', 'pirana': 'Piranha', 'anchoa': 'Anchovy',
+    'lubina': 'Sea Bass', 'dorada': 'Gilt-head Bream', 'merluza': 'Hake', 'rape': 'Monkfish', 'lenguado': 'Sole',
+    'besugo': 'Red Sea Bream', 'salmonete': 'Red Mullet', 'pez_cirujano': 'Blue Tang', 'pez_angel': 'Angelfish',
+    'pez_loro': 'Parrotfish', 'barracuda': 'Barracuda', 'anguila': 'Eel', 'esturion': 'Sturgeon', 'tilapia': 'Tilapia',
+    'carpin': 'Goldfish', 'koi': 'Koi', 'betta': 'Betta', 'guppy': 'Guppy', 'tetra_neon': 'Neon Tetra',
+    'pez_mariposa': 'Butterflyfish', 'pez_volador': 'Flying Fish', 'arenque': 'Herring', 'rodaballo': 'Turbot',
+    'pez_napoleon': 'Napoleon Wrasse', 'lampuga': 'Mahi-mahi',
+}
+assert set(PECES_EN) == set(PECES), set(PECES) ^ set(PECES_EN)
+
+# Largo real (para presas y pesca); la anchoa es pequeña aunque su modelo sea alargado.
+LARGO_REAL = {i: (5 if i == 'anchoa' else PECES[i][1][2]) for i in PECES}
+
 for _i, (_n, (_w, _h, _l), _f, _dor, _fla, _vie, _ale, _pat, _ext) in PECES.items():
     _b = [('pescado_' + _i, 1, 1, 0)] if _i in COMESTIBLES else [('minecraft:bone_meal', 0, 1, 0)]
-    ANIMALES[_i] = (_n, _n, _fla, _dor, _b)
+    ANIMALES[_i] = (_n, PECES_EN[_i], _fla, _dor, _b)
 
 OBJETOS = {
     'piel_lince': ('Piel de lince', 'Lynx Pelt', 'piel', ('b88a52', '17110c', 'f2ebdc'), None),
@@ -49,11 +66,11 @@ OBJETOS = {
 }
 for _i, (_nut, _sat) in COMESTIBLES.items():
     _n, _d, _f, _dor, _fla, _vie, _ale, _pat, _ext = PECES[_i]
-    OBJETOS['pescado_' + _i] = (_n, 'Raw ' + _n, 'pez', (_fla, _ale, _vie), (_nut, _sat))
+    OBJETOS['pescado_' + _i] = (_n, 'Raw ' + PECES_EN[_i], 'pez', (_fla, _ale, _vie), (_nut, _sat))
 for _i in PECES:
     _n = PECES[_i][0]
     OBJETOS['cubo_' + _i] = ('Cubo con %s' % _n.lower() if _i not in ('koi', 'betta', 'guppy') else 'Cubo con %s' % _n,
-                             'Bucket of ' + _n, 'cubo', (PECES[_i][4], PECES[_i][7], PECES[_i][3]), None)
+                             'Bucket of ' + PECES_EN[_i], 'cubo', (PECES[_i][4], PECES[_i][7], PECES[_i][3]), None)
 
 # arreglo de nombres en español (género)
 _FEM = {'sardina', 'caballa', 'perca', 'pirana', 'anchoa', 'lubina', 'dorada', 'merluza', 'carpa', 'trucha', 'anguila',
@@ -185,7 +202,7 @@ def etiquetas(D, MC, escribir):
                                                          + ['animales:pescado_asado']})
     escribir(os.path.join(MC, 'tags/entity_type/can_equip_saddle.json'), {'replace': False, 'values': ['animales:avestruz']})
     escribir(os.path.join(MC, 'tags/entity_type/axolotl_hunt_targets.json'),
-             {'replace': False, 'values': ['animales:' + i for i in PECES if PECES[i][1][2] <= 6]})
+             {'replace': False, 'values': ['animales:' + i for i in PECES if LARGO_REAL[i] <= 6]})
     # pesca: los peces comestibles del mod se pueden pescar (se añaden al botín de pesca vanilla)
     escribir(os.path.join(D, 'loot_table/gameplay/peces_animales.json'), {
         'type': 'minecraft:fishing',
@@ -194,4 +211,4 @@ def etiquetas(D, MC, escribir):
 
 
 # peso de cada pez al pescar (más comunes los pequeños)
-PESCA = {i: (12 if PECES[i][1][2] <= 6 else 7 if PECES[i][1][2] <= 10 else 3) for i in COMESTIBLES}
+PESCA = {i: (12 if LARGO_REAL[i] <= 6 else 7 if LARGO_REAL[i] <= 10 else 3) for i in COMESTIBLES}

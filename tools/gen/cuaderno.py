@@ -78,44 +78,51 @@ import cuarta as _c4
 D.update(_c4.CUADERNO)
 
 
-def nombre(o):
+from cuaderno_en import EN, HAB_EN, ESPECIAL_EN, PEZ_GENERICO_EN, COME_PEZ_EN, NOMBRES_VANILLA
+for _i in PECES:
+    EN[_i] = (HAB_EN[HAB[_i]], COME_PEZ_EN, 'Passive' if _i != 'pirana' else 'Hostile', ESPECIAL_EN.get(_i, PEZ_GENERICO_EN))
+assert set(EN) >= set(ANIMALES), sorted(set(ANIMALES) - set(EN))
+
+
+def nombre(o, en=False):
     if o.startswith('minecraft:'):
-        return {'minecraft:bone': 'Huesos', 'minecraft:salmon': 'Salmón', 'minecraft:cod': 'Bacalao', 'minecraft:leather': 'Cuero',
-                'minecraft:ink_sac': 'Tinta', 'minecraft:stick': 'Palos', 'minecraft:bone_meal': 'Polvo de hueso',
-                'minecraft:prismarine_crystals': 'Cristales de prismarina', 'minecraft:apple': 'Manzanas',
-                'minecraft:porkchop': 'Chuletas', 'minecraft:beef': 'Ternera', 'minecraft:mutton': 'Cordero', 'minecraft:rabbit_hide': 'Piel de conejo',
-                'minecraft:rabbit': 'Conejo', 'minecraft:feather': 'Plumas', 'minecraft:chicken': 'Pollo'}.get(o, o.split(':')[1])
-    return OBJETOS[o][0]
+        par = NOMBRES_VANILLA.get(o)
+        return par[1 if en else 0] if par else o.split(':')[1]
+    return OBJETOS[o][1 if en else 0]
 
 
-def esc(s):
-    return s.replace('\\', '\\\\').replace('"', '\\"')
+CAMPOS = ('vive', 'come', 'caracter', 'suelta', 'texto')
 
 
-filas = []
-for i, (n_es, n_en, c1, c2, botin) in ANIMALES.items():
-    v, c, car, des = D[i]
-    suelta = ', '.join(nombre(o) for o, *_ in botin) or 'Nada'
-    filas.append('\t\tput("%s", "%s", "%s", "%s", "%s", "%s");' % (i, esc(v), esc(c), esc(car), esc(suelta), esc(des)))
+def textos():
+    """Claves de idioma del cuaderno: (es, en)."""
+    es = {'animales.cuaderno.vive': 'Vive en: ', 'animales.cuaderno.come': 'Come: ',
+          'animales.cuaderno.caracter': 'Carácter: ', 'animales.cuaderno.suelta': 'Suelta: '}
+    en = {'animales.cuaderno.vive': 'Lives in: ', 'animales.cuaderno.come': 'Eats: ',
+          'animales.cuaderno.caracter': 'Temper: ', 'animales.cuaderno.suelta': 'Drops: '}
+    for i, (n_es, n_en, c1, c2, botin) in ANIMALES.items():
+        v, c, car, des = D[i]
+        ve, ce, care, dese = EN[i]
+        su_es = ', '.join(nombre(o) for o, *_ in botin) or 'Nada'
+        su_en = ', '.join(nombre(o, True) for o, *_ in botin) or 'Nothing'
+        for campo, a, b in zip(CAMPOS, (v, c, car, su_es, des), (ve, ce, care, su_en, dese)):
+            es['animales.cuaderno.%s.%s' % (i, campo)] = a
+            en['animales.cuaderno.%s.%s' % (i, campo)] = b
+    return es, en
+
+
+filas = ['\t\tORDEN.add("%s");' % i for i in ANIMALES]
 java = '''package es.animales.item;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-/** Textos del cuaderno de naturalista (GENERADO por tools/gen/cuaderno.py). */
+/** Orden de las fichas del cuaderno de naturalista; los textos están en los idiomas (GENERADO por tools/gen/cuaderno.py). */
 public final class CuadernoDatos {
-	public static final Map<String, String[]> DATOS = new HashMap<>();
 	public static final List<String> ORDEN = new ArrayList<>();
 	public static final int TOTAL;
 
 	private CuadernoDatos() {}
-
-	private static void put(final String id, final String... d) {
-		DATOS.put(id, d);
-		ORDEN.add(id);
-	}
 
 	static {
 %s
@@ -123,6 +130,7 @@ public final class CuadernoDatos {
 	}
 }
 ''' % '\n'.join(filas)
-raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-open(os.path.join(raiz, 'src/main/java/es/animales/item/CuadernoDatos.java'), 'w').write(java)
-print(len(filas))
+if __name__ == '__main__':
+    raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    open(os.path.join(raiz, 'src/main/java/es/animales/item/CuadernoDatos.java'), 'w').write(java)
+    print(len(filas))

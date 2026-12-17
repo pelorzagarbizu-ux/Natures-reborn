@@ -53,7 +53,7 @@ public class CuartaTandaTests {
 	@GameTest(maxTicks = 20)
 	public void todosTienenHuevoYCuaderno(final GameTestHelper h) {
 		for (String id : new String[] { "orangutan", "nu", "yak", "colibri", "ballena", "cangrejo", "demonio_tasmania", "martin_pescador" }) {
-			h.assertTrue(CuadernoDatos.DATOS.containsKey(id), "está en el cuaderno: " + id);
+			h.assertTrue(CuadernoDatos.ORDEN.contains(id), "está en el cuaderno: " + id);
 		}
 		h.assertTrue(ModItems.YAK_SPAWN_EGG != null && ModItems.CANGREJO_SPAWN_EGG != null, "hay huevos");
 		h.assertTrue(MesaCurtido.recetas().get(ModItems.PIEL_PUMA) == ModItems.PIEL_CURTIDA_SABANA, "puma → sabana");

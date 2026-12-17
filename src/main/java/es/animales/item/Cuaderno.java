@@ -56,7 +56,7 @@ public class Cuaderno extends Item {
 		int antes = vistos.size();
 		for (Entity e : level.getEntities(player, new AABB(player.blockPosition()).inflate(24),
 				e -> e instanceof net.minecraft.world.entity.Mob && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace().equals("animales")
-				&& CuadernoDatos.DATOS.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()))) {
+				&& CuadernoDatos.ORDEN.contains(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()))) {
 			vistos.add(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath());
 		}
 		CompoundTag t = s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
@@ -77,6 +77,8 @@ public class Cuaderno extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
+	private static final String[] CAMPOS = { "vive", "come", "caracter", "suelta" };
+
 	private static List<Filterable<Component>> paginas(final Set<String> vistos) {
 		List<Filterable<Component>> p = new ArrayList<>();
 		MutableComponent portada = Component.translatable("animales.cuaderno.titulo").withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_GREEN)
@@ -89,14 +91,14 @@ public class Cuaderno extends Item {
 			if (!vistos.contains(id)) {
 				continue;
 			}
-			String[] d = CuadernoDatos.DATOS.get(id);
+			String base = "animales.cuaderno." + id + ".";
 			MutableComponent pg = Component.translatable("entity.animales." + id).withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_BLUE)
 				.append(Component.literal("\n\n"));
-			String[] etiquetas = { "Vive en: ", "Come: ", "Carácter: ", "Suelta: " };
-			for (int i = 0; i < 4; i++) {
-				pg.append(Component.literal(etiquetas[i]).withStyle(ChatFormatting.DARK_GRAY)).append(Component.literal(d[i] + "\n"));
+			for (String campo : CAMPOS) {
+				pg.append(Component.translatable("animales.cuaderno." + campo).withStyle(ChatFormatting.DARK_GRAY))
+					.append(Component.translatable(base + campo)).append(Component.literal("\n"));
 			}
-			pg.append(Component.literal("\n" + d[4]).withStyle(ChatFormatting.ITALIC));
+			pg.append(Component.literal("\n")).append(Component.translatable(base + "texto").withStyle(ChatFormatting.ITALIC));
 			p.add(Filterable.passThrough(pg));
 		}
 		return p;

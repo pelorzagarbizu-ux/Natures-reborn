@@ -39,3 +39,7 @@ replay_*.log
 *.hprof
 *.jfr
 .superpowers/
+
+# python
+__pycache__/
+*.pyc
