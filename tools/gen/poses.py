@@ -293,6 +293,47 @@ def gorila(accion, t):
     return raiz
 
 
+def jirafa(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Jirafa'))
+    n = ('body', 'neck', 'neck_upper', 'head', 'jaw', 'tongue', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, neck, up, head, jaw, tongue, rf, lf, rh, lh = partes
+    if accion != 'lengua':
+        tongue.cajas = []
+    if accion == 'beber':
+        for p, s in ((rf, 1), (lf, -1)):
+            p.rot[2] += 0.38 * s
+            p.pivote[1] += 1
+        body.rot[0] += 0.2
+        neck.rot[0] += 1.9
+        up.rot[0] += 0.45
+        head.rot[0] -= 1.2
+    elif accion == 'dormir':
+        body.pivote[1] += 14.5
+        for p, s, y, k in ((rf, -1.57, 15, 0.55), (lf, -1.57, 15, 0.55), (rh, 1.5, 14, 0.6), (lh, 1.5, 14, 0.6)):
+            p.pivote[1] += y
+            p.rot[0] += s
+            p.largo = k
+        neck.rot[0] -= 0.7
+        neck.rot[2] += 0.15
+        up.rot[0] -= 1.65
+        head.rot[0] -= 1.35
+        raiz.buscar('tail').rot = (raiz.buscar('tail').rot[0] + 1.1, 0, 0)
+    elif accion == 'cuello':
+        neck.rot[2] += 0.55
+        up.rot[2] += 0.3
+        neck.rot[0] += 0.15
+        head.rot[2] += 0.2
+    elif accion == 'lengua':
+        tongue.pivote[2] -= 3.5
+        tongue.rot[0] -= 0.7
+        jaw.rot[0] += 0.3
+        head.rot[0] -= 0.3
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -306,7 +347,7 @@ def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     tres = Image.new('RGB', (1500, 400))
     capa = LAYER.replace('OsoPardo', ''.join(x.title() for x in carpeta.split('_')))
     for i, suf in enumerate(('', '_1', '_2')):
-        tres.paste(render(leer(capa), Image.open(base + suf + '.png').convert('RGBA'), math.radians(-35), math.radians(18), tam=(500, 400)), (i * 500, 0))
+        tres.paste(render(leer(capa), Image.open(base + suf + '.png').convert('RGBA'), math.radians(-35), math.radians(18), tam=(500, 400), ocultar=('tongue',)), (i * 500, 0))
     tres.save(os.path.join(RAIZ, 'build/preview/%s_variantes.png' % carpeta))
 
 
@@ -319,6 +360,7 @@ def main():
     hoja_de('rinoceronte_posturas', rinoceronte, (('pastar', 0), ('barro', 0), ('frotar', 0), ('siesta', 0)), 'rinoceronte')
     hoja_de('hipopotamo_posturas', hipopotamo, (('pastar', 0), ('cola', 0), ('siesta', 0), ('chapoteo', 0)), 'hipopotamo')
     hoja_de('gorila_posturas', gorila, (('aseo', 0), ('nido', 0), ('siesta', 0), ('otear', 0)), 'gorila')
+    hoja_de('jirafa_posturas', jirafa, (('beber', 0), ('dormir', 0), ('cuello', 0), ('lengua', 0)), 'jirafa')
 
 
 if __name__ == '__main__':

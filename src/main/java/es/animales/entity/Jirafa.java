@@ -18,6 +18,8 @@ import net.minecraft.world.level.Level;
 /** Jirafa: pacífica y altísima. Estira el cuello para comer hojas de las copas de los árboles. */
 public class Jirafa extends AnimalBase {
 	public static final int ESP_COMER = 0;
+	// acciones propias
+	public static final int BEBER = 1, DORMIR = 2, CUELLO = 3, LENGUA = 4;
 	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.LLAMA_HURT, SoundEvents.LLAMA_DEATH,
 		SoundEvents.LLAMA_STEP, 0.6F, 0.2F);
 
@@ -32,6 +34,47 @@ public class Jirafa extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
+
+	/** 0 del norte, 1 reticulada, 2 masái: cambian las manchas. */
+	@Override public int variantes() { return 3; }
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		boolean otra = !level.getEntitiesOfClass(Jirafa.class, this.getBoundingBox().inflate(4.0), j -> j != this && !j.isBaby()).isEmpty();
+		if (dado < 50 && this.aguaCerca()) {
+			this.empezarAccion(BEBER, 140);
+		} else if (dado < 40 && otra && !this.isBaby()) {
+			this.empezarAccion(CUELLO, 100);
+		} else if (dado < 70) {
+			this.empezarAccion(LENGUA, 80);
+		} else if (dado < 85) {
+			this.empezarAccion(DORMIR, 260);
+		}
+	}
+
+	private boolean aguaCerca() {
+		BlockPos b = this.blockPosition();
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-3, -1, -3), b.offset(3, 0, 3))) {
+			if (this.level().getFluidState(p).isSource()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BEBER && pasados % 16 == 8) {
+			this.playSound(SoundEvents.GENERIC_DRINK.value(), 0.7F, 0.7F);
+		} else if (accion == CUELLO && pasados % 32 == 8) {
+			this.playSound(SoundEvents.LLAMA_SWAG, 1.0F, 0.6F);
+		} else if (accion == LENGUA && pasados == 20) {
+			this.playSound(SoundEvents.LLAMA_EAT, 0.6F, 0.8F);
+		}
+	}
 
 	private BlockPos hojasCerca() {
 		BlockPos b = this.blockPosition();

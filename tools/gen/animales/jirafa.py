@@ -10,19 +10,40 @@ MANCHA_OS = hx('6e3412'); CRIN = hx('5a2c10'); PEZUNA = hx('2e241c'); OJO = hx('
 HOCICO = hx('dcc49a'); HOCICO_OS = hx('b39a72'); NEGRO = hx('1c1410')
 
 
+SEMILLA = [0]
+OCULTAR = ('tongue',)
+# fondo, manchas, ancho de la línea, ¿bordes dentados?
+TIPOS = [(None, None, 1.0, False),                                                  # del norte: manchas grandes, líneas beige
+         ('fbf4e2', ['7c2f14', '8a3818', '6d2810', '843418'], 0.7, False),           # reticulada: rojo oscuro y red blanca fina
+         ('ecd29a', ['4a2a14', '573219', '3f220f', '502d16'], 1.1, True)]           # masái: chocolate, con forma de hoja
+
+
+def pintar_manchas(p, r, cara, tam, borde, sem):
+    fondo, tonos, ancho, dentado = TIPOS[SEMILLA[0] // 13]
+    base = CREMA if fondo is None else hx(fondo)
+    col = MANCHAS if tonos is None else [hx(t) for t in tonos]
+    voronoi(p, r, cara, base, col, tam=tam, borde=borde * ancho, semilla=sem)
+    if dentado:   # bordes rotos, como hojas de parra
+        u, v, w, h = r
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                if p.rng.random() < 0.16:
+                    p.put(x, y, base)
+
+
 def manchas(tam=4.5, sem=0):
     def f(p, cara, r):
         if cara == 'abajo':
             pelaje(p, r, cara, CREMA, CREMA)
             return
-        voronoi(p, r, cara, CREMA, MANCHAS, tam=tam, borde=1, semilla=sem)
+        pintar_manchas(p, r, cara, tam, 1, sem)
     return f
 
 
 def pata(p, cara, r):
     """Manchas arriba que se hacen pequeñas y desaparecen hacia abajo; pezuña oscura."""
     u, v, w, h = r
-    voronoi(p, r, cara, CREMA, MANCHAS, tam=3.5, borde=0.8, semilla=u + v)
+    pintar_manchas(p, r, cara, 3.5, 0.8, u + v)
     for x in range(u, u + w):
         for y in range(v, v + h):
             k = (y - v) / max(1, h - 1)
@@ -37,7 +58,7 @@ def pata(p, cara, r):
 def cabeza_pinta(p, cara, r):
     u, v, w, h = r
     if cara in ('lado_a', 'lado_b'):
-        voronoi(p, r, cara, CREMA, MANCHAS, tam=2.5, borde=1, semilla=77)
+        pintar_manchas(p, r, cara, 2.5, 1, 77)
         x = u + w - 2 if cara == 'lado_a' else u + 1
         p.put(x, v + 1, OJO); p.put(x, v, PESTANA)
         for xx in range(u, u + w):
@@ -79,7 +100,9 @@ def modelo():
         C((-1.8, -5.5, -1.5), (1, 2, 1), osicono), C((0.8, -5.5, -1.5), (1, 2, 1), osicono),
         C((-0.5, -4, -4.5), (1, 1, 2), lambda p, c, r: pelaje(p, r, c, MANCHA_OS, MANCHA_OS)),    # bulto frontal
     ], hijos=[
-        P('jaw', (0, 1, -6), cajas=[C((-1.5, 0, -4.5), (3, 1, 4), liso(HOCICO_OS))]),
+        P('jaw', (0, 1, -6), cajas=[C((-1.5, 0, -4.5), (3, 1, 4), liso(HOCICO_OS))], hijos=[
+            P('tongue', (0, 0, -0.5), cajas=[C((-0.5, -0.4, -4), (1, 1, 4), liso(hx('5a3a6e')), clave='lengua')]),
+        ]),
         P('right_ear', (-2.5, -3, 0), (0, 0, -80), cajas=[C((-0.5, -3, -1), (1, 3, 2), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA_OS), clave='oreja')]),
         P('left_ear', (2.5, -3, 0), (0, 0, 80), cajas=[C((-0.5, -3, -1), (1, 3, 2), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA_OS), clave='oreja')]),
     ])

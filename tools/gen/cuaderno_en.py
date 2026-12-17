@@ -7,7 +7,7 @@ EN = {
  'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),
  'flamenco': ('Swamps and mangroves', 'Shrimp and algae', 'Passive', 'Sleeps standing on one leg.'),
  'koala': ('Sparse jungle and plateaus', 'Leaves', 'Passive', 'Hugs tree trunks and sleeps most of the day.'),
- 'jirafa': ('Savannas', 'Acacia leaves', 'Passive', 'The tallest animal in the world.'),
+ 'jirafa': ('Savannas', 'Acacia leaves', 'Passive', 'The world\'s tallest animal. Splays its legs to drink, sleeps with its neck curled and has a purple tongue.'),
  'ardilla': ('Forests and taigas', 'Acorns and seeds', 'Passive', 'Gnaws acorns and climbs at full speed.'),
  'foca': ('Cold beaches', 'Fish', 'Passive', 'Clumsy on land, very agile in the water.'),
  'tortuga_gigante': ('Beaches', 'Grass and fruit', 'Passive', 'Can live over a hundred years. Hides in its shell.'),
