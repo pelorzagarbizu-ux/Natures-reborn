@@ -28,10 +28,11 @@ PIEZAS = {
         ('left_leg', (-3.5, 6.0, -3.5), (7, 2, 7), 'pelo_polar'),
     ],
     'sabana': [  # casco de león: gran melena alrededor, orejas y colmillos
-        ('head', (-6.5, -12.0, 3.5), (13, 13, 2), 'melena'),
-        ('head', (-7.0, -10.0, -4.5), (2, 10, 8), 'melena'),
-        ('head', (5.0, -10.0, -4.5), (2, 10, 8), 'melena'),
-        ('head', (-5.5, -12.0, -5.0), (11, 2, 9), 'melena'),
+        ('head', (-8.0, -13.0, 3.0), (16, 16, 2), 'melena'),
+        ('head', (-8.0, -11.0, -5.0), (3, 13, 8), 'melena'),
+        ('head', (5.0, -11.0, -5.0), (3, 13, 8), 'melena'),
+        ('head', (-6.0, -13.0, -5.5), (12, 3, 9), 'melena'),
+        ('head', (-5.0, 0.5, -5.5), (10, 2, 8), 'melena'),
         ('head', (-4.5, -12.5, -2.5), (2, 2, 1), 'oreja_leon'),
         ('head', (2.5, -12.5, -2.5), (2, 2, 1), 'oreja_leon'),
         ('head', (-5.0, -9.5, -5.6), (10, 2, 1), 'cuero_sabana'),       # visera de cuero
@@ -86,7 +87,7 @@ PIEZAS = {
 PALETAS = {
     'pelo_polar': ('f2f4f1', 'dfe6e9', 'bcc7cd'), 'oreja_polar': ('f2f4f1', 'c9a0a0', 'bcc7cd'),
     'hocico_polar': ('e8ece8', 'd0d8dc', 'aab4ba'), 'nariz': ('201818', '201818', '100c0c'),
-    'dientes': ('f4efe0', 'd8cfb8', '8a7a6a'), 'melena': ('a8742e', 'c89040', '5a3816'),
+    'dientes': ('f4efe0', 'd8cfb8', '8a7a6a'), 'melena': ('7a4a1c', 'b07a32', '3e2410'),
     'oreja_leon': ('c89a55', 'e0c080', '8a5a24'), 'cuero_sabana': ('7a4e28', 'a06a3a', '4a2e16'),
     'collar_colmillos': ('efe6cf', 'c8bb98', '5a3618'), 'moteado': ('dcae5e', '3a2412', 'b88a40'),
     'mandibula': ('5e7a3c', '8aa05a', '3e5226'), 'escama': ('5e7a3c', '8aa05a', '26331a'),

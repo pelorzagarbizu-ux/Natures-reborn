@@ -155,11 +155,13 @@ def sabana():
         return c
 
     def casco(x, y, cara, w, h):
-        if hueco_cara(x, y, cara, w, h):
+        if hueco_cara(x, y, cara, w, h, arriba=3):
             return None
-        c = piel(x, y, cara, 11)
-        if y == h - 1 and cara != 'arriba':
-            c = costura
+        c = cuero_os if ruido(x, y, 11, 4) else costura   # cuero oscuro curtido
+        if cara == 'frente' and y == 2:
+            c = hueso                                    # diadema de colmillos sobre los ojos
+        if cara == 'arriba' and (x == 3 or x == 4):
+            c = cuero
         return c
 
     def melena(x, y, cara, w, h):

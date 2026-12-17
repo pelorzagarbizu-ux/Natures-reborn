@@ -50,28 +50,29 @@ public final class ArmadurasModelos {
 		MeshDefinition mesh = HumanoidModel.createMesh(new CubeDeformation(1.0F), 0.0F);
 		PartDefinition root = mesh.getRoot();
 		root.getChild("head").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(64, 0).addBox(-6.5F, -12.0F, 3.5F, 13.0F, 13.0F, 2.0F)
-				.texOffs(94, 0).addBox(-7.0F, -10.0F, -4.5F, 2.0F, 10.0F, 8.0F)
-				.texOffs(94, 0).addBox(5.0F, -10.0F, -4.5F, 2.0F, 10.0F, 8.0F)
-				.texOffs(64, 18).addBox(-5.5F, -12.0F, -5.0F, 11.0F, 2.0F, 9.0F)
-				.texOffs(104, 18).addBox(-4.5F, -12.5F, -2.5F, 2.0F, 2.0F, 1.0F)
-				.texOffs(104, 18).addBox(2.5F, -12.5F, -2.5F, 2.0F, 2.0F, 1.0F)
-				.texOffs(64, 29).addBox(-5.0F, -9.5F, -5.6F, 10.0F, 2.0F, 1.0F),
+				.texOffs(64, 0).addBox(-8.0F, -13.0F, 3.0F, 16.0F, 16.0F, 2.0F)
+				.texOffs(100, 0).addBox(-8.0F, -11.0F, -5.0F, 3.0F, 13.0F, 8.0F)
+				.texOffs(100, 0).addBox(5.0F, -11.0F, -5.0F, 3.0F, 13.0F, 8.0F)
+				.texOffs(0, 32).addBox(-6.0F, -13.0F, -5.5F, 12.0F, 3.0F, 9.0F)
+				.texOffs(42, 32).addBox(-5.0F, 0.5F, -5.5F, 10.0F, 2.0F, 8.0F)
+				.texOffs(78, 32).addBox(-4.5F, -12.5F, -2.5F, 2.0F, 2.0F, 1.0F)
+				.texOffs(78, 32).addBox(2.5F, -12.5F, -2.5F, 2.0F, 2.0F, 1.0F)
+				.texOffs(84, 32).addBox(-5.0F, -9.5F, -5.6F, 10.0F, 2.0F, 1.0F),
 			PartPose.ZERO);
 		root.getChild("body").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(86, 29).addBox(-4.0F, 0.5F, -3.6F, 8.0F, 3.0F, 0.0F),
+				.texOffs(106, 32).addBox(-4.0F, 0.5F, -3.6F, 8.0F, 3.0F, 0.0F),
 			PartPose.ZERO);
 		root.getChild("right_arm").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(0, 32).addBox(-4.5F, -3.5F, -3.0F, 5.0F, 3.0F, 6.0F),
+				.texOffs(0, 44).addBox(-4.5F, -3.5F, -3.0F, 5.0F, 3.0F, 6.0F),
 			PartPose.ZERO);
 		root.getChild("left_arm").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(0, 32).addBox(-0.5F, -3.5F, -3.0F, 5.0F, 3.0F, 6.0F),
+				.texOffs(0, 44).addBox(-0.5F, -3.5F, -3.0F, 5.0F, 3.0F, 6.0F),
 			PartPose.ZERO);
 		root.getChild("right_leg").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(22, 32).addBox(-3.5F, 9.0F, -3.5F, 7.0F, 1.0F, 7.0F),
+				.texOffs(22, 44).addBox(-3.5F, 9.0F, -3.5F, 7.0F, 1.0F, 7.0F),
 			PartPose.ZERO);
 		root.getChild("left_leg").addOrReplaceChild("extra", CubeListBuilder.create()
-				.texOffs(22, 32).addBox(-3.5F, 9.0F, -3.5F, 7.0F, 1.0F, 7.0F),
+				.texOffs(22, 44).addBox(-3.5F, 9.0F, -3.5F, 7.0F, 1.0F, 7.0F),
 			PartPose.ZERO);
 		return LayerDefinition.create(mesh, 128, 64);
 	}
