@@ -65,8 +65,49 @@ public class CapturasTest implements FabricClientGameTest {
 		ctx.takeScreenshot(nombre);
 	}
 
+	/** Revisión de las armaduras puestas en soportes (lote "armaduras"). */
+	private static void armaduras(final ClientGameTestContext ctx) {
+		try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+			TestServerContext server = sp.getServer();
+			server.runCommand("gamerule send_command_feedback false");
+			server.runCommand("time set 6000");
+			server.runCommand("weather clear");
+			server.runCommand("gamemode spectator @a");
+			server.runCommand("tp @a 4 152 -4");
+			ctx.waitTicks(10);
+			sp.getConnection().waitForChunksRender();
+			server.runCommand("fill -2 149 -8 12 149 6 minecraft:grass_block");
+			server.runCommand("fill -2 150 -8 12 158 6 minecraft:air");
+			String[] juegos = { "polar", "sabana", "escamas", "coloso" };
+			for (int i = 0; i < juegos.length; i++) {
+				String j = juegos[i];
+				server.runCommand(String.format(java.util.Locale.ROOT, "summon armor_stand %d.5 150 0.5 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[160f,0f],"
+					+ "equipment:{head:{id:\"animales:casco_%s\"},chest:{id:\"animales:peto_%s\"},legs:{id:\"animales:pantalon_%s\"},feet:{id:\"animales:botas_%s\"}}}",
+					i * 2, j, j, j, j));
+			}
+			server.runCommand("summon armor_stand 8.5 150 0.5 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[160f,0f],equipment:{feet:{id:\"animales:botas_plumas\"}}}");
+			ctx.waitTicks(200);
+			server.runCommand("tp @a 4.5 151.6 -4.2 facing 4.5 151.2 0.5");
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-frente");
+			server.runCommand("tp @a 1.5 151.8 -1.8 facing 1.5 151.6 0.5");
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-cerca-1");
+			server.runCommand("tp @a 5.5 151.8 -1.8 facing 5.5 151.6 0.5");
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-cerca-2");
+			server.runCommand("tp @a 4.5 151.6 5.0 facing 4.5 151.2 0.5");
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-detras");
+		}
+	}
+
 	@Override
 	public void runTest(final ClientGameTestContext ctx) {
+		if ("armaduras".equals(System.getenv("CAPTURAS_LOTE"))) {
+			armaduras(ctx);
+			return;
+		}
 		try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
 			TestServerContext server = sp.getServer();
 			server.runCommand("gamerule send_command_feedback false");

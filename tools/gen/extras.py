@@ -225,7 +225,9 @@ def armadura(nombre, patron, semilla, capa1=True, capa2=True, solo_botas=False):
 
 def generar_armaduras(A, escribir):
     import armaduras2
+    import armaduras3d
     armaduras2.generar(A, escribir)
+    armaduras3d.generar(A)
 
 
 def generar_armaduras_antiguas(A, escribir):

@@ -79,15 +79,17 @@ def polar():
         return piel if r < 2 else piel2 if r == 2 else sombra
 
     def casco(x, y, cara, w, h):
-        if hueco_cara(x, y, cara, w, h):
+        # yelmo de cráneo de oso: placas de hueso blanco con juntas y remaches, no una capucha
+        if hueco_cara(x, y, cara, w, h, arriba=3):
             return None
-        c = pelo(x, y, cara, 1)
-        if cara == 'frente' and y == 1:
-            c = mezcla(piel, sombra, 0.5)          # sombra de la capucha sobre la frente
-        if cara == 'arriba' and y <= 1 and x in (1, 2, 5, 6):
-            c = sombra if y == 0 else piel2      # orejas de oso
-        if cara == 'frente' and y == 0 and x in (1, 2, 5, 6):
-            c = piel2
+        hueso, junta, rem = hx('ece8dc'), hx('b8b2a2'), hx('8a8272')
+        c = hueso if (x + y) % 5 else hx('dcd6c6')
+        if y % 4 == 3 or (cara in ('der', 'izq', 'detras') and x % 4 == 3):
+            c = junta
+        if y % 4 == 1 and x % 4 == 1:
+            c = rem
+        if cara == 'frente' and y == 2:
+            c = hx('8a6a4a')                     # tira de cuero sobre los ojos
         return c
 
     def peto(x, y, cara, w, h):

@@ -28,6 +28,7 @@ jobs:
           name: mod-animales-jar
           path: build/libs/*[0-9].jar
       - name: publicar el .jar para descargarlo fácil
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/tercera-tanda'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,8 +40,15 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers imagemagick
       - name: prueba de cliente (carga modelos y texturas)
         env:
-          CAPTURAS_LOTE: ${{ vars.CAPTURAS_LOTE }}
+          CAPTURAS_LOTE: armaduras
         run: ./gradlew runClientGameTest --stacktrace -Dfabric.client.gametest.disableNetworkSynchronizer=true
+      - name: mostrar capturas (temporal)
+        if: always()
+        run: |
+          for f in $(find . -path '*screenshots*' -iname '*.png' | sort); do
+            convert "$f" -resize 960x -quality 85 /tmp/c.jpg
+            echo "CAPTURA_INICIO $(basename $f)"; base64 -w 900 /tmp/c.jpg; echo "CAPTURA_FIN"
+          done
       - uses: actions/upload-artifact@v7
         if: always()
         with:

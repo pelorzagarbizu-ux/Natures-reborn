@@ -109,6 +109,7 @@ public class AnimalesClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		es.animales.client.render.ArmaduraRenderer.registrar();
 		ModelLayerRegistry.registerModelLayer(CAPA_ERIZO, ErizoLayer::create);
 		EntityRendererRegistry.register(ModEntities.ERIZO, ErizoRenderer::new);
 
