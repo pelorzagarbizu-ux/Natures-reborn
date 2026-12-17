@@ -1,7 +1,7 @@
 """Textos en inglés del cuaderno de naturalista: id -> (lives in, eats, temper, description)."""
 
 EN = {
- 'erizo': ('Forests and meadows', 'Worms, crickets and berries', 'Passive, tameable', 'Curls into a spiky ball when scared.'),
+ 'erizo': ('Forests and meadows', 'Worms, crickets and berries', 'Passive, tameable', 'Naps curled up by day, then sniffs and digs around. Huffs and bristles when bothered.'),
  'jabali': ('Forests and taigas', 'Carrots and potatoes', 'Neutral', 'Charges with its tusks if you bother it.'),
  'tigre': ('Jungles', 'Meat', 'Hostile', 'The biggest cat. Hunts alone.'),
  'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),

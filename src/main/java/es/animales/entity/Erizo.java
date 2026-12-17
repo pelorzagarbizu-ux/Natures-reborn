@@ -2,6 +2,8 @@ package es.animales.entity;
 
 import es.animales.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,7 +37,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /** Erizo: pacífico y domesticable con bayas dulces. Si le atacan se hace bola y pincha. */
@@ -46,15 +51,35 @@ public class Erizo extends TamableAnimal {
 	private static final EntityDataAccessor<Boolean> DATA_BOLA =
 		SynchedEntityData.defineId(Erizo.class, EntityDataSerializers.BOOLEAN);
 
+	/** 0 europeo (pardo), 1 pigmeo africano (blanquecino), 2 oscuro. */
+	public static final int VARIANTES = 3;
+
+	/** Lo que está haciendo; cada una tiene su animación. */
+	public enum Accion { NINGUNA, OLFATEAR, ESCARBAR, UNTARSE, RESOPLAR, DORMIR }
+
+	private static final EntityDataAccessor<Integer> DATA_VARIANTE =
+		SynchedEntityData.defineId(Erizo.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> DATA_ACCION =
+		SynchedEntityData.defineId(Erizo.class, EntityDataSerializers.INT);
+
 	private int ticksBola;
-	private int ticksHastaOlisquear = 100;
+	private int ticksAccion;
+	private int esperaAccion = 100;
+	private int esperaResoplido;
 
 	public final AnimationState enrollarAnimationState = new AnimationState();
-	public final AnimationState olisquearAnimationState = new AnimationState();
+	public final AnimationState olfatearAnimationState = new AnimationState();
+	public final AnimationState escarbarAnimationState = new AnimationState();
+	public final AnimationState untarseAnimationState = new AnimationState();
+	public final AnimationState resoplarAnimationState = new AnimationState();
+	public final AnimationState dormirAnimationState = new AnimationState();
 
 	public Erizo(final EntityType<? extends Erizo> type, final Level level) {
 		super(type, level);
 		this.setTame(false, false);
+		if (!level.isClientSide()) {
+			this.fijarVariante(this.random.nextInt(VARIANTES));
+		}
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -81,6 +106,145 @@ public class Erizo extends TamableAnimal {
 	protected void defineSynchedData(final SynchedEntityData.Builder entityData) {
 		super.defineSynchedData(entityData);
 		entityData.define(DATA_BOLA, false);
+		entityData.define(DATA_VARIANTE, 0);
+		entityData.define(DATA_ACCION, 0);
+	}
+
+	// ---- Variantes ----
+
+	public int variante() {
+		return this.entityData.get(DATA_VARIANTE);
+	}
+
+	public void fijarVariante(final int v) {
+		this.entityData.set(DATA_VARIANTE, Math.max(0, Math.min(VARIANTES - 1, v)));
+	}
+
+	@Override
+	protected void addAdditionalSaveData(final ValueOutput out) {
+		super.addAdditionalSaveData(out);
+		out.putInt("variante", this.variante());
+	}
+
+	@Override
+	protected void readAdditionalSaveData(final ValueInput in) {
+		super.readAdditionalSaveData(in);
+		this.fijarVariante(in.getIntOr("variante", this.variante()));
+	}
+
+	// ---- Cosas de erizo ----
+
+	public Accion accion() {
+		return Accion.values()[this.entityData.get(DATA_ACCION)];
+	}
+
+	public void empezar(final Accion accion, final int ticks) {
+		this.entityData.set(DATA_ACCION, accion.ordinal());
+		this.ticksAccion = ticks;
+		this.getNavigation().stop();
+	}
+
+	public void terminarAccion() {
+		if (this.accion() != Accion.NINGUNA) {
+			this.entityData.set(DATA_ACCION, 0);
+			this.esperaAccion = 100 + this.random.nextInt(200);
+		}
+	}
+
+	/** Alguien que no es su dueño se le echa encima. */
+	private boolean leMolestan() {
+		Player p = this.level().getNearestPlayer(this, 1.6);
+		return p != null && !p.isSpectator() && !p.isShiftKeyDown() && !this.isOwnedBy(p)
+			&& !this.isFood(p.getMainHandItem()) && !this.isFood(p.getOffhandItem());
+	}
+
+	private boolean leOfrecenBayas() {
+		Player p = this.level().getNearestPlayer(this, 8.0);
+		return p != null && (this.isFood(p.getMainHandItem()) || this.isFood(p.getOffhandItem()));
+	}
+
+	private boolean sobreTierra() {
+		BlockState suelo = this.level().getBlockState(this.blockPosition().below());
+		return suelo.is(Blocks.GRASS_BLOCK) || suelo.is(Blocks.DIRT) || suelo.is(Blocks.PODZOL)
+			|| suelo.is(Blocks.COARSE_DIRT) || suelo.is(Blocks.MOSS_BLOCK);
+	}
+
+	private void elegirAccion() {
+		boolean sentado = this.isOrderedToSit();
+		// Es nocturno: de día se echa siestas (domesticado, solo si está sentado).
+		if (this.level().isBrightOutside() && (!this.isTame() || sentado) && this.random.nextInt(4) == 0) {
+			this.empezar(Accion.DORMIR, 600 + this.random.nextInt(600));
+			return;
+		}
+		int dado = this.random.nextInt(100);
+		if (dado < 12) {
+			this.empezar(Accion.UNTARSE, 100);
+		} else if (dado < 50 && !sentado && this.sobreTierra()) {
+			this.empezar(Accion.ESCARBAR, 70);
+		} else {
+			this.empezar(Accion.OLFATEAR, 48);
+		}
+	}
+
+	private void tickAccion(final ServerLevel level) {
+		if (this.esperaResoplido > 0) {
+			this.esperaResoplido--;
+		}
+		Accion accion = this.accion();
+		if (this.estaHechoBola() || this.isInWater() || this.isOnFire() || this.isPassenger()) {
+			this.terminarAccion();
+			return;
+		}
+		if (accion != Accion.RESOPLAR && this.esperaResoplido == 0 && this.onGround() && this.leMolestan()) {
+			this.empezar(Accion.RESOPLAR, 40);
+			this.esperaResoplido = 200;
+			this.playSound(SoundEvents.FOX_SPIT, 0.7F, 1.5F);
+			return;
+		}
+		if (accion == Accion.NINGUNA) {
+			if (this.onGround() && this.getNavigation().isDone() && !this.isInLove()
+					&& --this.esperaAccion <= 0 && !this.leOfrecenBayas()) {
+				this.elegirAccion();
+			}
+			return;
+		}
+		this.getNavigation().stop();
+		if (--this.ticksAccion <= 0) {
+			this.terminarAccion();
+			return;
+		}
+		double frente = this.yBodyRot * (Math.PI / 180.0);
+		double hx = this.getX() - Math.sin(frente) * 0.35;
+		double hz = this.getZ() + Math.cos(frente) * 0.35;
+		switch (accion) {
+			case OLFATEAR -> {
+				if (this.ticksAccion % 16 == 8) {
+					this.playSound(SoundEvents.FOX_SNIFF, 0.4F, 1.7F);
+				}
+			}
+			case ESCARBAR -> {
+				if (this.ticksAccion % 6 == 0 && this.sobreTierra()) {
+					BlockState suelo = level.getBlockState(this.blockPosition().below());
+					level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, suelo), hx, this.getY() + 0.05, hz, 5, 0.1, 0.02, 0.1, 0.05);
+					this.playSound(suelo.getSoundType().getHitSound(), 0.3F, 1.3F);
+				}
+			}
+			case UNTARSE -> {
+				if (this.ticksAccion % 10 == 0) {
+					level.sendParticles(ParticleTypes.SPIT, this.getX(), this.getY() + 0.35, this.getZ(), 2, 0.15, 0.05, 0.15, 0.01);
+					this.playSound(SoundEvents.FOX_EAT, 0.3F, 1.8F);
+				}
+			}
+			case DORMIR -> {
+				Player p = this.level().getNearestPlayer(this, 4.0);
+				if (p != null && p.isSprinting()) {
+					this.terminarAccion();
+				} else if (this.ticksAccion % 80 == 0) {
+					this.playSound(SoundEvents.FOX_SLEEP, 0.25F, 1.8F);
+				}
+			}
+			default -> {}
+		}
 	}
 
 	// ---- Bola ----
@@ -100,24 +264,32 @@ public class Erizo extends TamableAnimal {
 		this.entityData.set(DATA_BOLA, true);
 		this.ticksBola = ticks;
 		this.getNavigation().stop();
+		this.terminarAccion();
 	}
 
 	@Override
 	public boolean isImmobile() {
-		return super.isImmobile() || this.estaHechoBola();
+		return super.isImmobile() || this.estaHechoBola() || this.accion() != Accion.NINGUNA;
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
-		if (this.level().isClientSide()) {
-			this.enrollarAnimationState.animateWhen(this.estaHechoBola(), this.tickCount);
-			if (!this.estaHechoBola() && this.walkAnimation.speed() < 0.05F && --this.ticksHastaOlisquear <= 0) {
-				this.olisquearAnimationState.start(this.tickCount);
-				this.ticksHastaOlisquear = 80 + this.random.nextInt(160);
+		if (this.level() instanceof ServerLevel level) {
+			if (this.ticksBola > 0 && --this.ticksBola == 0) {
+				this.entityData.set(DATA_BOLA, false);
 			}
-		} else if (this.ticksBola > 0 && --this.ticksBola == 0) {
-			this.entityData.set(DATA_BOLA, false);
+			if (this.isAlive() && !this.isNoAi()) {
+				this.tickAccion(level);
+			}
+		} else {
+			Accion accion = this.accion();
+			this.enrollarAnimationState.animateWhen(this.estaHechoBola(), this.tickCount);
+			this.olfatearAnimationState.animateWhen(accion == Accion.OLFATEAR, this.tickCount);
+			this.escarbarAnimationState.animateWhen(accion == Accion.ESCARBAR, this.tickCount);
+			this.untarseAnimationState.animateWhen(accion == Accion.UNTARSE, this.tickCount);
+			this.resoplarAnimationState.animateWhen(accion == Accion.RESOPLAR, this.tickCount);
+			this.dormirAnimationState.animateWhen(accion == Accion.DORMIR, this.tickCount);
 		}
 	}
 
@@ -127,6 +299,7 @@ public class Erizo extends TamableAnimal {
 			return false;
 		}
 		this.setOrderedToSit(false);
+		this.terminarAccion();
 		Entity atacante = source.getEntity();
 		boolean cuerpoACuerpo = atacante != null && atacante == source.getDirectEntity();
 		if (atacante instanceof LivingEntity vivo && vivo != this) {
@@ -156,9 +329,16 @@ public class Erizo extends TamableAnimal {
 	@Override
 	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
+		if (!this.level().isClientSide()) {
+			this.terminarAccion();
+		}
 		if (this.isTame()) {
 			if (this.isFood(stack) && this.getHealth() < this.getMaxHealth()) {
 				this.feed(player, hand, stack, 2.0F, 2.0F);
+				// un sabor nuevo: a veces le da por untarse
+				if (!this.level().isClientSide() && this.random.nextInt(4) == 0) {
+					this.empezar(Accion.UNTARSE, 100);
+				}
 				return InteractionResult.SUCCESS;
 			}
 			InteractionResult result = super.mobInteract(player, hand);
@@ -195,6 +375,10 @@ public class Erizo extends TamableAnimal {
 	@Override
 	public @Nullable Erizo getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
 		Erizo cria = ModEntities.ERIZO.create(level, EntitySpawnReason.BREEDING);
+		if (cria != null) {
+			Erizo madre = partner instanceof Erizo otro && this.random.nextBoolean() ? otro : this;
+			cria.fijarVariante(madre.variante());
+		}
 		if (cria != null && this.isTame()) {
 			cria.setOwnerReference(this.getOwnerReference());
 			cria.setTame(true, true);
@@ -211,7 +395,7 @@ public class Erizo extends TamableAnimal {
 
 	@Override
 	protected @Nullable SoundEvent getAmbientSound() {
-		return this.estaHechoBola() ? null : SoundEvents.ARMADILLO_AMBIENT;
+		return this.estaHechoBola() || this.accion() == Accion.DORMIR ? null : SoundEvents.ARMADILLO_AMBIENT;
 	}
 
 	@Override

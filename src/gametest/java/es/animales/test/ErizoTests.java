@@ -133,4 +133,42 @@ public class ErizoTests {
 		h.assertTrue(cria != null && cria.isTame() && cria.isOwnedBy(p), "la cría nace domesticada y con el mismo dueño");
 		h.succeed();
 	}
+
+	@GameTest
+	public void varianteSeGuardaYSeHereda(final GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		Erizo e = erizo(h);
+		e.fijarVariante(2);
+		TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+		e.saveWithoutId(out);
+		Erizo copia = ModEntities.ERIZO.create(level, EntitySpawnReason.LOAD);
+		copia.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), out.buildResult()));
+		h.assertValueEqual(2, copia.variante(), "conserva la variante al cargar");
+		Erizo cria = e.getBreedOffspring(level, copia);
+		h.assertValueEqual(2, cria.variante(), "la cría hereda la variante de sus padres");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 60)
+	public void accionesTerminanSolas(final GameTestHelper h) {
+		Erizo e = erizo(h);
+		e.empezar(Erizo.Accion.OLFATEAR, 10);
+		h.assertTrue(e.isImmobile(), "se queda quieto mientras olfatea");
+		h.runAfterDelay(30, () -> {
+			h.assertTrue(e.accion() != Erizo.Accion.OLFATEAR, "deja de olfatear");
+			h.succeed();
+		});
+	}
+
+	@GameTest
+	public void unGolpeLeDespierta(final GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		Erizo e = erizo(h);
+		Pig z = h.spawn(EntityTypes.PIG, POS.east());
+		e.empezar(Erizo.Accion.DORMIR, 600);
+		e.hurtServer(level, level.damageSources().mobAttack(z), 1.0F);
+		h.assertTrue(e.accion() == Erizo.Accion.NINGUNA, "se despierta");
+		h.assertTrue(e.estaHechoBola(), "y se hace bola");
+		h.succeed();
+	}
 }

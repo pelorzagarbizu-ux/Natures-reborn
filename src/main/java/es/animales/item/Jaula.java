@@ -47,7 +47,8 @@ public class Jaula extends Item {
 			CompoundTag t = new CompoundTag();
 			t.putString("animal", BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).toString());
 			t.putFloat("vida", a.getHealth());
-			t.putInt("variante", a instanceof AnimalBase ab ? ab.variante() : 0);
+			t.putInt("variante", a instanceof AnimalBase ab ? ab.variante()
+				: a instanceof es.animales.entity.Erizo erizo ? erizo.variante() : 0);
 			t.putBoolean("cria", a.isBaby());
 			if (a.isTame()) {
 				t.putBoolean("tuyo", true);
@@ -81,6 +82,9 @@ public class Jaula extends Item {
 				a.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, ctx.getRotation() + 180, 0);
 				if (a instanceof AnimalBase ab) {
 					ab.fijarVariante(t.getIntOr("variante", 0));
+				}
+				if (a instanceof es.animales.entity.Erizo erizo) {
+					erizo.fijarVariante(t.getIntOr("variante", 0));
 				}
 				if (t.getBooleanOr("cria", false)) {
 					a.setAge(-24000);

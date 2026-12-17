@@ -7,7 +7,7 @@ from tercera import COMESTIBLES
 
 # id: (vive en, come, carácter, descripción)
 D = {
- 'erizo': ('Bosques y praderas', 'Gusanos, grillos y bayas', 'Pacífico, domesticable', 'Se hace una bola de púas cuando se asusta.'),
+ 'erizo': ('Bosques y praderas', 'Gusanos, grillos y bayas', 'Pacífico, domesticable', 'Duerme de día hecho bola y de noche olfatea y escarba. Si le asustan resopla y eriza las púas.'),
  'jabali': ('Bosques y taigas', 'Zanahorias y patatas', 'Neutral', 'Embiste con los colmillos si le molestas.'),
  'tigre': ('Selvas', 'Carne', 'Agresivo', 'El felino más grande. Caza en solitario.'),
  'nutria': ('Ríos', 'Pescado crudo', 'Pacífica, domesticable', 'Flota boca arriba y se come el pez sobre la tripa.'),

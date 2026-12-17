@@ -9,7 +9,11 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
 public class ErizoRenderer extends MobRenderer<Erizo, ErizoRenderState, ErizoModel> {
-	private static final Identifier TEXTURA = AnimalesMod.id("textures/entity/erizo/erizo.png");
+	private static final Identifier[] TEXTURAS = {
+		AnimalesMod.id("textures/entity/erizo/erizo.png"),
+		AnimalesMod.id("textures/entity/erizo/erizo_1.png"),
+		AnimalesMod.id("textures/entity/erizo/erizo_2.png")
+	};
 
 	public ErizoRenderer(final EntityRendererProvider.Context context) {
 		super(context, new ErizoModel(context.bakeLayer(AnimalesClient.CAPA_ERIZO)), 0.32F);
@@ -26,7 +30,12 @@ public class ErizoRenderer extends MobRenderer<Erizo, ErizoRenderState, ErizoMod
 		state.bola = entity.estaHechoBola();
 		state.sentado = entity.isInSittingPose();
 		state.enrollarAnimationState.copyFrom(entity.enrollarAnimationState);
-		state.olisquearAnimationState.copyFrom(entity.olisquearAnimationState);
+		state.variante = entity.variante();
+		state.olfatearAnimationState.copyFrom(entity.olfatearAnimationState);
+		state.escarbarAnimationState.copyFrom(entity.escarbarAnimationState);
+		state.untarseAnimationState.copyFrom(entity.untarseAnimationState);
+		state.resoplarAnimationState.copyFrom(entity.resoplarAnimationState);
+		state.dormirAnimationState.copyFrom(entity.dormirAnimationState);
 	}
 
 	@Override
@@ -38,6 +47,6 @@ public class ErizoRenderer extends MobRenderer<Erizo, ErizoRenderState, ErizoMod
 
 	@Override
 	public Identifier getTextureLocation(final ErizoRenderState state) {
-		return TEXTURA;
+		return TEXTURAS[state.variante];
 	}
 }
