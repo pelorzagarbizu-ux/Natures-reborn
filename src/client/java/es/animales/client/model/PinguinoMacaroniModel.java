@@ -9,7 +9,7 @@ public class PinguinoMacaroniModel extends AnimalModel {
 	private final ModelPart body, head, rc, lc, rw, lw, rl, ll;
 
 	public PinguinoMacaroniModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("body", "head"); rc = p("body", "head", "right_crest"); lc = p("body", "head", "left_crest");
 		rw = p("body", "right_wing"); lw = p("body", "left_wing"); rl = p("right_leg"); ll = p("left_leg");
 	}

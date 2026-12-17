@@ -13,4 +13,11 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	public boolean sentado;
 	public boolean subido;
 	public boolean macho;
+	/** Número propio de cada animal, para que no hagan todos lo mismo a la vez. */
+	public int semilla;
+	/** Velocidad vertical y horizontal (bloques por tick). */
+	public float velY, velH;
+	public boolean enSuelo = true;
+	/** 1 justo al recibir un golpe, baja a 0. */
+	public float golpe;
 }

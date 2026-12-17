@@ -5,13 +5,61 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Utilidades de animación comunes. Cada animal hereda y escribe sus propias poses. */
+/**
+ * Utilidades de animación comunes y "vida" para todos los animales. Cada animal hereda y escribe sus propias poses
+ * encima. La vida común busca las partes por su nombre (cuerpo, cuello, cabeza, mandíbula, orejas, cola, patas, alas)
+ * y, si existen, añade:
+ * <ul>
+ * <li>respiración y un estremecimiento al recibir un golpe;</li>
+ * <li>cabeceo y balanceo del cuerpo al andar, y galope al correr (dentro de {@link #andar});</li>
+ * <li>gestos en reposo, cada animal a su ritmo: mirar alrededor, olfatear el suelo, ladear la cabeza, sacudirse,
+ * bostezar, rascarse con una pata trasera, estirarse, mover la cola; en aves, acicalarse y estirar o sacudir las alas.</li>
+ * </ul>
+ */
 public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	protected final ModelPart raiz;
+	/** Pon a false en un modelo que no deba recibir la vida común (peces, medusas...). */
+	protected boolean vidaComun = true;
+	/** Ataque común para modelos sin uno propio: 0 ninguno, 1 mordisco, 2 coz con las patas traseras, 3 cabezazo. */
+	protected int ataqueComun = 0;
+	// partes encontradas por nombre (pueden ser null)
+	private final ModelPart vBody, vNeck, vHead, vJaw, vTail, vEarR, vEarL, vRf, vLf, vRh, vLh, vRl, vLl, vRw, vLw;
+	// parte que sube y baja al andar (la del cuerpo) y la que cabecea
+	private ModelPart pasoCuerpo, pasoCabeza;
 
 	protected AnimalModel(final ModelPart root) {
 		super(root);
 		this.raiz = root;
+		this.vBody = op("body");
+		this.vNeck = primera(op("neck"), op("body", "neck"));
+		this.vHead = primera(op("head"), op("neck", "head"), op("body", "head"), op("body", "neck", "head"));
+		this.vJaw = this.vHead != null ? hijo(this.vHead, "jaw") : null;
+		this.vTail = primera(op("body", "tail"), op("tail"));
+		this.vEarR = this.vHead != null ? hijo(this.vHead, "right_ear") : null;
+		this.vEarL = this.vHead != null ? hijo(this.vHead, "left_ear") : null;
+		this.vRf = primera(op("right_front_leg"), op("body", "right_front_leg"));
+		this.vLf = primera(op("left_front_leg"), op("body", "left_front_leg"));
+		this.vRh = primera(op("right_hind_leg"), op("body", "right_hind_leg"));
+		this.vLh = primera(op("left_hind_leg"), op("body", "left_hind_leg"));
+		this.vRl = op("right_leg");
+		this.vLl = op("left_leg");
+		this.vRw = primera(op("body", "right_wing"), op("right_wing"));
+		this.vLw = primera(op("body", "left_wing"), op("left_wing"));
+		this.pasoCuerpo = this.vBody;
+		this.pasoCabeza = this.vNeck != null ? this.vNeck : this.vHead;
+	}
+
+	private static ModelPart primera(final ModelPart... ps) {
+		for (ModelPart m : ps) {
+			if (m != null) {
+				return m;
+			}
+		}
+		return null;
+	}
+
+	private static ModelPart hijo(final ModelPart m, final String n) {
+		return m.hasChild(n) ? m.getChild(n) : null;
 	}
 
 	protected ModelPart p(final String... ruta) {
@@ -24,12 +72,236 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 
 	/** Como p(), pero devuelve null si la parte no existe en este modelo. */
 	protected ModelPart op(final String... ruta) {
-		try {
-			return this.p(ruta);
-		} catch (java.util.NoSuchElementException e) {
-			return null;
+		ModelPart m = this.raiz;
+		for (String n : ruta) {
+			if (!m.hasChild(n)) {
+				return null;
+			}
+			m = m.getChild(n);
+		}
+		return m;
+	}
+
+	@Override
+	public void setupAnim(final AnimalRenderState s) {
+		super.setupAnim(s);
+		if (this.vidaComun) {
+			this.vida(s);
 		}
 	}
+
+	// ------------------------------------------------------------------ vida común
+	private static final int N_GESTOS = 9;
+
+	private void vida(final AnimalRenderState s) {
+		float t = s.ageInTicks;
+		float sem = (s.semilla * 0.618034F) % 1F;
+		// respiración: el pecho se hincha un poco
+		if (this.vBody != null && !s.isBaby) {
+			this.vBody.yScale *= 1.0F + Mth.sin(t * 0.09F + sem * 6.28F) * 0.012F;
+		}
+		// golpe: se encoge y aparta la cabeza
+		if (s.golpe > 0) {
+			float g = s.golpe * s.golpe;
+			if (this.vHead != null) {
+				this.vHead.xRot -= 0.25F * g;
+				this.vHead.yRot += (sem > 0.5F ? 0.3F : -0.3F) * g;
+			}
+			if (this.vBody != null) {
+				this.vBody.zRot += Mth.sin(t * 3.0F) * 0.06F * g;
+			}
+		}
+		if (this.ataqueComun > 0) {
+			this.atacar(s, t);
+		}
+		// gestos en reposo: cada animal tiene su propio reloj y orden de gestos
+		float quieto = 1.0F - Mth.clamp(s.walkAnimationSpeed * 6.0F, 0F, 1F);
+		if (quieto <= 0 || s.sentado || s.isBaby && sem < 0.3F || !s.enSuelo && this.vRw != null || s.ataque.isStarted()) {
+			return;
+		}
+		for (net.minecraft.world.entity.AnimationState e : s.especial) {
+			if (e.isStarted()) {
+				return;   // el animal ya está haciendo una animación propia
+			}
+		}
+		final float periodo = 160F + sem * 90F;
+		float reloj = t + s.semilla * 53F;
+		int tanda = Mth.floor(reloj / periodo);
+		float fase = (reloj - tanda * periodo) / periodo;
+		int gesto = Math.floorMod(tanda * 7 + s.semilla * 3, N_GESTOS + 4);   // de vez en cuando, ninguno
+		float dur = 0.45F;
+		if (gesto >= N_GESTOS || fase > dur) {
+			return;
+		}
+		float u = fase / dur;                       // 0..1 dentro del gesto
+		float e = quieto * Mth.clamp(Math.min(u, 1 - u) * 5F, 0F, 1F);   // entra y sale suave
+		boolean ave = this.vRw != null && this.vRl != null;
+		ModelPart cuello = this.vNeck != null ? this.vNeck : this.vHead;
+		switch (gesto) {
+			case 0 -> {   // mira a un lado y luego al otro
+				if (this.vHead != null) {
+					this.vHead.yRot += Mth.sin(u * Mth.PI * 2) * 0.75F * e;
+					this.vHead.xRot -= 0.1F * e;
+				}
+			}
+			case 1 -> {   // olfatea el suelo
+				if (cuello != null) {
+					cuello.xRot += 0.45F * e;
+					if (this.vHead != null) {
+						this.vHead.xRot += (0.15F + Mth.sin(t * 1.7F) * 0.06F) * e;
+						this.vHead.yRot += Mth.sin(t * 0.35F) * 0.2F * e;
+					}
+				}
+			}
+			case 2 -> {   // ladea la cabeza, curioso
+				if (this.vHead != null) {
+					this.vHead.zRot += (sem > 0.5F ? 0.35F : -0.35F) * e;
+					this.vHead.xRot -= 0.12F * e;
+				}
+				orejas(0.3F * e);
+			}
+			case 3 -> {   // se sacude
+				float f = Mth.sin(u * 40F) * e;
+				if (this.vBody != null) {
+					this.vBody.zRot += f * 0.12F;
+				}
+				if (this.vHead != null) {
+					this.vHead.zRot += f * 0.35F;
+				}
+				if (ave) {
+					this.vRw.zRot += Math.abs(f) * 0.5F;
+					this.vLw.zRot -= Math.abs(f) * 0.5F;
+				}
+				orejas(Math.abs(f) * 0.4F);
+				if (this.vTail != null) {
+					this.vTail.yRot += f * 0.5F;
+				}
+			}
+			case 4 -> {   // bosteza (o, sin boca, estira el cuello hacia arriba)
+				if (this.vHead != null) {
+					this.vHead.xRot -= 0.35F * e;
+				}
+				if (this.vJaw != null) {
+					this.vJaw.xRot += 0.7F * e;
+				}
+				orejas(-0.25F * e);
+			}
+			case 5 -> {   // se rasca con una pata trasera (cuadrúpedos) o se acicala un ala (aves)
+				if (this.vRh != null && this.vRf != null) {
+					this.vRh.xRot -= (0.9F + Mth.sin(t * 2.6F) * 0.35F) * e;
+					this.vRh.zRot += 0.25F * e;
+					if (this.vHead != null) {
+						this.vHead.zRot += 0.35F * e;
+						this.vHead.yRot -= 0.4F * e;
+					}
+				} else if (ave && this.vHead != null) {
+					this.vHead.yRot += 1.3F * e;
+					this.vHead.xRot += (0.5F + Mth.sin(t * 1.5F) * 0.12F) * e;
+					this.vRw.zRot += 0.35F * e;
+				}
+			}
+			case 6 -> {   // se estira: patas delanteras adelante y lomo hacia abajo; en aves, estira un ala
+				if (this.vRf != null && this.vLf != null && this.vBody != null) {
+					this.vRf.xRot -= 0.7F * e;
+					this.vLf.xRot -= 0.7F * e;
+					this.vBody.xRot += 0.12F * e;
+					if (this.vHead != null) {
+						this.vHead.xRot -= 0.3F * e;
+					}
+					if (this.vTail != null) {
+						this.vTail.xRot -= 0.4F * e;
+					}
+				} else if (ave) {
+					this.vLw.zRot -= 1.2F * e;
+					if (this.vLl != null) {
+						this.vLl.xRot += 0.6F * e;
+					}
+				}
+			}
+			case 7 -> {   // mueve la cola contento / sacude las plumas de la cola
+				if (this.vTail != null) {
+					this.vTail.yRot += Mth.sin(t * 1.3F) * 0.45F * e;
+				}
+				orejas(Mth.sin(t * 0.9F) * 0.15F * e);
+			}
+			default -> {  // alza la cabeza y vigila
+				if (cuello != null) {
+					cuello.xRot -= 0.25F * e;
+				}
+				if (this.vHead != null) {
+					this.vHead.yRot += Mth.sin(t * 0.25F) * 0.4F * e;
+				}
+				orejas(-0.3F * e);
+			}
+		}
+	}
+
+	private void atacar(final AnimalRenderState s, final float t) {
+		float a = progreso(s.ataque, t, 12);
+		if (a < 0) {
+			return;
+		}
+		float g = golpe(a);
+		float prep = a < 0.35F ? Mth.sin(a / 0.35F * Mth.PI) : 0F;   // se echa atrás antes de soltar el golpe
+		boolean ave = this.vRw != null && this.vRl != null;
+		ModelPart cuello = this.vNeck != null ? this.vNeck : this.vHead;
+		if (ave) {   // picotazo con las alas abiertas
+			if (cuello != null) {
+				cuello.xRot += 0.8F * g - 0.3F * prep;
+			}
+			this.vRw.zRot += 0.9F * g;
+			this.vLw.zRot -= 0.9F * g;
+			orejas(0.4F * g);
+			return;
+		}
+		switch (this.ataqueComun) {
+			case 2 -> {   // coz: baja la cabeza y lanza las patas traseras hacia atrás
+				if (this.vRh != null && this.vLh != null) {
+					this.vRh.xRot += 1.1F * g;
+					this.vLh.xRot += 1.1F * g;
+				}
+				if (this.vBody != null) {
+					this.vBody.xRot += 0.25F * g;
+				}
+				if (cuello != null) {
+					cuello.xRot += 0.4F * g;
+				}
+			}
+			case 3 -> {   // cabezazo: echa la cabeza atrás y embiste
+				if (cuello != null) {
+					cuello.xRot += 0.9F * g - 0.4F * prep;
+				}
+				if (this.vBody != null) {
+					this.vBody.z -= 1.5F * g;
+				}
+			}
+			default -> {   // mordisco: cabeza adelante, boca abierta y zarpazo con una pata
+				if (this.vHead != null) {
+					this.vHead.xRot += 0.35F * g - 0.3F * prep;
+					this.vHead.z -= 1.5F * g;
+				}
+				if (this.vJaw != null) {
+					this.vJaw.xRot += 0.8F * Math.max(g, prep);
+				}
+				if (this.vRf != null) {
+					this.vRf.xRot -= 0.9F * g;
+				}
+				if (this.vBody != null) {
+					this.vBody.xRot += 0.08F * g;
+				}
+			}
+		}
+		orejas(-0.4F * Math.max(g, prep));
+	}
+
+	private void orejas(final float a) {
+		if (this.vEarR != null && this.vEarL != null) {
+			this.vEarR.zRot -= a;
+			this.vEarL.zRot += a;
+		}
+	}
+
+	// ------------------------------------------------------------------ utilidades
 
 	/** Las crías tienen la cabeza proporcionalmente más grande. */
 	protected static void cabezaCria(final ModelPart cabeza, final AnimalRenderState s, final float factor) {
@@ -46,14 +318,39 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		cabeza.yRot += Mth.clamp(s.yRot, -maxLado, maxLado) * Mth.DEG_TO_RAD;
 	}
 
-	/** Paso de cuadrúpedo: patas en diagonal. */
-	protected static void andar(final float pos, final float vel, final float amp, final float ritmo,
+	/**
+	 * Paso de cuadrúpedo: patas en diagonal, con el cuerpo que sube y baja a cada paso, la cabeza que cabecea al
+	 * compás y, al correr, un galope con el lomo que se ondula.
+	 */
+	protected void andar(final float pos, final float vel, final float amp, final float ritmo,
 			final ModelPart delDer, final ModelPart delIzq, final ModelPart trasDer, final ModelPart trasIzq) {
 		float a = Mth.cos(pos * ritmo) * amp * vel;
 		delDer.xRot += a;
 		trasIzq.xRot += a;
 		delIzq.xRot -= a;
 		trasDer.xRot -= a;
+		if (!this.vidaComun) {
+			return;
+		}
+		float paso = Math.abs(Mth.sin(pos * ritmo));
+		if (this.pasoCuerpo != null) {
+			this.pasoCuerpo.y -= paso * 0.6F * vel;
+		}
+		if (this.pasoCabeza != null) {
+			this.pasoCabeza.xRot += Mth.sin(pos * ritmo * 2F) * 0.05F * vel;
+		}
+		float corre = Mth.clamp((vel - 0.55F) * 2.5F, 0F, 1F);
+		if (corre > 0 && this.pasoCuerpo != null) {   // galope: el lomo cabecea y las patas se abren más
+			this.pasoCuerpo.xRot += Mth.sin(pos * ritmo) * 0.09F * corre;
+			delDer.xRot += a * 0.35F * corre;
+			delIzq.xRot -= a * 0.35F * corre;
+			if (this.pasoCabeza != null) {
+				this.pasoCabeza.xRot -= Mth.sin(pos * ritmo) * 0.08F * corre;
+			}
+			if (this.vTail != null) {
+				this.vTail.xRot -= 0.35F * corre;
+			}
+		}
 	}
 
 	/** Progreso (0..1) de una animación especial ya lanzada, o -1 si no está activa. */
@@ -75,7 +372,61 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		return t < 0 ? 0 : Mth.clamp(Math.min(t, 1 - t) * 6F, 0F, 1F);
 	}
 
+	/** Golpe rápido: sube deprisa (preparación) y suelta de golpe. 0..1 → 0..1..0 con el pico al 35 %. */
+	protected static float golpe(final float t) {
+		if (t < 0) {
+			return 0;
+		}
+		return t < 0.35F ? Mth.sin(t / 0.35F * Mth.HALF_PI) : Mth.cos((t - 0.35F) / 0.65F * Mth.HALF_PI);
+	}
+
 	protected static float onda(final float t, final float frec) {
 		return Mth.sin(t * frec);
+	}
+
+	/**
+	 * Vuelo natural para aves: cuerpo horizontal según suba o baje, aleteo con bajada fuerte y subida lenta,
+	 * ratos de planeo con las alas abiertas, alas más largas al extenderse, cola que se abre y patas recogidas.
+	 * Las alas en reposo cuelgan plegadas a los lados; zRot positivo abre el ala derecha.
+	 */
+	protected static void volar(final AnimalRenderState s, final float vuelo, final ModelPart body, final ModelPart head,
+			final ModelPart rw, final ModelPart lw, final ModelPart tail, final ModelPart rl, final ModelPart ll, final float frec,
+			final float envergadura) {
+		if (vuelo <= 0) {
+			return;
+		}
+		float t = s.ageInTicks;
+		float sube = Mth.clamp(s.velY * 6F, -1F, 1F);
+		// planea cuando baja o va en llano un rato; aletea al subir o al despegar
+		float ciclo = Mth.sin(t * 0.045F + s.semilla);
+		boolean colibri = frec > 2F;   // aleteo rapidísimo: nunca planea y vuela casi de pie
+		float aletea = colibri ? 1F : Mth.clamp(Math.max(sube, ciclo > -0.2F ? 1F : 0F), 0F, 1F);
+		float ph = t * frec;
+		float bajada = Mth.sin(ph);
+		// bajada rápida y subida lenta: deformar la onda
+		float ala = bajada > 0 ? bajada : bajada * 0.6F;
+		float abierta = 1.45F;
+		float giro = (abierta + ala * 0.75F) * aletea + (abierta + Mth.sin(t * 0.12F) * 0.06F) * (1 - aletea);
+		rw.zRot += giro * vuelo;
+		lw.zRot -= giro * vuelo;
+		// en la bajada el ala va un poco adelante, en la subida se recoge atrás
+		rw.yRot -= Mth.cos(ph) * 0.18F * aletea * vuelo;
+		lw.yRot += Mth.cos(ph) * 0.18F * aletea * vuelo;
+		rw.yScale = lw.yScale = 1.0F + (envergadura - 1.0F) * vuelo;
+		// cuerpo horizontal, morro arriba al subir y abajo al bajar; sube un poco con cada aletazo
+		float inclina = colibri ? 0.35F : 1.15F - sube * 0.3F;
+		body.xRot += inclina * vuelo;
+		body.y -= bajada * 0.5F * aletea * vuelo;
+		if (head != null) {
+			head.xRot -= (inclina - 0.05F) * vuelo;   // la cabeza sigue mirando al frente
+		}
+		if (tail != null) {
+			tail.xRot -= (0.2F + sube * 0.2F) * vuelo;
+			tail.xScale = 1.0F + 0.35F * vuelo;      // abre la cola en abanico
+		}
+		if (rl != null && ll != null) {
+			rl.xRot += 1.3F * vuelo;
+			ll.xRot += 1.3F * vuelo;
+		}
 	}
 }

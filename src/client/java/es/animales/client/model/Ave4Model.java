@@ -10,7 +10,7 @@ import net.minecraft.util.Mth;
  */
 public class Ave4Model extends AnimalModel {
 	protected final ModelPart body, head, beak, rw, lw, tail, rl, ll, neck;
-	protected float aleteo = 0.9F, ritmo = 1.2F;
+	protected float aleteo = 0.55F, ritmo = 1.2F, envergadura = 1.6F;
 
 	public Ave4Model(final ModelPart root) {
 		super(root);
@@ -34,12 +34,7 @@ public class Ave4Model extends AnimalModel {
 		if (Mth.sin(t * 0.05F) > 0.97F) {   // se sacude
 			rw.zRot += Mth.sin(t * 3F) * 0.25F; lw.zRot -= Mth.sin(t * 3F) * 0.25F;
 		}
-		if (vuelo > 0) {
-			float f = Mth.sin(t * aleteo);
-			rw.zRot += (1.3F + f * 0.9F) * vuelo; lw.zRot -= (1.3F + f * 0.9F) * vuelo;
-			rl.xRot += 1.1F * vuelo; ll.xRot += 1.1F * vuelo;
-			body.xRot += 0.25F * vuelo;
-		}
+		volar(s, vuelo, body, neck != null ? neck : head, rw, lw, tail, rl, ll, aleteo, envergadura);
 		float g = progreso(s.especial[0], t, 30);
 		if (g >= 0) {   // picotea el suelo
 			float e = entrada(g);

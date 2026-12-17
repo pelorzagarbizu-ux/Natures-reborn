@@ -9,7 +9,7 @@ public class CapibaraModel extends AnimalModel {
 	private final ModelPart body, head, re, le, rf, lf, rh, lh;
 
 	public CapibaraModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("head"); re = p("head", "right_ear"); le = p("head", "left_ear");
 		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
 	}

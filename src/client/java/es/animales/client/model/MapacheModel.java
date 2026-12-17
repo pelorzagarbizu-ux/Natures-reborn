@@ -9,7 +9,7 @@ public class MapacheModel extends AnimalModel {
 	private final ModelPart body, tail, head, rf, lf, rh, lh;
 
 	public MapacheModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); tail = p("body", "tail"); head = p("head");
 		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
 	}

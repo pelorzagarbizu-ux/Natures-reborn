@@ -9,7 +9,7 @@ public class CamaleonModel extends AnimalModel {
 	private final ModelPart body, tail, tail2, head, re, le, tongue, rf, lf, rh, lh;
 
 	public CamaleonModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); tail = p("body", "tail"); tail2 = p("body", "tail", "tail2"); head = p("head");
 		re = p("head", "right_eye"); le = p("head", "left_eye"); tongue = p("head", "tongue");
 		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");

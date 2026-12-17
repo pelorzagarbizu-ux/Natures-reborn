@@ -9,7 +9,7 @@ public class BuhoModel extends AnimalModel {
 	private final ModelPart body, head, rt, lt, rw, lw, tail, rl, ll;
 
 	public BuhoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("head"); rt = p("head", "right_tuft"); lt = p("head", "left_tuft");
 		rw = p("body", "right_wing"); lw = p("body", "left_wing"); tail = p("body", "tail"); rl = p("right_leg"); ll = p("left_leg");
 	}
@@ -28,12 +28,7 @@ public class BuhoModel extends AnimalModel {
 		}
 		rt.zRot -= Mth.sin(t * 0.05F) * 0.1F; lt.zRot += Mth.sin(t * 0.05F) * 0.1F;
 		rl.xRot += Mth.cos(pos * 1.2F) * 0.8F * vel; ll.xRot -= Mth.cos(pos * 1.2F) * 0.8F * vel;
-		if (vuelo > 0) {
-			body.xRot += 0.9F * vuelo; head.xRot -= 0.6F * vuelo;
-			float al = Mth.sin(t * 0.5F);
-			rw.zRot += (0.6F + al * 1.0F) * vuelo; lw.zRot -= (0.6F + al * 1.0F) * vuelo;
-			rl.xRot += 0.9F * vuelo; ll.xRot += 0.9F * vuelo;
-		}
+		volar(s, vuelo, body, head, rw, lw, tail, rl, ll, 0.42F, 1.7F);
 		if (dormido > 0) {   // hundido y esponjado
 			head.y += 1.2F * dormido; head.xRot += 0.2F * dormido;
 			body.xScale = 1.0F + 0.1F * dormido; body.zScale = 1.0F + 0.1F * dormido;

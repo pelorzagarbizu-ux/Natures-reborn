@@ -47,15 +47,20 @@ public class OsoPardoModel extends AnimalModel {
 			this.lf.xRot -= 1.2F * e - Mth.sin(t * 0.8F) * 0.2F * e;
 			this.rf.zRot += 0.3F * e; this.lf.zRot -= 0.3F * e;
 		}
-		// zarpazo con las dos patas
-		float a = progreso(s.ataque, t, 12);
+		// ataque: se pone de pie rugiendo y cae con un zarpazo de las dos patas
+		float a = progreso(s.ataque, t, 18);
 		if (a >= 0) {
-			float c = campana(a);
-			this.body.xRot -= 0.3F * c;
-			this.head.y -= 2.0F * c;
-			this.rf.xRot -= 1.4F * c; this.lf.xRot -= 1.0F * c;
-			this.rf.y -= 3.0F * c; this.lf.y -= 2.0F * c;
-			this.jaw.xRot += 0.5F * c;
+			float e = a < 0.45F ? Mth.sin(a / 0.45F * Mth.HALF_PI) : Mth.cos((a - 0.45F) / 0.55F * Mth.HALF_PI);
+			float zarpa = a > 0.45F ? Mth.sin((a - 0.45F) / 0.55F * Mth.PI) : 0F;
+			this.body.xRot -= 1.1F * e;
+			this.body.y -= 2.0F * e; this.body.z += 3.0F * e;
+			this.head.y -= 11.0F * e; this.head.z += 5.5F * e;
+			this.head.xRot -= 0.45F * e - 0.5F * zarpa;
+			this.rf.y -= 10.0F * e; this.lf.y -= 10.0F * e;
+			this.rf.z += 5.0F * e; this.lf.z += 5.0F * e;
+			this.rf.xRot -= 1.5F * e + 0.9F * zarpa; this.lf.xRot -= 1.5F * e + 0.9F * zarpa;
+			this.rf.zRot += 0.35F * e; this.lf.zRot -= 0.35F * e;
+			this.jaw.xRot += 0.7F * Math.max(e, zarpa);
 		}
 	}
 }

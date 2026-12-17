@@ -9,7 +9,7 @@ public class SuricataModel extends AnimalModel {
 	private final ModelPart body, head, tail, rf, lf, rh, lh;
 
 	public SuricataModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("body", "head"); tail = p("body", "tail");
 		rf = p("body", "right_front_leg"); lf = p("body", "left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
 	}

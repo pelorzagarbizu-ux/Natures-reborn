@@ -9,7 +9,7 @@ public class NutriaModel extends AnimalModel {
 	private final ModelPart body, tail, tailMid, tailTip, head, fish, rf, lf, rh, lh;
 
 	public NutriaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.tail = p("body", "tail");
 		this.tailMid = p("body", "tail", "tail_mid");

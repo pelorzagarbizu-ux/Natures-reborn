@@ -9,7 +9,7 @@ public class FlamencoModel extends AnimalModel {
 	private final ModelPart body, neck, neckUp, head, rWing, lWing, rLeg, lLeg;
 
 	public FlamencoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.neck = p("body", "neck");
 		this.neckUp = p("body", "neck", "neck_upper");

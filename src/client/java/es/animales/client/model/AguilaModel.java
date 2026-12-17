@@ -35,14 +35,28 @@ public class AguilaModel extends AnimalModel {
 
 		// en vuelo: cuerpo horizontal, aleteos lentos y amplios alternados con planeo
 		if (vuelo > 0) {
-			this.body.xRot += 0.4F * vuelo;
-			this.body.y -= 3.0F * vuelo;
-			float ciclo = Mth.sin(t * 0.05F);
-			float aleteo = ciclo > 0.2F ? Mth.sin(t * 0.55F) : Mth.sin(t * 0.08F) * 0.15F;   // aletea un rato y luego planea
-			this.rWing.zRot -= aleteo * 0.7F * vuelo; this.lWing.zRot += aleteo * 0.7F * vuelo;
-			this.rTip.zRot -= aleteo * 0.4F * vuelo; this.lTip.zRot += aleteo * 0.4F * vuelo;
-			this.tail.xRot -= 0.2F * vuelo;
-			this.tail.zRot = Mth.sin(t * 0.07F) * 0.15F * vuelo;
+			float sube = Mth.clamp(s.velY * 6F, -1F, 1F);
+			float ciclo = Mth.sin(t * 0.04F + s.semilla);
+			float aletea = Mth.clamp(Math.max(sube, ciclo > 0.1F ? 1F : 0F), 0F, 1F);   // aletea al subir, planea al bajar
+			float ph = t * 0.42F;
+			float bajada = Mth.sin(ph);
+			float ala = (bajada > 0 ? bajada : bajada * 0.6F) * aletea;   // bajada fuerte, subida lenta
+			float punta = Mth.sin(ph - 0.7F) * aletea;                    // la punta va un poco por detrás
+			this.body.xRot += (0.45F - sube * 0.3F) * vuelo;
+			this.body.y -= (3.0F + bajada * 0.6F * aletea) * vuelo;
+			this.head.xRot -= (0.45F - sube * 0.3F) * vuelo;
+			this.rWing.zRot -= (ala * 0.75F + Mth.sin(t * 0.11F) * 0.04F) * vuelo;
+			this.lWing.zRot += (ala * 0.75F + Mth.sin(t * 0.11F) * 0.04F) * vuelo;
+			this.rWing.yRot -= Mth.cos(ph) * 0.15F * aletea * vuelo;
+			this.lWing.yRot += Mth.cos(ph) * 0.15F * aletea * vuelo;
+			this.rTip.zRot -= punta * 0.45F * vuelo;
+			this.lTip.zRot += punta * 0.45F * vuelo;
+			// en planeo, las puntas se curvan un poco hacia arriba
+			this.rTip.zRot -= 0.15F * (1 - aletea) * vuelo;
+			this.lTip.zRot += 0.15F * (1 - aletea) * vuelo;
+			this.tail.xRot -= (0.15F + sube * 0.2F) * vuelo;
+			this.tail.xScale = 1.0F + 0.4F * vuelo;
+			this.tail.zRot = Mth.sin(t * 0.07F) * 0.12F * vuelo;
 			// patas recogidas atrás
 			this.rLeg.xRot += 1.2F * vuelo; this.lLeg.xRot += 1.2F * vuelo;
 			this.rLeg.y -= 3.0F * vuelo; this.lLeg.y -= 3.0F * vuelo;

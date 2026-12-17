@@ -9,7 +9,7 @@ public class ArdillaModel extends AnimalModel {
 	private final ModelPart body, tail, tailTop, head, acorn, rf, lf, rh, lh;
 
 	public ArdillaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.tail = p("body", "tail");
 		this.tailTop = p("body", "tail", "tail_top");

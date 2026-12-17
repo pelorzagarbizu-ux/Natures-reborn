@@ -10,7 +10,7 @@ public class PavoRealModel extends AnimalModel {
 	private final ModelPart[] plumas = new ModelPart[7];
 
 	public PavoRealModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); neck = p("neck"); head = p("neck", "head"); crest = p("neck", "head", "crest"); train = p("body", "train");
 		rw = p("body", "right_wing"); lw = p("body", "left_wing"); rl = p("right_leg"); ll = p("left_leg");
 		for (int i = 0; i < 7; i++) {

@@ -32,10 +32,17 @@ public class OsoPolarModel extends AnimalModel {
 			rf.y -= 11F * pie; lf.y -= 11F * pie; rf.z += 6F * pie; lf.z += 6F * pie; rf.xRot -= 1.2F * pie; lf.xRot -= 1.2F * pie;
 			jaw.xRot += (0.5F + Mth.sin(t * 1.5F) * 0.1F) * pie;
 		}
-		float g = progreso(s.ataque, t, 10);
+		// ataque: se pone de pie rugiendo y cae con un zarpazo de las dos patas
+		float g = progreso(s.ataque, t, 18);
 		if (g >= 0) {
-			float c = campana(g);
-			rf.xRot -= 1.3F * c; head.xRot += 0.3F * c; jaw.xRot += 0.6F * c;
+			float al = g < 0.45F ? Mth.sin(g / 0.45F * Mth.HALF_PI) : Mth.cos((g - 0.45F) / 0.55F * Mth.HALF_PI);
+			float zarpa = g > 0.45F ? Mth.sin((g - 0.45F) / 0.55F * Mth.PI) : 0F;
+			body.xRot -= 1.0F * al; body.y -= 2F * al; head.y -= 11F * al; head.z += 5F * al; head.xRot -= 0.5F * al;
+			rf.y -= 11F * al; lf.y -= 11F * al; rf.z += 6F * al; lf.z += 6F * al;
+			rf.xRot -= 1.5F * al + 0.9F * zarpa; lf.xRot -= 1.5F * al + 0.9F * zarpa;
+			rf.zRot += 0.35F * al; lf.zRot -= 0.35F * al;
+			jaw.xRot += 0.7F * Math.max(al, zarpa);
+			head.xRot += 0.5F * zarpa;
 		}
 	}
 }

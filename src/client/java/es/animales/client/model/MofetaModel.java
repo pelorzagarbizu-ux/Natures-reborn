@@ -9,7 +9,7 @@ public class MofetaModel extends AnimalModel {
 	private final ModelPart body, tail, tailTip, head, rf, lf, rh, lh;
 
 	public MofetaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body"); this.tail = p("body", "tail"); this.tailTip = p("body", "tail", "tail_tip"); this.head = p("head");
 		this.rf = p("right_front_leg"); this.lf = p("left_front_leg"); this.rh = p("right_hind_leg"); this.lh = p("left_hind_leg");
 	}

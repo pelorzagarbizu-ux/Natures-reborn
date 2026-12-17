@@ -9,7 +9,7 @@ public class FocaModel extends AnimalModel {
 	private final ModelPart body, rear, tail, rFlip, lFlip, head;
 
 	public FocaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.rear = p("body", "rear");
 		this.tail = p("body", "rear", "tail");

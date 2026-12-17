@@ -9,7 +9,7 @@ public class RenoModel extends AnimalModel {
 	private final ModelPart body, tail, neck, head, re, le, rf, lf, rh, lh;
 
 	public RenoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 3;
 		body = p("body"); tail = p("body", "tail"); neck = p("neck"); head = p("neck", "head");
 		re = p("neck", "head", "right_ear"); le = p("neck", "head", "left_ear");
 		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");

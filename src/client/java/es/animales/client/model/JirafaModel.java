@@ -9,7 +9,7 @@ public class JirafaModel extends AnimalModel {
 	private final ModelPart body, neck, neckUp, head, jaw, tail, rEar, lEar, rf, lf, rh, lh;
 
 	public JirafaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 3;
 		this.body = p("body");
 		this.neck = p("body", "neck");
 		this.neckUp = p("body", "neck", "neck_upper");

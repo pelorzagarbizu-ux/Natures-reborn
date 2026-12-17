@@ -9,7 +9,7 @@ public class PinguinoModel extends AnimalModel {
 	private final ModelPart body, head, rw, lw, rl, ll;
 
 	public PinguinoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("body", "head"); rw = p("body", "right_wing"); lw = p("body", "left_wing");
 		rl = p("right_leg"); ll = p("left_leg");
 	}

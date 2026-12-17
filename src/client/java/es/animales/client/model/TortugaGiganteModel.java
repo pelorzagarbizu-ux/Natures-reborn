@@ -8,7 +8,7 @@ public class TortugaGiganteModel extends AnimalModel {
 	private final ModelPart shell, neck, head, jaw, tail, rf, lf, rh, lh;
 
 	public TortugaGiganteModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.shell = p("shell");
 		this.neck = p("neck");
 		this.head = p("neck", "head");

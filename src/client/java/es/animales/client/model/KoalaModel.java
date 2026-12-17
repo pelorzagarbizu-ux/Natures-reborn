@@ -8,7 +8,7 @@ public class KoalaModel extends AnimalModel {
 	private final ModelPart body, head, rEar, lEar, rf, lf, rh, lh;
 
 	public KoalaModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.head = p("head");
 		this.rEar = p("head", "right_ear");

@@ -49,6 +49,12 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.sentado = e.isInSittingPose();
 		s.subido = e.subidoAlDueno();
 		s.macho = e instanceof es.animales.entity.Leon l && l.macho();
+		s.semilla = e.getId();
+		net.minecraft.world.phys.Vec3 d = e.getDeltaMovement();
+		s.velY = (float) d.y;
+		s.velH = (float) d.horizontalDistance();
+		s.enSuelo = e.onGround() || e.isInWater();
+		s.golpe = e.hurtTime > 0 ? Math.max(0F, (e.hurtTime - pt) / 10F) : 0F;
 		if (e instanceof es.animales.entity.Leon && !s.macho) {
 			s.variante = 1;   // leona: su propia textura
 		}

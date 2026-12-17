@@ -9,7 +9,7 @@ public class OrnitorrincoModel extends AnimalModel {
 	private final ModelPart body, tail, head, bill, rf, lf, rh, lh;
 
 	public OrnitorrincoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); tail = p("body", "tail"); head = p("head"); bill = p("head", "bill");
 		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
 	}

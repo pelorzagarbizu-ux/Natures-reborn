@@ -9,7 +9,7 @@ public class PerezosoModel extends AnimalModel {
 	private final ModelPart body, head, rf, lf, rh, lh;
 
 	public PerezosoModel(final ModelPart root) {
-		super(root);
+		super(root); this.ataqueComun = 1;
 		body = p("body"); head = p("head"); rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
 	}
 
