@@ -312,6 +312,15 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		parte.z = body.z + dy * Mth.sin(ang) + dz * Mth.cos(ang);
 	}
 
+	/** Hace girar una parte suelta alrededor del eje del cuerpo (para revolcarse). */
+	protected static void rodar(final ModelPart parte, final ModelPart body, final float ang) {
+		float dx = parte.x - body.x;
+		float dy = parte.y - body.y;
+		parte.x = body.x + dx * Mth.cos(ang) - dy * Mth.sin(ang);
+		parte.y = body.y + dx * Mth.sin(ang) + dy * Mth.cos(ang);
+		parte.zRot += ang;
+	}
+
 	/** Las crías tienen la cabeza proporcionalmente más grande. */
 	protected static void cabezaCria(final ModelPart cabeza, final AnimalRenderState s, final float factor) {
 		if (s.isBaby) {

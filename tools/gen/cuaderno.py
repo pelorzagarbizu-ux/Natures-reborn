@@ -57,7 +57,7 @@ D = {
  'pavo_real': ('Selvas', 'Semillas', 'Pacífico, domesticable', 'El macho abre su cola en abanico.'),
  'buho': ('Bosques oscuros', 'Conejos', 'Neutral, domesticable', 'Duerme de día y gira la cabeza casi del todo.'),
  'oso_hormiguero': ('Sabana y selva', 'Grillos y gusanos', 'Neutral', 'Saca su lengua larguísima para comer hormigas.'),
- 'oso_polar': ('Nieve y hielo', 'Focas y pescado', 'Neutral', 'Gran nadador. Cuidado con las osas con crías.'),
+ 'oso_polar': ('Nieve y hielo', 'Focas y pescado', 'Neutral', 'Gran nadador. Acecha focas junto al agua y se revuelca en la nieve para limpiarse. Cuidado con las osas con crías.'),
  'jaguar': ('Selvas', 'Carne', 'Agresivo de noche', 'Nada muy bien y caza hasta cocodrilos. Algunos son negros.'),
  'avestruz': ('Sabanas y desiertos', 'Trigo', 'Neutral, domesticable', 'El ave más grande. Con silla se puede montar.'),
  'manta_raya': ('Océanos cálidos', 'Plancton', 'Pacífica', 'Planea bajo el agua y a veces salta fuera.'),

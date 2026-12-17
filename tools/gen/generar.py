@@ -57,7 +57,7 @@ ANIMALES = {
     'pavo_real': ('PavoRealLayer', {'hembra': True}),
     'buho': ('BuhoLayer', {}),
     'oso_hormiguero': ('OsoHormigueroLayer', {}),
-    'oso_polar': ('OsoPolarLayer', {}),
+    'oso_polar': ('OsoPolarLayer', {'variantes': 3}),
     'jaguar': ('JaguarLayer', {'variantes': 2}),
     'avestruz': ('AvestruzLayer', {'hembra': True}),
     'manta_raya': ('MantaRayaLayer', {}),

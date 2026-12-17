@@ -1,4 +1,4 @@
-"""Vista previa de las posturas del oso pardo (copia las cuentas de OsoPardoModel): python3 tools/gen/poses.py"""
+"""Vista previa de las posturas de los osos (copia las cuentas de sus modelos): python3 tools/gen/poses.py"""
 import math
 import os
 import sys
@@ -63,21 +63,90 @@ def postura(accion, t):
     return raiz
 
 
-def main():
-    out = os.path.join(RAIZ, 'build/preview')
-    os.makedirs(out, exist_ok=True)
-    tex = Image.open(TEX % '').convert('RGBA')
+def polar(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'OsoPolar'))
+    n = ('body', 'head', 'jaw', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    ini = [(list(p.pivote), list(p.rot)) for p in partes]
+    body, head, jaw, rf, lf, rh, lh = partes
+
+    def seguir(p):
+        i = partes.index(p)
+        ang = body.rot[0] - ini[0][1][0]
+        dy, dz = ini[i][0][1] - ini[0][0][1], ini[i][0][2] - ini[0][0][2]
+        p.pivote[1] = body.pivote[1] + dy * math.cos(ang) - dz * math.sin(ang)
+        p.pivote[2] = body.pivote[2] + dy * math.sin(ang) + dz * math.cos(ang)
+
+    def rodar(p, ang):
+        dx, dy = p.pivote[0] - body.pivote[0], p.pivote[1] - body.pivote[1]
+        p.pivote[0] = body.pivote[0] + dx * math.cos(ang) - dy * math.sin(ang)
+        p.pivote[1] = body.pivote[1] + dx * math.sin(ang) + dy * math.cos(ang)
+        p.rot[2] += ang
+
+    if accion == 'acechar':
+        body.pivote[1] += 8
+        seguir(head)
+        head.pivote[1] += 3
+        head.rot[0] += 0.12
+        for p in (rf, lf):
+            p.pivote[1] += 7.5
+            p.rot[0] -= 1.5
+        for p in (rh, lh):
+            p.pivote[1] += 7.5
+            p.rot[0] += 1.5
+    elif accion == 'romper hielo':
+        body.rot[0] -= 0.75
+        body.pivote[1] -= 1
+        body.pivote[2] += 2
+        for p in (head, rf, lf):
+            seguir(p)
+        head.rot[0] += 0.25
+        rf.rot[0] -= 0.6
+        lf.rot[0] -= 0.6
+    elif accion == 'revolcarse':
+        ang = math.pi + math.sin(t * 0.25) * 0.45
+        for p in (body, head, rf, lf, rh, lh):
+            p.pivote[1] += 8
+        for p in (head, rf, lf, rh, lh):
+            rodar(p, ang)
+        body.rot[2] += ang
+        for p, a, f, fase in ((rf, -0.5, 0.4, 0), (lf, -0.5, 0.4, 2), (rh, 0.4, 0.35, 1), (lh, 0.4, 0.35, 3)):
+            p.rot[0] += a + math.sin(t * f + fase) * (0.6 if a < 0 else 0.5)
+    elif accion == 'olfatear':
+        body.rot[0] -= 1.0
+        body.pivote[1] -= 2
+        body.pivote[2] += 3
+        for p in (head, rf, lf):
+            seguir(p)
+        head.rot[0] -= 0.4
+        rf.rot[0] -= 0.35
+        lf.rot[0] -= 0.35
+    return raiz
+
+
+def hoja_de(nombre_archivo, funcion, posturas, carpeta):
+    base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
+    tex = Image.open(base + '.png').convert('RGBA')
     hoja = Image.new('RGB', (1600, 800))
-    for i, (nombre, t) in enumerate((('rascarse', 3), ('escarbar', 2), ('pescar', 32), ('sentarse', 0))):
+    for i, (nombre, t) in enumerate(posturas):
         for j, yaw in enumerate((-90, -35)):
-            im = render(postura(nombre, t), tex, math.radians(yaw), math.radians(12 if j else 0), tam=(400, 400))
+            im = render(funcion(nombre, t), tex, math.radians(yaw), math.radians(12 if j else 0), tam=(400, 400))
             ImageDraw.Draw(im).text((10, 10), nombre, fill=(0, 0, 0))
             hoja.paste(im, (i * 400, j * 400))
-    hoja.save(os.path.join(out, 'oso_posturas.png'))
+    hoja.save(os.path.join(RAIZ, 'build/preview/%s.png' % nombre_archivo))
     tres = Image.new('RGB', (1500, 400))
+    capa = LAYER.replace('OsoPardo', ''.join(x.title() for x in carpeta.split('_')))
     for i, suf in enumerate(('', '_1', '_2')):
-        tres.paste(render(leer(LAYER), Image.open(TEX % suf).convert('RGBA'), math.radians(-35), math.radians(18), tam=(500, 400)), (i * 500, 0))
-    tres.save(os.path.join(out, 'oso_variantes.png'))
+        tres.paste(render(leer(capa), Image.open(base + suf + '.png').convert('RGBA'), math.radians(-35), math.radians(18), tam=(500, 400)), (i * 500, 0))
+    tres.save(os.path.join(RAIZ, 'build/preview/%s_variantes.png' % carpeta))
+
+
+def main():
+    os.makedirs(os.path.join(RAIZ, 'build/preview'), exist_ok=True)
+    hoja_de('oso_posturas', postura, (('rascarse', 3), ('escarbar', 2), ('pescar', 32), ('sentarse', 0)), 'oso_pardo')
+    hoja_de('oso_polar_posturas', polar, (('acechar', 0), ('romper hielo', 15), ('revolcarse', 0), ('olfatear', 0)), 'oso_polar')
 
 
 if __name__ == '__main__':
