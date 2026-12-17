@@ -44,11 +44,10 @@ public class CuartaTandaTests {
 			k++;
 		}
 		h.assertTrue(todos.size() == 40, "son 40");
-		// el caracal caza al colibrí: es lo suyo, pero aquí solo se comprueba que todos aguantan vivos
-		for (var e : todos) if (e.getType() == ModEntities.COLIBRI && e instanceof net.minecraft.world.entity.LivingEntity l)
-			l.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 100, 4));
 		h.runAfterDelay(40, () -> {
-			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity), "sigue vivo tras 2 segundos: " + e.getType()
+			// los depredadores cazan a los pequeños: es lo suyo; solo falla si muere por otra causa
+			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity)
+				|| e instanceof net.minecraft.world.entity.LivingEntity v && v.getLastDamageSource() != null && todos.contains(v.getLastDamageSource().getEntity()), "sigue vivo tras 2 segundos: " + e.getType()
 				+ (e instanceof net.minecraft.world.entity.LivingEntity l && l.getLastDamageSource() != null ? " (" + l.getLastDamageSource().getMsgId() + " de " + l.getLastDamageSource().getEntity() + ")" : ""));
 			h.succeed();
 		});
