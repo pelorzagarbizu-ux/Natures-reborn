@@ -44,6 +44,8 @@ public class CuartaTandaTests {
 			k++;
 		}
 		h.assertTrue(todos.size() == 40, "son 40");
+		// el caracal caza al colibrí: es lo suyo, pero aquí solo se comprueba que todos aguantan vivos
+		for (var e : todos) if (e.getType() == ModEntities.COLIBRI) e.setInvulnerable(true);
 		h.runAfterDelay(40, () -> {
 			for (var e : todos) h.assertTrue(e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity), "sigue vivo tras 2 segundos: " + e.getType()
 				+ (e instanceof net.minecraft.world.entity.LivingEntity l && l.getLastDamageSource() != null ? " (" + l.getLastDamageSource().getMsgId() + " de " + l.getLastDamageSource().getEntity() + ")" : ""));
