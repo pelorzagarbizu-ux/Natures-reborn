@@ -12,7 +12,7 @@ EN = {
  'foca': ('Cold beaches', 'Fish', 'Passive', 'Clumsy on land, very agile in the water.'),
  'tortuga_gigante': ('Beaches', 'Grass and fruit', 'Passive', 'Can live over a hundred years. Hides in its shell.'),
  'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way.'),
- 'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Spends the day in the water. Far more dangerous than it looks.'),
+ 'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
  'tejon': ('Forests', 'Worms and roots', 'Neutral', 'Digs burrows and defends itself fiercely.'),
  'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers.'),
  'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Hunts in a dive. With a glove it perches on your arm.'),

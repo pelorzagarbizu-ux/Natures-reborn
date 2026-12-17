@@ -17,7 +17,7 @@ ANIMALES = {
     'foca': ('FocaLayer', {}),
     'tortuga_gigante': ('TortugaGiganteLayer', {}),
     'bisonte': ('BisonteLayer', {}),
-    'hipopotamo': ('HipopotamoLayer', {}),
+    'hipopotamo': ('HipopotamoLayer', {'variantes': 3}),
     'tejon': ('TejonLayer', {}),
     'alce': ('AlceLayer', {}),
     'aguila': ('AguilaLayer', {}),

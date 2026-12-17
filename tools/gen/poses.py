@@ -193,6 +193,32 @@ def rinoceronte(accion, t):
     return raiz
 
 
+def hipopotamo(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Hipopotamo'))
+    n = ('body', 'head', 'jaw', 'tail', 'right_front_leg', 'left_front_leg', 'right_hind_leg', 'left_hind_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    body, head, jaw, tail, rf, lf, rh, lh = partes
+    if accion == 'pastar':
+        head.pivote[1] += 5
+        head.rot[0] += 0.35
+        jaw.rot[0] += 0.2
+    elif accion == 'cola':
+        tail.rot[0] += 0.5
+        tail.rot[2] += 1.2
+    elif accion == 'siesta':
+        body.pivote[1] += 5
+        head.pivote[1] += 8
+        for p, s in ((rf, -1), (lf, -1), (rh, 1), (lh, 1)):
+            p.pivote[1] += 4.5
+            p.rot[0] += 1.57 * s
+    elif accion == 'chapoteo':
+        head.rot[2] += 0.3
+        jaw.rot[0] += 0.45
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -217,6 +243,7 @@ def main():
 
     hoja_de('elefante_posturas', elefante, (('cargar', 0), ('lanzar', 0), ('comer', 0), ('abanicar', 0)), 'elefante')
     hoja_de('rinoceronte_posturas', rinoceronte, (('pastar', 0), ('barro', 0), ('frotar', 0), ('siesta', 0)), 'rinoceronte')
+    hoja_de('hipopotamo_posturas', hipopotamo, (('pastar', 0), ('cola', 0), ('siesta', 0), ('chapoteo', 0)), 'hipopotamo')
 
 
 if __name__ == '__main__':

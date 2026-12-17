@@ -55,5 +55,46 @@ public class HipopotamoModel extends AnimalModel {
 			this.head.xRot -= 0.3F * c;
 			this.head.z -= 1.5F * c;
 		}
+
+		if (s.accion != 0) {
+			this.accion(s);
+		}
+	}
+
+	/** Las posturas propias. Si se cambian, cambiar también tools/gen/poses.py (la vista previa). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		this.head.xRot *= 1 - e * 0.6F;
+		this.head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Hipopotamo.PASTAR -> {   // el morro a ras de suelo, segando la hierba de lado a lado
+				this.head.y += 5.0F * e;
+				this.head.xRot += 0.35F * e;
+				this.head.yRot += Mth.sin(t * 0.1F) * 0.4F * e;
+				this.jaw.xRot += (0.12F + Mth.sin(t * 0.8F) * 0.12F) * e;
+			}
+			case Hipopotamo.COLA -> {   // marca territorio haciendo girar la cola como un ventilador
+				this.tail.xRot += 0.5F * e;
+				this.tail.zRot += Mth.sin(t * 1.8F) * 1.4F * e;
+				this.body.yRot += Mth.sin(t * 0.9F) * 0.06F * e;
+				this.head.xRot += 0.1F * e;
+			}
+			case Hipopotamo.SIESTA -> {   // tumbado sobre la panza, con la barbilla en el suelo
+				this.body.y += 5.0F * e;
+				this.body.yScale *= 1.0F + Mth.sin(t * 0.07F) * 0.035F * e;
+				this.head.y += 8.0F * e;
+				rf.y += 4.5F * e; lf.y += 4.5F * e; rh.y += 4.5F * e; lh.y += 4.5F * e;
+				rf.xRot -= 1.57F * e; lf.xRot -= 1.57F * e;
+				rh.xRot += 1.57F * e; lh.xRot += 1.57F * e;
+			}
+			case Hipopotamo.CHAPOTEO -> {   // sacude la cabeza en el agua y hace molinillos con las orejas
+				this.head.zRot += Mth.sin(t * 0.9F) * 0.3F * e;
+				this.head.xRot += Mth.sin(t * 0.45F) * 0.2F * e;
+				this.jaw.xRot += 0.45F * e;
+				this.rEar.zRot -= Mth.sin(t * 2.5F) * 0.7F * e;
+				this.lEar.zRot += Mth.sin(t * 2.5F) * 0.7F * e;
+			}
+			default -> {}
+		}
 	}
 }
