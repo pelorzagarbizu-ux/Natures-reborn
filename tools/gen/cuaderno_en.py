@@ -31,7 +31,7 @@ EN = {
  'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'The fastest of all, but only for a few seconds.'),
  'suricata': ('Deserts', 'Crickets', 'Passive, tameable', 'One of them always stands on guard.'),
  'escorpion': ('Deserts', 'Insects', 'Hostile', 'Buries itself in the sand. Its sting is venomous.'),
- 'gorila': ('Jungles', 'Fruit and leaves', 'Neutral', 'Beats its chest as a warning.'),
+ 'gorila': ('Jungles', 'Fruit and leaves', 'Neutral', 'Beats its chest as a warning, grooms, builds a leafy nest, naps and stands up to look around.'),
  'perezoso': ('Jungles', 'Leaves', 'Passive', 'Hangs upside down from branches, very slowly.'),
  'tucan': ('Jungles', 'Berries', 'Passive, tameable', 'Its beak is huge and light. Perches on your shoulder.'),
  'camaleon': ('Jungles', 'Crickets', 'Passive, tameable', 'Changes colour to match the ground.'),

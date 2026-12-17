@@ -219,6 +219,80 @@ def hipopotamo(accion, t):
     return raiz
 
 
+def gorila(accion, t):
+    raiz = leer(LAYER.replace('OsoPardo', 'Gorila'))
+    n = ('body', 'head', 'right_arm', 'left_arm', 'right_leg', 'left_leg')
+    partes = [raiz.buscar(x) for x in n]
+    for p in partes:
+        p.pivote, p.rot = list(p.pivote), list(p.rot)
+    ini = [(list(p.pivote), list(p.rot)) for p in partes]
+    body, head, ra, la, rl, ll = partes
+
+    def seguir():
+        ang = body.rot[0] - ini[0][1][0]
+        for i in (1, 2, 3):
+            dy, dz = ini[i][0][1] - ini[0][0][1], ini[i][0][2] - ini[0][0][2]
+            partes[i].pivote[1] = body.pivote[1] + dy * math.cos(ang) - dz * math.sin(ang)
+            partes[i].pivote[2] = body.pivote[2] + dy * math.sin(ang) + dz * math.cos(ang)
+
+    def erguir():
+        body.rot[0] -= 0.8
+        seguir()
+
+    def sentar():
+        body.rot[0] -= 0.55
+        body.pivote[1] += 5
+        seguir()
+        for p, s in ((rl, 1), (ll, -1)):
+            p.pivote[1] += 7
+            p.rot[0] -= 1.5
+            p.rot[1] += 0.3 * s
+            p.pivote[2] -= 5
+
+    if accion == 'aseo':
+        sentar()
+        la.rot[0] -= 0.85
+        la.rot[2] += 0.55
+        ra.rot[0] -= 1.1
+        ra.rot[2] -= 0.65
+        ra.largo = la.largo = 0.7
+        head.rot[0] += 0.25
+        head.rot[1] += 0.45
+    elif accion == 'nido':
+        sentar()
+        ra.rot[0] -= 1.1
+        ra.rot[2] += 0.5
+        la.rot[0] -= 0.6
+        ra.largo = la.largo = 0.85
+        head.rot[0] += 0.3
+    elif accion == 'siesta':
+        body.rot[0] += 0.31
+        body.pivote[1] += 6
+        head.pivote[1] += 14
+        head.pivote[2] -= 1.5
+        for p, s in ((ra, -1), (la, 1)):
+            p.pivote[1] += 17
+            p.pivote[2] -= 1
+            p.rot[0] -= 1.5
+            p.rot[1] += 0.4 * s
+            p.largo = 0.65
+        for p in (rl, ll):
+            p.pivote[1] += 7
+            p.rot[0] += 1.5
+    elif accion in ('otear', 'pecho'):
+        erguir()
+        ra.largo = la.largo = 0.85
+        if accion == 'pecho':
+            ra.rot[0] -= 1.0
+            la.rot[0] -= 0.4
+            ra.rot[2] -= 0.4
+            la.rot[2] += 0.4
+        else:
+            ra.rot[2] += 0.15
+            la.rot[2] -= 0.15
+    return raiz
+
+
 def hoja_de(nombre_archivo, funcion, posturas, carpeta):
     base = os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s' % (carpeta, carpeta))
     tex = Image.open(base + '.png').convert('RGBA')
@@ -244,6 +318,7 @@ def main():
     hoja_de('elefante_posturas', elefante, (('cargar', 0), ('lanzar', 0), ('comer', 0), ('abanicar', 0)), 'elefante')
     hoja_de('rinoceronte_posturas', rinoceronte, (('pastar', 0), ('barro', 0), ('frotar', 0), ('siesta', 0)), 'rinoceronte')
     hoja_de('hipopotamo_posturas', hipopotamo, (('pastar', 0), ('cola', 0), ('siesta', 0), ('chapoteo', 0)), 'hipopotamo')
+    hoja_de('gorila_posturas', gorila, (('aseo', 0), ('nido', 0), ('siesta', 0), ('otear', 0)), 'gorila')
 
 
 if __name__ == '__main__':

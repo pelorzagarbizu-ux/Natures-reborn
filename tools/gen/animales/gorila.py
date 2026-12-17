@@ -12,7 +12,7 @@ def pelo(plateado=False):
     def f(p, cara, r):
         pelaje(p, r, cara, NEGRO_CL, NEGRO, mechon=0.15, densidad=0.35)
         u, v, w, h = r
-        if plateado and cara in ('arriba', 'lado_a', 'lado_b', 'detras'):
+        if plateado and PLATEADO[0] and cara in ('arriba', 'lado_a', 'lado_b', 'detras'):
             hasta = h if cara == 'arriba' else max(2, h // 3)
             for x in range(u, u + w):
                 for y in range(v, v + hasta):
@@ -76,7 +76,24 @@ def pie(p, cara, r):
 OJOS = dict(modo='frente', iris='b08038', desde=1, fila=2, brillo=True)
 
 
+SEMILLA = [0]
+PLATEADO = [True]
+# pelo oscuro, pelo claro, frente/cresta, ¿lomo plateado?
+TIPOS = [('1d1c1f', '2f2d33', None, True),       # de montaña, espalda plateada
+         ('3d332d', '574a40', '7a4028', True),   # de llanura occidental: pardo grisáceo y frente rojiza
+         ('1a181a', '2a272c', None, False)]      # joven o hembra: espalda negra
+
+
 def modelo():
+    global NEGRO, NEGRO_CL
+    o, c, frente, PLATEADO[0] = TIPOS[SEMILLA[0] // 13]
+    NEGRO, NEGRO_CL = hx(o), hx(c)
+
+    def cresta(p, cara, r):
+        if frente:
+            pelaje(p, r, cara, hx('8d4c30'), hx(frente), mechon=0.15, densidad=0.35)
+        else:
+            pelo()(p, cara, r)
     cuerpo = P('body', (0, 11, 2), (-18, 0, 0), cajas=[
         C((-6, -7, -8), (12, 13, 9), pecho),
         C((-5, -6, 1), (10, 10, 5), pelo(True), clave='lomo_bajo'),
@@ -86,7 +103,7 @@ def modelo():
     ])
     cabeza = P('head', (0, 5, -6.5), cajas=[
         C((-3.5, -4, -5), (7, 8, 6), cara_g),
-        C((-2, -6, -3), (4, 2, 4), pelo(), clave='cresta'),
+        C((-2, -6, -3), (4, 2, 4), cresta, clave='cresta'),
         C((-2.5, 0, -6.5), (5, 4, 2), hocico),
         C((-3.5, -3, -5.6), (7, 1, 1), lambda p, c, r: p.liso(r, c, NEGRO), clave='ceja'),
         C((-1.5, 0.3, -7.3), (3, 2, 1), hocico, clave='nariz'),

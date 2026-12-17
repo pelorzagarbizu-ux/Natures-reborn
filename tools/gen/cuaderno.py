@@ -37,7 +37,7 @@ D = {
  'guepardo': ('Sabanas', 'Conejos', 'Agresivo de día', 'El más rápido, pero solo unos segundos.'),
  'suricata': ('Desiertos', 'Grillos', 'Pacífica, domesticable', 'Siempre hay una de guardia, de pie.'),
  'escorpion': ('Desiertos', 'Insectos', 'Agresivo', 'Se entierra en la arena. Su aguijón envenena.'),
- 'gorila': ('Selvas', 'Frutas y hojas', 'Neutral', 'Se golpea el pecho para avisar.'),
+ 'gorila': ('Selvas', 'Frutas y hojas', 'Neutral', 'Se golpea el pecho para avisar, se asea, se hace un nido de ramas, duerme y se pone de pie a otear.'),
  'perezoso': ('Selvas', 'Hojas', 'Pacífico', 'Cuelga boca abajo de las ramas, muy despacio.'),
  'tucan': ('Selvas', 'Bayas', 'Pacífico, domesticable', 'Su pico es enorme y ligero. Se posa en tu hombro.'),
  'camaleon': ('Selvas', 'Grillos', 'Pacífico, domesticable', 'Cambia de color según el suelo.'),

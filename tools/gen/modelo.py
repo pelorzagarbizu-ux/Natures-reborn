@@ -246,7 +246,7 @@ def _quads(raiz, ocultar=()):
             x0, y0, z0 = np.array(c.origen) - g
             w, h, d = np.array(c.tam) + 2 * g
             x1, y1, z1 = x0 + w, y0 + h, z0 + d
-            V = lambda x, y, z: T + R @ np.array([x, y, z])
+            V = lambda x, y, z: T + R @ np.array([x, y * getattr(p, 'largo', 1.0), z])   # largo = yScale del juego
             defs = {
                 'frente': [(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)],
                 'detras': [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
