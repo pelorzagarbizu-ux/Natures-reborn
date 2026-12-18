@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.TortugaGigante;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -51,6 +52,48 @@ public class TortugaGiganteModel extends AnimalModel {
 		} else {
 			this.neck.visible = true;
 			this.tail.visible = true;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		if (neck != null) neck.yRot *= 1 - e;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case TortugaGigante.ESTIRAR_CUELLO -> {
+				neck.xRot += (-0.35F + 0.05F * Mth.sin(t * 0.8F)) * e;
+				neck.z += (-2F) * e;
+				head.xRot += (-0.25F) * e;
+			}
+			case TortugaGigante.COMER -> {
+				neck.xRot += (0.55F) * e;
+				head.xRot += (0.35F) * e;
+				jaw.xRot += (0.15F + 0.15F * Mth.sin(t * 3F)) * e;
+				neck.z += (-1F) * e;
+			}
+			case TortugaGigante.ASOLEARSE -> {
+				rh.xRot += (0.6F) * e;
+				lh.xRot += (0.6F) * e;
+				rf.yRot += (0.25F) * e;
+				lf.yRot += (-0.25F) * e;
+				neck.xRot += (-0.15F) * e;
+				neck.z += (-2F) * e;
+			}
+			case TortugaGigante.BOSTEZAR -> {
+				jaw.xRot += (0.5F + 0.06F * Mth.sin(t * 1.2F)) * e;
+				head.xRot += (-0.3F) * e;
+				neck.xRot += (-0.2F) * e;
+			}
+			case TortugaGigante.RASCARSE -> {
+				rh.xRot += (-0.6F + 0.35F * Mth.sin(t * 2.4F)) * e;
+				shell.zRot += (-0.08F) * e;
+				head.yRot += (0.5F) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }
