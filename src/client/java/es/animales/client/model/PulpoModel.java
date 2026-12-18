@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 
 /** Pulpo: brazos que ondulan cada uno a su ritmo, manto que respira y brazos que se lanzan al atacar. */
 public class PulpoModel extends AnimalModel {
-	private final ModelPart body, a0, a1, a2, a3, a4, a5, a6, a7, t0, t1, t2, t3, t4, t5, t6, t7;
+	private final ModelPart body, head, a0, a1, a2, a3, a4, a5, a6, a7, t0, t1, t2, t3, t4, t5, t6, t7;
 	private final ModelPart[] brazos = new ModelPart[8];
 	private final ModelPart[] puntas = new ModelPart[8];
 
@@ -18,6 +18,7 @@ public class PulpoModel extends AnimalModel {
 			brazos[k] = p("body", "arm" + k);
 			puntas[k] = p("body", "arm" + k, "arm" + k + "_tip");
 		}
+		head = body;
 		a0 = brazos[0]; a1 = brazos[1]; a2 = brazos[2]; a3 = brazos[3]; a4 = brazos[4]; a5 = brazos[5]; a6 = brazos[6]; a7 = brazos[7];
 		t0 = puntas[0]; t1 = puntas[1]; t2 = puntas[2]; t3 = puntas[3]; t4 = puntas[4]; t5 = puntas[5]; t6 = puntas[6]; t7 = puntas[7];
 	}
