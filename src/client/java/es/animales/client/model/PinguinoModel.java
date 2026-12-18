@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Pinguino;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -31,6 +32,48 @@ public class PinguinoModel extends AnimalModel {
 			rw.zRot += 0.5F * tumbado; lw.zRot -= 0.5F * tumbado;
 			rw.xRot += (0.6F + nado * Mth.sin(t * 0.8F) * 0.6F) * tumbado; lw.xRot += (0.6F + nado * Mth.sin(t * 0.8F) * 0.6F) * tumbado;
 			rl.xRot += 1.4F * tumbado; ll.xRot += 1.4F * tumbado; rl.z += 3F * tumbado; ll.z += 3F * tumbado;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Pinguino.ASEARSE -> {
+				head.xRot += (0.5F + 0.1F * Mth.sin(t * 1.3F)) * e;
+				head.zRot += (0.6F + 0.15F * Mth.sin(t * 1.3F)) * e;
+				head.yRot += (0.5F * Mth.sin(t * 1.3F)) * e;
+				rw.zRot += (0.5F + 0.08F * Mth.sin(t * 1.3F)) * e;
+			}
+			case Pinguino.ESTIRAR -> {
+				rw.zRot += (1.2F + 0.1F * Mth.sin(t * 0.6F)) * e;
+				lw.zRot += (-1.2F + -0.1F * Mth.sin(t * 0.6F)) * e;
+				head.xRot += (-0.55F) * e;
+				body.xRot += (-0.1F) * e;
+			}
+			case Pinguino.TROMPETEAR -> {
+				head.xRot += (-0.9F + 0.1F * Mth.sin(t * 2F)) * e;
+				body.xRot += (-0.18F) * e;
+				rw.zRot += (0.5F) * e;
+				lw.zRot += (-0.5F) * e;
+			}
+			case Pinguino.SACUDIRSE -> {
+				body.zRot += (0.14F * Mth.sin(t * 2.6F)) * e;
+				rw.zRot += (0.3F + 0.25F * Mth.sin(t * 2.6F)) * e;
+				lw.zRot += (-0.3F + -0.25F * Mth.sin(t * 2.6F)) * e;
+				head.zRot += (0.2F * Mth.sin(t * 2.6F + 1F)) * e;
+			}
+			case Pinguino.REVERENCIA -> {
+				head.xRot += (0.8F + 0.12F * Mth.sin(t * 0.8F)) * e;
+				body.xRot += (0.3F + 0.05F * Mth.sin(t * 0.8F)) * e;
+				rw.zRot += (0.3F) * e;
+				lw.zRot += (-0.3F) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

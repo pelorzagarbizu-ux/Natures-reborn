@@ -348,6 +348,18 @@ def animales():
         dict(n='GRAZNAR', peso=16, dur=60, cond='this.onGround() && !this.isBaby()', sonido=('PARROT_AMBIENT', 12, 1.0, 0.6), polvo=None, pose=[
             P_('neck', 'rx', -0.5, 0.06, 2.4), P_('neckUp', 'rx', -0.4, 0.1, 2.4), P_('head', 'rx', -0.5, 0.25, 2.4), P_('body', 'rx', -0.1)], vista=1),
     ])
+    a['pinguino'] = dict(clase='Pinguino', cuello=False, partes={}, acciones=[
+        dict(n='ASEARSE', peso=26, dur=110, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.5, 0.1, 1.3), P_('head', 'rz', 0.6, 0.15, 1.3), P_('head', 'ry', 0.0, 0.5, 1.3), P_('rw', 'rz', 0.5, 0.08, 1.3)], vista=2),
+        dict(n='ESTIRAR', peso=18, dur=80, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 1.2, 0.1, 0.6), P_('lw', 'rz', -1.2, -0.1, 0.6), P_('head', 'rx', -0.55), P_('body', 'rx', -0.1)], vista=0),
+        dict(n='TROMPETEAR', peso=16, dur=70, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=('PARROT_AMBIENT', 14, 1.2, 0.5), polvo=None, pose=[
+            P_('head', 'rx', -0.9, 0.1, 2.0), P_('body', 'rx', -0.18), P_('rw', 'rz', 0.5), P_('lw', 'rz', -0.5)], vista=1),
+        dict(n='SACUDIRSE', peso=16, dur=40, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=('PARROT_FLY', 8, 0.25, 1.5), polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.14, 2.6), P_('rw', 'rz', 0.3, 0.25, 2.6), P_('lw', 'rz', -0.3, -0.25, 2.6), P_('head', 'rz', 0.0, 0.2, 2.6, 1.0)], vista=1),
+        dict(n='REVERENCIA', peso=18, dur=90, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.8, 0.12, 0.8), P_('body', 'rx', 0.3, 0.05, 0.8), P_('rw', 'rz', 0.3), P_('lw', 'rz', -0.3)], vista=3),
+    ])
     return a
 
 

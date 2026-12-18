@@ -40,7 +40,7 @@ EN = {
  'ornitorrinco': ('Rivers', 'Worms', 'Neutral', 'Lays eggs and has a venomous spur.'),
  'tiburon': ('Oceans', 'Fish and meat', 'Hostile', 'Can smell blood from very far away.'),
  'pulpo': ('Warm oceans', 'Crabs and fish', 'Neutral', 'Camouflages itself and squirts blinding ink.'),
- 'pinguino': ('Snowy beaches', 'Fish', 'Passive', 'Slides on its belly across the ice.'),
+ 'pinguino': ('Snowy beaches', 'Fish', 'Passive', 'Emperor (tall, golden chest), king (smaller, orange chest), Adelie (small, white eye ring) or gentoo (white patch, orange bill and feet). Waddles, tobogans on its belly over ice and swims like a torpedo. Preens, stretches its flippers, trumpets, shakes and bows.'),
  'morsa': ('Cold coasts', 'Clams', 'Neutral', 'Lives in colonies and naps in a big pile.'),
  'mapache': ('Forests', 'Eggs and fruit', 'Neutral, tameable', 'Washes its food before eating. Brings you things.'),
  'pinguino_macaroni': ('Rocky coasts', 'Salmon', 'Passive, tameable', 'Has yellow eyebrows and warns of danger.'),
