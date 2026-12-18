@@ -459,6 +459,18 @@ def animales():
         dict(n='CABECEO', peso=18, dur=100, cond='this.isInWater()', sonido=None, polvo=None, pose=[
             P_('head', 'rx', 0.0, 0.3, 1.0), P_('body', 'rx', 0.0, 0.1, 1.0, 0.5), P_('rfin', 'rz', 0.0, 0.2, 1.0), P_('lfin', 'rz', 0.0, -0.2, 1.0)], vista=1),
     ])
+    a['cobra'] = dict(clase='Cobra', cuello=False, partes={}, acciones=[
+        dict(n='ALZARSE', peso=20, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('s0', 'rx', -1.2), P_('s1', 'rx', 0.9), P_('s2', 'rx', 0.3), P_('head', 'y', -6.3), P_('s0', 'y', -6.3), P_('head', 'ry', 0.0, 0.2, 0.7)], vista=0),
+        dict(n='BAILE', peso=14, dur=170, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('s0', 'rx', -1.2), P_('s1', 'rx', 0.9), P_('s2', 'rx', 0.3), P_('head', 'y', -6.3), P_('s0', 'y', -6.3), P_('head', 'ry', 0.0, 0.6, 1.4), P_('s0', 'ry', 0.0, 0.25, 1.4, 1.0)], vista=3),
+        dict(n='OTEAR', peso=22, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'y', -1.5), P_('head', 'ry', 0.0, 0.8, 1.2), P_('mid', 'ry', 0.0, 0.2, 1.2, 1.0)], vista=2),
+        dict(n='BOSTEZAR', peso=12, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.55, 0.06, 1.2), P_('head', 'rx', -0.15), P_('head', 'y', -1.0)], vista=1),
+        dict(n='ONDULAR', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('mid', 'ry', 0.0, 0.45, 1.0), P_('rear', 'ry', 0.0, 0.6, 1.0, -1.0), P_('head', 'ry', 0.0, 0.3, 1.0, 1.0)], vista=1),
+    ])
     return a
 
 
@@ -547,7 +559,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():

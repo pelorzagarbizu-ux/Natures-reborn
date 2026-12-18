@@ -554,6 +554,7 @@ def main():
     hoja_de('anaconda_posturas', de_datos('anaconda'), (('ERGUIRSE', 0), ('OTEAR', 0), ('BOSTEZAR', 0), ('ONDULAR', 0), ('ENROSCARSE', 0)), 'anaconda')
     hoja_de('tortuga_gigante_posturas', de_datos('tortuga_gigante'), (('ESTIRAR_CUELLO', 0), ('COMER', 0), ('ASOLEARSE', 0), ('BOSTEZAR', 0), ('RASCARSE', 0)), 'tortuga_gigante')
     hoja_de('tiburon_posturas', de_datos('tiburon'), (('ABRIR_BOCA', 0), ('BARRIDO', 0), ('PLANEAR', 0), ('SACUDIR', 0), ('CABECEO', 0)), 'tiburon')
+    hoja_de('cobra_posturas', de_datos('cobra'), (('ALZARSE', 0), ('BAILE', 0), ('OTEAR', 0), ('BOSTEZAR', 0), ('ONDULAR', 0)), 'cobra')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

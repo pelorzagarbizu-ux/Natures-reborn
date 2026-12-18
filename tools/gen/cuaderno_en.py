@@ -90,7 +90,7 @@ EN = {
  'cisne': ('Rivers and swamps', 'Seeds and bread', 'Neutral', 'Defends its cygnets by arching its wings.'),
  'iguana_marina': ('Beaches', 'Algae', 'Passive', 'Swims in the sea and sneezes out salt.'),
  'anaconda': ('Swamps and jungles', 'Rabbits and chickens', 'Neutral', 'Green (the classic), yellow (golden tones), dark with yellow spots or leucistic (nearly white, very rare). Very long: it rears up, scans, yawns, undulates and coils; it squeezes its prey once caught.'),
- 'cobra': ('Jungle and savanna', 'Rabbits and chickens', 'Neutral', 'Rears up and spreads its hood. Its bite is venomous.'),
+ 'cobra': ('Jungle and savanna', 'Rabbits and chickens', 'Neutral', 'King (olive banded), Indian spectacled (hood mark), black spitting (white throat) or Egyptian (golden, rare). It rears up and spreads its hood, sways, scans, yawns and undulates.'),
  'orca': ('Cold oceans', 'Fish, seals and penguins', 'Neutral, in groups', 'Hunts in groups and makes waves to knock prey over.'),
  'ballena': ('Deep ocean', 'Plankton', 'Passive', 'Sings, blows and leaps out of the water.'),
  'narval': ('Frozen oceans', 'Fish', 'Neutral', 'Its spiral tusk is as long as two people.'),
