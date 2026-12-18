@@ -119,7 +119,7 @@ public class Leon extends AnimalBase {
 		}
 		if (accion == LAMERSE) {
 			if (pasados % 20 == 6) {
-				this.playSound(SoundEvents.CAT_EAT, 0.3F, 0.8F);
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 0.8F);
 			}
 		}
 		if (accion == REVOLCARSE) {

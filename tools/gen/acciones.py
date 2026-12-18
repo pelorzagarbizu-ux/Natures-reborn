@@ -177,7 +177,7 @@ def animales():
     a['leon'] = dict(clase='Leon', cuello=False, partes={}, acciones=[
         dict(n='BOSTEZAR', peso=24, dur=70, cond='true', sonido=('POLAR_BEAR_WARNING', 40, 0.4, 0.6), polvo=None, pose=[
             P_('head', 'rx', -0.6), P_('jaw', 'rx', 1.05, 0.1, 1.2), P_('body', 'rx', -0.05), P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
-        dict(n='LAMERSE', peso=26, dur=100, cond='true', sonido=('CAT_EAT', 20, 0.3, 0.8), polvo=None, pose=[
+        dict(n='LAMERSE', peso=26, dur=100, cond='true', sonido=('GOAT_EAT', 20, 0.3, 0.8), polvo=None, pose=[
             P_('rf', 'rx', -1.35, 0.1, 2.0), P_('rf', 'y', -1.5), P_('head', 'rx', 0.6, 0.12, 2.0), P_('head', 'ry', -0.5),
             P_('jaw', 'rx', 0.1, 0.15, 1.8), P_('body', 'rz', 0.05), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
         dict(n='ESTIRARSE', peso=26, dur=90, cond='true', sonido=None, polvo=None, pose=[
