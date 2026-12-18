@@ -186,6 +186,21 @@ def animales():
         dict(n='REVOLCARSE', peso=24, dur=100, cond='!this.isBaby()', sonido=('POLAR_BEAR_AMBIENT', 40, 0.3, 1.3), polvo=('COARSE_DIRT', 6), pose=
              tumbar(9.5, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
     ])
+    a['tigre'] = dict(clase='Tigre', cuello=False, partes={}, acciones=[
+        dict(n='BEBER', peso=22, dur=110, cond='true', sonido=('GENERIC_DRINK', 24, 0.5, 1.0), polvo=None, pose=[
+            P_('head', 'rx', 0.85), P_('head', 'y', 4.0), P_('head', 'z', -2.0), P_('jaw', 'rx', 0.1, 0.15, 1.6),
+            P_('body', 'rx', 0.1), P_('rf', 'rx', -0.2), P_('lf', 'rx', -0.2), P_('tail', 'rz', 0.0, 0.3, 0.3)], vista=0),
+        dict(n='AFILARSE', peso=24, dur=100, cond='!this.isBaby()', sonido=('AXE_STRIP', 14, 0.5, 1.3), polvo=('OAK_LOG', 7), pose=[
+            P_('body', 'rx', -0.8), P_('body', 'y', -3.0), P_('head', 'y', -10.0), P_('head', 'z', 3.3), P_('head', 'rx', -0.2),
+            P_('rf', 'y', -7.0), P_('lf', 'y', -7.0), P_('rf', 'z', 3.0), P_('lf', 'z', 3.0),
+            P_('rf', 'rx', -1.3, 0.5, 1.5), P_('lf', 'rx', -1.3, 0.5, 1.5, 3.14), P_('tail', 'rx', 0.3), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+        dict(n='LAMERSE', peso=26, dur=100, cond='true', sonido=('GOAT_EAT', 20, 0.3, 0.8), polvo=None, pose=[
+            P_('rf', 'rx', -1.35, 0.1, 2.0), P_('rf', 'y', -1.5), P_('head', 'rx', 0.6, 0.12, 2.0), P_('head', 'ry', -0.5),
+            P_('jaw', 'rx', 0.1, 0.15, 1.8), P_('body', 'rz', 0.05), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
+        dict(n='TUMBARSE', peso=28, dur=260, cond='true', sonido=('POLAR_BEAR_AMBIENT', 120, 0.2, 1.0), polvo=None, pose=
+             tumbar(10, False) + [P_('head', 'rx', -0.15), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                  P_('tail', 'rz', 0.0, 0.5, 0.25)], vista=0),
+    ])
     return a
 
 

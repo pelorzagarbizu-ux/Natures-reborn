@@ -7,6 +7,21 @@ from pintura import pelaje, rayas_tigre, franja_vientre, borde_inferior, mezcla
 NAR_OS = hx('b9561a'); NAR = hx('dd7420'); NAR_CL = hx('f09a3e'); CREMA = hx('f6dcb0')
 BLANCO = hx('f6f0e4'); BLANCO_OS = hx('ddd3c2'); RAYA = hx('17100c'); RAYA2 = hx('3a2214')
 NARIZ = hx('d48a7c'); NARIZ_OS = hx('8e4c44'); IRIS = hx('e4b62c'); PUPILA = hx('120c08'); LABIO = hx('2a1a14')
+SEMILLA = [0]
+# Aspectos: 0 de Bengala, 1 siberiano (más pálido), 2 blanco (rayas pardas, ojos azules), 3 dorado (muy raro)
+TIPOS = [None,
+         dict(NAR_OS='c9803c', NAR='e39a4e', NAR_CL='f2bb74', CREMA='f8e8c8', RAYA='2a1a10', RAYA2='4a3020'),
+         dict(NAR_OS='e4dccc', NAR='f0e8d8', NAR_CL='f8f2e8', CREMA='fffaf0', BLANCO='fffcf6', BLANCO_OS='e8e0d0', RAYA='6a5a4c',
+              RAYA2='8a7a6a', IRIS='5a9ad0', NARIZ='e8a0a0'),
+         dict(NAR_OS='d8b068', NAR='e8c680', NAR_CL='f4dc9c', CREMA='fbeccc', RAYA='9a5a24', RAYA2='b87838')]
+BASE = {k: globals()[k] for k in ('NAR_OS', 'NAR', 'NAR_CL', 'CREMA', 'BLANCO', 'BLANCO_OS', 'RAYA', 'RAYA2', 'IRIS', 'NARIZ')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
 
 
 def piel(vientre=0, sem=0, raya_alto=1.0):
@@ -149,6 +164,7 @@ def cola(punta=False):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 11, 0), cajas=[
         C((-5, -5, -11), (10, 10, 9), piel(2, 1)),                        # pecho y hombros
         C((-4.5, -4.5, -2), (9, 9, 7), piel(2, 2)),                       # tronco

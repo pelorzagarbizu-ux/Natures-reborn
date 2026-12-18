@@ -8,7 +8,7 @@ from modelo import generar, repartir, textura, RAIZ  # noqa: E402
 
 ANIMALES = {
     'jabali': ('JabaliLayer', {'extra': 'cria', 'variantes': 3}),
-    'tigre': ('TigreLayer', {}),
+    'tigre': ('TigreLayer', {'variantes': 4}),
     'nutria': ('NutriaLayer', {}),
     'flamenco': ('FlamencoLayer', {}),
     'koala': ('KoalaLayer', {}),

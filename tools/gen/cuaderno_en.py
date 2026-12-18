@@ -3,7 +3,7 @@
 EN = {
  'erizo': ('Forests and meadows', 'Worms, crickets and berries', 'Passive, tameable', 'Naps curled up by day, then sniffs and digs around. Huffs and bristles when bothered.'),
  'jabali': ('Forests and taigas', 'Carrots and potatoes', 'Neutral', 'European, Mediterranean or Siberian boar. It wallows in mud, sniffs the air, rubs against a trunk and sleeps lying down. Charges with its tusks if you bother it.'),
- 'tigre': ('Jungles', 'Meat', 'Hostile', 'The biggest cat. Hunts alone.'),
+ 'tigre': ('Jungles', 'Meat', 'Hostile', 'Bengal, Siberian, white or, very rarely, golden. It drinks, sharpens its claws on a log, licks its paw and sleeps lying down. Stalks crouched and leaps on its prey.'),
  'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),
  'flamenco': ('Swamps and mangroves', 'Shrimp and algae', 'Passive', 'Sleeps standing on one leg.'),
  'koala': ('Sparse jungle and plateaus', 'Leaves', 'Passive', 'Hugs tree trunks and sleeps most of the day.'),
