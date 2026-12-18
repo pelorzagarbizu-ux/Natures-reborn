@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Buho;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -33,6 +34,53 @@ public class BuhoModel extends AnimalModel {
 			head.y += 1.2F * dormido; head.xRot += 0.2F * dormido;
 			body.xScale = 1.0F + 0.1F * dormido; body.zScale = 1.0F + 0.1F * dormido;
 			rt.zRot += 0.4F * dormido; lt.zRot -= 0.4F * dormido;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Buho.GIRAR_CABEZA -> {
+				head.yRot += (2.3F * Mth.sin(t * 0.1F)) * e;
+				head.zRot += (0.12F * Mth.sin(t * 0.2F)) * e;
+				rt.zRot += (0.15F * Mth.sin(t * 0.3F)) * e;
+				lt.zRot += (-0.15F * Mth.sin(t * 0.3F)) * e;
+			}
+			case Buho.ASEARSE -> {
+				head.xRot += (0.85F + 0.12F * Mth.sin(t * 1.3F)) * e;
+				head.yRot += (0.7F * Mth.sin(t * 0.3F)) * e;
+				head.y += (1F) * e;
+				rw.zRot += (0.5F + 0.12F * Mth.sin(t * 0.6F)) * e;
+				body.zRot += (0.04F * Mth.sin(t * 0.3F)) * e;
+			}
+			case Buho.ESTIRAR_ALAS -> {
+				rw.zRot += (1.3F + 0.12F * Mth.sin(t * 0.5F)) * e;
+				lw.zRot += (-1.3F + -0.12F * Mth.sin(t * 0.5F)) * e;
+				head.xRot += (-0.3F) * e;
+				body.xRot += (0.1F) * e;
+				tail.xRot += (-0.3F) * e;
+			}
+			case Buho.SACUDIRSE -> {
+				body.zRot += (0.14F * Mth.sin(t * 2.4F)) * e;
+				head.zRot += (0.2F * Mth.sin(t * 2.4F + 1F)) * e;
+				rw.zRot += (0.25F + 0.2F * Mth.sin(t * 2.4F)) * e;
+				lw.zRot += (-0.25F + -0.2F * Mth.sin(t * 2.4F)) * e;
+				rt.zRot += (0.3F * Mth.sin(t * 2.4F)) * e;
+				lt.zRot += (-0.3F * Mth.sin(t * 2.4F)) * e;
+			}
+			case Buho.EGAGROPILA -> {
+				head.xRot += (0.7F + 0.3F * Mth.sin(t * 0.55F)) * e;
+				head.y += (1F) * e;
+				body.xRot += (0.1F + 0.06F * Mth.sin(t * 0.55F)) * e;
+				rt.zRot += (0.3F) * e;
+				lt.zRot += (-0.3F) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

@@ -55,6 +55,11 @@ public class Buho extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 2 ? 0.95 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (!Util.esDeDia(level) && this.random.nextInt(260) == 0) {   // ulular
 			this.playSound(SoundEvents.PARROT_AMBIENT, 1.4F, 0.35F);
 		}
@@ -73,6 +78,49 @@ public class Buho extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int GIRAR_CABEZA = 1, ASEARSE = 2, ESTIRAR_ALAS = 3, SACUDIRSE = 4, EGAGROPILA = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 28 && this.onGround() && !this.durmiendo()) {
+			this.empezarAccion(GIRAR_CABEZA, 130);
+		} else if (dado >= 28 && dado < 52 && this.onGround() && !this.durmiendo()) {
+			this.empezarAccion(ASEARSE, 120);
+		} else if (dado >= 52 && dado < 70 && this.onGround() && !this.durmiendo()) {
+			this.empezarAccion(ESTIRAR_ALAS, 80);
+		} else if (dado >= 70 && dado < 86 && this.onGround() && !this.durmiendo()) {
+			this.empezarAccion(SACUDIRSE, 40);
+		} else if (dado >= 86 && dado < 100 && this.onGround() && !this.durmiendo()) {
+			this.empezarAccion(EGAGROPILA, 70);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == ESTIRAR_ALAS) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.3F, 1.1F);
+			}
+		}
+		if (accion == SACUDIRSE) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.25F, 1.5F);
+			}
+		}
+		if (accion == EGAGROPILA) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.PARROT_AMBIENT, 0.3F, 0.5F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 2 : dado < 85 ? 1 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

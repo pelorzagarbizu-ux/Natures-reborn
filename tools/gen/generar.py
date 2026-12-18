@@ -55,7 +55,7 @@ ANIMALES = {
     'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)
     'hiena': ('HienaLayer', {'variantes': 4}),
     'pavo_real': ('PavoRealLayer', {'hembra': True}),
-    'buho': ('BuhoLayer', {}),
+    'buho': ('BuhoLayer', {'variantes': 4}),
     'oso_hormiguero': ('OsoHormigueroLayer', {'variantes': 4}),
     'oso_polar': ('OsoPolarLayer', {'variantes': 3}),
     'jaguar': ('JaguarLayer', {'variantes': 4}),
