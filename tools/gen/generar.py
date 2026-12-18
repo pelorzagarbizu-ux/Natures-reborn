@@ -24,7 +24,7 @@ ANIMALES = {
     'mofeta': ('MofetaLayer', {}),
     'oso_pardo': ('OsoPardoLayer', {'variantes': 3}),
     'leopardo_nieves': ('LeopardoNievesLayer', {'variantes': 4}),
-    'serpiente': ('SerpienteLayer', {}),
+    'serpiente': ('SerpienteLayer', {'variantes': 4}),
     'lobo_artico': ('LoboArticoLayer', {'variantes': 4}),
     'calamar_gigante': ('CalamarGiganteLayer', {}),
     'komodo': ('KomodoLayer', {'variantes': 4}),

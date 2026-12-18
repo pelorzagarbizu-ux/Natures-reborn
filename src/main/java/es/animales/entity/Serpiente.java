@@ -40,6 +40,11 @@ public class Serpiente extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 2 ? 0.8 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		Player p = level.getNearestPlayer(this, 7.0);
 		boolean amenaza = p != null && !p.isCreative() && !p.isSpectator() && this.getTarget() == null;
 		this.cascabel = amenaza ? Math.min(this.cascabel + 1, 20) : Math.max(this.cascabel - 1, 0);
@@ -61,6 +66,39 @@ public class Serpiente extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.cascabel > 5 ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, CASCABELEAR = 2, OTEAR = 3, BOSTEZAR = 4, ONDULAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 130);
+		} else if (dado >= 22 && dado < 38 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(CASCABELEAR, 70);
+		} else if (dado >= 38 && dado < 60 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OTEAR, 110);
+		} else if (dado >= 60 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 60);
+		} else if (dado >= 72 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ONDULAR, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == CASCABELEAR) {
+			if (pasados % 4 == 3) {
+				this.playSound(SoundEvents.SILVERFISH_AMBIENT, 0.5F, 2F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 88 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

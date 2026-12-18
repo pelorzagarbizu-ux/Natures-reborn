@@ -19,7 +19,7 @@ EN = {
  'mofeta': ('Forests and plains', 'Insects and berries', 'Passive', 'Scare it and it lets out an awful smell.'),
  'oso_pardo': ('Taigas', 'Salmon and berries', 'Aggressive', 'Fishes, digs, scratches its back on trees and stands upright.'),
  'leopardo_nieves': ('Snowy peaks', 'Meat', 'Neutral', 'Typical, Himalayan (yellowish), pale winter or, very rarely, smoky. It leaps from rock to rock using its tail as a balance, watches from above, rolls in the snow and sleeps with its tail wrapped around.'),
- 'serpiente': ('Deserts and badlands', 'Mice and rabbits', 'Hostile', 'Warns with its rattle before it bites.'),
+ 'serpiente': ('Deserts and badlands', 'Mice and rabbits', 'Hostile', 'Western diamondback (the classic), timber (golden with black bands), desert horned (pale sand, small) or red diamond (reddish, very rare). It warns coiled with its rattle; it also rears up, sniffs, undulates and yawns.'),
  'lobo_artico': ('Snowy plains', 'Meat', 'Neutral', 'Arctic white, summer cream, tundra grey or, rarely, black. It sniffs the snow, digs with its paws, rolls and sleeps curled up. Howls at the moon at night and hunts in packs.'),
  'calamar_gigante': ('Deep ocean', 'Fish', 'Neutral', 'Lives in the depths; its eyes are enormous.'),
  'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'Komodo island (grey-brown), Rinca (reddish), water monitor (dark with yellow spots) or emerald tree monitor (small and green, very rare). It tastes the air with its tongue, basks, yawns, rears up on its front legs, shakes its head and sweeps its tail.'),
