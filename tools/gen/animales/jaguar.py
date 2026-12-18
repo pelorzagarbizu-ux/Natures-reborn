@@ -10,7 +10,14 @@ SEMILLA = [0]
 
 
 def col():
-    if SEMILLA[0]:   # melánico
+    tipo = SEMILLA[0] // 13   # 0 dorado, 1 melánico, 2 del Pantanal (pálido y grande), 3 blanco (leucístico, rarísimo)
+    if tipo == 2:
+        return dict(ORO=hx('e0b058'), ORO_CL=hx('f0cc7c'), ORO_OS=hx('bc8a38'), BLANCO=hx('f8f2e4'),
+                    NEGRO=hx('1c140c'), PUNTO=hx('4a321a'), OJO=hx('d8a028'))
+    if tipo == 3:
+        return dict(ORO=hx('ece2cc'), ORO_CL=hx('f6efdf'), ORO_OS=hx('cfc2a8'), BLANCO=hx('fffcf4'),
+                    NEGRO=hx('5a4a3a'), PUNTO=hx('8a7458'), OJO=hx('d8b048'))
+    if tipo == 1:   # melánico
         return dict(ORO=hx('2a2420'), ORO_CL=hx('3a322a'), ORO_OS=hx('1e1a16'), BLANCO=hx('3a3430'),
                     NEGRO=hx('100c0a'), PUNTO=hx('15110e'), OJO=hx('d8b030'))
     return dict(ORO=hx('d8992e'), ORO_CL=hx('ebb352'), ORO_OS=hx('b37a1e'), BLANCO=hx('f4ecdc'),
@@ -71,7 +78,7 @@ def craneo(p, cara, r):
     if cara == 'frente':
         for x0 in (u + 1, u + w - 2):
             p.put(x0, v + 2, k['OJO'])
-            p.put(x0, v + 1, k['BLANCO'] if not SEMILLA[0] else k['ORO_CL'])
+            p.put(x0, v + 1, k['BLANCO'] if SEMILLA[0] // 13 != 1 else k['ORO_CL'])
             p.put(x0 + (1 if x0 == u + 1 else -1), v + 2, PUPILA)
         for x in range(u + 1, u + w - 1):
             p.put(x, v + h - 1, k['BLANCO'])
@@ -86,7 +93,7 @@ def hocico(p, cara, r):
     pelaje(p, r, cara, k['BLANCO'], k['BLANCO'], mechon=0.03)
     if cara == 'frente':
         for x in range(u + 1, u + w - 1):
-            p.put(x, v, NARIZ if not SEMILLA[0] else hx('2a2220'))
+            p.put(x, v, NARIZ if SEMILLA[0] // 13 != 1 else hx('2a2220'))
         p.put(u + w // 2, v + 1, k['NEGRO'])
         p.put(u, v + h - 1, k['NEGRO']); p.put(u + w - 1, v + h - 1, k['NEGRO'])
     if cara == 'arriba':

@@ -215,6 +215,20 @@ def animales():
         dict(n='REVOLCARSE', peso=24, dur=100, cond='!this.isBaby()', sonido=('SNOW_STEP', 20, 0.5, 1.0), polvo=('SNOW_BLOCK', 6), pose=
              tumbar(8, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
     ])
+    a['jaguar'] = dict(clase='Jaguar', cuello=False, partes={}, acciones=[
+        dict(n='PESCAR', peso=24, dur=110, cond='true', sonido=('GENERIC_SPLASH', 14, 0.5, 1.2), polvo=None, pose=[
+            P_('head', 'rx', 0.8), P_('head', 'y', 3.0), P_('head', 'z', -1.5), P_('body', 'rx', 0.12),
+            P_('rf', 'rx', -0.9, 0.9, 1.5), P_('rf', 'y', -0.8), P_('jaw', 'rx', 0.15), P_('tail', 'rz', 0.0, 0.3, 0.3)], vista=0),
+        dict(n='OLFATEAR', peso=24, dur=90, cond='true', sonido=('SNIFFER_SNIFFING', 18, 0.3, 1.6), polvo=None, pose=[
+            P_('head', 'rx', 0.6, 0.1, 1.6), P_('head', 'y', 2.0), P_('head', 'ry', 0.0, 0.7, 0.14), P_('body', 'rx', 0.05),
+            P_('tail', 'rz', 0.0, 0.3, 0.4), P_('tip', 'rx', 0.0, 0.3, 0.8)], vista=0),
+        dict(n='ESTIRARSE', peso=24, dur=90, cond='true', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', 0.3), P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('rf', 'y', 3.0), P_('lf', 'y', 3.0),
+            P_('head', 'rx', -0.5), P_('tail', 'rx', -0.6), P_('jaw', 'rx', 0.5), P_('rh', 'rx', 0.1), P_('lh', 'rx', 0.1)], vista=0),
+        dict(n='TUMBARSE', peso=28, dur=260, cond='true', sonido=('SNIFFER_SNIFFING', 120, 0.2, 1.0), polvo=None, pose=
+             tumbar(10.5, False) + [P_('head', 'rx', -0.1), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                    P_('tail', 'rz', 0.0, 0.5, 0.25)], vista=0),
+    ])
     return a
 
 
@@ -303,7 +317,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():

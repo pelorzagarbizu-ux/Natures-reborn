@@ -33,8 +33,6 @@ public class Jaguar extends AnimalBase {
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean acecha() { return true; }
 	@Override protected boolean anfibio() { return true; }
-	@Override public int variantes() { return 2; }
-	@Override protected int elegirVariante() { return this.random.nextInt(12) == 0 ? 1 : 0; }
 
 	@Override
 	protected void objetivosPropios() {
@@ -63,6 +61,57 @@ public class Jaguar extends AnimalBase {
 	@Override
 	protected float objetivoValor(final int i) {
 		return i == 2 && this.isInWater() ? 1.0F : 0.0F;
+	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PESCAR = 1, OLFATEAR = 2, ESTIRARSE = 3, TUMBARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24) {
+			this.empezarAccion(PESCAR, 110);
+		} else if (dado >= 24 && dado < 48) {
+			this.empezarAccion(OLFATEAR, 90);
+		} else if (dado >= 48 && dado < 72) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 72 && dado < 100) {
+			this.empezarAccion(TUMBARSE, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == PESCAR) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.GENERIC_SPLASH, 0.5F, 1.2F);
+			}
+		}
+		if (accion == OLFATEAR) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.3F, 1.6F);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 120 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.2F, 1F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 62 ? 0 : dado < 74 ? 1 : dado < 96 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 1.1 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 	}
 
 	@Override

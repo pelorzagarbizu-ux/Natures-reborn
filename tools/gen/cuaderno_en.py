@@ -52,7 +52,7 @@ EN = {
  'buho': ('Dark forests', 'Rabbits', 'Neutral, tameable', 'Sleeps by day and turns its head almost all the way round.'),
  'oso_hormiguero': ('Savanna and jungle', 'Crickets and worms', 'Neutral', 'Giant anteater, dark Pantanal, silvery Cerrado, or a small tamandua. It digs into termite mounds, stands up to sniff, scratches and sleeps covered by its tail.'),
  'oso_polar': ('Snow and ice', 'Seals and fish', 'Neutral', 'A great swimmer. Stalks seals by the water and rolls in the snow to clean itself. Beware of mothers with cubs.'),
- 'jaguar': ('Jungles', 'Meat', 'Hostile at night', 'Swims well and even hunts crocodiles. Some are black.'),
+ 'jaguar': ('Jungles', 'Meat', 'Hostile at night', 'Golden, black, Pantanal (big and pale) or, very rarely, white. It paws at fish, sniffs the ground, stretches and sleeps lying down. Stalks low and swims very well.'),
  'avestruz': ('Savannas and deserts', 'Wheat', 'Neutral, tameable', 'The largest bird. Ride it with a saddle.'),
  'manta_raya': ('Warm oceans', 'Plankton', 'Passive', 'Glides underwater and sometimes leaps out.'),
  # cuarta tanda

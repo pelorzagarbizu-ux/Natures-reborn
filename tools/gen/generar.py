@@ -58,7 +58,7 @@ ANIMALES = {
     'buho': ('BuhoLayer', {}),
     'oso_hormiguero': ('OsoHormigueroLayer', {'variantes': 4}),
     'oso_polar': ('OsoPolarLayer', {'variantes': 3}),
-    'jaguar': ('JaguarLayer', {'variantes': 2}),
+    'jaguar': ('JaguarLayer', {'variantes': 4}),
     'avestruz': ('AvestruzLayer', {'hembra': True}),
     'manta_raya': ('MantaRayaLayer', {}),
     # ---- peces (40) ----
