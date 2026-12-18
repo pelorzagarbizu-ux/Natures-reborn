@@ -123,6 +123,11 @@ public class Gacela extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 0.8 : this.variante() == 1 ? 1.12 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.brinco > 0) this.brinco--;
 		// brinco (stotting) al huir
 		if (this.brinco == 0 && this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 0.04) {
@@ -135,6 +140,51 @@ public class Gacela extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && !this.onGround() && !this.isInWater() ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int SALTAR = 1, ALERTA = 2, TUMBARSE = 3, RASCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22) {
+			this.empezarAccion(SALTAR, 50);
+		} else if (dado >= 22 && dado < 52) {
+			this.empezarAccion(ALERTA, 90);
+		} else if (dado >= 52 && dado < 74) {
+			this.empezarAccion(TUMBARSE, 240);
+		} else if (dado >= 74 && dado < 94) {
+			this.empezarAccion(RASCARSE, 80);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == SALTAR) {
+			if (pasados % 16 == 6) {
+				this.playSound(SoundEvents.GOAT_LONG_JUMP, 0.6F, 1.4F);
+			}
+			if (pasados % 12 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 50 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 1.3F);
+			}
+		}
+		if (accion == RASCARSE) {
+			if (pasados % 60 == 6) {
+				this.playSound(SoundEvents.GOAT_AMBIENT, 0.3F, 1.5F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 3; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 5 ? 0 : dado < 8 ? 1 : 2; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

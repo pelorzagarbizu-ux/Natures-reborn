@@ -106,6 +106,20 @@ def animales():
             P_('rh', 'rx', -1.15, 0.28, 1.3), P_('rh', 'x', -1.2), P_('rh', 'rz', -0.15), P_('neck', 'ry', -1.1),
             P_('neck', 'rx', 0.45), P_('head', 'rz', -0.35, 0.1, 1.3), P_('body', 'rz', 0.07), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
     ])
+    a['gacela'] = dict(clase='Gacela', cuello=True, partes={}, acciones=[
+        dict(n='SALTAR', peso=22, dur=50, cond='true', sonido=('GOAT_LONG_JUMP', 16, 0.6, 1.4), polvo=('DIRT', 12), pose=[
+            P_('body', 'y', -3.0, 3.0, 0.5), P_('neck', 'y', -3.0, 3.0, 0.5), P_('rf', 'y', -3.0, 3.0, 0.5), P_('lf', 'y', -3.0, 3.0, 0.5),
+            P_('rh', 'y', -3.0, 3.0, 0.5), P_('lh', 'y', -3.0, 3.0, 0.5), P_('body', 'rx', -0.12), P_('neck', 'rx', -0.15),
+            P_('head', 'rx', 0.3), P_('tail', 'rx', -0.9), P_('tail', 'rz', 0.0, 0.8, 1.2)], vista=3.1),
+        dict(n='ALERTA', peso=30, dur=90, cond='true', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', -0.55), P_('head', 'rx', 0.25), P_('head', 'ry', 0.0, 0.8, 0.1), P_('re', 'ry', 0.0, 0.7, 0.3),
+            P_('le', 'ry', 0.0, 0.7, 0.27, 1.5), P_('rf', 'rx', -0.35), P_('tail', 'rz', 0.0, 0.9, 1.3)], vista=0),
+        dict(n='TUMBARSE', peso=22, dur=240, cond='true', sonido=('GOAT_EAT', 50, 0.3, 1.3), polvo=None, pose=
+             tumbar(13) + [P_('neck', 'rx', -0.2), P_('head', 'ry', 0.0, 0.5, 0.04), P_('re', 'rz', 0.0, 0.3, 0.17), P_('tail', 'rz', 0.0, 0.3, 0.6)], vista=0),
+        dict(n='RASCARSE', peso=20, dur=80, cond='true', sonido=('GOAT_AMBIENT', 60, 0.3, 1.5), polvo=None, pose=[
+            P_('rh', 'rx', -1.15, 0.28, 1.3), P_('rh', 'x', -1.0), P_('neck', 'ry', -1.0),
+            P_('neck', 'rx', 0.35), P_('head', 'rz', -0.35, 0.1, 1.3), P_('body', 'rz', 0.06), P_('tail', 'rz', 0.0, 0.8, 1.3)], vista=0),
+    ])
     return a
 
 
@@ -172,7 +186,7 @@ def java_entidad(d, variantes_extra=''):
         cuerpo = []
         if ac['sonido']:
             nombre, cada, vol, tono = ac['sonido']
-            v = '.value()' if nombre in ('GENERIC_DRINK', 'AXE_STRIP_X') else ''
+            v = '.value()' if nombre in ('GENERIC_DRINK', 'AXE_STRIP') else ''
             if nombre == 'GOAT_RAM_IMPACT' or nombre == 'GOAT_LONG_JUMP' or nombre == 'GOAT_EAT' or True:
                 cuerpo.append('\t\t\tif (pasados %% %d == %d) {\n\t\t\t\tthis.playSound(SoundEvents.%s%s, %s, %s);\n\t\t\t}' % (
                     cada, min(6, cada - 1), nombre, v, f(vol), f(tono)))

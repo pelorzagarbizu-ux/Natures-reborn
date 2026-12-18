@@ -5,7 +5,7 @@
   "name": "Animales (pruebas)",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["es.animales.test.ErizoTests", "es.animales.test.OsoTests", "es.animales.test.ElefanteTests", "es.animales.test.RinoceronteTests", "es.animales.test.HipopotamoTests", "es.animales.test.GorilaTests", "es.animales.test.JirafaTests", "es.animales.test.BisonteTests", "es.animales.test.AlceTests", "es.animales.test.CebraTests", "es.animales.test.BufaloTests", "es.animales.test.RenoTests", "es.animales.test.CiervoTests", "es.animales.test.OkapiTests", "es.animales.test.YakTests", "es.animales.test.NuTests", "es.animales.test.AnimalesTests", "es.animales.test.SegundaTandaTests", "es.animales.test.TerceraTandaTests",
+    "fabric-gametest": ["es.animales.test.ErizoTests", "es.animales.test.OsoTests", "es.animales.test.ElefanteTests", "es.animales.test.RinoceronteTests", "es.animales.test.HipopotamoTests", "es.animales.test.GorilaTests", "es.animales.test.JirafaTests", "es.animales.test.BisonteTests", "es.animales.test.AlceTests", "es.animales.test.CebraTests", "es.animales.test.BufaloTests", "es.animales.test.GacelaTests", "es.animales.test.RenoTests", "es.animales.test.CiervoTests", "es.animales.test.OkapiTests", "es.animales.test.YakTests", "es.animales.test.NuTests", "es.animales.test.AnimalesTests", "es.animales.test.SegundaTandaTests", "es.animales.test.TerceraTandaTests",
 			"es.animales.test.CuartaTandaTests", "es.animales.test.NaturalistaTests", "es.animales.test.FuncionesTests"],
     "fabric-client-gametest": ["es.animales.test.CapturasTest"]
   }

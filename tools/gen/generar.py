@@ -110,7 +110,7 @@ ANIMALES = {
     'tapir': ('TapirLayer', {}),
     'nu': ('NuLayer', {'variantes': 3}),
     'bufalo': ('BufaloLayer', {'variantes': 3}),
-    'gacela': ('GacelaLayer', {}),
+    'gacela': ('GacelaLayer', {'variantes': 3}),
     'ciervo': ('CiervoLayer', {'variantes': 4}),
     'cabra_montes': ('CabraMontesLayer', {}),
     'yak': ('YakLayer', {'variantes': 4}),

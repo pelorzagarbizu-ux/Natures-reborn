@@ -63,7 +63,7 @@ EN = {
  'tapir': ('Jungle and mangroves', 'Melon and fruit', 'Passive', 'Loves bathing. Its trunk never keeps still.'),
  'nu': ('Savannas', 'Wheat', 'Passive', 'Blue, white-bearded or black white-tailed wildebeest. It bucks, drinks with legs apart, kneels to horn the ground and rolls. Travels in huge herds.'),
  'bufalo': ('Savannas', 'Wheat', 'Neutral', 'Cape, forest or savanna buffalo. It wallows in mud, chews the cud lying down, sometimes carries an egret and paws the ground as a warning. Attack one and the whole herd charges.'),
- 'gacela': ('Savannas', 'Wheat', 'Passive', 'Flees with stiff-legged bounces.'),
+ 'gacela': ('Savannas', 'Wheat', 'Passive', 'Thomson, Grant or dorcas gazelle. It pronks stiff-legged, stands alert, scratches with a hind leg and lies down to rest.'),
  'ciervo': ('Forests', 'Wheat and apples', 'Neutral', 'Stags carry antlers and roar; hinds have none. They rub their antlers, lie down to rest and shake themselves.'),
  'cabra_montes': ('Hills and peaks', 'Wheat', 'Neutral', 'Climbs almost vertical rock walls.'),
  'yak': ('Snowy slopes', 'Wheat and hay', 'Passive, tameable', 'Wild, red, golden or piebald. It lies chewing the cud, rolls, grunts and sweeps the snow. Gives milk and wool, and can be ridden with a saddle.'),
