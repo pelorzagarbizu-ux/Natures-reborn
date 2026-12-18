@@ -87,7 +87,7 @@ def modelo(layer='src/client/java/es/animales/client/model/ErizoLayer.java'):
     for var, padre, nombre, cajas, pose in re.findall(patron, java, re.S):
         n = [float(x.strip().rstrip('F')) for x in pose.split(',')]
         parte = Parte(nombre, n[:3], n[3:])
-        for tu, tv, args, inflar in re.findall(r'texOffs\((\d+), (\d+)\)\.addBox\(([^()]*?)(?:, new CubeDeformation\(([\d.]+)F\))?\)', cajas):
+        for tu, tv, args, inflar in re.findall(r'texOffs\((\d+), (\d+)\)\.addBox\(([^()]*?)(?:, new CubeDeformation\((-?[\d.]+)F\))?\)', cajas):
             a = [float(x.strip().rstrip('F')) for x in args.split(',')]
             c = Caja(a[:3], a[3:], None, inflar=float(inflar or 0))
             c.uv = (int(tu), int(tv))

@@ -113,9 +113,9 @@ def modelo():
         C((-4, -4.3, 5), (8, 8, 5), piel(2, 9, 3)),            # caderas
         C((-3, 3.5, -6), (6, 1, 10), lambda p, c, r: pelaje(p, r, c, BLANCO, BLANCO)),   # pelo largo del vientre
     ], hijos=[
-        P('tail', (0, -2.5, 10), (55, 0, 0), cajas=[C((-1.7, 0, -1.7), (4, 8, 4), cola(4), inflar=-0.2)], hijos=[
-            P('tail_mid', (0, 8, 0), (-40, 0, 0), cajas=[C((-1.9, 0, -1.9), (4, 7, 4), cola(5))], hijos=[
-                P('tail_tip', (0, 7, 0), (-40, 0, 0), cajas=[C((-2.2, 0, -2.2), (5, 7, 5), cola(6, True), inflar=-0.1)]),
+        P('tail', (0, -2.5, 10), (80, 0, 0), cajas=[C((-1.7, 0, -1.7), (4, 8, 4), cola(4), inflar=-0.2)], hijos=[
+            P('tail_mid', (0, 8, 0), (-12, 0, 0), cajas=[C((-1.9, 0, -1.9), (4, 7, 4), cola(5))], hijos=[
+                P('tail_tip', (0, 7, 0), (2, 0, 0), cajas=[C((-2.2, 0, -2.2), (5, 7, 5), cola(6, True), inflar=-0.1)]),
             ]),
         ]),
     ])

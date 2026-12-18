@@ -26,13 +26,13 @@ public final class LeopardoNievesLayer {
 			PartPose.offsetAndRotation(0.0F, 12.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(108, 0).addBox(-1.7F, 0.0F, -1.7F, 4.0F, 8.0F, 4.0F, new CubeDeformation(-0.2F)),
-			PartPose.offsetAndRotation(0.0F, -2.5F, 10.0F, 0.9599F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -2.5F, 10.0F, 1.3963F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("tail_mid", CubeListBuilder.create()
 				.texOffs(56, 16).addBox(-1.9F, 0.0F, -1.9F, 4.0F, 7.0F, 4.0F),
-			PartPose.offsetAndRotation(0.0F, 8.0F, 0.0F, -0.6981F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, 8.0F, 0.0F, -0.2094F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("tail_tip", CubeListBuilder.create()
 				.texOffs(88, 0).addBox(-2.2F, 0.0F, -2.2F, 5.0F, 7.0F, 5.0F, new CubeDeformation(-0.1F)),
-			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, -0.6981F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, 0.0349F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(32, 16).addBox(-3.5F, -3.0F, -5.0F, 7.0F, 6.0F, 5.0F)
 				.texOffs(118, 16).addBox(-4.3F, -0.5F, -4.5F, 1.0F, 4.0F, 3.0F)
