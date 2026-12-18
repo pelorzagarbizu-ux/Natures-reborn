@@ -1,9 +1,6 @@
 package es.animales.entity;
 
 import es.animales.entity.ai.AccionQuietaGoal;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -24,15 +21,13 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class Leon extends AnimalBase {
 	public static final int ESP_RUGIDO = 0;
 	public static final int ESP_TUMBARSE = 1;
-	private static final EntityDataAccessor<Boolean> DATA_MACHO = SynchedEntityData.defineId(Leon.class, EntityDataSerializers.BOOLEAN);
+	/** Aspectos: 0 macho de melena dorada, 1 leona, 2 macho de melena negra (Kalahari), 3 león blanco (muy raro). */
+	public static final int VARIANTE_LEONA = 1;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.POLAR_BEAR_AMBIENT, SoundEvents.POLAR_BEAR_HURT, SoundEvents.POLAR_BEAR_DEATH,
 		SoundEvents.POLAR_BEAR_STEP, 0.7F, 0.15F);
 
 	public Leon(final EntityType<? extends Leon> type, final Level level) {
 		super(type, level);
-		if (!level.isClientSide()) {
-			this.entityData.set(DATA_MACHO, this.random.nextInt(3) == 0);
-		}
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -46,13 +41,7 @@ public class Leon extends AnimalBase {
 	@Override protected boolean acecha() { return !this.macho(); }
 	@Override protected double velocidadAtaque() { return 1.35; }
 
-	@Override
-	protected void defineSynchedData(final SynchedEntityData.Builder b) {
-		super.defineSynchedData(b);
-		b.define(DATA_MACHO, false);
-	}
-
-	public boolean macho() { return this.entityData.get(DATA_MACHO); }
+	public boolean macho() { return this.variante() != VARIANTE_LEONA; }
 
 	@Override
 	protected net.minecraft.network.chat.Component getTypeName() {
@@ -63,7 +52,16 @@ public class Leon extends AnimalBase {
 	protected void guardarPropio(final ValueOutput out) { out.putBoolean("macho", this.macho()); }
 
 	@Override
-	protected void leerPropio(final ValueInput in) { this.entityData.set(DATA_MACHO, in.getBooleanOr("macho", this.macho())); }
+	protected void leerPropio(final ValueInput in) {
+		boolean si = in.getBooleanOr("macho", true), no = in.getBooleanOr("macho", false);
+		if (si == no) {   // la etiqueta existe (partidas y órdenes antiguas): decide el sexo
+			if (!si) {
+				this.fijarVariante(VARIANTE_LEONA);
+			} else if (this.variante() == VARIANTE_LEONA) {
+				this.fijarVariante(0);
+			}
+		}
+	}
 
 	@Override
 	protected void objetivosPropios() {
@@ -91,6 +89,61 @@ public class Leon extends AnimalBase {
 	@Override
 	public boolean isImmobile() {
 		return super.isImmobile() || this.especial[ESP_TUMBARSE].isStarted() && this.getTarget() == null && this.level().isClientSide();
+	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int BOSTEZAR = 1, LAMERSE = 2, ESTIRARSE = 3, REVOLCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24) {
+			this.empezarAccion(BOSTEZAR, 70);
+		} else if (dado >= 24 && dado < 50) {
+			this.empezarAccion(LAMERSE, 100);
+		} else if (dado >= 50 && dado < 76) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 76 && dado < 100 && !this.isBaby()) {
+			this.empezarAccion(REVOLCARSE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BOSTEZAR) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.POLAR_BEAR_WARNING, 0.4F, 0.6F);
+			}
+		}
+		if (accion == LAMERSE) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.CAT_EAT, 0.3F, 0.8F);
+			}
+		}
+		if (accion == REVOLCARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.POLAR_BEAR_AMBIENT, 0.3F, 1.3F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 28 ? 0 : dado < 78 ? 1 : dado < 96 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.92 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 	}
 
 	@Override

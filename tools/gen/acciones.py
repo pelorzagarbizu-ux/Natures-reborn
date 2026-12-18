@@ -174,6 +174,18 @@ def animales():
             P_('rf', 'rx', -1.5, 0.35, 1.4), P_('rf', 'y', -2.0), P_('rf', 'rz', -0.3), P_('head', 'ry', -0.6),
             P_('head', 'rz', -0.3, 0.08, 1.4), P_('body', 'rz', 0.07), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
     ])
+    a['leon'] = dict(clase='Leon', cuello=False, partes={}, acciones=[
+        dict(n='BOSTEZAR', peso=24, dur=70, cond='true', sonido=('POLAR_BEAR_WARNING', 40, 0.4, 0.6), polvo=None, pose=[
+            P_('head', 'rx', -0.6), P_('jaw', 'rx', 1.05, 0.1, 1.2), P_('body', 'rx', -0.05), P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
+        dict(n='LAMERSE', peso=26, dur=100, cond='true', sonido=('CAT_EAT', 20, 0.3, 0.8), polvo=None, pose=[
+            P_('rf', 'rx', -1.35, 0.1, 2.0), P_('rf', 'y', -1.5), P_('head', 'rx', 0.6, 0.12, 2.0), P_('head', 'ry', -0.5),
+            P_('jaw', 'rx', 0.1, 0.15, 1.8), P_('body', 'rz', 0.05), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
+        dict(n='ESTIRARSE', peso=26, dur=90, cond='true', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', 0.3), P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('rf', 'y', 3.0), P_('lf', 'y', 3.0),
+            P_('head', 'rx', -0.5), P_('tail', 'rx', -0.6), P_('jaw', 'rx', 0.5), P_('rh', 'rx', 0.1), P_('lh', 'rx', 0.1)], vista=0),
+        dict(n='REVOLCARSE', peso=24, dur=100, cond='!this.isBaby()', sonido=('POLAR_BEAR_AMBIENT', 40, 0.3, 1.3), polvo=('COARSE_DIRT', 6), pose=
+             tumbar(9.5, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
+    ])
     return a
 
 
@@ -262,7 +274,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():

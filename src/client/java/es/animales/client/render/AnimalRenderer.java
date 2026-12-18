@@ -26,7 +26,8 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		this.textura = AnimalesMod.id("textures/entity/" + id + "/" + id + ".png");
 		this.texturaCria = conCria ? AnimalesMod.id("textures/entity/" + id + "/" + id + "_cria.png") : this.textura;
 		this.variantes = new Identifier[] { this.textura, AnimalesMod.id("textures/entity/" + id + "/" + id + "_1.png"),
-			AnimalesMod.id("textures/entity/" + id + "/" + id + "_2.png") };
+			AnimalesMod.id("textures/entity/" + id + "/" + id + "_2.png"),
+			AnimalesMod.id("textures/entity/" + id + "/" + id + "_3.png") };
 		this.escala = escala;
 	}
 
@@ -49,7 +50,7 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.accion = s.pesoAccion > 0.02F ? e.ultimaAccion() : 0;
 		s.edadAccion = e.edadAccion(pt);
 		s.agresivo = e.isAggressive();
-		s.variante = e.variantes() > 1 ? Math.min(2, e.variante()) : 0;
+		s.variante = e.variantes() > 1 ? Math.min(3, e.variante()) : 0;
 		s.tinte = e.tinte();
 		s.sentado = e.isInSittingPose();
 		s.subido = e.subidoAlDueno();
@@ -60,9 +61,6 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.velH = (float) d.horizontalDistance();
 		s.enSuelo = e.onGround() || e.isInWater();
 		s.golpe = e.hurtTime > 0 ? Math.max(0F, (e.hurtTime - pt) / 10F) : 0F;
-		if (e instanceof es.animales.entity.Leon && !s.macho) {
-			s.variante = 1;   // leona: su propia textura
-		}
 	}
 
 	@Override

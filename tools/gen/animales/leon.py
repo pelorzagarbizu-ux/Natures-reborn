@@ -10,7 +10,21 @@ MEL_FUERA = hx('9a6a2c'); MEL_DENTRO = hx('4e3016'); MEL_CL = hx('c08a40'); NEGR
 OJO = hx('c98f1e'); PUPILA = hx('1a120c')
 
 # Colores de la leona: dorado más claro y uniforme, vientre y morro casi blancos (textura leon_1).
-HEMBRA = {'ARENA': hx('d4ab68'), 'ARENA_CL': hx('e6c892'), 'ARENA_OS': hx('a9813f'), 'CREMA': hx('f4ead2')}
+SEMILLA = [0]
+# Aspectos: 0 macho dorado, 1 leona (dorado claro), 2 macho de melena negra (Kalahari), 3 león blanco (leucístico, raro)
+TIPOS = [None,
+         dict(ARENA='d4ab68', ARENA_CL='e6c892', ARENA_OS='a9813f', CREMA='f4ead2'),
+         dict(ARENA='bf8f4f', ARENA_CL='d4a566', ARENA_OS='96692f', MEL_FUERA='2a1a10', MEL_DENTRO='140c06', MEL_CL='4a3320'),
+         dict(ARENA='efe6d2', ARENA_CL='f8f2e4', ARENA_OS='cdbfa4', CREMA='fffaf0', MEL_FUERA='e6d9bc', MEL_DENTRO='bfae88', MEL_CL='f3ead4',
+              NARIZ='c98a80', OJO='6aa0c0')]
+BASE = {k: globals()[k] for k in ('ARENA', 'ARENA_CL', 'ARENA_OS', 'CREMA', 'MEL_FUERA', 'MEL_DENTRO', 'MEL_CL', 'NARIZ', 'OJO')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
 
 
 def piel(vientre=True):
@@ -104,6 +118,7 @@ def borla(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 11, 0), cajas=[
         C((-4.5, -4, -10), (9, 9, 9), piel()),
         C((-4, -3.5, -1), (8, 8, 8), piel()),

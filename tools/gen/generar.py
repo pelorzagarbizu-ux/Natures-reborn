@@ -29,7 +29,7 @@ ANIMALES = {
     'calamar_gigante': ('CalamarGiganteLayer', {}),
     'komodo': ('KomodoLayer', {}),
     'castor': ('CastorLayer', {}),
-    'leon': ('LeonLayer', {'hembra': True}),
+    'leon': ('LeonLayer', {'variantes': 4}),
     'cebra': ('CebraLayer', {'variantes': 4}),
     'elefante': ('ElefanteLayer', {'variantes': 3}),
     'rinoceronte': ('RinoceronteLayer', {'variantes': 3}),

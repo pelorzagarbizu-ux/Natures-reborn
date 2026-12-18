@@ -532,6 +532,7 @@ def main():
     hoja_de('jabali_posturas', de_datos('jabali'), (('REVOLCARSE', 0), ('TUMBARSE', 0), ('ROZARSE', 0), ('OLFATEAR', 0)), 'jabali')
     hoja_de('tapir_posturas', de_datos('tapir'), (('REVOLCARSE', 0), ('TUMBARSE', 0), ('RAMONEAR', 0), ('OLFATEAR_AIRE', 0)), 'tapir')
     hoja_de('oso_hormiguero_posturas', de_datos('oso_hormiguero'), (('ESCARBAR', 0), ('DORMIR', 0), ('OTEAR', 0), ('RASCARSE', 0)), 'oso_hormiguero')
+    hoja_de('leon_posturas', de_datos('leon'), (('BOSTEZAR', 0), ('LAMERSE', 0), ('ESTIRARSE', 0), ('REVOLCARSE', 0)), 'leon')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -24,7 +24,7 @@ EN = {
  'calamar_gigante': ('Deep ocean', 'Fish', 'Neutral', 'Lives in the depths; its eyes are enormous.'),
  'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'The largest lizard. Its bite is venomous.'),
  'castor': ('Rivers', 'Sticks and bark', 'Neutral', 'Builds dams and repairs them at night.'),
- 'leon': ('Savannas', 'Meat', 'Hostile', 'Lives in prides. Males have a mane.'),
+ 'leon': ('Savannas', 'Meat', 'Hostile', 'Golden-maned or black-maned male, lioness or, very rarely, a white lion. It yawns, licks its paw, stretches and rolls; naps in the sun. Hunts in packs.'),
  'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks. Each species has its own stripes; it dust-bathes, grooms its friends and sleeps standing up.'),
  'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Grazes with its trunk, showers, dusts itself and fans its ears. Can toss you into the air.'),
  'rinoceronte': ('Savannas', 'Grass', 'Neutral', 'Grazes, wallows in mud, rubs its horn and naps lying down. Attack it and it charges in a straight line.'),

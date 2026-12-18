@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Leon;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -59,6 +60,67 @@ public class LeonModel extends AnimalModel {
 		if (a >= 0) {
 			float c = campana(a);
 			rf.xRot -= 1.6F * c; rf.y -= 2F * c; jaw.xRot += 0.7F * c; head.xRot += 0.2F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Leon.BOSTEZAR -> {
+				head.xRot += (-0.6F) * e;
+				jaw.xRot += (1.05F + 0.1F * Mth.sin(t * 1.2F)) * e;
+				body.xRot += (-0.05F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.4F)) * e;
+			}
+			case Leon.LAMERSE -> {
+				rf.xRot += (-1.35F + 0.1F * Mth.sin(t * 2F)) * e;
+				rf.y += (-1.5F) * e;
+				head.xRot += (0.6F + 0.12F * Mth.sin(t * 2F)) * e;
+				head.yRot += (-0.5F) * e;
+				jaw.xRot += (0.1F + 0.15F * Mth.sin(t * 1.8F)) * e;
+				body.zRot += (0.05F) * e;
+				tail.zRot += (0.4F * Mth.sin(t * 0.4F)) * e;
+			}
+			case Leon.ESTIRARSE -> {
+				body.xRot += (0.3F) * e;
+				rf.xRot += (-1F) * e;
+				lf.xRot += (-1F) * e;
+				rf.y += (3F) * e;
+				lf.y += (3F) * e;
+				head.xRot += (-0.5F) * e;
+				tail.xRot += (-0.6F) * e;
+				jaw.xRot += (0.5F) * e;
+				rh.xRot += (0.1F) * e;
+				lh.xRot += (0.1F) * e;
+			}
+			case Leon.REVOLCARSE -> {
+				body.y += (6.5F) * e;
+				head.y += (6F) * e;
+				rf.y += (7F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (7F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (7F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (7F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				rf.xRot += (0.5F * Mth.sin(t * 0.5F)) * e;
+				lh.xRot += (0.5F * Mth.sin(t * 0.45F + 2F)) * e;
+				tail.zRot += (0.5F * Mth.sin(t * 0.4F)) * e;
+				float ang = (1.3F + 0.9F * Mth.sin(t * 0.22F)) * e;
+				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
+				body.zRot += ang; head.zRot += ang * 0.5F;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }
