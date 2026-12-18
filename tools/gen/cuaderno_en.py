@@ -38,7 +38,7 @@ EN = {
  'cocodrilo': ('Swamps', 'Meat', 'Hostile', 'Nile (olive green), saltwater (big and sandy brown), black caiman (dark with cream bands, smaller) or albino (very rare). Lurks submerged, does the death roll, basks with its mouth open, snaps its jaws, sniffs the air, sweeps its tail and rises in alert.'),
  'capibara': ('Rivers and swamps', 'Melon', 'Passive, tameable', 'So calm that other animals climb on top of it.'),
  'ornitorrinco': ('Rivers', 'Worms', 'Neutral', 'Lays eggs and has a venomous spur.'),
- 'tiburon': ('Oceans', 'Fish and meat', 'Hostile', 'Can smell blood from very far away.'),
+ 'tiburon': ('Oceans', 'Fish and meat', 'Hostile', 'Great white, tiger (striped), blue (slim and bluish) or whale shark (white-spotted, huge and very rare). It opens its mouth, sweeps its head, glides with fins spread, shakes its head and bobs while swimming.'),
  'pulpo': ('Warm oceans', 'Crabs and fish', 'Neutral', 'Camouflages itself and squirts blinding ink.'),
  'pinguino': ('Snowy beaches', 'Fish', 'Passive', 'Emperor (tall, golden chest), king (smaller, orange chest), Adelie (small, white eye ring) or gentoo (white patch, orange bill and feet). Waddles, tobogans on its belly over ice and swims like a torpedo. Preens, stretches its flippers, trumpets, shakes and bows.'),
  'morsa': ('Cold coasts', 'Clams', 'Neutral', 'Lives in colonies and naps in a big pile.'),

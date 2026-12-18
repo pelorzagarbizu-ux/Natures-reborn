@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Tiburon;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -30,6 +31,44 @@ public class TiburonModel extends AnimalModel {
 		if (a >= 0) {
 			float c = campana(a);
 			jaw.xRot += 0.4F * (1 - c); head.xRot -= 0.3F * c; head.yRot += Mth.sin(a * 15) * 0.25F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Tiburon.ABRIR_BOCA -> {
+				jaw.xRot += (0.55F + 0.08F * Mth.sin(t * 1.2F)) * e;
+				head.xRot += (-0.15F) * e;
+			}
+			case Tiburon.BARRIDO -> {
+				head.yRot += (0.5F * Mth.sin(t * 1.2F)) * e;
+				tail.yRot += (0.2F * Mth.sin(t * 1.2F + 1F)) * e;
+				body.yRot += (0.08F * Mth.sin(t * 1.2F + 0.5F)) * e;
+			}
+			case Tiburon.PLANEAR -> {
+				rfin.zRot += (0.3F) * e;
+				lfin.zRot += (-0.3F) * e;
+				body.xRot += (-0.06F) * e;
+				head.xRot += (-0.05F) * e;
+			}
+			case Tiburon.SACUDIR -> {
+				head.yRot += (0.55F * Mth.sin(t * 6F)) * e;
+				jaw.xRot += (0.3F) * e;
+				body.yRot += (0.12F * Mth.sin(t * 6F + 1F)) * e;
+			}
+			case Tiburon.CABECEO -> {
+				head.xRot += (0.3F * Mth.sin(t * 1F)) * e;
+				body.xRot += (0.1F * Mth.sin(t * 1F + 0.5F)) * e;
+				rfin.zRot += (0.2F * Mth.sin(t * 1F)) * e;
+				lfin.zRot += (-0.2F * Mth.sin(t * 1F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

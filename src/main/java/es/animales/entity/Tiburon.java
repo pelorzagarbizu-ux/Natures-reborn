@@ -57,6 +57,44 @@ public class Tiburon extends AnimalBase {
 		return i == 2 && (this.getTarget() != null || this.isAggressive()) ? 1.0F : 0.0F;   // mandíbula abierta
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ABRIR_BOCA = 1, BARRIDO = 2, PLANEAR = 3, SACUDIR = 4, CABECEO = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.isInWater()) {
+			this.empezarAccion(ABRIR_BOCA, 80);
+		} else if (dado >= 20 && dado < 44 && this.isInWater()) {
+			this.empezarAccion(BARRIDO, 120);
+		} else if (dado >= 44 && dado < 64 && this.isInWater()) {
+			this.empezarAccion(PLANEAR, 160);
+		} else if (dado >= 64 && dado < 78 && this.isInWater()) {
+			this.empezarAccion(SACUDIR, 50);
+		} else if (dado >= 78 && dado < 96 && this.isInWater()) {
+			this.empezarAccion(CABECEO, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 38 ? 0 : dado < 65 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 0.9 : this.variante() == 3 ? 1.5 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.COD) || s.is(Items.SALMON);

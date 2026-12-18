@@ -6,7 +6,29 @@ from comun import *
 from pintura import mezcla, oscurecer, aclarar
 
 GRIS = hx('6c7a86'); GRIS_OS = hx('4c5863'); GRIS_CL = hx('8996a1'); BLANCO = hx('eef0ee'); DIENTE = hx('f6f4ec')
-ENCIA = hx('b05a5e'); OJO = hx('050608'); BRANQ = hx('3d4750')
+ENCIA = hx('b05a5e'); OJO = hx('050608'); BRANQ = hx('3d4750'); PATRON = None
+
+SEMILLA = [0]
+# Aspectos: 0 blanco, 1 tigre (rayas verticales), 2 azul (esbelto y azulado), 3 ballena (manchas blancas, enorme y muy raro)
+BASE = dict(GRIS=GRIS, GRIS_OS=GRIS_OS, GRIS_CL=GRIS_CL, BLANCO=BLANCO, BRANQ=BRANQ, PATRON=None)
+TIPOS = [None,
+         dict(GRIS='7a8068', GRIS_OS='4e5242', GRIS_CL='969c82', BLANCO='dcdccc', BRANQ='3e4234', PATRON='tigre'),
+         dict(GRIS='3a5a88', GRIS_OS='28406a', GRIS_CL='5a7cae', BLANCO='e6eef4', BRANQ='22344e'),
+         dict(GRIS='3e5a70', GRIS_OS='2a4052', GRIS_CL='5c7a90', BLANCO='dde6e4', BRANQ='22323e', PATRON='ballena')]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v) if isinstance(v, str) and k != 'PATRON' else v
+
+
+def restaurar():
+    globals().update(BASE)
 
 
 def piel(linea=0.55):
@@ -22,6 +44,11 @@ def piel(linea=0.55):
                     c = BLANCO
                 else:
                     c = (GRIS if p.rng.random() > 0.12 else GRIS_CL) if y - v < corte else BLANCO
+                if c != BLANCO and cara != 'abajo':
+                    if PATRON == 'tigre' and (x - u + (y - v) // 2) % 4 == 0 and p.rng.random() < 0.85:
+                        c = GRIS_OS
+                    elif PATRON == 'ballena' and (x * 2 + y) % 5 == 0 and p.rng.random() < 0.75:
+                        c = BLANCO
                 p.put(x, y, c)
     return f
 
@@ -68,6 +95,7 @@ def aleta(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 16, 0), cajas=[
         C((-4, -4, -8), (8, 8, 14), piel()),
         C((-4.5, -3, -6), (9, 6, 10), piel(), clave='lomo'),
