@@ -51,7 +51,7 @@ ANIMALES = {
     'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
     'panda_rojo': ('PandaRojoLayer', {}),
     # ---- tercera tanda ----
-    'lince': ('LinceLayer', {}),
+    'lince': ('LinceLayer', {'variantes': 4}),
     'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)
     'hiena': ('HienaLayer', {}),
     'pavo_real': ('PavoRealLayer', {'hembra': True}),

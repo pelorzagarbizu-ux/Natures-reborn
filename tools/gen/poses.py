@@ -537,6 +537,7 @@ def main():
     hoja_de('leopardo_nieves_posturas', de_datos('leopardo_nieves'), (('SALTAR', 0), ('DORMIR', 0), ('VIGILAR', 0), ('REVOLCARSE', 0)), 'leopardo_nieves')
     hoja_de('jaguar_posturas', de_datos('jaguar'), (('PESCAR', 0), ('OLFATEAR', 0), ('ESTIRARSE', 0), ('TUMBARSE', 0)), 'jaguar')
     hoja_de('guepardo_posturas', de_datos('guepardo'), (('SENTARSE', 0), ('CHIRRIAR', 0), ('TUMBARSE', 0), ('REVOLCARSE', 0)), 'guepardo')
+    hoja_de('lince_posturas', de_datos('lince'), (('ABALANZARSE', 0), ('ESCUCHAR', 0), ('TUMBARSE', 0), ('OLFATEAR_NIEVE', 0)), 'lince')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -27,7 +27,7 @@ public final class LinceLayer {
 				.texOffs(16, 38).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, -3.0F, 7.5F, -0.6981F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("tail_tip", CubeListBuilder.create()
-				.texOffs(12, 43).addBox(-1.2F, -1.2F, 0.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.2F)),
+				.texOffs(12, 43).addBox(-1.1F, -1.1F, 0.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.1F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, -0.1745F, 0.0F, 0.0F));
 		PartDefinition p4 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(34, 13).addBox(-3.0F, -3.0F, -4.5F, 6.0F, 4.0F, 5.0F)

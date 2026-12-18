@@ -8,6 +8,25 @@ from pinceles2 import lunares
 
 LEON = hx('b88a52'); LEON_CL = hx('cfa46c'); LEON_OS = hx('966c3a'); BLANCO = hx('f2ebdc'); NEGRO = hx('17110c')
 GRIS = hx('a8977c'); OJO = hx('d8a030'); PUPILA = hx('120e0a'); NARIZ = hx('8e5a4a'); ROSA = hx('c8907c')
+SEMILLA = [0]
+# Aspectos: 0 ibérico, 1 boreal (gris pardo, manchas tenues), 2 rojo (rojizo), 3 del Canadá (plateado, casi sin manchas, raro)
+TIPOS = [None,
+         dict(LEON='a89a80', LEON_CL='c2b69c', LEON_OS='8a7c62', BLANCO='f4efe4', NEGRO='2a231c', OJO='c8b84a'),
+         dict(LEON='b8703c', LEON_CL='d48c52', LEON_OS='96562a', BLANCO='f4e8d4', NEGRO='1c1008'),
+         dict(LEON='8c8a82', LEON_CL='a8a69c', LEON_OS='6c6a62', BLANCO='eeece6', NEGRO='3a3834', OJO='d0c050')]
+BASE = {k: globals()[k] for k in ('LEON', 'LEON_CL', 'LEON_OS', 'BLANCO', 'NEGRO', 'OJO')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
+
+
+def estilo_manchas():
+    """(paso, probabilidad, tamaño) de las manchas según el aspecto: el ibérico lleva filas apretadas y marcadas."""
+    return {0: (2, 0.8, 0.2), 1: (3, 0.5, 0.0), 2: (3, 0.8, 0.25), 3: (3, 0.18, 0.0)}[SEMILLA[0] // 13]
 
 
 def piel(vientre=2, paso=3, sem=0):
@@ -16,7 +35,8 @@ def piel(vientre=2, paso=3, sem=0):
             pelaje(p, r, cara, BLANCO, BLANCO, mechon=0.04)
             return
         pelaje(p, r, cara, LEON_OS if cara == 'arriba' else LEON, mezcla(LEON, LEON_CL, 0.6), mechon=0.08, densidad=0.25)
-        lunares(p, r, cara, NEGRO, paso=paso, prob=0.85, semilla=sem + r[0] * 3 + r[1], grande=0.45)
+        pa, pr, gr = estilo_manchas()
+        lunares(p, r, cara, NEGRO, paso=pa, prob=pr, semilla=sem + r[0] * 3 + r[1], grande=gr)
         if vientre:
             franja_vientre(p, r, cara, BLANCO, vientre)
     return f
@@ -99,15 +119,17 @@ def pincel(p, cara, r):
 
 
 def barba(p, cara, r):
-    """Patillas colgantes: blancas con rayas negras verticales, borde inferior en flecos."""
+    """Patillas colgantes: blancas con rayas negras verticales y el borde inferior en flecos."""
     u, v, w, h = r
     for x in range(u, u + w):
         largo = h if (x - u) % 2 == 0 else h - 1
         for y in range(v, v + h):
             if y - v >= largo:
                 p.put(x, y, TRANSP)
+            elif (x - u) == 1 and 0 < y - v < h - 1:
+                p.put(x, y, NEGRO)
             else:
-                p.put(x, y, NEGRO if (x - u == w // 2 and y - v > 0) else (BLANCO if p.rng.random() > 0.1 else mezcla(BLANCO, GRIS, 0.5)))
+                p.put(x, y, BLANCO if y - v < h - 2 else mezcla(BLANCO, GRIS, 0.4))
 
 
 def cola(p, cara, r):
@@ -116,7 +138,8 @@ def cola(p, cara, r):
 
 
 def cola_punta(p, cara, r):
-    pelaje(p, r, cara, NEGRO, NEGRO, mechon=0.05)
+    """Punta de la cola: negra por arriba y por los lados, blanca por debajo (como el lince ibérico)."""
+    pelaje(p, r, cara, BLANCO if cara == 'abajo' else NEGRO, BLANCO if cara == 'abajo' else NEGRO, mechon=0.05)
 
 
 def nuca(p, cara, r):
@@ -165,6 +188,7 @@ def hombro(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 10.5, 0), (-3, 0, 0), cajas=[
         C((-3, -3.5, -8), (6, 7, 6), piel(2, 3, 1)),                         # pecho
         C((-2.8, -3.2, -2), (6, 6, 4), piel(2, 3, 2), clave='vientre'),       # cintura
@@ -174,7 +198,7 @@ def modelo():
         C((-2.5, -5, -10), (5, 5, 3), nuca, clave='nuca'),
     ], hijos=[
         P('tail', (0, -3, 7.5), (-40, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 3), cola)], hijos=[
-            P('tail_tip', (0, 0, 3), (-10, 0, 0), cajas=[C((-1.2, -1.2, 0), (2, 2, 2), cola_punta, inflar=0.2)]),
+            P('tail_tip', (0, 0, 3), (-10, 0, 0), cajas=[C((-1.1, -1.1, 0), (2, 2, 2), cola_punta, inflar=0.1)]),
         ]),
     ])
     cabeza = P('head', (0, 7.5, -9.5), cajas=[

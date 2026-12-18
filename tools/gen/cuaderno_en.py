@@ -45,7 +45,7 @@ EN = {
  'mapache': ('Forests', 'Eggs and fruit', 'Neutral, tameable', 'Washes its food before eating. Brings you things.'),
  'pinguino_macaroni': ('Rocky coasts', 'Salmon', 'Passive, tameable', 'Has yellow eyebrows and warns of danger.'),
  'panda_rojo': ('Bamboo and cherry groves', 'Bamboo', 'Passive, tameable', 'Climbs around your neck like a scarf.'),
- 'lince': ('Forests and meadows', 'Rabbits', 'Neutral', 'Stalks low to the ground and pounces on its prey. Very rare.'),
+ 'lince': ('Forests and meadows', 'Rabbits', 'Neutral', 'Iberian, boreal (grey-brown), red or, rarely, Canada (silvery). It pounces on prey, listens with its tufted ears, sniffs the snow and sleeps lying down. Grooms itself now and then.'),
  'reno': ('Snow and taigas', 'Wheat and moss', 'Passive', 'Tundra, forest or Svalbard reindeer, and very rarely a red-nosed one. It digs in the snow, frolics, scratches and lies down to rest.'),
  'hiena': ('Savannas', 'Meat and bones', 'Neutral', 'Lives in clans and laughs while hunting.'),
  'pavo_real': ('Jungles', 'Seeds', 'Passive, tameable', 'The male fans out its tail.'),

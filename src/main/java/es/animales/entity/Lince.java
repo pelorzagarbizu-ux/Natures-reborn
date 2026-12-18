@@ -47,6 +47,11 @@ public class Lince extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 2 ? 0.92 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.salto > 0) {
 			this.salto--;
 		}
@@ -64,6 +69,55 @@ public class Lince extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.salto > 45 ? 1.0F : 0.0F;   // en el aire, saltando
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ABALANZARSE = 1, ESCUCHAR = 2, TUMBARSE = 3, OLFATEAR_NIEVE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && !this.isBaby()) {
+			this.empezarAccion(ABALANZARSE, 50);
+		} else if (dado >= 22 && dado < 50) {
+			this.empezarAccion(ESCUCHAR, 100);
+		} else if (dado >= 50 && dado < 78) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 78 && dado < 100) {
+			this.empezarAccion(OLFATEAR_NIEVE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == ABALANZARSE) {
+			if (pasados % 16 == 6) {
+				this.playSound(SoundEvents.GOAT_LONG_JUMP, 0.4F, 1.5F);
+			}
+			if (pasados % 12 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 120 == 6) {
+				this.playSound(SoundEvents.OCELOT_AMBIENT, 0.2F, 0.8F);
+			}
+		}
+		if (accion == OLFATEAR_NIEVE) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.SNOW_STEP, 0.4F, 1.2F);
+			}
+			if (pasados % 8 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

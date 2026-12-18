@@ -244,6 +244,21 @@ def animales():
         dict(n='REVOLCARSE', peso=22, dur=100, cond='!this.isBaby()', sonido=('GOAT_EAT', 40, 0.3, 1.5), polvo=('COARSE_DIRT', 6), pose=
              tumbar(9.5, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
     ])
+    a['lince'] = dict(clase='Lince', cuello=False, partes={}, acciones=[
+        dict(n='ABALANZARSE', peso=22, dur=50, cond='!this.isBaby()', sonido=('GOAT_LONG_JUMP', 16, 0.4, 1.5), polvo=('SNOW_BLOCK', 12), pose=[
+            P_('body', 'y', -3.0, 3.0, 0.5), P_('head', 'y', -3.0, 3.0, 0.5), P_('rf', 'y', -3.0, 3.0, 0.5), P_('lf', 'y', -3.0, 3.0, 0.5),
+            P_('rh', 'y', -3.0, 3.0, 0.5), P_('lh', 'y', -3.0, 3.0, 0.5), P_('body', 'rx', 0.25), P_('head', 'rx', 0.35),
+            P_('rf', 'rx', -1.2), P_('lf', 'rx', -1.2), P_('rh', 'rx', 0.8), P_('lh', 'rx', 0.8), P_('tail', 'rx', -0.5)], vista=3.1),
+        dict(n='ESCUCHAR', peso=28, dur=100, cond='true', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.8, 0.12), P_('re', 'ry', 0.0, 0.8, 0.35), P_('le', 'ry', 0.0, 0.8, 0.29, 1.7),
+            P_('re', 'rz', -0.15), P_('le', 'rz', 0.15), P_('rf', 'rx', -0.3), P_('tail', 'rz', 0.0, 0.3, 0.3)], vista=0),
+        dict(n='TUMBARSE', peso=28, dur=260, cond='true', sonido=('OCELOT_AMBIENT', 120, 0.2, 0.8), polvo=None, pose=
+             tumbar(11, False) + [P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                  P_('re', 'rz', 0.0, 0.2, 0.2)], vista=0),
+        dict(n='OLFATEAR_NIEVE', peso=22, dur=100, cond='true', sonido=('SNOW_STEP', 18, 0.4, 1.2), polvo=('SNOW_BLOCK', 8), pose=[
+            P_('head', 'rx', 0.75, 0.1, 1.6), P_('head', 'y', 3.0), P_('head', 'z', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12),
+            P_('body', 'rx', 0.08), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+    ])
     return a
 
 

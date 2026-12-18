@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Lince;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -44,6 +45,71 @@ public class LinceModel extends AnimalModel {
 		if (g >= 0) {
 			float c = campana(g);
 			rf.xRot -= 1.3F * c; jaw.xRot += 0.6F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Lince.ABALANZARSE -> {
+				body.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				head.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				rf.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				lf.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				rh.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				lh.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				body.xRot += (0.25F) * e;
+				head.xRot += (0.35F) * e;
+				rf.xRot += (-1.2F) * e;
+				lf.xRot += (-1.2F) * e;
+				rh.xRot += (0.8F) * e;
+				lh.xRot += (0.8F) * e;
+				tail.xRot += (-0.5F) * e;
+			}
+			case Lince.ESCUCHAR -> {
+				head.xRot += (-0.2F) * e;
+				head.yRot += (0.8F * Mth.sin(t * 0.12F)) * e;
+				re.yRot += (0.8F * Mth.sin(t * 0.35F)) * e;
+				le.yRot += (0.8F * Mth.sin(t * 0.29F + 1.7F)) * e;
+				re.zRot += (-0.15F) * e;
+				le.zRot += (0.15F) * e;
+				rf.xRot += (-0.3F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.3F)) * e;
+			}
+			case Lince.TUMBARSE -> {
+				body.y += (8F) * e;
+				head.y += (7.5F) * e;
+				rf.y += (8.5F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (8.5F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (8.5F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (8.5F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				head.xRot += (0.3F) * e;
+				head.yRot += (0.25F * Mth.sin(t * 0.03F)) * e;
+				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
+				re.zRot += (0.2F * Mth.sin(t * 0.2F)) * e;
+			}
+			case Lince.OLFATEAR_NIEVE -> {
+				head.xRot += (0.75F + 0.1F * Mth.sin(t * 1.6F)) * e;
+				head.y += (3F) * e;
+				head.z += (-1F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.12F)) * e;
+				body.xRot += (0.08F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.5F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }
