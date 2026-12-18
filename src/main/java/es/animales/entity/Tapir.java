@@ -125,6 +125,70 @@ public class Tapir extends AnimalBase {
 		return i == 1 && this.isInWater() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int REVOLCARSE = 1, TUMBARSE = 2, RAMONEAR = 3, OLFATEAR_AIRE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24) {
+			this.empezarAccion(REVOLCARSE, 110);
+		} else if (dado >= 24 && dado < 48) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 48 && dado < 74) {
+			this.empezarAccion(RAMONEAR, 120);
+		} else if (dado >= 74 && dado < 100) {
+			this.empezarAccion(OLFATEAR_AIRE, 90);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == REVOLCARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.GENERIC_SPLASH, 0.4F, 0.8F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.MUD.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 90 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.3F, 0.7F);
+			}
+		}
+		if (accion == RAMONEAR) {
+			if (pasados % 24 == 6) {
+				this.playSound(SoundEvents.HORSE_EAT, 0.4F, 0.7F);
+			}
+			if (pasados % 14 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState()), this.getX(), this.getY() + 1.6, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == OLFATEAR_AIRE) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.5F, 1.2F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 3 ? 0 : dado < 6 ? 1 : dado < 9 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 1.08 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.MELON_SLICE) || s.is(Items.APPLE);

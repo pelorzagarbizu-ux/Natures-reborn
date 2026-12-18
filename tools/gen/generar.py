@@ -107,7 +107,7 @@ ANIMALES = {
     'chimpance': ('ChimpanceLayer', {}),
     'lemur': ('LemurLayer', {}),
     'okapi': ('OkapiLayer', {'variantes': 2}),
-    'tapir': ('TapirLayer', {}),
+    'tapir': ('TapirLayer', {'variantes': 4}),
     'nu': ('NuLayer', {'variantes': 3}),
     'bufalo': ('BufaloLayer', {'variantes': 3}),
     'gacela': ('GacelaLayer', {'variantes': 3}),

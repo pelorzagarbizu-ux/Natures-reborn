@@ -145,6 +145,18 @@ def animales():
             P_('head', 'rx', -0.55, 0.1, 1.6), P_('head', 'y', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12), P_('body', 'rx', -0.05),
             P_('tail', 'rz', 0.0, 0.4, 0.5)], vista=0),
     ])
+    a['tapir'] = dict(clase='Tapir', cuello=False, partes={}, acciones=[
+        dict(n='REVOLCARSE', peso=24, dur=110, cond='true', sonido=('GENERIC_SPLASH', 40, 0.4, 0.8), polvo=('MUD', 6), pose=
+             tumbar(8, False) + rodar(1.1, 0.5, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('trunk', 'rx', 0.0, 0.3, 0.6)], vista=2),
+        dict(n='TUMBARSE', peso=24, dur=260, cond='true', sonido=('SNIFFER_SNIFFING', 90, 0.3, 0.7), polvo=None, pose=
+             tumbar(8, False) + [P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.2, 0.03), P_('trunk', 'rx', 0.0, 0.1, 0.1), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+        dict(n='RAMONEAR', peso=26, dur=120, cond='true', sonido=('HORSE_EAT', 24, 0.4, 0.7), polvo=('OAK_LEAVES', 14), pose=[
+            P_('head', 'rx', -0.55), P_('head', 'y', -1.0), P_('head', 'ry', 0.0, 0.3, 0.1), P_('trunk', 'rx', -0.7, 0.5, 0.9),
+            P_('body', 'rx', -0.06), P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
+        dict(n='OLFATEAR_AIRE', peso=26, dur=90, cond='true', sonido=('SNIFFER_SNIFFING', 20, 0.5, 1.2), polvo=None, pose=[
+            P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.7, 0.12), P_('trunk', 'rx', -0.5, 0.45, 1.6), P_('trunk', 'ry', 0.0, 0.4, 0.8),
+            P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
+    ])
     return a
 
 
@@ -179,7 +191,7 @@ def java_modelo(d):
             elif parte == 'tongue':
                 out.append('\t\t\t\tlengua.visible = true; lengua.%s += %s;' % (CAMPO[canal], expr(base, amp, frec, fase)))
             else:
-                out.append('\t\t\t\t%s.%s += %s;' % (parte, CAMPO[canal], expr(base, amp, frec, fase)))
+                out.append('\t\t\t\t%s.%s += %s;' % ({'trunk': 'trompa'}.get(parte, parte), CAMPO[canal], expr(base, amp, frec, fase)))
         if roll:
             out.append('\t\t\t\tfloat ang = %s;' % expr(*roll))
             cab = 'neck' if d['cuello'] else 'head'
@@ -233,7 +245,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():
