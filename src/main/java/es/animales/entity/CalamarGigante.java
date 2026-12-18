@@ -69,10 +69,43 @@ public class CalamarGigante extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.5 : this.variante() == 2 ? 0.75 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.recargaTinta > 0) {
 			this.recargaTinta--;
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ONDULAR_ALETAS = 1, ABRIR_BRAZOS = 2, CHORRO = 3, BARRER_TENTACULOS = 4, MIRAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.getTarget() == null) {
+			this.empezarAccion(ONDULAR_ALETAS, 130);
+		} else if (dado >= 26 && dado < 44 && this.getTarget() == null) {
+			this.empezarAccion(ABRIR_BRAZOS, 110);
+		} else if (dado >= 44 && dado < 60 && this.getTarget() == null) {
+			this.empezarAccion(CHORRO, 70);
+		} else if (dado >= 60 && dado < 78 && this.getTarget() == null) {
+			this.empezarAccion(BARRER_TENTACULOS, 120);
+		} else if (dado >= 78 && dado < 100 && this.getTarget() == null) {
+			this.empezarAccion(MIRAR, 130);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 42 ? 0 : dado < 58 ? 1 : dado < 85 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

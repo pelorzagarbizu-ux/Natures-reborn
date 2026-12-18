@@ -496,6 +496,21 @@ def animales():
         dict(n='MIRAR', peso=22, dur=130, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('body', 'ry', 0.0, 0.6, 0.8), P_('body', 'rx', 0.2), P_('body', 'y', -1.0)] + todos(lambda k: [P_('a%d' % k, 'rz', 0.0, 0.08, 0.8, k)]), vista=0),
     ])
+    todos = lambda f: [q for k in range(8) for q in f(k)]
+    a['calamar_gigante'] = dict(clase='CalamarGigante', cuello=False, partes={}, acciones=[
+        dict(n='ONDULAR_ALETAS', peso=26, dur=130, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('fins', 'rz', 0.0, 0.5, 1.4), P_('body', 'y', 0.0, 0.5, 0.7)] + todos(lambda k: [P_('t%d' % k, 'rx', 0.0, 0.25, 0.7, k * 0.5)]), vista=1),
+        dict(n='ABRIR_BRAZOS', peso=18, dur=110, cond='this.getTarget() == null', sonido=None, polvo=None, pose=todos(
+            lambda k: [P_('a%d' % k, 'rx', -math.sin(k * math.pi / 4) * 0.6, 0.05, 1.0, k), P_('a%d' % k, 'ry', math.cos(k * math.pi / 4) * 0.6, 0.05, 1.0, k)]) + [
+            P_('tenR', 'ry', 0.5), P_('tenL', 'ry', -0.5)], vista=0),
+        dict(n='CHORRO', peso=16, dur=70, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[] + todos(
+            lambda k: [P_('a%d' % k, 'rx', math.sin(k * math.pi / 4) * 0.2), P_('a%d' % k, 'ry', -math.cos(k * math.pi / 4) * 0.2)]) + [
+            P_('tenR', 'ry', -0.25), P_('tenL', 'ry', 0.25), P_('fins', 'rz', 0.0, 0.3, 2.5)], vista=3),
+        dict(n='BARRER_TENTACULOS', peso=18, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('tenR', 'ry', 0.0, 0.7, 1.3), P_('tenL', 'ry', 0.0, 0.7, 1.3, 3.14), P_('clubR', 'rx', 0.0, 0.4, 1.3, 1.0), P_('clubL', 'rx', 0.0, 0.4, 1.3, 4.1)], vista=2),
+        dict(n='MIRAR', peso=22, dur=130, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.5, 0.8), P_('head', 'rx', 0.15), P_('body', 'ry', 0.0, 0.1, 0.8)], vista=0),
+    ])
     return a
 
 
@@ -587,6 +602,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
+    nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)
