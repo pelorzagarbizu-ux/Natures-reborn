@@ -128,6 +128,11 @@ public class Anaconda extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.9 : this.variante() == 2 ? 1.05 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.aprieta > 0) {
 			this.aprieta--;
 			LivingEntity t = this.getTarget();
@@ -141,6 +146,34 @@ public class Anaconda extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.aprieta > 0 ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, OTEAR = 2, BOSTEZAR = 3, ONDULAR = 4, ENROSCARSE = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 140);
+		} else if (dado >= 22 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OTEAR, 120);
+		} else if (dado >= 44 && dado < 56 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 70);
+		} else if (dado >= 56 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ONDULAR, 120);
+		} else if (dado >= 74 && dado < 88 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ENROSCARSE, 160);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 42 ? 0 : dado < 68 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

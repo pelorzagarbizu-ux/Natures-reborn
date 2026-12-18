@@ -551,6 +551,7 @@ def main():
     hoja_de('cocodrilo_posturas', de_datos('cocodrilo'), (('ABRIR_BOCA', 0), ('CHASQUEAR', 0), ('OLFATEAR', 0), ('BARRER_COLA', 0), ('ALERTA', 0)), 'cocodrilo')
     hoja_de('komodo_posturas', de_datos('komodo'), (('OLFATEAR', 0), ('ASOLEARSE', 0), ('BOSTEZAR', 0), ('ERGUIRSE', 0), ('ZARANDEAR', 0), ('BARRER_COLA', 0)), 'komodo')
     hoja_de('serpiente_posturas', de_datos('serpiente'), (('ERGUIRSE', 0), ('CASCABELEAR', 0), ('OTEAR', 0), ('BOSTEZAR', 0), ('ONDULAR', 0)), 'serpiente')
+    hoja_de('anaconda_posturas', de_datos('anaconda'), (('ERGUIRSE', 0), ('OTEAR', 0), ('BOSTEZAR', 0), ('ONDULAR', 0), ('ENROSCARSE', 0)), 'anaconda')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

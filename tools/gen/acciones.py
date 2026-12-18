@@ -423,6 +423,18 @@ def animales():
         dict(n='ONDULAR', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('mid', 'ry', 0.0, 0.45, 1.0), P_('rear', 'ry', 0.0, 0.6, 1.0, -1.0), P_('head', 'ry', 0.0, 0.3, 1.0, 1.0)], vista=1),
     ])
+    a['anaconda'] = dict(clase='Anaconda', cuello=False, partes={}, acciones=[
+        dict(n='ERGUIRSE', peso=22, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'y', -4.0), P_('head', 'rx', -0.3), P_('head', 'ry', 0.0, 0.3, 0.7), P_('mid', 'rx', -0.06)], vista=0),
+        dict(n='OTEAR', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'y', -2.0), P_('head', 'ry', 0.0, 0.8, 1.2), P_('mid', 'ry', 0.0, 0.25, 1.2, 1.0)], vista=2),
+        dict(n='BOSTEZAR', peso=12, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.5, 0.06, 1.2), P_('head', 'rx', -0.2), P_('head', 'y', -1.5)], vista=1),
+        dict(n='ONDULAR', peso=18, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('mid', 'ry', 0.0, 0.5, 0.9), P_('rear', 'ry', 0.0, 0.7, 0.9, -1.2), P_('head', 'ry', 0.0, 0.3, 0.9, 1.0)], vista=1),
+        dict(n='ENROSCARSE', peso=14, dur=160, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('mid', 'ry', 0.5), P_('rear', 'ry', 0.6), P_('head', 'ry', -0.4), P_('head', 'y', -1.0)], vista=3),
+    ])
     return a
 
 
