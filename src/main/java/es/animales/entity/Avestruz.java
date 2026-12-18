@@ -42,7 +42,6 @@ public class Avestruz extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
-	@Override public int variantes() { return 2; }
 	@Override public boolean domesticable() { return true; }
 	@Override public boolean comidaDomesticar(final ItemStack s) { return s.is(Items.WHEAT); }
 	@Override protected int dificultadDomesticar() { return 5; }
@@ -113,6 +112,11 @@ public class Avestruz extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.93 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.hembra() && !this.isBaby() && --this.huevo <= 0) {
 			this.huevo = 6000 + this.random.nextInt(6000);
 			this.spawnAtLocation(level, new ItemStack(ModItems.HUEVO_AVESTRUZ));
@@ -128,6 +132,55 @@ public class Avestruz extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PICOTEAR = 1, ALETEAR = 2, CORTEJO = 3, ESTIRAR = 4, SACUDIRSE = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 30 && this.onGround() && !this.isVehicle()) {
+			this.empezarAccion(PICOTEAR, 110);
+		} else if (dado >= 30 && dado < 48 && this.onGround() && !this.isVehicle()) {
+			this.empezarAccion(ALETEAR, 60);
+		} else if (dado >= 48 && dado < 64 && this.onGround() && !this.isVehicle()) {
+			this.empezarAccion(CORTEJO, 140);
+		} else if (dado >= 64 && dado < 78 && this.onGround() && !this.isVehicle()) {
+			this.empezarAccion(ESTIRAR, 80);
+		} else if (dado >= 78 && dado < 94 && this.onGround() && !this.isVehicle()) {
+			this.empezarAccion(SACUDIRSE, 40);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == PICOTEAR) {
+			if (pasados % 10 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == ALETEAR) {
+			if (pasados % 6 == 5) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.4F, 0.8F);
+			}
+		}
+		if (accion == CORTEJO) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.CAMEL_AMBIENT, 0.5F, 1.5F);
+			}
+		}
+		if (accion == SACUDIRSE) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.3F, 0.7F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 35 ? 0 : dado < 70 ? 1 : dado < 85 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

@@ -10,6 +10,26 @@ NEGRO = hx('1a1818'); NEGRO_CL = hx('2e2a2a'); BLANCO = hx('f2efe8'); BLANCO_OS 
 PIEL = hx('d8a8a0'); PIEL_OS = hx('b88a82'); PIEL_CL = hx('e8c0b8'); CUELLO = hx('b8a8a4'); OJO = hx('1a1008')
 PICO = hx('d8b890'); UNA = hx('3a3028')
 
+SEMILLA = [0]
+# Aspectos: 0 macho común, 1 hembra (parda), 2 somalí (cuello y muslos gris azulado), 3 masái (cuello y muslos rojo vivo)
+BASE = dict(CUELLO=CUELLO, PIEL=PIEL, PIEL_OS=PIEL_OS, PIEL_CL=PIEL_CL)
+TIPOS = [None, None,
+         dict(CUELLO='9aaebe', PIEL='a4b6c6', PIEL_OS='7e92a6', PIEL_CL='bccad6'),
+         dict(CUELLO='e0786a', PIEL='e4806e', PIEL_OS='bc5848', PIEL_CL='f0a090')]
+
+
+def tipo():
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        g = globals()
+        for k, v in t.items():
+            g[k] = hx(v)
+
+
+def restaurar():
+    globals().update(BASE)
+
+
 HEMBRA = {'NEGRO': hx('7a6a5a'), 'NEGRO_CL': hx('8e7e6c'), 'BLANCO': hx('bfb2a0'), 'BLANCO_OS': hx('a89a88'),
           'PIEL': hx('b8a898'), 'PIEL_OS': hx('9a8a7a'), 'PIEL_CL': hx('ccbcac')}
 
@@ -167,6 +187,7 @@ def pico_p(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 7, 0), (-6, 0, 0), cajas=[
         C((-4, -4, -5), (8, 8, 10), cuerpo_p),
         C((-3.5, -3, -7), (7, 6, 3), cuerpo_p, clave='pecho'),           # pecho redondeado

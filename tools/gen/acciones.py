@@ -360,6 +360,18 @@ def animales():
         dict(n='REVERENCIA', peso=18, dur=90, cond='this.onGround() && !this.isInWater() && !this.deslizando()', sonido=None, polvo=None, pose=[
             P_('head', 'rx', 0.8, 0.12, 0.8), P_('body', 'rx', 0.3, 0.05, 0.8), P_('rw', 'rz', 0.3), P_('lw', 'rz', -0.3)], vista=3),
     ])
+    a['avestruz'] = dict(clase='Avestruz', cuello=False, partes={}, acciones=[
+        dict(n='PICOTEAR', peso=30, dur=110, cond='this.onGround() && !this.isVehicle()', sonido=None, polvo=('DIRT', 10), pose=[
+            P_('neck', 'rx', 2.3, 0.12, 0.9), P_('head', 'rx', 0.4, 0.2, 0.9, 0.5), P_('body', 'rx', 0.06)], vista=1),
+        dict(n='ALETEAR', peso=18, dur=60, cond='this.onGround() && !this.isVehicle()', sonido=('PARROT_FLY', 6, 0.4, 0.8), polvo=None, pose=[
+            P_('rw', 'rz', 0.9, 0.5, 1.6), P_('lw', 'rz', -0.9, -0.5, 1.6), P_('body', 'rx', 0.0, 0.04, 1.6), P_('neck', 'rx', -0.1)], vista=0),
+        dict(n='CORTEJO', peso=16, dur=140, cond='this.onGround() && !this.isVehicle()', sonido=('CAMEL_AMBIENT', 40, 0.5, 1.5), polvo=None, pose=[
+            P_('rw', 'rz', 1.2, 0.1, 0.8), P_('lw', 'rz', -1.2, -0.1, 0.8), P_('neck', 'ry', 0.0, 0.7, 0.9), P_('neck', 'rx', -0.25), P_('tail', 'rx', 0.3)], vista=3),
+        dict(n='ESTIRAR', peso=14, dur=80, cond='this.onGround() && !this.isVehicle()', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', -0.5, 0.05, 0.5), P_('head', 'rx', -0.3), P_('ll', 'rx', 0.7), P_('lw', 'rz', -0.9), P_('body', 'rx', 0.1)], vista=0),
+        dict(n='SACUDIRSE', peso=16, dur=40, cond='this.onGround() && !this.isVehicle()', sonido=('PARROT_FLY', 8, 0.3, 0.7), polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.1, 2.6), P_('rw', 'rz', 0.3, 0.2, 2.6), P_('lw', 'rz', -0.3, -0.2, 2.6), P_('tail', 'rz', 0.0, 0.3, 2.6), P_('neck', 'rz', 0.0, 0.12, 2.6, 1.0)], vista=1),
+    ])
     return a
 
 

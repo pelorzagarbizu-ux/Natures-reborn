@@ -59,7 +59,7 @@ ANIMALES = {
     'oso_hormiguero': ('OsoHormigueroLayer', {'variantes': 4}),
     'oso_polar': ('OsoPolarLayer', {'variantes': 3}),
     'jaguar': ('JaguarLayer', {'variantes': 4}),
-    'avestruz': ('AvestruzLayer', {'hembra': True}),
+    'avestruz': ('AvestruzLayer', {'hembra': True, 'variantes': 4}),
     'manta_raya': ('MantaRayaLayer', {}),
     # ---- peces (40) ----
     'atun': ('AtunLayer', {}),

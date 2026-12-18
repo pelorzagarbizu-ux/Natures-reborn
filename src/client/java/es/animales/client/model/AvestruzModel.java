@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Avestruz;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -40,6 +41,50 @@ public class AvestruzModel extends AnimalModel {
 		}
 		if (s.sentado) {   // echada en el suelo
 			body.y += 7F; neck.y += 7F; rl.y += 7F; ll.y += 7F; rl.xRot += 1.5F; ll.xRot += 1.5F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Avestruz.PICOTEAR -> {
+				neck.xRot += (2.3F + 0.12F * Mth.sin(t * 0.9F)) * e;
+				head.xRot += (0.4F + 0.2F * Mth.sin(t * 0.9F + 0.5F)) * e;
+				body.xRot += (0.06F) * e;
+			}
+			case Avestruz.ALETEAR -> {
+				rw.zRot += (0.9F + 0.5F * Mth.sin(t * 1.6F)) * e;
+				lw.zRot += (-0.9F + -0.5F * Mth.sin(t * 1.6F)) * e;
+				body.xRot += (0.04F * Mth.sin(t * 1.6F)) * e;
+				neck.xRot += (-0.1F) * e;
+			}
+			case Avestruz.CORTEJO -> {
+				rw.zRot += (1.2F + 0.1F * Mth.sin(t * 0.8F)) * e;
+				lw.zRot += (-1.2F + -0.1F * Mth.sin(t * 0.8F)) * e;
+				neck.yRot += (0.7F * Mth.sin(t * 0.9F)) * e;
+				neck.xRot += (-0.25F) * e;
+				tail.xRot += (0.3F) * e;
+			}
+			case Avestruz.ESTIRAR -> {
+				neck.xRot += (-0.5F + 0.05F * Mth.sin(t * 0.5F)) * e;
+				head.xRot += (-0.3F) * e;
+				ll.xRot += (0.7F) * e;
+				lw.zRot += (-0.9F) * e;
+				body.xRot += (0.1F) * e;
+			}
+			case Avestruz.SACUDIRSE -> {
+				body.zRot += (0.1F * Mth.sin(t * 2.6F)) * e;
+				rw.zRot += (0.3F + 0.2F * Mth.sin(t * 2.6F)) * e;
+				lw.zRot += (-0.3F + -0.2F * Mth.sin(t * 2.6F)) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 2.6F)) * e;
+				neck.zRot += (0.12F * Mth.sin(t * 2.6F + 1F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }
