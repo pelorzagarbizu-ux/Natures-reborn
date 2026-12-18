@@ -8,6 +8,28 @@ from pintura import mezcla, oscurecer, aclarar
 VERDE = hx('5fae3a'); VERDE_CL = hx('8fd25a'); VERDE_OS = hx('3a7a26'); TURQ = hx('3fb8a0'); AMAR = hx('e2d84a')
 NARANJA = hx('e88a2a'); VIENTRE = hx('c9dc78'); OJO = hx('101408'); IRIS = hx('d8c040'); LENGUA = hx('e48aa0'); BOCA = hx('2e5a1e')
 
+SEMILLA = [0]
+# Aspectos: 0 velado, 1 pantera (turquesa con bandas rojas), 2 común (oliva con motas claras), 3 enano de hojarasca (pardo)
+BASE = dict(VERDE=VERDE, VERDE_CL=VERDE_CL, VERDE_OS=VERDE_OS, TURQ=TURQ, AMAR=AMAR, NARANJA=NARANJA, VIENTRE=VIENTRE, IRIS=IRIS)
+TIPOS = [None,
+         dict(VERDE='3a9ab0', VERDE_CL='6ac8d0', VERDE_OS='1f6a80', TURQ='2fb8c8', AMAR='d84830', NARANJA='f08a30', VIENTRE='a8d8c0', IRIS='e8a030'),
+         dict(VERDE='8a9a4a', VERDE_CL='b0b86a', VERDE_OS='5a6a30', TURQ='d0c898', AMAR='d8d098', NARANJA='b07a3a', VIENTRE='d8d4a0', IRIS='c8a030'),
+         dict(VERDE='8a6a3a', VERDE_CL='b08a50', VERDE_OS='5a4224', TURQ='a88a5a', AMAR='c8a868', NARANJA='a85a2a', VIENTRE='c8b080', IRIS='d8c040')]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v) if isinstance(v, str) else v
+
+
+def restaurar():
+    globals().update(BASE)
+
 
 def piel(bandas=True):
     def f(p, cara, r):
@@ -103,6 +125,7 @@ def pinza(p, cara, r):
 
 
 def modelo():
+    tipo()
     tramo = lambda n, rot, z0, largo, hijos=(): P(n, (0, 0, z0), (rot, 0, 0), cajas=[C((-0.5, -0.5, 0), (1, 1, largo), piel(False), clave='cola%d' % largo)], hijos=hijos)
     cuerpo = P('body', (0, 19.5, 0), cajas=[
         C((-1.5, -2.5, -4), (3, 5, 7), piel()),

@@ -45,6 +45,11 @@ public class Camaleon extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.15 : this.variante() == 2 ? 0.9 : this.variante() == 3 ? 0.55 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tickCount % 5 == 0) {
 			// se acerca poco a poco al color del suelo
 			// matiza su verde hacia el color del suelo (sin perderlo: mezcla con blanco)
@@ -69,6 +74,34 @@ public class Camaleon extends AnimalBase {
 			dueno.addEffect(new MobEffectInstance(ModEffects.CAMUFLAJE, 100, 0, true, true));
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ENROLLAR_COLA = 1, MECERSE = 2, ACECHAR = 3, INFLARSE = 4, ESCANEAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24 && this.onGround()) {
+			this.empezarAccion(ENROLLAR_COLA, 120);
+		} else if (dado >= 24 && dado < 46 && this.onGround()) {
+			this.empezarAccion(MECERSE, 150);
+		} else if (dado >= 46 && dado < 64 && this.onGround()) {
+			this.empezarAccion(ACECHAR, 100);
+		} else if (dado >= 64 && dado < 80 && this.onGround()) {
+			this.empezarAccion(INFLARSE, 90);
+		} else if (dado >= 80 && dado < 100 && this.onGround()) {
+			this.empezarAccion(ESCANEAR, 130);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 87 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

@@ -547,6 +547,7 @@ def main():
     hoja_de('flamenco_posturas', de_datos('flamenco'), (('ASEARSE', 0), ('ESTIRAR', 0), ('SACUDIRSE', 0), ('CABECEAR', 0), ('GRAZNAR', 0)), 'flamenco')
     hoja_de('pinguino_posturas', de_datos('pinguino'), (('ASEARSE', 0), ('ESTIRAR', 0), ('TROMPETEAR', 0), ('SACUDIRSE', 0), ('REVERENCIA', 0)), 'pinguino')
     hoja_de('avestruz_posturas', de_datos('avestruz'), (('PICOTEAR', 0), ('ALETEAR', 0), ('CORTEJO', 0), ('ESTIRAR', 0), ('SACUDIRSE', 0)), 'avestruz')
+    hoja_de('camaleon_posturas', de_datos('camaleon'), (('ENROLLAR_COLA', 0), ('MECERSE', 0), ('ACECHAR', 0), ('INFLARSE', 0), ('ESCANEAR', 0)), 'camaleon')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
