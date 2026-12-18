@@ -153,7 +153,7 @@ def modelo():
         C((-3.5, -4, -8), (7, 8, 8), piel(2, 1)),
         C((-3, -3.5, 0), (6, 7, 7), piel(2, 2), clave='grupa'),
     ], hijos=[
-        P('mane', (0, -4, -8), cajas=[C((0, -3, 0), (0, 3, 15), crin)]),
+        P('mane', (0, -3.1, -8), cajas=[C((0, -3, 0), (0, 3, 15), crin)]),
         P('tail', (0, -2.5, 7), (35, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 4, 1), lambda p, c, r: pelaje(p, r, c, ARENA, ARENA_OS))],
           hijos=[P('tail_tip', (0, 4, 0), cajas=[C((-1, 0, -1), (2, 3, 2), borla)])]),
     ])

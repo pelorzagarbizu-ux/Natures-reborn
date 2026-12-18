@@ -24,7 +24,7 @@ public final class HienaLayer {
 			PartPose.offsetAndRotation(0.0F, 11.5F, 0.0F, -0.2094F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("mane", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(0.0F, -3.0F, 0.0F, 0.0F, 3.0F, 15.0F),
-			PartPose.offsetAndRotation(0.0F, -4.0F, -8.0F, 0.0F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -3.1F, -8.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(42, 26).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 4.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, -2.5F, 7.0F, 0.6109F, 0.0F, 0.0F));
