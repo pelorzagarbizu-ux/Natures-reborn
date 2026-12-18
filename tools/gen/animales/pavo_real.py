@@ -12,6 +12,27 @@ BRONCE_CL = hx('b0a040'); CREMA = hx('e8dcc0'); PARDO = hx('7a5a3a'); CANELA = h
 OJO = hx('0a0a0a'); PATA = hx('a8a49a'); PICO = hx('b8b0a0')
 OCELO_ANILLO = hx('c8a030'); OCELO_CENTRO = hx('0c1a6a'); OCELO_TURQ = hx('30a8a0')
 TREN = [True]
+SEMILLA = [0]
+# Aspectos: 0 azul (común de la India), 1 pava (hembra), 2 blanco (leucístico), 3 verde de Java
+TIPOS = [None, None,
+         dict(AZUL='dcdcd6', AZUL_CL='fafaf6', AZUL_OS='b0b0aa', VERDE='dcd8c8', BRONCE='ece8d8', BRONCE_CL='f6f2e6', CREMA='f8f4ea',
+              PARDO='d4d0c4', CANELA='e6dcc4', BLANCO='ffffff', PATA='d8b8a8', PICO='e8c8b0', OCELO_ANILLO='e8dcb8', OCELO_CENTRO='bcbcb4', OCELO_TURQ='d8d8d0'),
+         dict(AZUL='2a7a3a', AZUL_CL='4aaa54', AZUL_OS='18481f', VERDE='4a8a2a', BRONCE='a09020', BRONCE_CL='d4bc3a', CREMA='d8cc9c',
+              PARDO='5a6a2a', CANELA='b07828', PATA='6a6a60', PICO='3a3a38', OCELO_CENTRO='16348a', OCELO_TURQ='3a8aa8', OCELO_ANILLO='d8b030')]
+BASE = {k: globals()[k] for k in ('AZUL', 'AZUL_CL', 'AZUL_OS', 'VERDE', 'BRONCE', 'BRONCE_CL', 'CREMA', 'PARDO', 'CANELA', 'BLANCO', 'PATA', 'PICO',
+                                  'OCELO_ANILLO', 'OCELO_CENTRO', 'OCELO_TURQ')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        for k, val in t.items():
+            g[k] = hx(val)
+
+
+def restaurar():
+    globals().update(BASE)
 
 HEMBRA = {
     'AZUL': hx('3a6a4a'), 'AZUL_CL': hx('4e8a5e'), 'AZUL_OS': hx('2a4a34'), 'VERDE': hx('6a5a44'), 'BRONCE': hx('7a6a52'),
@@ -117,27 +138,89 @@ def pico(p, cara, r):
     p.liso(r, cara, PICO)
 
 
+def ala_p(p, cara, r):
+    """Ala plegada: secundarias barradas en crema y pardo, y primarias canela en la punta."""
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            c = mezcla(CREMA, PARDO, 0.45) if (y - v) % 2 == 0 else mezcla(PARDO, oscurecer(PARDO, 0.2), 0.5)
+            if (x - u) % 3 == 1 and p.rng.random() < 0.5:
+                c = oscurecer(c, 0.15)
+            if TREN[0] and (x - u) > w * 0.72 and cara in ('lado_a', 'lado_b'):
+                c = CANELA if (y - v) % 3 else oscurecer(CANELA, 0.2)
+            if y == v + h - 1:
+                c = oscurecer(c, 0.25)
+            p.put(x, y, c)
+
+
+def escapulares(p, cara, r):
+    """Plumas del hombro: verde bronce escamado, con el borde de cada pluma más claro."""
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            c = BRONCE if (x + y) % 2 == 0 else VERDE
+            if (y - v) % 2 == 1 and (x - u) % 2 == 0:
+                c = BRONCE_CL
+            p.put(x, y, c)
+
+
+def pecho_p(p, cara, r):
+    """Pecho azul cobalto metálico con reflejos; el vientre oscuro."""
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            c = AZUL if p.rng.random() > 0.2 else (AZUL_CL if p.rng.random() > 0.4 else AZUL_OS)
+            if cara == 'abajo':
+                c = oscurecer(AZUL if TREN[0] else CREMA, 0.3)
+            if y - v >= h - 1 and cara in ('frente', 'lado_a', 'lado_b'):
+                c = mezcla(c, VERDE, 0.4) if TREN[0] else mezcla(c, CREMA, 0.4)
+            p.put(x, y, c)
+
+
+def collar(p, cara, r):
+    """Base del cuello: plumitas azules con una línea de escamas verdes."""
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            c = AZUL if p.rng.random() > 0.25 else AZUL_CL
+            if y - v == h - 1:
+                c = BRONCE if (x - u) % 2 == 0 else VERDE
+            p.put(x, y, c)
+
+
+def pierna(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, mezcla(PARDO, CREMA, 0.3) if (x + y) % 2 else PARDO)
+
+
 def modelo():
+    tipo()
+    N = 9
     plumas = []
-    for i in range(7):
-        plumas.append(P('feather_%d' % i, (0, -i * 0.05, 0), (0, (i - 3) * 6, 0),
-                        cajas=[C((-2, 0, 0), (4, 0, 18), pluma_tren, clave='pluma')]))
+    for i in range(N):
+        plumas.append(P('feather_%d' % i, (0, -i * 0.05, 0), (0, (i - 4) * 5, 0),
+                        cajas=[C((-2, 0, 0), (4, 0, 17 + (1 if i in (3, 4, 5) else 0)), pluma_tren, clave='pluma')]))
     cuerpo = P('body', (0, 14, 0), (-8, 0, 0), cajas=[
-        C((-2.5, -2.5, -4), (5, 5, 8), dorso),
+        C((-2.5, -2.5, -4), (5, 5, 3), pecho_p),                 # pecho
+        C((-2, -2.5, -1), (4, 4, 5), dorso),                     # lomo y grupa
+        C((-2, 1.5, -1), (4, 1, 4), pecho_p),                    # vientre
     ], hijos=[
-        P('right_wing', (-2.5, -2, -3), cajas=[C((-1, 0, 0), (1, 4, 7), ala, clave='ala')]),
-        P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 7), ala, clave='ala')]),
-        P('tail', (0, 0, 3.5), (-6, 0, 0), cajas=[C((-1.5, -1, 0), (3, 2, 2), cola_corta)]),
+        P('right_wing', (-2.5, -2, -3), cajas=[C((-1, 0, 0), (1, 4, 7), ala_p, clave='ala'), C((-1.5, 0, 0.5), (1, 2, 5), escapulares, clave='ala')]),
+        P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 7), ala_p, clave='ala'), C((0.5, 0, 0.5), (1, 2, 5), escapulares, clave='ala')]),
+        P('tail', (0, 0, 3.5), (-6, 0, 0), cajas=[C((-1.5, -1, 0), (3, 2, 2), cola_corta), C((-2, -1.5, 1), (4, 1, 1), escapulares)]),
         P('train', (0, -1.5, 3), (14, 0, 0), hijos=plumas),
     ])
-    cabeza = P('neck', (0, 12, -3.5), (12, 0, 0), cajas=[C((-1, -7, -1), (2, 7, 2), cuello_p)], hijos=[
+    cabeza = P('neck', (0, 12, -3.5), (12, 0, 0), cajas=[C((-1, -7, -1), (2, 7, 2), cuello_p), C((-1.5, -2, -1.5), (3, 2, 3), collar)], hijos=[
         P('head', (0, -7, 0), (-12, 0, 0), cajas=[C((-1.5, -2, -2), (3, 2, 3), cabeza_p)], hijos=[
             P('beak', (0, -0.5, -2), cajas=[C((-0.5, -0.5, -1.5), (1, 1, 2), pico)]),
             P('crest', (0, -2, -0.5), (-10, 0, 0), cajas=[C((-2.5, -3, 0), (5, 3, 0), cresta)]),
         ]),
     ])
     pata_p = lambda n, x: P(n, (x, 17, 0.5), cajas=[
-        C((-0.5, 0, -0.5), (1, 6, 1), pata, clave='pata'),
-        C((-1, 6, -2), (2, 1, 3), pata, clave='dedos'),
+        C((-1, -1, -1), (2, 2, 2), pierna, clave='pierna'),
+        C((-0.5, 1, -0.5), (1, 5, 1), pata, clave='pata'),
+        C((-1.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'), C((-0.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'), C((0.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'),
     ])
     return P('root', hijos=[cuerpo, cabeza, pata_p('right_leg', -1.2), pata_p('left_leg', 1.2)])

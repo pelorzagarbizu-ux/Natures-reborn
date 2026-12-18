@@ -48,7 +48,7 @@ EN = {
  'lince': ('Forests and meadows', 'Rabbits', 'Neutral', 'Iberian, boreal (grey-brown), red or, rarely, Canada (silvery). It pounces on prey, listens with its tufted ears, sniffs the snow and sleeps lying down. Grooms itself now and then.'),
  'reno': ('Snow and taigas', 'Wheat and moss', 'Passive', 'Tundra, forest or Svalbard reindeer, and very rarely a red-nosed one. It digs in the snow, frolics, scratches and lies down to rest.'),
  'hiena': ('Savannas', 'Meat and bones', 'Neutral', 'Spotted, striped (grey with stripes), brown (dark, silvery mane) or, rarely, pale cream. It sniffs the ground, watches with its mane bristled, lies down and rolls. Lives in clans and laughs when hunting.'),
- 'pavo_real': ('Jungles', 'Seeds', 'Passive, tameable', 'The male fans out its tail.'),
+ 'pavo_real': ('Jungles', 'Seeds', 'Passive, tameable', 'Indian blue, brown green-necked peahen, white (very rare) or Java green. The male fans his train for an audience. Pecks the ground, preens, stretches a wing, shakes and lets out his shrill call.'),
  'buho': ('Dark forests', 'Rabbits', 'Neutral, tameable', 'Eagle owl (tawny, with tufts), great horned (grey, rusty face), snowy (white) or barn owl (golden, heart-shaped face). Hoots and hunts at night; sleeps by day. Turns its head nearly all the way, preens, stretches its wings, shakes and coughs a pellet.'),
  'oso_hormiguero': ('Savanna and jungle', 'Crickets and worms', 'Neutral', 'Giant anteater, dark Pantanal, silvery Cerrado, or a small tamandua. It digs into termite mounds, stands up to sniff, scratches and sleeps covered by its tail.'),
  'oso_polar': ('Snow and ice', 'Seals and fish', 'Neutral', 'A great swimmer. Stalks seals by the water and rolls in the snow to clean itself. Beware of mothers with cubs.'),

@@ -54,7 +54,7 @@ ANIMALES = {
     'lince': ('LinceLayer', {'variantes': 4}),
     'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)
     'hiena': ('HienaLayer', {'variantes': 4}),
-    'pavo_real': ('PavoRealLayer', {'hembra': True}),
+    'pavo_real': ('PavoRealLayer', {'hembra': True, 'variantes': 4}),
     'buho': ('BuhoLayer', {'variantes': 4}),
     'oso_hormiguero': ('OsoHormigueroLayer', {'variantes': 4}),
     'oso_polar': ('OsoPolarLayer', {'variantes': 3}),
@@ -175,6 +175,8 @@ def main():
             textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
             mod.SEMILLA[0] = 0
+        if hasattr(mod, 'restaurar'):
+            mod.restaurar()
         if op.get('hembra'):
             antes = {k: getattr(mod, k) for k in mod.HEMBRA}
             for k, val in mod.HEMBRA.items():
