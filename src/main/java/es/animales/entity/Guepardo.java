@@ -56,6 +56,11 @@ public class Guepardo extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 0.94 : this.variante() == 1 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		AttributeInstance vel = this.getAttribute(Attributes.MOVEMENT_SPEED);
 		LivingEntity t = this.getTarget();
 		if (this.agotado > 0) {
@@ -96,6 +101,51 @@ public class Guepardo extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int SENTARSE = 1, CHIRRIAR = 2, TUMBARSE = 3, REVOLCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 28) {
+			this.empezarAccion(SENTARSE, 160);
+		} else if (dado >= 28 && dado < 50) {
+			this.empezarAccion(CHIRRIAR, 70);
+		} else if (dado >= 50 && dado < 78) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 78 && dado < 100 && !this.isBaby()) {
+			this.empezarAccion(REVOLCARSE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == CHIRRIAR) {
+			if (pasados % 10 == 6) {
+				this.playSound(SoundEvents.OCELOT_AMBIENT, 0.8F, 1.6F);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 120 == 6) {
+				this.playSound(SoundEvents.OCELOT_AMBIENT, 0.25F, 0.7F);
+			}
+		}
+		if (accion == REVOLCARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 1.5F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 60 ? 0 : dado < 80 ? 2 : dado < 93 ? 3 : 1; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

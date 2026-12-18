@@ -229,6 +229,21 @@ def animales():
              tumbar(10.5, False) + [P_('head', 'rx', -0.1), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
                                     P_('tail', 'rz', 0.0, 0.5, 0.25)], vista=0),
     ])
+    a['guepardo'] = dict(clase='Guepardo', cuello=False, partes={}, acciones=[
+        dict(n='SENTARSE', peso=28, dur=160, cond='true', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.6), P_('body', 'y', 2.0), P_('head', 'y', -4.2), P_('head', 'z', 1.4), P_('head', 'rx', 0.0, 0.0),
+            P_('head', 'ry', 0.0, 0.7, 0.07), P_('rf', 'y', -3.4), P_('lf', 'y', -3.4), P_('rf', 'sy', 0.38), P_('lf', 'sy', 0.38),
+            P_('rf', 'z', 1.5), P_('lf', 'z', 1.5), P_('rh', 'y', 3.0), P_('lh', 'y', 3.0), P_('rh', 'rx', -1.2), P_('lh', 'rx', -1.2),
+            P_('tail', 'rx', 0.5), P_('tail', 'rz', 0.0, 0.3, 0.2)], vista=0),
+        dict(n='CHIRRIAR', peso=22, dur=70, cond='true', sonido=('OCELOT_AMBIENT', 10, 0.8, 1.6), polvo=None, pose=[
+            P_('head', 'rx', -0.35), P_('head', 'y', -1.0), P_('jaw', 'rx', 0.3, 0.2, 2.6), P_('head', 'ry', 0.0, 0.3, 0.2),
+            P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=0),
+        dict(n='TUMBARSE', peso=28, dur=260, cond='true', sonido=('OCELOT_AMBIENT', 120, 0.25, 0.7), polvo=None, pose=
+             tumbar(9.5, False) + [P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                   P_('tail', 'rz', 0.0, 0.4, 0.25)], vista=0),
+        dict(n='REVOLCARSE', peso=22, dur=100, cond='!this.isBaby()', sonido=('GOAT_EAT', 40, 0.3, 1.5), polvo=('COARSE_DIRT', 6), pose=
+             tumbar(9.5, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
+    ])
     return a
 
 

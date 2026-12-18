@@ -7,13 +7,40 @@ from pinceles2 import lunares, anillos
 
 ORO = hx('d9a856'); ORO_CL = hx('e8c27c'); ORO_OS = hx('b98838'); BLANCO = hx('f1ead9'); NEGRO = hx('17120e')
 OJO = hx('b8862a'); NARIZ = hx('3a2620')
+SEMILLA = [0]
+# Aspectos: 0 común, 1 rey (rayas en el lomo, rarísimo), 2 sahariano (pálido, manchas tenues), 3 fresa (rojizo)
+TIPOS = [None,
+         dict(ORO='d0a050', ORO_OS='a87a30', NEGRO='100c08'),
+         dict(ORO='e8cfa0', ORO_CL='f2e0bc', ORO_OS='c8aa78', BLANCO='f6f0e2', NEGRO='6a5848'),
+         dict(ORO='e3b57a', ORO_CL='efcb9a', ORO_OS='c08a50', BLANCO='f6ece0', NEGRO='8a3c20')]
+BASE = {k: globals()[k] for k in ('ORO', 'ORO_CL', 'ORO_OS', 'BLANCO', 'NEGRO')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
+
+
+def rayas_rey(p, cara, r):
+    """Guepardo rey: tres rayas negras a lo largo del lomo."""
+    if SEMILLA[0] // 13 != 1 or cara != 'arriba':
+        return
+    u, v, w, h = r
+    for x in (u + 1, u + w // 2, u + w - 2):
+        for y in range(v, v + h):
+            if (y - v) % 5 != 4:
+                p.put(x, y, NEGRO)
 
 
 def piel(dens=3, vientre=True):
     def f(p, cara, r):
         pelaje(p, r, cara, ORO if cara != 'abajo' else BLANCO, mezcla(ORO, BLANCO, 0.75) if vientre else ORO_CL,
                mechon=0.07, densidad=0.15)
-        lunares(p, r, cara, NEGRO, paso=dens, prob=0.8, semilla=r[0] * 3 + r[1])
+        lunares(p, r, cara, NEGRO, paso=dens, prob=0.8 if SEMILLA[0] // 13 != 1 else 0.45,
+                semilla=r[0] * 3 + r[1])
+        rayas_rey(p, cara, r)
     return f
 
 
@@ -70,6 +97,7 @@ def pata(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 12, 0), cajas=[
         C((-3, -3.5, -8), (6, 7, 7), piel()),
         C((-2.5, -3.2, -1), (5, 6, 7), piel()),

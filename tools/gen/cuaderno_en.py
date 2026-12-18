@@ -28,7 +28,7 @@ EN = {
  'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks. Each species has its own stripes; it dust-bathes, grooms its friends and sleeps standing up.'),
  'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Grazes with its trunk, showers, dusts itself and fans its ears. Can toss you into the air.'),
  'rinoceronte': ('Savannas', 'Grass', 'Neutral', 'Grazes, wallows in mud, rubs its horn and naps lying down. Attack it and it charges in a straight line.'),
- 'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'The fastest of all, but only for a few seconds.'),
+ 'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'Common, Saharan (pale), strawberry (reddish) or, very rarely, king with stripes on its back. It sits to watch, chirps like a bird, lies down and rolls. The fastest, but tires quickly.'),
  'suricata': ('Deserts', 'Crickets', 'Passive, tameable', 'One of them always stands on guard.'),
  'escorpion': ('Deserts', 'Insects', 'Hostile', 'Buries itself in the sand. Its sting is venomous.'),
  'gorila': ('Jungles', 'Fruit and leaves', 'Neutral', 'Beats its chest as a warning, grooms, builds a leafy nest, naps and stands up to look around.'),
