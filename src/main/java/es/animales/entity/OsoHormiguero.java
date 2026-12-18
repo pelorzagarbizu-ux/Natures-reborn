@@ -63,6 +63,11 @@ public class OsoHormiguero extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 0.97 : this.variante() == 3 ? 0.55 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.erguido > 0) {
 			this.erguido--;
 		}
@@ -72,6 +77,56 @@ public class OsoHormiguero extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && (this.erguido > 0 || this.getTarget() != null) ? 1.0F : 0.0F;   // de pie
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ESCARBAR = 1, DORMIR = 2, OTEAR = 3, RASCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 28) {
+			this.empezarAccion(ESCARBAR, 120);
+		} else if (dado >= 28 && dado < 50) {
+			this.empezarAccion(DORMIR, 300);
+		} else if (dado >= 50 && dado < 76) {
+			this.empezarAccion(OTEAR, 110);
+		} else if (dado >= 76 && dado < 100) {
+			this.empezarAccion(RASCARSE, 90);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == ESCARBAR) {
+			if (pasados % 12 == 6) {
+				this.playSound(SoundEvents.MUD_STEP, 0.6F, 0.7F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == DORMIR) {
+			if (pasados % 90 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 0.6F);
+			}
+		}
+		if (accion == OTEAR) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.5F, 1.2F);
+			}
+		}
+		if (accion == RASCARSE) {
+			if (pasados % 30 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.3F, 1.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 5 ? 0 : dado < 7 ? 1 : dado < 9 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

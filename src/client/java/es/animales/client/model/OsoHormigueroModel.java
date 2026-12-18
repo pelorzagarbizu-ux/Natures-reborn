@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.OsoHormiguero;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -41,6 +42,78 @@ public class OsoHormigueroModel extends AnimalModel {
 		if (g >= 0) {
 			float c = campana(g);
 			rf.xRot -= 0.8F * c; lf.xRot -= 0.8F * c; rf.zRot -= 0.6F * c; lf.zRot += 0.6F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case OsoHormiguero.ESCARBAR -> {
+				body.xRot += (0.14F) * e;
+				head.xRot += (0.55F) * e;
+				head.y += (1F) * e;
+				rf.xRot += (-0.6F + 0.9F * Mth.sin(t * 1.3F)) * e;
+				lf.xRot += (-0.6F + 0.9F * Mth.sin(t * 1.3F + 3.14F)) * e;
+				rf.y += (-0.8F) * e;
+				lf.y += (-0.8F) * e;
+				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 2.2F)) * e;
+				tail.zRot += (0.2F * Mth.sin(t * 0.5F)) * e;
+			}
+			case OsoHormiguero.DORMIR -> {
+				body.y += (7F) * e;
+				head.y += (6.5F) * e;
+				rf.y += (7.5F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (7.5F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (7.5F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (7.5F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				head.xRot += (0.7F) * e;
+				head.yRot += (0.5F) * e;
+				tail.yRot += (0.9F) * e;
+				tail.xRot += (0.5F) * e;
+				tail.zRot += (0.03F * Mth.sin(t * 0.09F)) * e;
+				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
+			}
+			case OsoHormiguero.OTEAR -> {
+				body.xRot += (-0.7F) * e;
+				body.y += (-0.6F) * e;
+				head.y += (-5.8F) * e;
+				head.z += (2.6F) * e;
+				head.xRot += (-0.5F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.18F)) * e;
+				rf.y += (-5.2F) * e;
+				lf.y += (-5.2F) * e;
+				rf.z += (2.6F) * e;
+				lf.z += (2.6F) * e;
+				rf.xRot += (-0.9F) * e;
+				lf.xRot += (-0.9F) * e;
+				rf.zRot += (0.3F) * e;
+				lf.zRot += (-0.3F) * e;
+				tail.xRot += (0.4F) * e;
+				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 1.6F)) * e;
+			}
+			case OsoHormiguero.RASCARSE -> {
+				rf.xRot += (-1.5F + 0.35F * Mth.sin(t * 1.4F)) * e;
+				rf.y += (-2F) * e;
+				rf.zRot += (-0.3F) * e;
+				head.yRot += (-0.6F) * e;
+				head.zRot += (-0.3F + 0.08F * Mth.sin(t * 1.4F)) * e;
+				body.zRot += (0.07F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.5F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

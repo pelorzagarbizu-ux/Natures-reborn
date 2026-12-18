@@ -50,7 +50,7 @@ EN = {
  'hiena': ('Savannas', 'Meat and bones', 'Neutral', 'Lives in clans and laughs while hunting.'),
  'pavo_real': ('Jungles', 'Seeds', 'Passive, tameable', 'The male fans out its tail.'),
  'buho': ('Dark forests', 'Rabbits', 'Neutral, tameable', 'Sleeps by day and turns its head almost all the way round.'),
- 'oso_hormiguero': ('Savanna and jungle', 'Crickets and worms', 'Neutral', 'Sticks out its very long tongue to eat ants.'),
+ 'oso_hormiguero': ('Savanna and jungle', 'Crickets and worms', 'Neutral', 'Giant anteater, dark Pantanal, silvery Cerrado, or a small tamandua. It digs into termite mounds, stands up to sniff, scratches and sleeps covered by its tail.'),
  'oso_polar': ('Snow and ice', 'Seals and fish', 'Neutral', 'A great swimmer. Stalks seals by the water and rolls in the snow to clean itself. Beware of mothers with cubs.'),
  'jaguar': ('Jungles', 'Meat', 'Hostile at night', 'Swims well and even hunts crocodiles. Some are black.'),
  'avestruz': ('Savannas and deserts', 'Wheat', 'Neutral, tameable', 'The largest bird. Ride it with a saddle.'),

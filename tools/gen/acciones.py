@@ -157,10 +157,27 @@ def animales():
             P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.7, 0.12), P_('trunk', 'rx', -0.5, 0.45, 1.6), P_('trunk', 'ry', 0.0, 0.4, 0.8),
             P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
     ])
+    a['oso_hormiguero'] = dict(clase='OsoHormiguero', cuello=False, partes={}, acciones=[
+        dict(n='ESCARBAR', peso=28, dur=120, cond='true', sonido=('MUD_STEP', 12, 0.6, 0.7), polvo=('COARSE_DIRT', 6), pose=[
+            P_('body', 'rx', 0.14), P_('head', 'rx', 0.55), P_('head', 'y', 1.0),
+            P_('rf', 'rx', -0.6, 0.9, 1.3), P_('lf', 'rx', -0.6, 0.9, 1.3, 3.14), P_('rf', 'y', -0.8), P_('lf', 'y', -0.8),
+            P_('tongue', 'sz', -0.4, 0.4, 2.2), P_('tail', 'rz', 0.0, 0.2, 0.5)], vista=0, ver=('tongue',)),
+        dict(n='DORMIR', peso=22, dur=300, cond='true', sonido=('SNIFFER_SNIFFING', 90, 0.25, 0.6), polvo=None, pose=
+             tumbar(10, False) + [P_('head', 'rx', 0.7), P_('head', 'ry', 0.5), P_('tail', 'ry', 0.9), P_('tail', 'rx', 0.5),
+                                  P_('tail', 'rz', 0.0, 0.03, 0.09), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+        dict(n='OTEAR', peso=26, dur=110, cond='true', sonido=('SNIFFER_SNIFFING', 20, 0.5, 1.2), polvo=None, pose=[
+            P_('body', 'rx', -0.7), P_('body', 'y', -0.6), P_('head', 'y', -5.8), P_('head', 'z', 2.6), P_('head', 'rx', -0.5),
+            P_('head', 'ry', 0.0, 0.6, 0.18), P_('rf', 'y', -5.2), P_('lf', 'y', -5.2), P_('rf', 'z', 2.6), P_('lf', 'z', 2.6),
+            P_('rf', 'rx', -0.9), P_('lf', 'rx', -0.9), P_('rf', 'rz', 0.3), P_('lf', 'rz', -0.3), P_('tail', 'rx', 0.4),
+            P_('tongue', 'sz', -0.4, 0.4, 1.6)], vista=0, ver=('tongue',)),
+        dict(n='RASCARSE', peso=24, dur=90, cond='true', sonido=('SNIFFER_SNIFFING', 30, 0.3, 1.6), polvo=None, pose=[
+            P_('rf', 'rx', -1.5, 0.35, 1.4), P_('rf', 'y', -2.0), P_('rf', 'rz', -0.3), P_('head', 'ry', -0.6),
+            P_('head', 'rz', -0.3, 0.08, 1.4), P_('body', 'rz', 0.07), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+    ])
     return a
 
 
-CAMPO = {'x': 'x', 'y': 'y', 'z': 'z', 'rx': 'xRot', 'ry': 'yRot', 'rz': 'zRot', 'sy': 'yScale'}
+CAMPO = {'x': 'x', 'y': 'y', 'z': 'z', 'rx': 'xRot', 'ry': 'yRot', 'rz': 'zRot', 'sy': 'yScale', 'sz': 'zScale'}
 
 
 def f(v):
@@ -267,7 +284,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
         i = dict(x=0, y=1, z=2, rx=0, ry=1, rz=2).get(canal)
         if canal in ('x', 'y', 'z'):
             p.pivote[i] += v
-        elif canal != 'sy':
+        elif canal not in ('sy', 'sz'):
             p.rot[i] += v
     if roll:
         b = partes['body']
