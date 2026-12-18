@@ -4,10 +4,41 @@ from comun import *
 
 PARDO = hx('5a3f26'); PARDO_CL = hx('6e4e30'); PARDO_OS = hx('3e2a18'); DORADO = hx('c99a4a'); DORADO_CL = hx('e0b86a')
 PICO = hx('e8c34a'); PICO_P = hx('2a2420'); GARRA = hx('e8c34a'); OJO = hx('6a3a10')
+COLA = None; HOMBRO = None
+SEMILLA = [0]
+# Aspectos: 0 real (dorada), 1 calva (cabeza y cola blancas), 2 imperial (oscura, hombreras blancas, nuca crema), 3 de cola blanca (parda, cola blanca)
+TIPOS = [None,
+         dict(PARDO='3e2a1c', PARDO_CL='4e3826', PARDO_OS='2c1c10', DORADO='f2efe6', DORADO_CL='e4e0d4', PICO='f0c030', GARRA='f0c030', COLA='f4f2ea', OJO='d8a820'),
+         dict(PARDO='2a1c12', PARDO_CL='3a2a1a', PARDO_OS='1c120a', DORADO='d8b878', DORADO_CL='e8cc90', PICO='b8a858', HOMBRO='f0eee6'),
+         dict(PARDO='6a5238', PARDO_CL='84684a', PARDO_OS='4a3624', DORADO='b8a07c', DORADO_CL='cdb894', PICO='f0c838', GARRA='f0c838', COLA='f2f0e8', OJO='d8a820')]
+BASE = {k: globals()[k] for k in ('PARDO', 'PARDO_CL', 'PARDO_OS', 'DORADO', 'DORADO_CL', 'PICO', 'GARRA', 'OJO', 'COLA', 'HOMBRO')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
 
 
 def plumas(base, borde):
     return lambda p, cara, r: p.plumas(r, cara, base, borde)
+
+
+def torso(p, cara, r):
+    p.plumas(r, cara, PARDO, PARDO_OS)
+    if HOMBRO and cara == 'arriba':      # hombreras blancas del águila imperial
+        u, v, w, h = r
+        for y in range(v + 1, v + 4):
+            for x in (u, u + 1, u + w - 2, u + w - 1):
+                p.put(x, y, HOMBRO)
+
+
+def cola_p(p, cara, r):
+    if COLA:
+        p.plumas(r, cara, COLA, PARDO_CL if cara != 'abajo' else COLA)
+    else:
+        p.plumas(r, cara, PARDO_OS, PARDO)
 
 
 def pico(p, cara, r):
@@ -21,6 +52,7 @@ def pico(p, cara, r):
 
 
 def modelo():
+    tipo()
     def ala(lado):
         s = 1 if lado == 'left' else -1
         x0 = 0 if s == 1 else -7
@@ -33,10 +65,10 @@ def modelo():
         ])
 
     cuerpo = P('body', (0, 16, 0), (-25, 0, 0), cajas=[
-        C((-3.5, -3.5, -4.5), (7, 7, 11), plumas(PARDO, PARDO_OS)),
+        C((-3.5, -3.5, -4.5), (7, 7, 11), torso),
     ], hijos=[
         ala('left'), ala('right'),
-        P('tail', (0, -1, 6), (10, 0, 0), cajas=[C((-2.5, 0, 0), (5, 1, 6), plumas(PARDO_OS, PARDO))]),
+        P('tail', (0, -1, 6), (10, 0, 0), cajas=[C((-2.5, 0, 0), (5, 1, 6), cola_p)]),
         P('head', (0, -2.5, -4), (25, 0, 0), cajas=[
             C((-2, -3, -3.5), (4, 4, 4), plumas(DORADO, PARDO_CL), detalle=juntar(ojos_lado(OJO, desde_frente=0, fila=1, ceja=PARDO_OS))),
             C((-1, -2, -5.5), (2, 2, 2), pico),

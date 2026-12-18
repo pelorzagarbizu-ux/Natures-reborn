@@ -15,7 +15,7 @@ EN = {
  'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
  'tejon': ('Forests', 'Worms and roots', 'Neutral', 'Digs burrows and defends itself fiercely.'),
  'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers. It dips for water plants, rubs its antlers on trees and a few are born white.'),
- 'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Hunts in a dive. With a glove it perches on your arm.'),
+ 'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Golden, bald (white head and tail), imperial (dark with white shoulders) or white-tailed. Perched, it preens, stretches its wings, scans with its head and sleeps with its beak tucked in. Dives on rabbits and chickens.'),
  'mofeta': ('Forests and plains', 'Insects and berries', 'Passive', 'Scare it and it lets out an awful smell.'),
  'oso_pardo': ('Taigas', 'Salmon and berries', 'Aggressive', 'Fishes, digs, scratches its back on trees and stands upright.'),
  'leopardo_nieves': ('Snowy peaks', 'Meat', 'Neutral', 'Typical, Himalayan (yellowish), pale winter or, very rarely, smoky. It leaps from rock to rock using its tail as a balance, watches from above, rolls in the snow and sleeps with its tail wrapped around.'),

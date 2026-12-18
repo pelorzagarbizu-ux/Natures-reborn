@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -59,6 +60,52 @@ public class Aguila extends AnimalBase {
 			case 2 -> this.getDeltaMovement().y < -0.08 || this.getTarget() != null ? 1.0F : 0.0F; // en picado
 			default -> 0.0F;
 		};
+	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ASEARSE = 1, ESTIRAR_ALAS = 2, OTEAR = 3, DORMIR = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 30 && this.onGround()) {
+			this.empezarAccion(ASEARSE, 120);
+		} else if (dado >= 30 && dado < 52 && this.onGround()) {
+			this.empezarAccion(ESTIRAR_ALAS, 80);
+		} else if (dado >= 52 && dado < 78 && this.onGround()) {
+			this.empezarAccion(OTEAR, 110);
+		} else if (dado >= 78 && dado < 100 && this.onGround()) {
+			this.empezarAccion(DORMIR, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == ASEARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.PARROT_AMBIENT, 0.25F, 1.3F);
+			}
+		}
+		if (accion == ESTIRAR_ALAS) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.35F, 1.2F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 87 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 3 ? 1.1 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 	}
 
 	@Override

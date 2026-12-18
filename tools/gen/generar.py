@@ -20,7 +20,7 @@ ANIMALES = {
     'hipopotamo': ('HipopotamoLayer', {'variantes': 3}),
     'tejon': ('TejonLayer', {}),
     'alce': ('AlceLayer', {'variantes': 4}),
-    'aguila': ('AguilaLayer', {}),
+    'aguila': ('AguilaLayer', {'variantes': 4}),
     'mofeta': ('MofetaLayer', {}),
     'oso_pardo': ('OsoPardoLayer', {'variantes': 3}),
     'leopardo_nieves': ('LeopardoNievesLayer', {'variantes': 4}),

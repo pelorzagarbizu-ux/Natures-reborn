@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Aguila;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -26,9 +27,9 @@ public class AguilaModel extends AnimalModel {
 
 		// posada: alas plegadas contra el cuerpo, cabeza vigilante con tirones rápidos
 		float suelo = 1 - vuelo;
-		this.rWing.zRot += 1.45F * suelo; this.lWing.zRot -= 1.45F * suelo;
+		this.rWing.zRot -= 1.4F * suelo; this.lWing.zRot += 1.4F * suelo;
 		this.rWing.yRot -= 0.3F * suelo; this.lWing.yRot += 0.3F * suelo;
-		this.rTip.zRot += 1.4F * suelo; this.lTip.zRot -= 1.4F * suelo;
+		this.rTip.xRot -= 1.45F * suelo; this.lTip.xRot -= 1.45F * suelo;
 		this.head.yRot += Mth.sin(t * 0.09F) > 0.85F ? 0.6F * suelo : 0;
 		this.rLeg.xRot += Mth.cos(s.walkAnimationPos * 0.8F) * 0.6F * s.walkAnimationSpeed;
 		this.lLeg.xRot -= Mth.cos(s.walkAnimationPos * 0.8F) * 0.6F * s.walkAnimationSpeed;
@@ -73,6 +74,48 @@ public class AguilaModel extends AnimalModel {
 			float c = campana(a);
 			this.head.xRot += 0.8F * c;
 			this.rWing.zRot -= 0.6F * c; this.lWing.zRot += 0.6F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Aguila.ASEARSE -> {
+				head.xRot += (0.9F + 0.12F * Mth.sin(t * 1.4F)) * e;
+				head.yRot += (0.9F + 0.5F * Mth.sin(t * 0.35F)) * e;
+				head.zRot += (0.3F) * e;
+				body.zRot += (0.05F * Mth.sin(t * 0.35F)) * e;
+				rWing.zRot += (0.18F + 0.1F * Mth.sin(t * 0.7F)) * e;
+			}
+			case Aguila.ESTIRAR_ALAS -> {
+				rWing.zRot += (1.3F + 0.15F * Mth.sin(t * 0.5F)) * e;
+				lWing.zRot += (-1.3F + -0.15F * Mth.sin(t * 0.5F)) * e;
+				rTip.zRot += (0.3F + 0.12F * Mth.sin(t * 0.5F)) * e;
+				lTip.zRot += (-0.3F + -0.12F * Mth.sin(t * 0.5F)) * e;
+				rTip.xRot += (1.45F) * e;
+				lTip.xRot += (1.45F) * e;
+				rWing.yRot += (0.3F) * e;
+				lWing.yRot += (-0.3F) * e;
+				head.xRot += (-0.55F) * e;
+				body.xRot += (0.15F) * e;
+				tail.xRot += (-0.3F) * e;
+			}
+			case Aguila.OTEAR -> {
+				head.xRot += (-0.35F) * e;
+				head.yRot += (1F * Mth.sin(t * 0.12F)) * e;
+				head.zRot += (0.25F * Mth.sin(t * 0.12F + 1.6F)) * e;
+				body.yRot += (0.15F * Mth.sin(t * 0.12F)) * e;
+			}
+			case Aguila.DORMIR -> {
+				head.xRot += (0.5F) * e;
+				head.yRot += (2.6F) * e;
+				head.y += (1.5F) * e;
+				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
+				body.xRot += (-0.1F) * e;
+			}
+			default -> {}
 		}
 	}
 }
