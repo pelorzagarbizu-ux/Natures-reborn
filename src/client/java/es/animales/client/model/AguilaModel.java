@@ -27,9 +27,8 @@ public class AguilaModel extends AnimalModel {
 
 		// posada: alas plegadas contra el cuerpo, cabeza vigilante con tirones rápidos
 		float suelo = 1 - vuelo;
-		this.rWing.zRot -= 1.4F * suelo; this.lWing.zRot += 1.4F * suelo;
-		this.rWing.yRot -= 0.3F * suelo; this.lWing.yRot += 0.3F * suelo;
-		this.rTip.xRot -= 1.45F * suelo; this.lTip.xRot -= 1.45F * suelo;
+		this.rWing.zRot -= 0.35F * suelo; this.lWing.zRot += 0.35F * suelo;
+		this.rWing.yRot += 1.45F * suelo; this.lWing.yRot -= 1.45F * suelo;
 		this.head.yRot += Mth.sin(t * 0.09F) > 0.85F ? 0.6F * suelo : 0;
 		this.rLeg.xRot += Mth.cos(s.walkAnimationPos * 0.8F) * 0.6F * s.walkAnimationSpeed;
 		this.lLeg.xRot -= Mth.cos(s.walkAnimationPos * 0.8F) * 0.6F * s.walkAnimationSpeed;
@@ -90,14 +89,12 @@ public class AguilaModel extends AnimalModel {
 				rWing.zRot += (0.18F + 0.1F * Mth.sin(t * 0.7F)) * e;
 			}
 			case Aguila.ESTIRAR_ALAS -> {
-				rWing.zRot += (1.3F + 0.15F * Mth.sin(t * 0.5F)) * e;
-				lWing.zRot += (-1.3F + -0.15F * Mth.sin(t * 0.5F)) * e;
-				rTip.zRot += (0.3F + 0.12F * Mth.sin(t * 0.5F)) * e;
-				lTip.zRot += (-0.3F + -0.12F * Mth.sin(t * 0.5F)) * e;
-				rTip.xRot += (1.45F) * e;
-				lTip.xRot += (1.45F) * e;
-				rWing.yRot += (0.3F) * e;
-				lWing.yRot += (-0.3F) * e;
+				rWing.yRot += (-1.4F) * e;
+				lWing.yRot += (1.4F) * e;
+				rWing.zRot += (0.5F + 0.15F * Mth.sin(t * 0.5F)) * e;
+				lWing.zRot += (-0.5F + -0.15F * Mth.sin(t * 0.5F)) * e;
+				rTip.zRot += (0.1F + 0.12F * Mth.sin(t * 0.5F)) * e;
+				lTip.zRot += (-0.1F + -0.12F * Mth.sin(t * 0.5F)) * e;
 				head.xRot += (-0.55F) * e;
 				body.xRot += (0.15F) * e;
 				tail.xRot += (-0.3F) * e;

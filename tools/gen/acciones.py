@@ -32,8 +32,7 @@ def rodar(base, amp, frec, fase=0.0):
 
 
 # ---------------------------------------------------------------- las cinco
-PLEGADAS = [('rWing', 'rz', -1.4, 0, 0, 0), ('lWing', 'rz', 1.4, 0, 0, 0), ('rTip', 'rx', -1.45, 0, 0, 0), ('lTip', 'rx', -1.45, 0, 0, 0),
-            ('rWing', 'ry', -0.3, 0, 0, 0), ('lWing', 'ry', 0.3, 0, 0, 0)]
+PLEGADAS = [('rWing', 'rz', -0.35, 0, 0, 0), ('lWing', 'rz', 0.35, 0, 0, 0), ('rWing', 'ry', 1.45, 0, 0, 0), ('lWing', 'ry', -1.45, 0, 0, 0)]
 
 
 def animales():
@@ -294,8 +293,8 @@ def animales():
             P_('head', 'rx', 0.9, 0.12, 1.4), P_('head', 'ry', 0.9, 0.5, 0.35), P_('head', 'rz', 0.3), P_('body', 'rz', 0.0, 0.05, 0.35),
             P_('rWing', 'rz', 0.18, 0.1, 0.7)], vista=0),
         dict(n='ESTIRAR_ALAS', peso=22, dur=80, cond='this.onGround()', sonido=('PARROT_FLY', 14, 0.35, 1.2), polvo=None, previo=PLEGADAS, pose=[
-            P_('rWing', 'rz', 1.3, 0.15, 0.5), P_('lWing', 'rz', -1.3, -0.15, 0.5), P_('rTip', 'rz', 0.3, 0.12, 0.5), P_('lTip', 'rz', -0.3, -0.12, 0.5),
-            P_('rTip', 'rx', 1.45), P_('lTip', 'rx', 1.45), P_('rWing', 'ry', 0.3), P_('lWing', 'ry', -0.3), P_('head', 'rx', -0.55), P_('body', 'rx', 0.15), P_('tail', 'rx', -0.3)], vista=0),
+            P_('rWing', 'ry', -1.4), P_('lWing', 'ry', 1.4), P_('rWing', 'rz', 0.5, 0.15, 0.5), P_('lWing', 'rz', -0.5, -0.15, 0.5),
+            P_('rTip', 'rz', 0.1, 0.12, 0.5), P_('lTip', 'rz', -0.1, -0.12, 0.5), P_('head', 'rx', -0.55), P_('body', 'rx', 0.15), P_('tail', 'rx', -0.3)], vista=0),
         dict(n='OTEAR', peso=26, dur=110, cond='this.onGround()', sonido=None, polvo=None, previo=PLEGADAS, pose=[
             P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 1.0, 0.12), P_('head', 'rz', 0.0, 0.25, 0.12, 1.6), P_('body', 'ry', 0.0, 0.15, 0.12)], vista=0),
         dict(n='DORMIR', peso=22, dur=260, cond='this.onGround()', sonido=None, polvo=None, previo=PLEGADAS, pose=[

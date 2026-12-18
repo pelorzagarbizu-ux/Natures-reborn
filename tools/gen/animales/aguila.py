@@ -53,29 +53,52 @@ def pico(p, cara, r):
 
 def modelo():
     tipo()
+    OSC = hx('2a1c10')
+
     def ala(lado):
         s = 1 if lado == 'left' else -1
         x0 = 0 if s == 1 else -7
-        return P(lado + '_wing', (s * 3, -2, -2), cajas=[C((x0, -0.5, -1), (7, 2, 10), plumas(PARDO, PARDO_OS))], hijos=[
+        dedos = []
+        for z0, largo in ((-1, 6), (1, 7), (3, 7), (5, 5)):      # plumas primarias separadas, las del borde de ataque más largas
+            xi = 3 if s == 1 else -3 - largo
+            dedos.append(C((xi, 0, z0), (largo, 1, 2), plumas(PARDO_OS, OSC)))
+        return P(lado + '_wing', (s * 2.6, -1.6, -1.5), cajas=[
+            C((x0, -0.5, -1), (7, 1, 8), plumas(PARDO, PARDO_OS)),                  # brazo del ala
+            C((x0, -1.0, -1), (7, 1, 3), plumas(PARDO_CL, PARDO)),                  # borde de ataque más claro
+            C((x0 + (1 if s == 1 else 0), -1.0, 2), (6, 1, 4), plumas(PARDO_CL, PARDO_OS)),   # cobertoras
+        ], hijos=[
             P(lado + '_wing_tip', (s * 7, 0, 0), cajas=[
-                C((0 if s == 1 else -7, 0, -1), (7, 1, 9), plumas(PARDO_OS, hx('2a1c10'))),
-                C((6 if s == 1 else -7, 0, 8), (1, 0, 3), color(hx('2a1c10'))),
-                C((4 if s == 1 else -5, 0, 8), (1, 0, 4), color(hx('2a1c10'))),
-            ]),
+                C((0 if s == 1 else -3, 0, -1), (3, 1, 8), plumas(PARDO_OS, OSC)),
+            ] + dedos),
         ])
 
     cuerpo = P('body', (0, 16, 0), (-25, 0, 0), cajas=[
-        C((-3.5, -3.5, -4.5), (7, 7, 11), torso),
+        C((-2.5, -2.5, -4.5), (5, 5, 4), torso),                                    # pecho
+        C((-2.2, -2.4, -0.5), (4, 5, 4), torso),                                    # cintura
+        C((-1.9, -2.2, 3.5), (4, 4, 3), torso),                                     # grupa
     ], hijos=[
         ala('left'), ala('right'),
-        P('tail', (0, -1, 6), (10, 0, 0), cajas=[C((-2.5, 0, 0), (5, 1, 6), cola_p)]),
-        P('head', (0, -2.5, -4), (25, 0, 0), cajas=[
-            C((-2, -3, -3.5), (4, 4, 4), plumas(DORADO, PARDO_CL), detalle=juntar(ojos_lado(OJO, desde_frente=0, fila=1, ceja=PARDO_OS))),
-            C((-1, -2, -5.5), (2, 2, 2), pico),
-            C((-0.5, -0.5, -5.5), (1, 1, 1), color(PICO_P)),
+        P('tail', (0, -0.5, 6.3), (10, 0, 0), cajas=[
+            C((-2, 0, 0), (4, 1, 3), cola_p),
+            C((-3, 0, 3), (6, 1, 5), cola_p),
+        ]),
+        P('head', (0, -2.2, -4), (25, 0, 0), cajas=[
+            C((-1.5, -2.5, -3.5), (3, 3, 4), plumas(DORADO, PARDO_CL), detalle=juntar(ojos_lado(OJO, desde_frente=0, fila=1, ceja=PARDO_OS))),
+            C((-2, -2.9, -3), (4, 1, 3), plumas(DORADO, PARDO_OS)),                  # ceja saliente: mirada fiera
+            C((-2, -1.5, -0.5), (4, 3, 3), plumas(DORADO_CL, DORADO)),              # collar de plumas del cuello
+            C((-0.5, -1.7, -6), (1, 2, 3), pico),                                    # pico
+            C((-0.5, 0.1, -6), (1, 1, 1), liso(hx('8a6a18'))),                                     # gancho
+            C((-0.5, -0.4, -5.2), (1, 1, 2), liso(PICO_P)),                          # mandíbula
         ]),
     ])
 
     def pata(n, x):
-        return P(n, (x, 19, 1), cajas=[C((-0.5, 0, -0.5), (1, 4, 1), liso(GARRA), clave='pata'), C((-1, 4, -2), (2, 1, 3), liso(GARRA), clave='pie')])
-    return P('root', hijos=[cuerpo, pata('right_leg', -1.5), pata('left_leg', 1.5)])
+        return P(n, (x, 19, 1), cajas=[
+            C((-1, -2.5, -1), (2, 3, 2), plumas(PARDO, PARDO_OS), clave='muslo'),      # pantalón de plumas
+            C((-0.5, 0.5, -0.5), (1, 3, 1), liso(GARRA), clave='pata'),
+            C((-2.1, 3.5, -2.5), (1, 1, 3), liso(GARRA), clave='pie'), C((-0.5, 3.5, -2.5), (1, 1, 3), liso(GARRA), clave='pie'),
+            C((1.1, 3.5, -2.5), (1, 1, 3), liso(GARRA), clave='pie'),
+            C((-2.1, 3.5, -3.5), (1, 1, 1), liso(hx('6a5418')), clave='uña'), C((-0.5, 3.5, -3.5), (1, 1, 1), liso(hx('6a5418')), clave='uña'),
+            C((1.1, 3.5, -3.5), (1, 1, 1), liso(hx('6a5418')), clave='uña'),
+        ])
+    return P('root', hijos=[cuerpo, pata('right_leg', -1.4), pata('left_leg', 1.4)])
