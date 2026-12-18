@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.LeopardoNieves;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -44,6 +45,86 @@ public class LeopardoNievesModel extends AnimalModel {
 			this.rf.xRot -= 1.6F * c; this.lf.xRot -= 1.2F * c;
 			this.jaw.xRot += 0.6F * c;
 			this.head.z -= 1.0F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case LeopardoNieves.SALTAR -> {
+				body.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				head.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				rf.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				lf.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				rh.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				lh.y += (-3F + 3F * Mth.sin(t * 0.5F)) * e;
+				body.xRot += (-0.15F) * e;
+				rf.xRot += (-0.9F) * e;
+				lf.xRot += (-0.9F) * e;
+				rh.xRot += (0.9F) * e;
+				lh.xRot += (0.9F) * e;
+				tail.xRot += (-0.7F) * e;
+				tailTip.zRot += (0.5F * Mth.sin(t * 1.2F)) * e;
+			}
+			case LeopardoNieves.DORMIR -> {
+				body.y += (5F) * e;
+				head.y += (4.5F) * e;
+				rf.y += (5.5F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (5.5F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (5.5F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (5.5F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				head.xRot += (0.4F) * e;
+				head.yRot += (0.7F) * e;
+				tail.yRot += (0.9F) * e;
+				tailMid.yRot += (0.8F) * e;
+				tailTip.yRot += (0.7F) * e;
+				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
+			}
+			case LeopardoNieves.VIGILAR -> {
+				body.xRot += (-0.15F) * e;
+				head.xRot += (-0.35F) * e;
+				head.yRot += (0.8F * Mth.sin(t * 0.1F)) * e;
+				rf.xRot += (-0.5F) * e;
+				rf.y += (-1.5F) * e;
+				tailTip.zRot += (0.6F * Mth.sin(t * 0.35F)) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.25F)) * e;
+			}
+			case LeopardoNieves.REVOLCARSE -> {
+				body.y += (5F) * e;
+				head.y += (4.5F) * e;
+				rf.y += (5.5F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (5.5F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (5.5F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (5.5F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				rf.xRot += (0.5F * Mth.sin(t * 0.5F)) * e;
+				lh.xRot += (0.5F * Mth.sin(t * 0.45F + 2F)) * e;
+				tail.zRot += (0.5F * Mth.sin(t * 0.4F)) * e;
+				float ang = (1.3F + 0.9F * Mth.sin(t * 0.22F)) * e;
+				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
+				body.zRot += ang; head.zRot += ang * 0.5F;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

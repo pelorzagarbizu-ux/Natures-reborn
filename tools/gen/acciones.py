@@ -201,6 +201,20 @@ def animales():
              tumbar(10, False) + [P_('head', 'rx', -0.15), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
                                   P_('tail', 'rz', 0.0, 0.5, 0.25)], vista=0),
     ])
+    a['leopardo_nieves'] = dict(clase='LeopardoNieves', cuello=False, partes={}, acciones=[
+        dict(n='SALTAR', peso=24, dur=50, cond='!this.isBaby()', sonido=('GOAT_LONG_JUMP', 16, 0.4, 1.3), polvo=('SNOW_BLOCK', 12), pose=[
+            P_('body', 'y', -3.0, 3.0, 0.5), P_('head', 'y', -3.0, 3.0, 0.5), P_('rf', 'y', -3.0, 3.0, 0.5), P_('lf', 'y', -3.0, 3.0, 0.5),
+            P_('rh', 'y', -3.0, 3.0, 0.5), P_('lh', 'y', -3.0, 3.0, 0.5), P_('body', 'rx', -0.15), P_('rf', 'rx', -0.9), P_('lf', 'rx', -0.9),
+            P_('rh', 'rx', 0.9), P_('lh', 'rx', 0.9), P_('tail', 'rx', -0.7), P_('tailTip', 'rz', 0.0, 0.5, 1.2)], vista=3.1),
+        dict(n='DORMIR', peso=26, dur=300, cond='true', sonido=('SNIFFER_SNIFFING', 90, 0.2, 1.3), polvo=None, pose=
+             tumbar(8, False) + [P_('head', 'rx', 0.4), P_('head', 'ry', 0.7), P_('tail', 'ry', 0.9), P_('tailMid', 'ry', 0.8), P_('tailTip', 'ry', 0.7),
+                                 P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+        dict(n='VIGILAR', peso=26, dur=110, cond='true', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.15), P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.8, 0.1), P_('rf', 'rx', -0.5), P_('rf', 'y', -1.5),
+            P_('tailTip', 'rz', 0.0, 0.6, 0.35), P_('tail', 'rz', 0.0, 0.3, 0.25)], vista=0),
+        dict(n='REVOLCARSE', peso=24, dur=100, cond='!this.isBaby()', sonido=('SNOW_STEP', 20, 0.5, 1.0), polvo=('SNOW_BLOCK', 6), pose=
+             tumbar(8, False) + rodar(1.3, 0.9, 0.22) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
+    ])
     return a
 
 
@@ -289,7 +303,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():

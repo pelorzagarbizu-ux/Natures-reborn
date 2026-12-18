@@ -8,6 +8,20 @@ from pintura import pelaje, rosetas, mezcla, oscurecer, aclarar, franja_vientre
 LOMO = hx('bdb8ab'); GRIS = hx('d4d0c4'); GRIS_CL = hx('e6e3da'); BLANCO = hx('f5f3ee'); AMARILLO = hx('ddd3b8')
 ROSETA = hx('3e3d3b'); CENTRO = hx('a39d90'); MANCHA = hx('4a4946'); OJO = hx('b4ccb0'); PUPILA = hx('1a1a1a')
 NARIZ = hx('c09a96'); NARIZ_OS = hx('8e6e6a')
+SEMILLA = [0]
+# Aspectos: 0 típico gris humo, 1 del Himalaya (amarillento), 2 pálido de invierno (casi blanco), 3 ahumado (muy oscuro, raro)
+TIPOS = [None,
+         dict(LOMO='c4b48a', GRIS='dccfae', GRIS_CL='ece3c8', AMARILLO='e0cc98', CENTRO='b09a6c'),
+         dict(LOMO='dedad2', GRIS='ece9e2', GRIS_CL='f6f4ef', BLANCO='fcfbf8', AMARILLO='ece6d4', ROSETA='6a6864', CENTRO='c8c3b8', MANCHA='78766f'),
+         dict(LOMO='8c8a84', GRIS='a8a59e', GRIS_CL='c0bdb4', AMARILLO='aaa38c', ROSETA='262624', CENTRO='6f6b62', MANCHA='2c2b29')]
+BASE = {k: globals()[k] for k in ('LOMO', 'GRIS', 'GRIS_CL', 'BLANCO', 'AMARILLO', 'ROSETA', 'CENTRO', 'MANCHA')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
 
 
 def piel(vientre=2, densidad=9, sem=0):
@@ -92,6 +106,7 @@ def cola(sem, punta=False):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 12.5, 0), cajas=[
         C((-4, -4, -9), (8, 8, 8), piel(2, 9, 1)),             # hombros
         C((-4.3, -4.2, -1), (9, 8, 6), piel(2, 9, 2)),         # tronco
