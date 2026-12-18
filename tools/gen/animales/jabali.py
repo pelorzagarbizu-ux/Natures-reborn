@@ -48,7 +48,7 @@ def modelo():
         C((-4.5, -4.5, -8), (9, 9, 15), pelo(PELO, PELO_CL, PELO_OS, vientre=hx('3c3027'))),
         C((-5, -6.5, -8.5), (10, 5, 8), pelo(PELO_OS, PELO, CRIN)),                 # cruz alta (hombros)
     ], hijos=[
-        P('mane', (0, -6.5, -4), cajas=[C((0, -3, -5), (0, 3, 13), plano_recortado(CRIN, CRIN_P, 0.8))]),
+        P('mane', (0, -4.5, -4), cajas=[C((0, -3, -5), (0, 3, 13), plano_recortado(CRIN, CRIN_P, 0.8))]),
         P('tail', (0, -2.5, 7), (12, 0, 0), cajas=[
             C((-0.5, 0, 0), (1, 5, 1), pelo(PELO_OS)),
             C((-1, 4, -0.5), (2, 2, 2), liso(CRIN)),
