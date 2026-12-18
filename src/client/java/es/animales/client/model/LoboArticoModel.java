@@ -95,7 +95,7 @@ public class LoboArticoModel extends AnimalModel {
 				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
 				tail.xRot += (1.2F) * e;
 				tail.zRot += (0.5F) * e;
-				re.zRot += (0.12F * Mth.sin(t * 0.2F)) * e;
+				rEar.zRot += (0.12F * Mth.sin(t * 0.2F)) * e;
 			}
 			case LoboArtico.REVOLCARSE -> {
 				body.y += (5F) * e;
