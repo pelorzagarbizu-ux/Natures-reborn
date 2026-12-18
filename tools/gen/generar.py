@@ -27,7 +27,7 @@ ANIMALES = {
     'serpiente': ('SerpienteLayer', {}),
     'lobo_artico': ('LoboArticoLayer', {'variantes': 4}),
     'calamar_gigante': ('CalamarGiganteLayer', {}),
-    'komodo': ('KomodoLayer', {}),
+    'komodo': ('KomodoLayer', {'variantes': 4}),
     'castor': ('CastorLayer', {}),
     'leon': ('LeonLayer', {'variantes': 4}),
     'cebra': ('CebraLayer', {'variantes': 4}),

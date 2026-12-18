@@ -397,6 +397,20 @@ def animales():
         dict(n='ALERTA', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'y', -2.0), P_('head', 'rx', -0.3), P_('jaw', 'rx', 0.15), P_('tail', 'rx', -0.1)], vista=0),
     ])
+    a['komodo'] = dict(clase='Komodo', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=130, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', 0.2, 0.06, 1.1), P_('neck', 'ry', 0.0, 0.5, 0.7), P_('head', 'rx', 0.1, 0.1, 1.5), P_('body', 'ry', 0.0, 0.05, 0.7)], vista=3),
+        dict(n='ASOLEARSE', peso=20, dur=200, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'y', 1.2), P_('neck', 'rx', -0.15), P_('head', 'rx', -0.1), P_('tail', 'ry', 0.0, 0.1, 0.4)], vista=0),
+        dict(n='BOSTEZAR', peso=14, dur=70, cond='this.onGround() && !this.isInWater()', sonido=('CAMEL_HUSK_AMBIENT', 20, 0.6, 0.6), polvo=None, pose=[
+            P_('jaw', 'rx', 0.45, 0.08, 1.2), P_('head', 'rx', -0.15), P_('neck', 'rx', -0.1)], vista=2),
+        dict(n='ERGUIRSE', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.28), P_('neck', 'rx', -0.35), P_('head', 'rx', 0.2), P_('rf', 'rx', -0.4), P_('lf', 'rx', -0.4), P_('tail', 'rx', 0.15)], vista=0),
+        dict(n='ZARANDEAR', peso=14, dur=60, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.7, 5.0), P_('neck', 'ry', 0.0, 0.3, 5.0), P_('neck', 'rx', 0.25), P_('jaw', 'rx', 0.2)], vista=1),
+        dict(n='BARRER_COLA', peso=16, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'ry', 0.0, 0.5, 1.1), P_('tailTip', 'ry', 0.0, 0.7, 1.1, -1.2), P_('body', 'ry', 0.0, 0.07, 1.1)], vista=1),
+    ])
     return a
 
 

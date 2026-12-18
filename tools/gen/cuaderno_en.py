@@ -22,7 +22,7 @@ EN = {
  'serpiente': ('Deserts and badlands', 'Mice and rabbits', 'Hostile', 'Warns with its rattle before it bites.'),
  'lobo_artico': ('Snowy plains', 'Meat', 'Neutral', 'Arctic white, summer cream, tundra grey or, rarely, black. It sniffs the snow, digs with its paws, rolls and sleeps curled up. Howls at the moon at night and hunts in packs.'),
  'calamar_gigante': ('Deep ocean', 'Fish', 'Neutral', 'Lives in the depths; its eyes are enormous.'),
- 'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'The largest lizard. Its bite is venomous.'),
+ 'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'Komodo island (grey-brown), Rinca (reddish), water monitor (dark with yellow spots) or emerald tree monitor (small and green, very rare). It tastes the air with its tongue, basks, yawns, rears up on its front legs, shakes its head and sweeps its tail.'),
  'castor': ('Rivers', 'Sticks and bark', 'Neutral', 'Builds dams and repairs them at night.'),
  'leon': ('Savannas', 'Meat', 'Hostile', 'Golden-maned or black-maned male, lioness or, very rarely, a white lion. It yawns, licks its paw, stretches and rolls; naps in the sun. Hunts in packs.'),
  'cebra': ('Savannas', 'Grass', 'Passive', 'Flees in herds and kicks. Each species has its own stripes; it dust-bathes, grooms its friends and sleeps standing up.'),

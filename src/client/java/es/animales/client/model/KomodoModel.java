@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Komodo;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -45,6 +46,51 @@ public class KomodoModel extends AnimalModel {
 			this.neck.z -= 2.0F * c;
 			this.jaw.xRot += 0.8F * c;
 			this.head.xRot -= 0.25F * c;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Komodo.OLFATEAR -> {
+				neck.xRot += (0.2F + 0.06F * Mth.sin(t * 1.1F)) * e;
+				neck.yRot += (0.5F * Mth.sin(t * 0.7F)) * e;
+				head.xRot += (0.1F + 0.1F * Mth.sin(t * 1.5F)) * e;
+				body.yRot += (0.05F * Mth.sin(t * 0.7F)) * e;
+			}
+			case Komodo.ASOLEARSE -> {
+				body.y += (1.2F) * e;
+				neck.xRot += (-0.15F) * e;
+				head.xRot += (-0.1F) * e;
+				tail.yRot += (0.1F * Mth.sin(t * 0.4F)) * e;
+			}
+			case Komodo.BOSTEZAR -> {
+				jaw.xRot += (0.45F + 0.08F * Mth.sin(t * 1.2F)) * e;
+				head.xRot += (-0.15F) * e;
+				neck.xRot += (-0.1F) * e;
+			}
+			case Komodo.ERGUIRSE -> {
+				body.xRot += (-0.28F) * e;
+				neck.xRot += (-0.35F) * e;
+				head.xRot += (0.2F) * e;
+				rf.xRot += (-0.4F) * e;
+				lf.xRot += (-0.4F) * e;
+				tail.xRot += (0.15F) * e;
+			}
+			case Komodo.ZARANDEAR -> {
+				head.yRot += (0.7F * Mth.sin(t * 5F)) * e;
+				neck.yRot += (0.3F * Mth.sin(t * 5F)) * e;
+				neck.xRot += (0.25F) * e;
+				jaw.xRot += (0.2F) * e;
+			}
+			case Komodo.BARRER_COLA -> {
+				tail.yRot += (0.5F * Mth.sin(t * 1.1F)) * e;
+				tailTip.yRot += (0.7F * Mth.sin(t * 1.1F + -1.2F)) * e;
+				body.yRot += (0.07F * Mth.sin(t * 1.1F)) * e;
+			}
+			default -> {}
 		}
 	}
 }

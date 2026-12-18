@@ -36,6 +36,51 @@ public class Komodo extends AnimalBase {
 		objetivo.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 0), this);
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, ASOLEARSE = 2, BOSTEZAR = 3, ERGUIRSE = 4, ZARANDEAR = 5, BARRER_COLA = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 130);
+		} else if (dado >= 26 && dado < 46 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ASOLEARSE, 200);
+		} else if (dado >= 46 && dado < 60 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 70);
+		} else if (dado >= 60 && dado < 76 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 100);
+		} else if (dado >= 76 && dado < 90 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ZARANDEAR, 60);
+		} else if (dado >= 90 && dado < 106 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BARRER_COLA, 90);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BOSTEZAR) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.CAMEL_HUSK_AMBIENT, 0.6F, 0.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 68 ? 1 : dado < 90 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.92 : this.variante() == 2 ? 0.8 : this.variante() == 3 ? 0.45 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.BEEF) || s.is(Items.ROTTEN_FLESH);
