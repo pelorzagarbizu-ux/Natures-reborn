@@ -133,6 +133,18 @@ def animales():
             P_('neck', 'ry', 0.9), P_('neck', 'rx', 0.45), P_('head', 'rx', 0.3, 0.15, 1.2), P_('head', 'rz', -0.3),
             P_('body', 'rz', 0.0, 0.05, 1.2), P_('tail', 'rz', 0.0, 0.5, 0.9)], vista=0),
     ])
+    a['jabali'] = dict(clase='Jabali', cuello=False, partes={}, acciones=[
+        dict(n='REVOLCARSE', peso=26, dur=110, cond='true', sonido=('HOGLIN_AMBIENT', 40, 0.5, 1.4), polvo=('MUD', 6), pose=
+             tumbar(6.5, False) + rodar(1.15, 0.5, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.5, 0.4)], vista=2),
+        dict(n='TUMBARSE', peso=26, dur=260, cond='true', sonido=('HOGLIN_AMBIENT', 90, 0.25, 0.6), polvo=None, pose=
+             tumbar(6.5, False) + [P_('head', 'rx', 0.35), P_('head', 'ry', 0.0, 0.2, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+        dict(n='ROZARSE', peso=24, dur=100, cond='true', sonido=('HOGLIN_STEP', 14, 0.6, 1.3), polvo=('OAK_LOG', 7), pose=[
+            P_('body', 'rz', 0.0, 0.12, 0.7), P_('body', 'x', 0.0, 0.9, 0.7), P_('head', 'rz', 0.25), P_('head', 'ry', 0.5),
+            P_('rf', 'rz', 0.0, 0.2, 0.7), P_('lf', 'rz', 0.0, 0.2, 0.7), P_('tail', 'rz', 0.0, 0.5, 0.7)], vista=0),
+        dict(n='OLFATEAR', peso=24, dur=90, cond='true', sonido=('HOGLIN_STEP', 18, 0.3, 1.9), polvo=None, pose=[
+            P_('head', 'rx', -0.55, 0.1, 1.6), P_('head', 'y', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12), P_('body', 'rx', -0.05),
+            P_('tail', 'rz', 0.0, 0.4, 0.5)], vista=0),
+    ])
     return a
 
 

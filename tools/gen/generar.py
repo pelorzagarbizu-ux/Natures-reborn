@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from modelo import generar, repartir, textura, RAIZ  # noqa: E402
 
 ANIMALES = {
-    'jabali': ('JabaliLayer', {'extra': 'cria'}),
+    'jabali': ('JabaliLayer', {'extra': 'cria', 'variantes': 3}),
     'tigre': ('TigreLayer', {}),
     'nutria': ('NutriaLayer', {}),
     'flamenco': ('FlamencoLayer', {}),

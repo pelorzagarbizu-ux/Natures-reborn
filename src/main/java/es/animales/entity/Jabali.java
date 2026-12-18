@@ -59,6 +59,70 @@ public class Jabali extends AnimalBase {
 		}
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int REVOLCARSE = 1, TUMBARSE = 2, ROZARSE = 3, OLFATEAR = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26) {
+			this.empezarAccion(REVOLCARSE, 110);
+		} else if (dado >= 26 && dado < 52) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 52 && dado < 76) {
+			this.empezarAccion(ROZARSE, 100);
+		} else if (dado >= 76 && dado < 100) {
+			this.empezarAccion(OLFATEAR, 90);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == REVOLCARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.HOGLIN_AMBIENT, 0.5F, 1.4F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.MUD.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 90 == 6) {
+				this.playSound(SoundEvents.HOGLIN_AMBIENT, 0.25F, 0.6F);
+			}
+		}
+		if (accion == ROZARSE) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.HOGLIN_STEP, 0.6F, 1.3F);
+			}
+			if (pasados % 7 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState()), this.getX(), this.getY() + 1.6, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == OLFATEAR) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.HOGLIN_STEP, 0.3F, 1.9F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 3; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 6 ? 0 : dado < 8 ? 1 : 2; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.92 : this.variante() == 2 ? 1.15 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.CARROT) || s.is(Items.POTATO) || s.is(Items.BEETROOT) || s.is(ModItems.BELLOTA);

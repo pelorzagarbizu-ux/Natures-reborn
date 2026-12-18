@@ -2,6 +2,7 @@ package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
 import es.animales.entity.Jabali;
+import es.animales.entity.Jabali;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -75,6 +76,75 @@ public class JabaliModel extends AnimalModel {
 			this.head.yRot += entra * Mth.sin(t * 0.6F) * 0.25F;
 			this.jaw.xRot += entra * Mth.abs(Mth.sin(t * 1.3F)) * 0.3F;
 			this.body.xRot += entra * 0.08F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Jabali.REVOLCARSE -> {
+				body.y += (3.5F) * e;
+				head.y += (3F) * e;
+				rf.y += (4F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (4F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (4F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (4F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				rf.xRot += (0.5F * Mth.sin(t * 0.5F)) * e;
+				lh.xRot += (0.5F * Mth.sin(t * 0.45F + 2F)) * e;
+				tail.zRot += (0.5F * Mth.sin(t * 0.4F)) * e;
+				float ang = (1.15F + 0.5F * Mth.sin(t * 0.25F)) * e;
+				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
+				body.zRot += ang; head.zRot += ang * 0.5F;
+			}
+			case Jabali.TUMBARSE -> {
+				body.y += (3.5F) * e;
+				head.y += (3F) * e;
+				rf.y += (4F) * e;
+				rf.xRot += (-1.5F) * e;
+				rf.x += (-0.8F) * e;
+				lf.y += (4F) * e;
+				lf.xRot += (-1.5F) * e;
+				lf.x += (0.8F) * e;
+				rh.y += (4F) * e;
+				rh.xRot += (-1.52F) * e;
+				rh.x += (-0.8F) * e;
+				lh.y += (4F) * e;
+				lh.xRot += (-1.52F) * e;
+				lh.x += (0.8F) * e;
+				head.xRot += (0.35F) * e;
+				head.yRot += (0.2F * Mth.sin(t * 0.03F)) * e;
+				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
+			}
+			case Jabali.ROZARSE -> {
+				body.zRot += (0.12F * Mth.sin(t * 0.7F)) * e;
+				body.x += (0.9F * Mth.sin(t * 0.7F)) * e;
+				head.zRot += (0.25F) * e;
+				head.yRot += (0.5F) * e;
+				rf.zRot += (0.2F * Mth.sin(t * 0.7F)) * e;
+				lf.zRot += (0.2F * Mth.sin(t * 0.7F)) * e;
+				tail.zRot += (0.5F * Mth.sin(t * 0.7F)) * e;
+			}
+			case Jabali.OLFATEAR -> {
+				head.xRot += (-0.55F + 0.1F * Mth.sin(t * 1.6F)) * e;
+				head.y += (-1F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.12F)) * e;
+				body.xRot += (-0.05F) * e;
+				tail.zRot += (0.4F * Mth.sin(t * 0.5F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

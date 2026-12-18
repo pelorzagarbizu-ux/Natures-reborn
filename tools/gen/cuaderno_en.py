@@ -2,7 +2,7 @@
 
 EN = {
  'erizo': ('Forests and meadows', 'Worms, crickets and berries', 'Passive, tameable', 'Naps curled up by day, then sniffs and digs around. Huffs and bristles when bothered.'),
- 'jabali': ('Forests and taigas', 'Carrots and potatoes', 'Neutral', 'Charges with its tusks if you bother it.'),
+ 'jabali': ('Forests and taigas', 'Carrots and potatoes', 'Neutral', 'European, Mediterranean or Siberian boar. It wallows in mud, sniffs the air, rubs against a trunk and sleeps lying down. Charges with its tusks if you bother it.'),
  'tigre': ('Jungles', 'Meat', 'Hostile', 'The biggest cat. Hunts alone.'),
  'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),
  'flamenco': ('Swamps and mangroves', 'Shrimp and algae', 'Passive', 'Sleeps standing on one leg.'),

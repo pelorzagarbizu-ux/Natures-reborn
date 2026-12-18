@@ -7,6 +7,20 @@ CRIN = hx('231a13'); CRIN_P = hx('5d4a38')
 JETA = hx('3a2c27'); NARIZ = hx('6e4b45'); FOSA = hx('1d1512')
 MARFIL = hx('eee3c8'); MARFIL_OS = hx('cdbf9d')
 PEZUNA = hx('1e1814')
+CABEZA = hx('665544')
+SEMILLA = [0]
+# Tipos: 0 europeo (pardo oscuro), 1 mediterráneo (gris pardo claro), 2 siberiano (casi negro, de pelo largo)
+TIPOS = [None,
+         dict(PELO='7a6a58', PELO_CL='9a8a76', PELO_OS='4a3e32', CRIN='3a2e24', CRIN_P='8a7a66', JETA='4a3a32', CABEZA='8a7a68'),
+         dict(PELO='2a221c', PELO_CL='4a3e34', PELO_OS='1a1410', CRIN='0e0a08', CRIN_P='3e3228', JETA='241a16', CABEZA='3a2e26')]
+BASE = {k: globals()[k] for k in ('PELO', 'PELO_CL', 'PELO_OS', 'CRIN', 'CRIN_P', 'JETA', 'CABEZA')}
+
+
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t else v
 
 
 def pata_pinta(p, cara, r):
@@ -29,6 +43,7 @@ OJOS = dict(modo='lado', iris='c8902a', desde=1)
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 13, 1), cajas=[
         C((-4.5, -4.5, -8), (9, 9, 15), pelo(PELO, PELO_CL, PELO_OS, vientre=hx('3c3027'))),
         C((-5, -6.5, -8.5), (10, 5, 8), pelo(PELO_OS, PELO, CRIN)),                 # cruz alta (hombros)
@@ -40,7 +55,7 @@ def modelo():
         ]),
     ])
     cabeza = P('head', (0, 11.5, -7.2), (12, 0, 0), cajas=[
-        C((-3.5, -3.5, -6), (7, 7, 6), pelo(hx('665544'), PELO_CL, PELO_OS),
+        C((-3.5, -3.5, -6), (7, 7, 6), pelo(CABEZA, PELO_CL, PELO_OS),
           detalle=ojos_lado(hx('120d0a'), desde_frente=1, fila=2, brillo=None, ceja=hx('1e1712'))),
         C((-2, -0.5, -10), (4, 4, 4), pelo(JETA, ruido=0.08)),                        # hocico
         C((-2, -0.5, -10.5), (4, 3, 1), liso(NARIZ), detalle=nariz_frente(FOSA, 4, 1, None)),  # disco nasal
