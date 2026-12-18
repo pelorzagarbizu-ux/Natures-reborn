@@ -54,7 +54,7 @@ EN = {
  'oso_polar': ('Snow and ice', 'Seals and fish', 'Neutral', 'A great swimmer. Stalks seals by the water and rolls in the snow to clean itself. Beware of mothers with cubs.'),
  'jaguar': ('Jungles', 'Meat', 'Hostile at night', 'Golden, black, Pantanal (big and pale) or, very rarely, white. It paws at fish, sniffs the ground, stretches and sleeps lying down. Stalks low and swims very well.'),
  'avestruz': ('Savannas and deserts', 'Wheat', 'Neutral, tameable', 'Common male (black and white), brown hen, Somali (blue-grey neck) or Masai (bright red neck). Runs at full speed and kicks if cornered; can be ridden with a saddle. Pecks, flaps, courts, stretches and shakes. Hens lay a huge egg.'),
- 'manta_raya': ('Warm oceans', 'Plankton', 'Passive', 'Glides underwater and sometimes leaps out.'),
+ 'manta_raya': ('Warm oceans', 'Plankton', 'Passive', 'Oceanic (large, white shoulders), reef (greyer, smaller), melanistic (almost black) or devil ray (small, bluish). It glides, beats its fins fast, does somersaults, feeds with its horns open, ripples its tail and looks around; it also leaps out of the water.'),
  # cuarta tanda
  'orangutan': ('Jungles', 'Fruit', 'Neutral', 'Climbs trees and covers itself from the rain with a huge leaf.'),
  'chimpance': ('Jungles', 'Fruit', 'Neutral, in groups', 'Fishes for termites with a twig and throws sticks if you annoy it.'),

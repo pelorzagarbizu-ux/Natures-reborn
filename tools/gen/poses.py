@@ -558,7 +558,9 @@ def main():
     hoja_de('iguana_marina_posturas', de_datos('iguana_marina'), (('CABECEO', 0), ('ESCANEAR', 0), ('BOSTEZAR', 0), ('RASCARSE', 0), ('ESTIRAR_COLA', 0)), 'iguana_marina')
     hoja_de('pulpo_posturas', de_datos('pulpo'), (('ONDEAR', 0), ('ENROLLAR_PUNTAS', 0), ('PROPULSAR', 0), ('PALPAR', 0), ('MIRAR', 0)), 'pulpo')
     hoja_de('calamar_gigante_posturas', de_datos('calamar_gigante'), (('ONDULAR_ALETAS', 0), ('ABRIR_BRAZOS', 0), ('CHORRO', 0), ('BARRER_TENTACULOS', 0)), 'calamar_gigante')
+    hoja_de('manta_raya_posturas', de_datos('manta_raya'), (('PLANEAR', 0), ('ALETEO_RAPIDO', 0), ('VOLTERETA', 0), ('ALIMENTARSE', 0), ('ONDULAR_COLA', 0)), 'manta_raya')
     hoja_de('calamar_gigante_posturas', de_datos('calamar_gigante'), (('ONDULAR_ALETAS', 0), ('ABRIR_BRAZOS', 0), ('CHORRO', 0), ('BARRER_TENTACULOS', 0), ('MIRAR', 0)), 'calamar_gigante')
+    hoja_de('manta_raya_posturas', de_datos('manta_raya'), (('PLANEAR', 0), ('ALETEO_RAPIDO', 0), ('VOLTERETA', 0), ('ALIMENTARSE', 0), ('ONDULAR_COLA', 0), ('CURIOSEAR', 0)), 'manta_raya')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

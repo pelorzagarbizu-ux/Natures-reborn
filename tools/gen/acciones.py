@@ -511,6 +511,23 @@ def animales():
         dict(n='MIRAR', peso=22, dur=130, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 0.5, 0.8), P_('head', 'rx', 0.15), P_('body', 'ry', 0.0, 0.1, 0.8)], vista=0),
     ])
+    def aleteo(amp, fr):
+        return [P_('rw', 'rz', 0.0, amp, fr), P_('lw', 'rz', 0.0, -amp, fr),
+                P_('rTip', 'rz', 0.0, amp * 1.15, fr, -0.7), P_('lTip', 'rz', 0.0, -amp * 1.15, fr, -0.7),
+                P_('rTip2', 'rz', 0.0, amp * 1.3, fr, -1.4), P_('lTip2', 'rz', 0.0, -amp * 1.3, fr, -1.4)]
+    a['manta_raya'] = dict(clase='MantaRaya', cuello=False, partes={}, acciones=[
+        dict(n='PLANEAR', peso=26, dur=150, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', -0.25), P_('lw', 'rz', 0.25), P_('rTip', 'rz', -0.15), P_('lTip', 'rz', 0.15), P_('rTip2', 'rz', -0.1), P_('lTip2', 'rz', 0.1),
+            P_('body', 'rz', 0.0, 0.06, 0.4)], vista=1),
+        dict(n='ALETEO_RAPIDO', peso=16, dur=90, cond='this.getTarget() == null', sonido=None, polvo=None, pose=aleteo(0.6, 0.3) + [P_('body', 'y', 0.0, 1.5, 0.3)], vista=2),
+        dict(n='VOLTERETA', peso=10, dur=100, cond='this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', 0.0, 0.9, 0.25)] + aleteo(0.3, 0.25), vista=3),
+        dict(n='ALIMENTARSE', peso=20, dur=130, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.25), P_('hornR', 'ry', 0.6), P_('hornL', 'ry', -0.6), P_('body', 'rx', -0.12)] + aleteo(0.2, 0.1), vista=0),
+        dict(n='ONDULAR_COLA', peso=18, dur=110, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('tail', 'ry', 0.0, 0.6, 0.5), P_('tailTip', 'ry', 0.0, 0.8, 0.5, -0.9), P_('body', 'rz', 0.0, 0.1, 0.5)], vista=0),
+        dict(n='CURIOSEAR', peso=18, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.4, 0.8), P_('body', 'rz', 0.2), P_('body', 'ry', 0.0, 0.15, 0.8)], vista=0),
+    ])
     return a
 
 
@@ -603,6 +620,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
+    nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)
