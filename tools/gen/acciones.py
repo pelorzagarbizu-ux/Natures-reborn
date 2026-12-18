@@ -120,6 +120,19 @@ def animales():
             P_('rh', 'rx', -1.15, 0.28, 1.3), P_('rh', 'x', -1.0), P_('neck', 'ry', -1.0),
             P_('neck', 'rx', 0.35), P_('head', 'rz', -0.35, 0.1, 1.3), P_('body', 'rz', 0.06), P_('tail', 'rz', 0.0, 0.8, 1.3)], vista=0),
     ])
+    a['cabra_montes'] = dict(clase='CabraMontes', cuello=True, partes={}, acciones=[
+        dict(n='RAMONEAR', peso=24, dur=120, cond='!this.isBaby()', sonido=('GOAT_EAT', 20, 0.5, 1.0), polvo=('OAK_LEAVES', 14), pose=[
+            P_('body', 'rx', -0.75), P_('body', 'y', -2.0), P_('rh', 'rx', 0.75), P_('lh', 'rx', 0.75), P_('rf', 'rx', -0.5, 0.3, 0.5),
+            P_('lf', 'rx', -0.5, 0.3, 0.5, 2), P_('neck', 'rx', -0.35), P_('head', 'rx', 0.35, 0.2, 0.7), P_('tail', 'rz', 0.0, 0.3, 0.3)], vista=0),
+        dict(n='OTEAR', peso=26, dur=100, cond='true', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', -0.6), P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.8, 0.09), P_('re', 'ry', 0.0, 0.5, 0.3),
+            P_('le', 'ry', 0.0, 0.5, 0.26, 1.2), P_('rf', 'rx', -0.2), P_('rf', 'y', -0.6), P_('tail', 'rz', 0.0, 0.4, 0.5)], vista=0),
+        dict(n='TUMBARSE', peso=24, dur=240, cond='true', sonido=('GOAT_EAT', 50, 0.3, 0.9), polvo=None, pose=
+             tumbar(15) + [P_('neck', 'rx', -0.25), P_('head', 'ry', 0.0, 0.4, 0.04), P_('head', 'z', 0.0, 0.2, 0.55), P_('re', 'rz', 0.0, 0.3, 0.17)], vista=0),
+        dict(n='RASCARSE', peso=26, dur=90, cond='true', sonido=('GOAT_AMBIENT', 40, 0.4, 0.8), polvo=None, pose=[
+            P_('neck', 'ry', 0.9), P_('neck', 'rx', 0.45), P_('head', 'rx', 0.3, 0.15, 1.2), P_('head', 'rz', -0.3),
+            P_('body', 'rz', 0.0, 0.05, 1.2), P_('tail', 'rz', 0.0, 0.5, 0.9)], vista=0),
+    ])
     return a
 
 
