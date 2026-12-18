@@ -14,7 +14,7 @@ ANIMALES = {
     'koala': ('KoalaLayer', {}),
     'jirafa': ('JirafaLayer', {'variantes': 3}),
     'ardilla': ('ArdillaLayer', {}),
-    'foca': ('FocaLayer', {}),
+    'foca': ('FocaLayer', {'variantes': 4}),
     'tortuga_gigante': ('TortugaGiganteLayer', {'variantes': 4}),
     'bisonte': ('BisonteLayer', {'variantes': 4}),
     'hipopotamo': ('HipopotamoLayer', {'variantes': 3}),

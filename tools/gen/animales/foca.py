@@ -7,12 +7,36 @@ from pintura import pelaje, rosetas, franja_vientre, oscurecer, aclarar
 LOMO = hx('5f646d'); GRIS = hx('80858e'); GRIS_CL = hx('a3a7ae'); VIENTRE = hx('cfd1d3'); VIENTRE_OS = hx('b7babe')
 MOTA = hx('3c3f45'); MOTA_CL = hx('6c7078'); OJO = hx('08080a'); BRILLO = hx('c8ccd2'); NARIZ = hx('2a2b30')
 UNA = hx('2e2a28'); BIGOTE = hx('efeee8')
+ARPA = None; DENS = 7
+
+SEMILLA = [0]
+# Aspectos: 0 común (gris moteada), 1 de Groenlandia (plateada con 'arpa' oscura), 2 monje (parda, vientre claro, grande),
+# 3 de Weddell (oscura con motitas claras, grande)
+BASE = dict(LOMO='5f646d', GRIS='80858e', GRIS_CL='a3a7ae', VIENTRE='cfd1d3', VIENTRE_OS='b7babe', MOTA='3c3f45', MOTA_CL='6c7078', ARPA=None, DENS=7)
+TIPOS = [None,
+         dict(LOMO='b9b8b0', GRIS='d2d1ca', GRIS_CL='e8e7e0', VIENTRE='f4f3ee', VIENTRE_OS='dedcd4', MOTA='2a2a2c', MOTA_CL='58585c', ARPA='2c2c30', DENS=40),
+         dict(LOMO='4a3a30', GRIS='5e4a3c', GRIS_CL='7a6250', VIENTRE='e4dccc', VIENTRE_OS='c8bca8', MOTA='382a22', MOTA_CL='5a4838', DENS=60),
+         dict(LOMO='3c3a42', GRIS='5a5a66', GRIS_CL='a8a8b4', VIENTRE='c0c0c8', VIENTRE_OS='9a9aa6', MOTA='cfd0d8', MOTA_CL='8a8a96', DENS=4)]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v) if isinstance(v, str) else v
+
+
+def restaurar():
+    globals().update({k: (hx(v) if isinstance(v, str) else v) for k, v in BASE.items()})
 
 
 def motas(p, r, cara, densidad=7):
     """Moteado de foca común: puntitos sueltos de 1-2 px y algún anillito pequeño, más densos en el lomo."""
     u, v, w, h = r
-    n = max(1, (w * h) // densidad)
+    n = max(1, (w * h) // max(1, densidad * DENS // 7))
     for _ in range(n):
         x, y = u + p.rng.randrange(w), v + p.rng.randrange(h)
         if cara != 'arriba' and (y - v) > h * 0.7:
@@ -35,6 +59,14 @@ def moteado(vientre=2, sem=0):
             return
         pelaje(p, r, cara, LOMO if cara == 'arriba' else GRIS, GRIS_CL, mechon=0.05, densidad=0.12)
         motas(p, r, cara)
+        if ARPA and sem in (2, 3) and cara in ('arriba', 'lado_a', 'lado_b'):
+            # la 'arpa': silla oscura que cubre el lomo y baja por los costados
+            u, v, w, h = r
+            for x in range(u, u + w):
+                for y in range(v, v + h):
+                    lim = h if cara == 'arriba' else h * 0.4
+                    if (y - v) < lim and (cara != 'arriba' or 1 <= (x - u) < w - 1):
+                        p.put(x, y, ARPA)
         if vientre:
             franja_vientre(p, r, cara, VIENTRE, vientre)
     return f
@@ -86,6 +118,7 @@ def abanico(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 19.5, 0), cajas=[
         C((-3.2, -3, -6), (7, 6, 5), moteado(2, 1)),          # pecho
         C((-3.7, -3.8, -1.5), (8, 7, 6), moteado(2, 2)),      # barriga, lo más gordo

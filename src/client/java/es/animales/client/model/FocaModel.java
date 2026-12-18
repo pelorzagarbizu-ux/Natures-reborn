@@ -2,16 +2,18 @@ package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
 import es.animales.entity.Foca;
+import es.animales.entity.Foca;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 public class FocaModel extends AnimalModel {
-	private final ModelPart body, rear, tail, rFlip, lFlip, head;
+	private final ModelPart body, rear, back, tail, rFlip, lFlip, head;
 
 	public FocaModel(final ModelPart root) {
 		super(root); this.ataqueComun = 1;
 		this.body = p("body");
 		this.rear = p("body", "rear");
+		this.back = this.rear;
 		this.tail = p("body", "rear", "tail");
 		this.rFlip = p("body", "right_flipper");
 		this.lFlip = p("body", "left_flipper");
@@ -68,6 +70,55 @@ public class FocaModel extends AnimalModel {
 			this.rFlip.xRot -= 1.1F * e; this.lFlip.xRot -= 1.1F * e;
 			this.rFlip.zRot -= (0.2F + palma * 0.9F) * e;
 			this.lFlip.zRot += (0.2F + palma * 0.9F) * e;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Foca.LADRAR -> {
+				body.xRot += (-0.45F) * e;
+				head.xRot += (-0.35F + 0.18F * Mth.sin(t * 2.6F)) * e;
+				rFlip.xRot += (-0.3F) * e;
+				lFlip.xRot += (-0.3F) * e;
+			}
+			case Foca.RASCARSE -> {
+				body.xRot += (-0.35F) * e;
+				head.zRot += (0.25F) * e;
+				head.xRot += (-0.1F) * e;
+				lFlip.xRot += (-2F + 0.3F * Mth.sin(t * 2F)) * e;
+				lFlip.zRot += (-0.5F) * e;
+			}
+			case Foca.OLFATEAR -> {
+				head.xRot += (-0.25F + 0.1F * Mth.sin(t * 2.8F)) * e;
+				head.yRot += (0.4F * Mth.sin(t * 0.8F)) * e;
+			}
+			case Foca.REVOLCARSE -> {
+				body.zRot += (0.7F * Mth.sin(t * 0.5F)) * e;
+				head.zRot += (0.4F * Mth.sin(t * 0.5F + 0.5F)) * e;
+				rFlip.zRot += (0.5F * Mth.sin(t * 1F)) * e;
+				lFlip.zRot += (-0.5F * Mth.sin(t * 1F)) * e;
+			}
+			case Foca.MENEAR_COLA -> {
+				back.yRot += (0.4F * Mth.sin(t * 1.2F)) * e;
+				tail.yRot += (0.5F * Mth.sin(t * 1.2F + -0.8F)) * e;
+				tail.xRot += (0.3F) * e;
+				back.xRot += (-0.15F) * e;
+			}
+			case Foca.ESTIRARSE -> {
+				body.xRot += (0.18F) * e;
+				head.xRot += (0.3F) * e;
+				back.xRot += (-0.3F) * e;
+				rFlip.xRot += (-1.1F) * e;
+				lFlip.xRot += (-1.1F) * e;
+				tail.xRot += (0.1F * Mth.sin(t * 1F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

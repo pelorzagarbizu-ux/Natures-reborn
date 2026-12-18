@@ -528,6 +528,20 @@ def animales():
         dict(n='CURIOSEAR', peso=18, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 0.4, 0.8), P_('body', 'rz', 0.2), P_('body', 'ry', 0.0, 0.15, 0.8)], vista=0),
     ])
+    a['foca'] = dict(clase='Foca', cuello=False, partes={}, acciones=[
+        dict(n='LADRAR', peso=16, dur=70, cond='this.onGround() && !this.isInWater()', sonido=('FOX_AMBIENT', 16, 0.8, 0.6), polvo=None, pose=[
+            P_('body', 'rx', -0.45), P_('head', 'rx', -0.35, 0.18, 2.6), P_('rFlip', 'rx', -0.3), P_('lFlip', 'rx', -0.3)], vista=0),
+        dict(n='RASCARSE', peso=18, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.35), P_('head', 'rz', 0.25), P_('head', 'rx', -0.1), P_('lFlip', 'rx', -2.0, 0.3, 2.0), P_('lFlip', 'rz', -0.5)], vista=0),
+        dict(n='OLFATEAR', peso=22, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.25, 0.1, 2.8), P_('head', 'ry', 0.0, 0.4, 0.8)], vista=0),
+        dict(n='REVOLCARSE', peso=12, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.7, 0.5), P_('head', 'rz', 0.0, 0.4, 0.5, 0.5), P_('rFlip', 'rz', 0.0, 0.5, 1.0), P_('lFlip', 'rz', 0.0, -0.5, 1.0)], vista=1),
+        dict(n='MENEAR_COLA', peso=18, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('back', 'ry', 0.0, 0.4, 1.2), P_('tail', 'ry', 0.0, 0.5, 1.2, -0.8), P_('tail', 'rx', 0.3), P_('back', 'rx', -0.15)], vista=0),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', 0.18), P_('head', 'rx', 0.3), P_('back', 'rx', -0.3), P_('rFlip', 'rx', -1.1), P_('lFlip', 'rx', -1.1), P_('tail', 'rx', 0.0, 0.1, 1.0)], vista=0),
+    ])
     return a
 
 
@@ -621,6 +635,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
     nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
+    nombres.update(dict(back='rear', rFlip='right_flipper', lFlip='left_flipper'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)

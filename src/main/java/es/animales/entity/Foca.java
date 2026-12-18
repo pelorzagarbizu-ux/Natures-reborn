@@ -33,6 +33,11 @@ public class Foca extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.0 : this.variante() == 2 ? 1.15 : this.variante() == 3 ? 1.2 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tickCount % 50 == 0 && !this.isInWater()) {
 			Player p = level.getNearestPlayer(this, 6.0);
 			if (p != null && (this.isFood(p.getMainHandItem()) || this.isFood(p.getOffhandItem()))) {
@@ -58,6 +63,41 @@ public class Foca extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int LADRAR = 1, RASCARSE = 2, OLFATEAR = 3, REVOLCARSE = 4, MENEAR_COLA = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 16 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(LADRAR, 70);
+		} else if (dado >= 16 && dado < 34 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 34 && dado < 56 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 110);
+		} else if (dado >= 56 && dado < 68 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(REVOLCARSE, 110);
+		} else if (dado >= 68 && dado < 86 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(MENEAR_COLA, 90);
+		} else if (dado >= 86 && dado < 100 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == LADRAR) {
+			if (pasados % 16 == 6) {
+				this.playSound(SoundEvents.FOX_AMBIENT, 0.8F, 0.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 83 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

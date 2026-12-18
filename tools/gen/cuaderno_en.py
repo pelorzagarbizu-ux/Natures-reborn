@@ -9,7 +9,7 @@ EN = {
  'koala': ('Sparse jungle and plateaus', 'Leaves', 'Passive', 'Hugs tree trunks and sleeps most of the day.'),
  'jirafa': ('Savannas', 'Acacia leaves', 'Passive', 'The world\'s tallest animal. Splays its legs to drink, sleeps with its neck curled and has a purple tongue.'),
  'ardilla': ('Forests and taigas', 'Acorns and seeds', 'Passive', 'Gnaws acorns and climbs at full speed.'),
- 'foca': ('Cold beaches', 'Fish', 'Passive', 'Clumsy on land, very agile in the water.'),
+ 'foca': ('Cold beaches', 'Fish', 'Passive', 'Common (spotted grey), harp (silvery with a dark saddle), monk (brown, large) or Weddell (dark with pale flecks, large). On land it barks, scratches, sniffs, rolls, wags its tail and stretches; it sunbathes and claps if you show it a fish.'),
  'tortuga_gigante': ('Beaches', 'Grass and fruit', 'Passive', 'Galapagos (brown), Aldabra (big and dark grey), sulcata (pale sand) or Indian star tortoise (black with yellow stars, small and rare). It stretches its neck, eats, basks with its legs out, yawns and scratches; if hit it hides in its shell.'),
  'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way. It rolls in dust, sweeps snow with its head and, very rarely, is born white.'),
  'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
