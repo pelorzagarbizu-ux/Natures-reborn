@@ -46,6 +46,74 @@ public class LoboArtico extends AnimalBase {
 			m -> { if (m.tickCount % 60 == 10) m.playSound(SoundEvents.FOX_SCREECH, 3.0F, 0.45F); }));
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR_NIEVE = 1, CAVAR = 2, TUMBARSE = 3, REVOLCARSE = 4;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26) {
+			this.empezarAccion(OLFATEAR_NIEVE, 100);
+		} else if (dado >= 26 && dado < 44) {
+			this.empezarAccion(CAVAR, 100);
+		} else if (dado >= 44 && dado < 72) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 72 && dado < 88) {
+			this.empezarAccion(REVOLCARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR_NIEVE) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.SNOW_STEP, 0.4F, 1F);
+			}
+			if (pasados % 8 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == CAVAR) {
+			if (pasados % 7 == 6) {
+				this.playSound(SoundEvents.SNOW_BREAK, 0.6F, 1.1F);
+			}
+			if (pasados % 4 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 140 == 6) {
+				this.playSound(SoundEvents.FOX_AMBIENT, 0.15F, 0.6F);
+			}
+		}
+		if (accion == REVOLCARSE) {
+			if (pasados % 12 == 6) {
+				this.playSound(SoundEvents.SNOW_STEP, 0.5F, 0.9F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 50 ? 0 : dado < 70 ? 1 : dado < 93 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 1.05 : this.variante() == 3 ? 1.0 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.MUTTON) || s.is(Items.BEEF) || s.is(Items.RABBIT);

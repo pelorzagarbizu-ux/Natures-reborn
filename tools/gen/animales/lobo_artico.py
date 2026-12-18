@@ -5,11 +5,27 @@ from comun import *
 from pintura import pelaje, mezcla, oscurecer, aclarar
 
 BLANCO = hx('f1f0ea'); BLANCO_CL = hx('fbfbf8'); CREMA = hx('e6dfcf'); PERLA = hx('cdd2d4'); PERLA_OS = hx('a9b1b5')
-NEGRO = hx('1c1c20'); IRIS = hx('d4a440'); PUPILA = hx('141414'); ROSA = hx('b88a86')
+NEGRO = hx('1c1c20'); IRIS = hx('d4a440'); PUPILA = hx('141414'); ROSA = hx('b88a86'); HOC = hx('f1f0ea')
+SEMILLA = [0]
+# Aspectos: 0 blanco ártico, 1 crema (pelaje de verano), 2 gris de tundra (manto oscuro en el lomo), 3 negro (raro)
+TIPOS = [None,
+         dict(BLANCO='ebe4d2', BLANCO_CL='f5efe0', CREMA='dccdaa', PERLA='c9b894', PERLA_OS='a8946c'),
+         dict(BLANCO='b4b0a6', BLANCO_CL='d2cec4', CREMA='cdc4b0', PERLA='5c5b59', PERLA_OS='4a4948', IRIS='c89a38', HOC='cfcabe'),
+         dict(BLANCO='34313a', BLANCO_CL='46424c', CREMA='3c3842', PERLA='1f1d24', PERLA_OS='5a5560', NEGRO='0c0b0e', IRIS='e0b030', HOC='6e6a76')]
+BASE = {k: globals()[k] for k in ('BLANCO', 'BLANCO_CL', 'CREMA', 'PERLA', 'PERLA_OS', 'NEGRO', 'IRIS', 'HOC')}
 
 
-def pelo(lomo=PERLA, base=BLANCO, densidad=0.3):
+def tipo():
+    g = globals()
+    t = TIPOS[SEMILLA[0] // 13]
+    for k, v in BASE.items():
+        g[k] = hx(t[k]) if t and k in t else v
+
+
+def pelo(lomo=None, base=None, densidad=0.3):
     def f(p, cara, r):
+        nonlocal lomo, base
+        lomo = lomo or PERLA; base = base or BLANCO
         if cara == 'abajo':
             pelaje(p, r, cara, CREMA, CREMA)
             return
@@ -40,7 +56,7 @@ def craneo(p, cara, r):
 
 def hocico(p, cara, r):
     u, v, w, h = r
-    pelaje(p, r, cara, BLANCO, CREMA, mechon=0.04)
+    pelaje(p, r, cara, HOC, mezcla(HOC, CREMA, 0.5), mechon=0.04)
     if cara == 'frente':
         p.put(u + w // 2, v + 1, PERLA_OS)                 # surco bajo la trufa
         for x in range(u, u + w):
@@ -77,6 +93,7 @@ def cola(punta=False):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 12.5, 0), cajas=[
         C((-3.7, -3.5, -8), (7, 7, 7), pelo()),               # pecho
         C((-3.4, -3.2, -1), (7, 6, 6), pelo()),               # cintura más fina

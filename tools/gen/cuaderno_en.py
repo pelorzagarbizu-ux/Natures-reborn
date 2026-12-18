@@ -20,7 +20,7 @@ EN = {
  'oso_pardo': ('Taigas', 'Salmon and berries', 'Aggressive', 'Fishes, digs, scratches its back on trees and stands upright.'),
  'leopardo_nieves': ('Snowy peaks', 'Meat', 'Neutral', 'Typical, Himalayan (yellowish), pale winter or, very rarely, smoky. It leaps from rock to rock using its tail as a balance, watches from above, rolls in the snow and sleeps with its tail wrapped around.'),
  'serpiente': ('Deserts and badlands', 'Mice and rabbits', 'Hostile', 'Warns with its rattle before it bites.'),
- 'lobo_artico': ('Snowy plains', 'Meat', 'Neutral', 'Hunts in packs and howls at the moon.'),
+ 'lobo_artico': ('Snowy plains', 'Meat', 'Neutral', 'Arctic white, summer cream, tundra grey or, rarely, black. It sniffs the snow, digs with its paws, rolls and sleeps curled up. Howls at the moon at night and hunts in packs.'),
  'calamar_gigante': ('Deep ocean', 'Fish', 'Neutral', 'Lives in the depths; its eyes are enormous.'),
  'komodo': ('Jungle and savanna', 'Meat', 'Hostile', 'The largest lizard. Its bite is venomous.'),
  'castor': ('Rivers', 'Sticks and bark', 'Neutral', 'Builds dams and repairs them at night.'),

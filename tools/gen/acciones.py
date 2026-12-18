@@ -259,6 +259,19 @@ def animales():
             P_('head', 'rx', 0.75, 0.1, 1.6), P_('head', 'y', 3.0), P_('head', 'z', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12),
             P_('body', 'rx', 0.08), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
     ])
+    a['lobo_artico'] = dict(clase='LoboArtico', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR_NIEVE', peso=26, dur=100, cond='true', sonido=('SNOW_STEP', 18, 0.4, 1.0), polvo=('SNOW_BLOCK', 8), pose=[
+            P_('head', 'rx', 0.8, 0.1, 1.6), P_('head', 'y', 3.0), P_('head', 'z', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12),
+            P_('body', 'rx', 0.08), P_('tail', 'rz', 0.0, 0.25, 0.4)], vista=0),
+        dict(n='CAVAR', peso=18, dur=100, cond='true', sonido=('SNOW_BREAK', 7, 0.6, 1.1), polvo=('SNOW_BLOCK', 4), pose=[
+            P_('head', 'rx', 0.7), P_('head', 'y', 2.0), P_('body', 'rx', 0.1), P_('rf', 'rx', -0.2, 0.8, 0.9), P_('lf', 'rx', -0.2, 0.8, 0.9, 3.1),
+            P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+        dict(n='TUMBARSE', peso=28, dur=260, cond='true', sonido=('FOX_AMBIENT', 140, 0.15, 0.6), polvo=None, pose=
+             tumbar(8, False) + [P_('head', 'rx', 0.35), P_('head', 'rz', 0.35), P_('head', 'ry', 0.0, 0.1, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                 P_('tail', 'rx', 1.2), P_('tail', 'rz', 0.5), P_('re', 'rz', 0.0, 0.12, 0.2)], vista=0),
+        dict(n='REVOLCARSE', peso=16, dur=110, cond='true', sonido=('SNOW_STEP', 12, 0.5, 0.9), polvo=('SNOW_BLOCK', 6), pose=
+             tumbar(8, False) + rodar(1.1, 0.8, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=2),
+    ])
     return a
 
 
