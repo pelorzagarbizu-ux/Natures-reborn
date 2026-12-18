@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Cocodrilo;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -41,6 +42,41 @@ public class CocodriloModel extends AnimalModel {
 		if (a >= 0) {
 			float c = campana(a);
 			jaw.xRot += 1.0F * (1 - c); head.z -= 2F * c; head.yRot += Mth.sin(a * 12) * 0.2F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Cocodrilo.ABRIR_BOCA -> {
+				jaw.xRot += (0.42F + 0.05F * Mth.sin(t * 0.5F)) * e;
+				head.xRot += (-0.1F) * e;
+				body.y += (0F) * e;
+			}
+			case Cocodrilo.CHASQUEAR -> {
+				jaw.xRot += (0.28F + 0.28F * Mth.sin(t * 2.6F)) * e;
+				head.xRot += (-0.1F + 0.1F * Mth.sin(t * 2.6F)) * e;
+			}
+			case Cocodrilo.OLFATEAR -> {
+				head.xRot += (-0.28F + 0.05F * Mth.sin(t * 1F)) * e;
+				head.yRot += (0.45F * Mth.sin(t * 0.6F)) * e;
+				body.yRot += (0.05F * Mth.sin(t * 0.6F)) * e;
+			}
+			case Cocodrilo.BARRER_COLA -> {
+				tail.yRot += (0.55F * Mth.sin(t * 1.1F)) * e;
+				tail2.yRot += (0.7F * Mth.sin(t * 1.1F + -1F)) * e;
+				tail3.yRot += (0.8F * Mth.sin(t * 1.1F + -2F)) * e;
+				body.yRot += (0.08F * Mth.sin(t * 1.1F)) * e;
+			}
+			case Cocodrilo.ALERTA -> {
+				body.y += (-2F) * e;
+				head.xRot += (-0.3F) * e;
+				jaw.xRot += (0.15F) * e;
+				tail.xRot += (-0.1F) * e;
+			}
+			default -> {}
 		}
 	}
 }

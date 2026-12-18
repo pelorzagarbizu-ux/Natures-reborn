@@ -40,7 +40,7 @@ ANIMALES = {
     'perezoso': ('PerezosoLayer', {}),
     'tucan': ('TucanLayer', {'variantes': 4}),
     'camaleon': ('CamaleonLayer', {'variantes': 4}),
-    'cocodrilo': ('CocodriloLayer', {}),
+    'cocodrilo': ('CocodriloLayer', {'variantes': 4}),
     'capibara': ('CapibaraLayer', {}),
     'ornitorrinco': ('OrnitorrincoLayer', {}),
     'tiburon': ('TiburonLayer', {}),

@@ -35,7 +35,7 @@ EN = {
  'perezoso': ('Jungles', 'Leaves', 'Passive', 'Hangs upside down from branches, very slowly.'),
  'tucan': ('Jungles', 'Berries', 'Passive, tameable', 'Toco (orange bill), keel-billed (yellow bib, rainbow bill), collared aracari (green, yellow chest with a red band) or emerald toucanet (small and green). Pecks, preens, tosses fruit in the air, stretches a wing and dozes with its head turned back. Tamed with berries; perches on your shoulder.'),
  'camaleon': ('Jungles', 'Crickets', 'Passive, tameable', 'Veiled (green, banded), panther (turquoise with red bands), common (olive, spotted) or tiny leaf chameleon (brown). Shades its color to the ground, moves each eye on its own and shoots its tongue. Curls its tail, sways like a leaf, stalks, puffs up and scans with its eyes. Tamed with crickets.'),
- 'cocodrilo': ('Swamps', 'Meat', 'Hostile', 'Ambushes from the water with its death roll.'),
+ 'cocodrilo': ('Swamps', 'Meat', 'Hostile', 'Nile (olive green), saltwater (big and sandy brown), black caiman (dark with cream bands, smaller) or albino (very rare). Lurks submerged, does the death roll, basks with its mouth open, snaps its jaws, sniffs the air, sweeps its tail and rises in alert.'),
  'capibara': ('Rivers and swamps', 'Melon', 'Passive, tameable', 'So calm that other animals climb on top of it.'),
  'ornitorrinco': ('Rivers', 'Worms', 'Neutral', 'Lays eggs and has a venomous spur.'),
  'tiburon': ('Oceans', 'Fish and meat', 'Hostile', 'Can smell blood from very far away.'),

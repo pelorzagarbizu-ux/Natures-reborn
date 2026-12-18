@@ -65,6 +65,49 @@ public class Cocodrilo extends AnimalBase {
 		};
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ABRIR_BOCA = 1, CHASQUEAR = 2, OLFATEAR = 3, BARRER_COLA = 4, ALERTA = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ABRIR_BOCA, 180);
+		} else if (dado >= 26 && dado < 42 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(CHASQUEAR, 50);
+		} else if (dado >= 42 && dado < 62 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 120);
+		} else if (dado >= 62 && dado < 80 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BARRER_COLA, 90);
+		} else if (dado >= 80 && dado < 96 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == CHASQUEAR) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.RAVAGER_AMBIENT, 0.6F, 0.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 70 ? 1 : dado < 90 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.25 : this.variante() == 2 ? 0.8 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.BEEF) || s.is(Items.CHICKEN);

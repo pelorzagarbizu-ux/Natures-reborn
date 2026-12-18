@@ -385,6 +385,18 @@ def animales():
         dict(n='ESCANEAR', peso=20, dur=130, cond='this.onGround()', sonido=None, polvo=None, pose=[
             P_('re', 'ry', 0.0, 1.2, 0.9), P_('le', 'ry', 0.0, 1.2, 0.9, 3.14), P_('re', 'rx', 0.0, 0.4, 0.5), P_('le', 'rx', 0.0, 0.4, 0.5, 1.5), P_('head', 'ry', 0.0, 0.25, 0.45)], vista=3),
     ])
+    a['cocodrilo'] = dict(clase='Cocodrilo', cuello=False, partes={}, acciones=[
+        dict(n='ABRIR_BOCA', peso=26, dur=180, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.42, 0.05, 0.5), P_('head', 'rx', -0.1), P_('body', 'y', 0.0)], vista=2),
+        dict(n='CHASQUEAR', peso=16, dur=50, cond='this.onGround() && !this.isInWater()', sonido=('RAVAGER_AMBIENT', 14, 0.6, 0.6), polvo=None, pose=[
+            P_('jaw', 'rx', 0.28, 0.28, 2.6), P_('head', 'rx', -0.1, 0.1, 2.6)], vista=1),
+        dict(n='OLFATEAR', peso=20, dur=120, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.28, 0.05, 1.0), P_('head', 'ry', 0.0, 0.45, 0.6), P_('body', 'ry', 0.0, 0.05, 0.6)], vista=3),
+        dict(n='BARRER_COLA', peso=18, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'ry', 0.0, 0.55, 1.1), P_('tail2', 'ry', 0.0, 0.7, 1.1, -1.0), P_('tail3', 'ry', 0.0, 0.8, 1.1, -2.0), P_('body', 'ry', 0.0, 0.08, 1.1)], vista=1),
+        dict(n='ALERTA', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'y', -2.0), P_('head', 'rx', -0.3), P_('jaw', 'rx', 0.15), P_('tail', 'rx', -0.1)], vista=0),
+    ])
     return a
 
 
