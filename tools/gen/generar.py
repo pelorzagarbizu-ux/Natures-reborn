@@ -53,7 +53,7 @@ ANIMALES = {
     # ---- tercera tanda ----
     'lince': ('LinceLayer', {'variantes': 4}),
     'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)
-    'hiena': ('HienaLayer', {}),
+    'hiena': ('HienaLayer', {'variantes': 4}),
     'pavo_real': ('PavoRealLayer', {'hembra': True}),
     'buho': ('BuhoLayer', {}),
     'oso_hormiguero': ('OsoHormigueroLayer', {'variantes': 4}),

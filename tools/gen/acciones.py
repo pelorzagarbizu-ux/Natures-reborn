@@ -272,6 +272,19 @@ def animales():
         dict(n='REVOLCARSE', peso=16, dur=110, cond='true', sonido=('SNOW_STEP', 12, 0.5, 0.9), polvo=('SNOW_BLOCK', 6), pose=
              tumbar(8, False) + rodar(1.1, 0.8, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=2),
     ])
+    a['hiena'] = dict(clase='Hiena', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=100, cond='true', sonido=('SNIFFER_SNIFFING', 22, 0.35, 1.6), polvo=('COARSE_DIRT', 8), pose=[
+            P_('head', 'rx', 0.7, 0.1, 1.5), P_('head', 'y', 2.5), P_('head', 'ry', 0.0, 0.5, 0.12), P_('body', 'rx', 0.06),
+            P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+        dict(n='VIGILAR', peso=22, dur=110, cond='true', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.9, 0.1), P_('mane', 'sy', 0.25), P_('re', 'ry', 0.0, 0.4, 0.3), P_('le', 'ry', 0.0, 0.4, 0.26, 1.7),
+            P_('tail', 'rx', -0.3)], vista=0),
+        dict(n='TUMBARSE', peso=26, dur=260, cond='true', sonido=('FOX_AMBIENT', 140, 0.15, 0.5), polvo=None, pose=
+             tumbar(10, False) + [P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.15, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                  P_('re', 'rz', 0.0, 0.15, 0.2)], vista=0),
+        dict(n='REVOLCARSE', peso=14, dur=110, cond='true', sonido=('GENERIC_SPLASH', 40, 0.3, 0.7), polvo=('COARSE_DIRT', 6), pose=
+             tumbar(10, False) + rodar(1.1, 0.8, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=2),
+    ])
     return a
 
 

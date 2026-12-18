@@ -47,7 +47,7 @@ EN = {
  'panda_rojo': ('Bamboo and cherry groves', 'Bamboo', 'Passive, tameable', 'Climbs around your neck like a scarf.'),
  'lince': ('Forests and meadows', 'Rabbits', 'Neutral', 'Iberian, boreal (grey-brown), red or, rarely, Canada (silvery). It pounces on prey, listens with its tufted ears, sniffs the snow and sleeps lying down. Grooms itself now and then.'),
  'reno': ('Snow and taigas', 'Wheat and moss', 'Passive', 'Tundra, forest or Svalbard reindeer, and very rarely a red-nosed one. It digs in the snow, frolics, scratches and lies down to rest.'),
- 'hiena': ('Savannas', 'Meat and bones', 'Neutral', 'Lives in clans and laughs while hunting.'),
+ 'hiena': ('Savannas', 'Meat and bones', 'Neutral', 'Spotted, striped (grey with stripes), brown (dark, silvery mane) or, rarely, pale cream. It sniffs the ground, watches with its mane bristled, lies down and rolls. Lives in clans and laughs when hunting.'),
  'pavo_real': ('Jungles', 'Seeds', 'Passive, tameable', 'The male fans out its tail.'),
  'buho': ('Dark forests', 'Rabbits', 'Neutral, tameable', 'Sleeps by day and turns its head almost all the way round.'),
  'oso_hormiguero': ('Savanna and jungle', 'Crickets and worms', 'Neutral', 'Giant anteater, dark Pantanal, silvery Cerrado, or a small tamandua. It digs into termite mounds, stands up to sniff, scratches and sleeps covered by its tail.'),
