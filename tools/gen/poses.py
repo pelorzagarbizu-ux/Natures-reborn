@@ -544,6 +544,7 @@ def main():
     hoja_de('buho_posturas', de_datos('buho'), (('GIRAR_CABEZA', 0), ('ASEARSE', 0), ('ESTIRAR_ALAS', 0), ('SACUDIRSE', 0), ('EGAGROPILA', 0)), 'buho')
     hoja_de('pavo_real_posturas', de_datos('pavo_real'), (('PICOTEAR', 0), ('ACICALARSE', 0), ('ESTIRAR_ALA', 0), ('SACUDIRSE', 0), ('GRITAR', 0)), 'pavo_real')
     hoja_de('tucan_posturas', de_datos('tucan'), (('PICOTEAR', 0), ('ACICALARSE', 0), ('LANZAR_FRUTA', 0), ('ESTIRAR_ALA', 0), ('DORMITAR', 0)), 'tucan')
+    hoja_de('flamenco_posturas', de_datos('flamenco'), (('ASEARSE', 0), ('ESTIRAR', 0), ('SACUDIRSE', 0), ('CABECEAR', 0), ('GRAZNAR', 0)), 'flamenco')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

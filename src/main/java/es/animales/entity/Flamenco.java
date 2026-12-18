@@ -53,6 +53,54 @@ public class Flamenco extends AnimalBase {
 		return i == 1 && this.quietoTicks > 80 && (this.quietoTicks / 400) % 3 != 2 ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ASEARSE = 1, ESTIRAR = 2, SACUDIRSE = 3, CABECEAR = 4, GRAZNAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && !this.isBaby()) {
+			this.empezarAccion(ASEARSE, 120);
+		} else if (dado >= 26 && dado < 44 && this.onGround() && !this.isBaby()) {
+			this.empezarAccion(ESTIRAR, 80);
+		} else if (dado >= 44 && dado < 60 && this.onGround() && !this.isBaby()) {
+			this.empezarAccion(SACUDIRSE, 40);
+		} else if (dado >= 60 && dado < 78 && this.onGround() && !this.isBaby()) {
+			this.empezarAccion(CABECEAR, 100);
+		} else if (dado >= 78 && dado < 94 && this.onGround() && !this.isBaby()) {
+			this.empezarAccion(GRAZNAR, 60);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == SACUDIRSE) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.PARROT_FLY, 0.3F, 1.4F);
+			}
+		}
+		if (accion == GRAZNAR) {
+			if (pasados % 12 == 6) {
+				this.playSound(SoundEvents.PARROT_AMBIENT, 1F, 0.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 62 ? 1 : dado < 84 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 0.95 : this.variante() == 3 ? 0.8 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.COD) || s.is(Items.TROPICAL_FISH);

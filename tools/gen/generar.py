@@ -10,7 +10,7 @@ ANIMALES = {
     'jabali': ('JabaliLayer', {'extra': 'cria', 'variantes': 3}),
     'tigre': ('TigreLayer', {'variantes': 4}),
     'nutria': ('NutriaLayer', {}),
-    'flamenco': ('FlamencoLayer', {}),
+    'flamenco': ('FlamencoLayer', {'variantes': 4}),
     'koala': ('KoalaLayer', {}),
     'jirafa': ('JirafaLayer', {'variantes': 3}),
     'ardilla': ('ArdillaLayer', {}),

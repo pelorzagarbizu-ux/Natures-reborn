@@ -2,6 +2,7 @@ package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
 import es.animales.entity.Flamenco;
+import es.animales.entity.Flamenco;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -59,6 +60,49 @@ public class FlamencoModel extends AnimalModel {
 			this.head.xRot += 0.9F * e;
 			this.head.yRot += Mth.sin(t * 0.5F) * 0.4F * e;
 			this.body.xRot += 0.15F * e;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Flamenco.ASEARSE -> {
+				neck.xRot += (0.8F + 0.08F * Mth.sin(t * 0.8F)) * e;
+				neckUp.xRot += (0.7F + 0.1F * Mth.sin(t * 0.8F)) * e;
+				head.xRot += (0.9F + 0.15F * Mth.sin(t * 1.3F)) * e;
+				head.yRot += (0.6F * Mth.sin(t * 1.3F)) * e;
+			}
+			case Flamenco.ESTIRAR -> {
+				lLeg.xRot += (0.9F) * e;
+				lWing.zRot += (-1.1F + -0.08F * Mth.sin(t * 0.5F)) * e;
+				neck.xRot += (-0.35F) * e;
+				head.xRot += (-0.2F) * e;
+				body.xRot += (0.1F) * e;
+			}
+			case Flamenco.SACUDIRSE -> {
+				body.zRot += (0.1F * Mth.sin(t * 2.6F)) * e;
+				rWing.zRot += (0.2F + 0.2F * Mth.sin(t * 2.6F)) * e;
+				lWing.zRot += (-0.2F + -0.2F * Mth.sin(t * 2.6F)) * e;
+				neck.zRot += (0.15F * Mth.sin(t * 2.6F + 1F)) * e;
+			}
+			case Flamenco.CABECEAR -> {
+				neck.xRot += (-0.4F) * e;
+				neckUp.xRot += (-0.3F) * e;
+				head.yRot += (0.9F * Mth.sin(t * 2F)) * e;
+				neck.yRot += (0.3F * Mth.sin(t * 2F + 1F)) * e;
+			}
+			case Flamenco.GRAZNAR -> {
+				neck.xRot += (-0.5F + 0.06F * Mth.sin(t * 2.4F)) * e;
+				neckUp.xRot += (-0.4F + 0.1F * Mth.sin(t * 2.4F)) * e;
+				head.xRot += (-0.5F + 0.25F * Mth.sin(t * 2.4F)) * e;
+				body.xRot += (-0.1F) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }
