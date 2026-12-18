@@ -44,7 +44,7 @@ ANIMALES = {
     'capibara': ('CapibaraLayer', {}),
     'ornitorrinco': ('OrnitorrincoLayer', {}),
     'tiburon': ('TiburonLayer', {'variantes': 4}),
-    'pulpo': ('PulpoLayer', {}),
+    'pulpo': ('PulpoLayer', {'variantes': 4}),
     'pinguino': ('PinguinoLayer', {'variantes': 4}),
     'morsa': ('MorsaLayer', {}),
     'mapache': ('MapacheLayer', {}),

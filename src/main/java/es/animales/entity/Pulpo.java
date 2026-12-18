@@ -40,6 +40,11 @@ public class Pulpo extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.5 : this.variante() == 2 ? 0.6 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tinta > 0) {
 			this.tinta--;
 		}
@@ -85,6 +90,34 @@ public class Pulpo extends AnimalBase {
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
 		objetivo.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);   // lo sujeta con los brazos
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ONDEAR = 1, ENROLLAR_PUNTAS = 2, PROPULSAR = 3, PALPAR = 4, MIRAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.getTarget() == null) {
+			this.empezarAccion(ONDEAR, 140);
+		} else if (dado >= 26 && dado < 44 && this.getTarget() == null) {
+			this.empezarAccion(ENROLLAR_PUNTAS, 110);
+		} else if (dado >= 44 && dado < 60 && this.getTarget() == null) {
+			this.empezarAccion(PROPULSAR, 70);
+		} else if (dado >= 60 && dado < 78 && this.getTarget() == null) {
+			this.empezarAccion(PALPAR, 120);
+		} else if (dado >= 78 && dado < 100 && this.getTarget() == null) {
+			this.empezarAccion(MIRAR, 130);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 68 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
