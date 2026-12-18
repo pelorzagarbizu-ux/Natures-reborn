@@ -542,6 +542,20 @@ def animales():
         dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'rx', 0.18), P_('head', 'rx', 0.3), P_('back', 'rx', -0.3), P_('rFlip', 'rx', -1.1), P_('lFlip', 'rx', -1.1), P_('tail', 'rx', 0.0, 0.1, 1.0)], vista=0),
     ])
+    a['morsa'] = dict(clase='Morsa', cuello=False, partes={}, acciones=[
+        dict(n='BRAMAR', peso=16, dur=80, cond='this.onGround() && !this.isInWater()', sonido=('HOGLIN_AMBIENT', 18, 0.8, 0.5), polvo=None, pose=[
+            P_('body', 'rx', -0.2), P_('head', 'rx', -0.45, 0.15, 2.2), P_('rf', 'rx', -0.3), P_('lf', 'rx', -0.3)], vista=0),
+        dict(n='RASCARSE', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('back', 'rz', 0.35), P_('rhf', 'rz', 0.0, 0.3, 2.0), P_('rhf', 'rx', -0.2), P_('head', 'rz', 0.1)], vista=0),
+        dict(n='SACUDIR_CABEZA', peso=18, dur=70, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.4, 2.5), P_('head', 'rz', 0.0, 0.12, 2.5, 1.0), P_('rTusk', 'rx', 0.0, 0.1, 2.5), P_('lTusk', 'rx', 0.0, 0.1, 2.5)], vista=0),
+        dict(n='LIMPIARSE', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.5, 0.3, 2.0), P_('head', 'rx', 0.2), P_('head', 'rz', -0.15), P_('body', 'rx', -0.1)], vista=0),
+        dict(n='BOSTEZAR', peso=12, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.5, 0.05, 1.5), P_('body', 'rx', -0.12), P_('rTusk', 'rx', -0.2), P_('lTusk', 'rx', -0.2)], vista=0),
+        dict(n='ABANICAR', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rz', 0.0, 0.45, 1.2), P_('lf', 'rz', 0.0, -0.45, 1.2), P_('rhf', 'ry', 0.0, 0.3, 1.2), P_('lhf', 'ry', 0.0, -0.3, 1.2)], vista=1),
+    ])
     return a
 
 
@@ -636,6 +650,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
     nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
     nombres.update(dict(back='rear', rFlip='right_flipper', lFlip='left_flipper'))
+    nombres.update(dict(rhf='right_hind_flipper', lhf='left_hind_flipper', rTusk='right_tusk', lTusk='left_tusk'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)

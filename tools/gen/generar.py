@@ -46,7 +46,7 @@ ANIMALES = {
     'tiburon': ('TiburonLayer', {'variantes': 4}),
     'pulpo': ('PulpoLayer', {'variantes': 4}),
     'pinguino': ('PinguinoLayer', {'variantes': 4}),
-    'morsa': ('MorsaLayer', {}),
+    'morsa': ('MorsaLayer', {'variantes': 4}),
     'mapache': ('MapacheLayer', {}),
     'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
     'panda_rojo': ('PandaRojoLayer', {}),

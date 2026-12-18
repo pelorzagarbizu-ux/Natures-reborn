@@ -50,6 +50,51 @@ public class Morsa extends AnimalBase {
 		return i == 2 && this.isInWater() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int BRAMAR = 1, RASCARSE = 2, SACUDIR_CABEZA = 3, LIMPIARSE = 4, BOSTEZAR = 5, ABANICAR = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 16 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BRAMAR, 80);
+		} else if (dado >= 16 && dado < 32 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 32 && dado < 50 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_CABEZA, 70);
+		} else if (dado >= 50 && dado < 66 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(LIMPIARSE, 100);
+		} else if (dado >= 66 && dado < 78 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 90);
+		} else if (dado >= 78 && dado < 94 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ABANICAR, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == BRAMAR) {
+			if (pasados % 18 == 6) {
+				this.playSound(SoundEvents.HOGLIN_AMBIENT, 0.8F, 0.5F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 62 ? 1 : dado < 85 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.12 : this.variante() == 2 ? 0.92 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.COD) || s.is(Items.SALMON);

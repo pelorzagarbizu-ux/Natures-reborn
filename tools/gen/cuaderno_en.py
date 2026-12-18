@@ -41,7 +41,7 @@ EN = {
  'tiburon': ('Oceans', 'Fish and meat', 'Hostile', 'Great white, tiger (striped), blue (slim and bluish) or whale shark (white-spotted, huge and very rare). It opens its mouth, sweeps its head, glides with fins spread, shakes its head and bobs while swimming.'),
  'pulpo': ('Warm oceans', 'Crabs and fish', 'Neutral', 'Common (orange-red), giant Pacific (dark red and huge), blue-ringed (yellowish and small) or pale pink (cave, rare). It waves its arms, curls the tips, jets along, probes with one arm and looks around; it camouflages to the seabed colour and squirts ink.'),
  'pinguino': ('Snowy beaches', 'Fish', 'Passive', 'Emperor (tall, golden chest), king (smaller, orange chest), Adelie (small, white eye ring) or gentoo (white patch, orange bill and feet). Waddles, tobogans on its belly over ice and swims like a torpedo. Preens, stretches its flippers, trumpets, shakes and bows.'),
- 'morsa': ('Cold coasts', 'Clams', 'Neutral', 'Lives in colonies and naps in a big pile.'),
+ 'morsa': ('Cold coasts', 'Clams', 'Neutral', 'Pacific (tan), old bull (pink and large), Atlantic (dark brown) or young ash (pale and small). On land it bellows, scratches, shakes its head, wipes its face with a flipper, yawns and fans itself; it sleeps on its side.'),
  'mapache': ('Forests', 'Eggs and fruit', 'Neutral, tameable', 'Washes its food before eating. Brings you things.'),
  'pinguino_macaroni': ('Rocky coasts', 'Salmon', 'Passive, tameable', 'Has yellow eyebrows and warns of danger.'),
  'panda_rojo': ('Bamboo and cherry groves', 'Bamboo', 'Passive, tameable', 'Climbs around your neck like a scarf.'),

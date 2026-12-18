@@ -8,6 +8,28 @@ from pinceles2 import arrugas
 PIEL = hx('b48469'); PIEL_OS = hx('8a604a'); PIEL_CL = hx('cfa085'); BIGOTE = hx('e8dcc0'); MARFIL = hx('efe5cc')
 MARFIL_OS = hx('cbbb98'); OJO = hx('1a0f0a'); ALETA = hx('6e4c3c')
 
+SEMILLA = [0]
+# Aspectos: 0 del Pacífico (canela), 1 macho viejo (rosada, grande), 2 del Atlántico (parda oscura, algo menor), 3 joven ceniza (clara, pequeña)
+BASE = dict(PIEL='b48469', PIEL_OS='8a604a', PIEL_CL='cfa085', BIGOTE='e8dcc0', MARFIL='efe5cc', MARFIL_OS='cbbb98', ALETA='6e4c3c')
+TIPOS = [None,
+         dict(PIEL='c89a86', PIEL_OS='a4705e', PIEL_CL='e4b8a2', BIGOTE='f0e4cc', MARFIL='f4ecd4', MARFIL_OS='d4c4a0', ALETA='8a5a4a'),
+         dict(PIEL='8a6448', PIEL_OS='64442e', PIEL_CL='a88060', BIGOTE='d8caa8', MARFIL='e4d8b8', MARFIL_OS='bcab88', ALETA='503426'),
+         dict(PIEL='a89484', PIEL_OS='80705e', PIEL_CL='c8b8a6', BIGOTE='ece4d4', MARFIL='f0eada', MARFIL_OS='d0c8b0', ALETA='6a5c50')]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v)
+
+
+def restaurar():
+    globals().update({k: hx(v) for k, v in BASE.items()})
+
 
 def piel(p, cara, r):
     arrugas(p, r, cara, PIEL if cara != 'abajo' else PIEL_OS, PIEL_OS, PIEL_CL, densidad=0.45, semilla=r[0] + r[1], ruido=0.15)
@@ -43,6 +65,7 @@ def aleta(p, cara, r):
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 15, 0), cajas=[
         C((-6, -6, -8), (12, 12, 13), piel),
         C((-5, -7, -6), (10, 1, 9), piel, clave='lomo'),
