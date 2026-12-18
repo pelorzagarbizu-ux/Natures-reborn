@@ -324,6 +324,18 @@ def animales():
         dict(n='GRITAR', peso=14, dur=60, cond='this.onGround() && this.abanico == 0', sonido=('PARROT_AMBIENT', 12, 1.2, 0.55), polvo=None, pose=[
             P_('neck', 'rx', -0.5, 0.06, 2.4), P_('head', 'rx', -0.5, 0.25, 2.4), P_('body', 'rx', -0.12), P_('crest', 'rx', -0.3, 0.2, 2.4)], vista=3),
     ])
+    a['tucan'] = dict(clase='Tucan', cuello=False, partes={}, acciones=[
+        dict(n='PICOTEAR', peso=26, dur=90, cond='this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.6, 0.3, 1.1), P_('body', 'rx', 0.18, 0.05, 1.1), P_('tail', 'rx', -0.2)], vista=1),
+        dict(n='ACICALARSE', peso=22, dur=110, cond='this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 1.9, 0.1, 0.8), P_('head', 'rz', 0.7, 0.2, 1.6), P_('head', 'rx', 0.3), P_('rw', 'rz', 0.35)], vista=2),
+        dict(n='LANZAR_FRUTA', peso=20, dur=60, cond='this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()', sonido=('PARROT_AMBIENT', 14, 0.6, 1.6), polvo=None, pose=[
+            P_('head', 'rx', -0.3, 0.7, 2.2), P_('body', 'rx', 0.0, 0.1, 2.2), P_('tail', 'rx', 0.0, 0.2, 2.2)], vista=1),
+        dict(n='ESTIRAR_ALA', peso=16, dur=70, cond='this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 1.2, 0.08, 0.6), P_('rw', 'rx', -0.15), P_('rl', 'rx', -0.4), P_('body', 'rz', 0.1), P_('head', 'rz', -0.15)], vista=0),
+        dict(n='DORMITAR', peso=14, dur=240, cond='this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 2.9, 0.02, 0.4), P_('head', 'rx', 0.3), P_('head', 'y', 1.0), P_('body', 'y', 1.0), P_('tail', 'rx', 0.3), P_('rw', 'rz', 0.1), P_('lw', 'rz', -0.1)], vista=2),
+    ])
     return a
 
 
@@ -412,7 +424,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
+    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     partes = {}
     for k, v in nombres.items():

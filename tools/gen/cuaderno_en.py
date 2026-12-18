@@ -33,7 +33,7 @@ EN = {
  'escorpion': ('Deserts', 'Insects', 'Hostile', 'Buries itself in the sand. Its sting is venomous.'),
  'gorila': ('Jungles', 'Fruit and leaves', 'Neutral', 'Beats its chest as a warning, grooms, builds a leafy nest, naps and stands up to look around.'),
  'perezoso': ('Jungles', 'Leaves', 'Passive', 'Hangs upside down from branches, very slowly.'),
- 'tucan': ('Jungles', 'Berries', 'Passive, tameable', 'Its beak is huge and light. Perches on your shoulder.'),
+ 'tucan': ('Jungles', 'Berries', 'Passive, tameable', 'Toco (orange bill), keel-billed (yellow bib, rainbow bill), collared aracari (green, yellow chest with a red band) or emerald toucanet (small and green). Pecks, preens, tosses fruit in the air, stretches a wing and dozes with its head turned back. Tamed with berries; perches on your shoulder.'),
  'camaleon': ('Jungles', 'Crickets', 'Passive, tameable', 'Changes colour to match the ground.'),
  'cocodrilo': ('Swamps', 'Meat', 'Hostile', 'Ambushes from the water with its death roll.'),
  'capibara': ('Rivers and swamps', 'Melon', 'Passive, tameable', 'So calm that other animals climb on top of it.'),

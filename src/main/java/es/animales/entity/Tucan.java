@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -41,6 +42,49 @@ public class Tucan extends AnimalBase {
 			case 1 -> this.onGround() || this.subidoAlDueno() || this.isInSittingPose() ? 0.0F : 1.0F;   // volando
 			default -> 0.0F;
 		};
+	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PICOTEAR = 1, ACICALARSE = 2, LANZAR_FRUTA = 3, ESTIRAR_ALA = 4, DORMITAR = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()) {
+			this.empezarAccion(PICOTEAR, 90);
+		} else if (dado >= 26 && dado < 48 && this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()) {
+			this.empezarAccion(ACICALARSE, 110);
+		} else if (dado >= 48 && dado < 68 && this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()) {
+			this.empezarAccion(LANZAR_FRUTA, 60);
+		} else if (dado >= 68 && dado < 84 && this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()) {
+			this.empezarAccion(ESTIRAR_ALA, 70);
+		} else if (dado >= 84 && dado < 98 && this.onGround() && !this.subidoAlDueno() && !this.isInSittingPose()) {
+			this.empezarAccion(DORMITAR, 240);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == LANZAR_FRUTA) {
+			if (pasados % 14 == 6) {
+				this.playSound(SoundEvents.PARROT_AMBIENT, 0.6F, 1.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 68 ? 1 : dado < 88 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 0.72 : this.variante() == 3 ? 0.62 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 	}
 
 	@Override

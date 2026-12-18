@@ -38,7 +38,7 @@ ANIMALES = {
     'escorpion': ('EscorpionLayer', {}),
     'gorila': ('GorilaLayer', {'variantes': 3}),
     'perezoso': ('PerezosoLayer', {}),
-    'tucan': ('TucanLayer', {}),
+    'tucan': ('TucanLayer', {'variantes': 4}),
     'camaleon': ('CamaleonLayer', {}),
     'cocodrilo': ('CocodriloLayer', {}),
     'capibara': ('CapibaraLayer', {}),
