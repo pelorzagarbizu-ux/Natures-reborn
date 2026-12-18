@@ -88,7 +88,7 @@ EN = {
  'colibri': ('Flower forests and meadows', 'Flower nectar', 'Passive', 'Hovers in the air and makes flowers grow.'),
  'martin_pescador': ('Rivers', 'Fish', 'Passive', 'Dives headfirst into the water for fish.'),
  'cisne': ('Rivers and swamps', 'Seeds and bread', 'Neutral', 'Defends its cygnets by arching its wings.'),
- 'iguana_marina': ('Beaches', 'Algae', 'Passive', 'Swims in the sea and sneezes out salt.'),
+ 'iguana_marina': ('Beaches', 'Algae', 'Passive', 'Black Fernandina, Espanola (red and green, the Christmas iguana), grey Santa Cruz (bigger) or Santa Fe (yellowish, rare). It head-bobs to mark territory, scans, yawns, scratches and stretches its tail; it also basks, sneezes salt and swims with its tail.'),
  'anaconda': ('Swamps and jungles', 'Rabbits and chickens', 'Neutral', 'Green (the classic), yellow (golden tones), dark with yellow spots or leucistic (nearly white, very rare). Very long: it rears up, scans, yawns, undulates and coils; it squeezes its prey once caught.'),
  'cobra': ('Jungle and savanna', 'Rabbits and chickens', 'Neutral', 'King (olive banded), Indian spectacled (hood mark), black spitting (white throat) or Egyptian (golden, rare). It rears up and spreads its hood, sways, scans, yawns and undulates.'),
  'orca': ('Cold oceans', 'Fish, seals and penguins', 'Neutral, in groups', 'Hunts in groups and makes waves to knock prey over.'),

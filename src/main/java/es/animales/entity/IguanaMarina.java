@@ -130,6 +130,44 @@ public class IguanaMarina extends AnimalBase {
 		return i == 1 && this.isInWater() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int CABECEO = 1, ESCANEAR = 2, BOSTEZAR = 3, RASCARSE = 4, ESTIRAR_COLA = 5;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(CABECEO, 110);
+		} else if (dado >= 24 && dado < 44 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ESCANEAR, 120);
+		} else if (dado >= 44 && dado < 56 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 70);
+		} else if (dado >= 56 && dado < 70 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 70 && dado < 86 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ESTIRAR_COLA, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 62 ? 1 : dado < 90 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 1.2 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.KELP) || s.is(Items.SEAGRASS);

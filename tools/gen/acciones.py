@@ -471,6 +471,18 @@ def animales():
         dict(n='ONDULAR', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('mid', 'ry', 0.0, 0.45, 1.0), P_('rear', 'ry', 0.0, 0.6, 1.0, -1.0), P_('head', 'ry', 0.0, 0.3, 1.0, 1.0)], vista=1),
     ])
+    a['iguana_marina'] = dict(clase='IguanaMarina', cuello=False, partes={}, acciones=[
+        dict(n='CABECEO', peso=24, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.1, 0.45, 3.0), P_('head', 'y', -0.8), P_('rf', 'rx', -0.15), P_('lf', 'rx', -0.15)], vista=1),
+        dict(n='ESCANEAR', peso=20, dur=120, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.8, 1.0), P_('head', 'rx', -0.15), P_('body', 'ry', 0.0, 0.08, 1.0, 0.8)], vista=3),
+        dict(n='BOSTEZAR', peso=12, dur=70, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.6, 0.08, 1.2), P_('head', 'rx', -0.3)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rh', 'rx', -0.5, 0.5, 2.8), P_('body', 'rz', 0.06), P_('head', 'ry', 0.4)], vista=1),
+        dict(n='ESTIRAR_COLA', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', -0.35), P_('tail', 'ry', 0.0, 0.3, 1.0), P_('tailTip', 'ry', 0.0, 0.4, 1.0, -1.0), P_('head', 'rx', -0.2)], vista=0),
+    ])
     return a
 
 
