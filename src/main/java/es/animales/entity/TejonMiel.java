@@ -122,6 +122,11 @@ public class TejonMiel extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.getTarget() != null) return;
 		if (this.colmena == null && this.tickCount % 100 == 0) {   // busca colmenas llenas
 			for (BlockPos p : BlockPos.betweenClosed(this.blockPosition().offset(-8, -3, -8), this.blockPosition().offset(8, 4, 8))) {
@@ -150,6 +155,51 @@ public class TejonMiel extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, CAVAR = 2, GRUNIR = 3, RASCARSE = 4, ALERTA = 5, TUMBARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(CAVAR, 110);
+		} else if (dado >= 44 && dado < 58 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(GRUNIR, 80);
+		} else if (dado >= 58 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 72 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 100);
+		} else if (dado >= 90 && dado < 114 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 1.4F);
+			}
+		}
+		if (accion == CAVAR) {
+			if (pasados % 9 == 6) {
+				this.playSound(SoundEvents.ARMADILLO_STEP, 0.3F, 0.9F);
+			}
+		}
+		if (accion == GRUNIR) {
+			if (pasados % 16 == 6) {
+				this.playSound(SoundEvents.FOX_AGGRO, 0.35F, 0.7F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

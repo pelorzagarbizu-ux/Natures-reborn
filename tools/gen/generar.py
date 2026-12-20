@@ -123,7 +123,7 @@ ANIMALES = {
     'demonio_tasmania': ('DemonioTasmaniaLayer', {'variantes': 4}),
     'wombat': ('WombatLayer', {'variantes': 4}),
     'equidna': ('EquidnaLayer', {'variantes': 4}),
-    'tejon_miel': ('TejonMielLayer', {}),
+    'tejon_miel': ('TejonMielLayer', {'variantes': 4}),
     'marmota': ('MarmotaLayer', {}),
     'liebre_artica': ('LiebreArticaLayer', {'hembra': True}),
     'kiwi': ('KiwiLayer', {}),
