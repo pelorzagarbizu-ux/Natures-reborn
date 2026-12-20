@@ -116,7 +116,7 @@ ANIMALES = {
     'yak': ('YakLayer', {'variantes': 4}),
     'lobo_iberico': ('LoboIbericoLayer', {'variantes': 4}),
     'puma': ('PumaLayer', {'variantes': 4}),
-    'caracal': ('CaracalLayer', {}),
+    'caracal': ('CaracalLayer', {'variantes': 4}),
     'fenec': ('FenecLayer', {}),
     'pangolin': ('PangolinLayer', {}),
     'puercoespin': ('PuercoespinLayer', {}),
