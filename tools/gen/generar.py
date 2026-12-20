@@ -143,6 +143,7 @@ ANIMALES = {
     'narval': ('NarvalLayer', {'variantes': 4}),
     'medusa': ('MedusaLayer', {'variantes': 4}),
     'cangrejo': ('CangrejoLayer', {'variantes': 4}),
+    'topo_nariz_estrellada': ('TopoNarizEstrelladaLayer', {'variantes': 4}),
 }
 
 

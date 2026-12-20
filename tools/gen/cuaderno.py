@@ -75,9 +75,12 @@ for i in PECES:
 
 import cuarta as _c4
 D.update(_c4.CUADERNO)
+import quinta as _c5
+D.update(_c5.CUADERNO)
 
 
 from cuaderno_en import EN, HAB_EN, ESPECIAL_EN, PEZ_GENERICO_EN, COME_PEZ_EN, NOMBRES_VANILLA
+EN.update(_c5.CUADERNO_EN)
 for _i in PECES:
     EN[_i] = (HAB_EN[HAB[_i]], COME_PEZ_EN, 'Passive' if _i != 'pirana' else 'Hostile', ESPECIAL_EN.get(_i, PEZ_GENERICO_EN))
 assert set(EN) >= set(ANIMALES), sorted(set(ANIMALES) - set(EN))

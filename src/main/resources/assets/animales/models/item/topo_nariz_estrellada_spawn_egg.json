@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/topo_nariz_estrellada_spawn_egg"
+  }
+}

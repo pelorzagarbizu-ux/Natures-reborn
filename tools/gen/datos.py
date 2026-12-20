@@ -138,5 +138,8 @@ OBJETOS.update(_t.OBJETOS)
 import cuarta as _c4
 ANIMALES.update(_c4.ANIMALES)
 OBJETOS.update(_c4.OBJETOS)
+import quinta as _c5
+ANIMALES.update(_c5.ANIMALES)
+OBJETOS.update(_c5.OBJETOS)
 import funciones as _f
 OBJETOS.update(_f.OBJETOS)

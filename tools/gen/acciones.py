@@ -1183,6 +1183,20 @@ def animales():
         dict(n='SALUDAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('pincL', 'rx', -0.7), P_('pincL', 'rz', 0.0, 0.4, 1.4), P_('tipL', 'rx', 0.2, 0.2, 1.4)], vista=2),
     ])
+    a['topo_nariz_estrellada'] = dict(clase='TopoNarizEstrellada', cuello=False, partes={}, acciones=[
+        dict(n='CAVAR', peso=22, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=('DIRT', 6), pose=[
+            P_('rf', 'rx', 0.0, 0.9, 1.8), P_('lf', 'rx', 0.0, 0.9, 1.8, 3.1), P_('body', 'rx', 0.15), P_('head', 'rx', 0.4)], vista=2),
+        dict(n='OLER', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('star', 'rz', 0.0, 0.5, 2.0), P_('head', 'rx', -0.25), P_('head', 'ry', 0.0, 0.3, 0.4)], vista=2),
+        dict(n='TOCAR_SUELO', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.6, 0.1, 1.5), P_('star', 'rx', 0.0, 0.35, 3.0), P_('body', 'rx', 0.1)], vista=2),
+        dict(n='LIMPIAR_MANOS', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.3, 0.2, 1.4), P_('lf', 'rx', -1.3, 0.2, 1.4, 2.0), P_('head', 'rx', 0.3), P_('body', 'rx', -0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.2), P_('rf', 'rx', -0.7), P_('lf', 'rx', -0.7), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='ESCUCHAR', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.5, 0.35), P_('head', 'rx', -0.2), P_('star', 'rz', 0.0, 0.2, 1.0)], vista=1),
+    ])
     return a
 
 
@@ -1274,6 +1288,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres = dict(puas='quills', puasD='right_quills', puasI='left_quills', rc='right_crest', lc='left_crest', body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
+    nombres.update(dict(star='star'))
     nombres.update(dict(pincR='right_claw', pincL='left_claw', tipR='right_pincer_tip', tipL='left_pincer_tip', ojos='eyes', **{'pr%d' % k: 'right_leg_%d' % k for k in range(4)}, **{'pl%d' % k: 'left_leg_%d' % k for k in range(4)}))
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
     nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
