@@ -81,8 +81,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -139,11 +139,14 @@ public class Pangolin extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		boolean bola = this.enrollado();
 		this.enrollar();
 		if (bola) this.playSound(SoundEvents.ARMADILLO_HURT_REDUCED, 1.0F, 1.0F);
-		return super.hurtServer(level, source, bola ? damage * 0.2F : damage);
+		return super.hurt(source, bola ? damage * 0.2F : damage);
 	}
 
 	@Override

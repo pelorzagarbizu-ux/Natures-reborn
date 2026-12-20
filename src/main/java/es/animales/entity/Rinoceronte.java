@@ -161,7 +161,7 @@ public class Rinoceronte extends AnimalBase {
 			r.setDeltaMovement(r.direccion.x * 0.55, r.getDeltaMovement().y, r.direccion.z * 0.55);
 			if (r.level() instanceof ServerLevel sl) {
 				for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, r.getBoundingBox().inflate(0.4), e -> e != r && !(e instanceof Rinoceronte))) {
-					e.hurtServer(sl, r.damageSources().mobAttack(r), 12.0F);
+					e.hurt(r.damageSources().mobAttack(r), 12.0F);
 					e.push(r.direccion.x * 1.8, 0.0, r.direccion.z * 1.8);
 					e.push(0, 0.5, 0);
 					r.cargando = 0;

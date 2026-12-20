@@ -53,8 +53,11 @@ public class Cebra extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
-		boolean r = super.hurtServer(level, source, damage);
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
+		boolean r = super.hurt(source, damage);
 		if (r && source.getEntity() instanceof LivingEntity atacante) {
 			for (Cebra c : Util.cerca(this, Cebra.class, 14)) {
 				c.setLastHurtByMob(atacante);   // la manada entera sale corriendo
@@ -128,7 +131,7 @@ public class Cebra extends AnimalBase {
 			Vec3 haciaEl = a.position().subtract(this.position()).normalize();
 			if (detras.dot(haciaEl) > 0.3) {
 				this.animacionEspecial(ESP_COZ);
-				a.hurtServer(level, this.damageSources().mobAttack(this), 5.0F);
+				a.hurt(this.damageSources().mobAttack(this), 5.0F);
 				a.push(-detras.x * 0.9, 0.3, -detras.z * 0.9);
 				this.playSound(SoundEvents.HORSE_ANGRY, 1.0F, 1.2F);
 				this.esperaCoz = 40;

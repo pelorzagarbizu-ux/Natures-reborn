@@ -11,8 +11,8 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 
 /**
  * León: agresivo y cazador en manada. Los machos tienen melena. Ruge al ver a su presa y avisa a la manada;

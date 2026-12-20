@@ -123,8 +123,11 @@ public class OsoPolar extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float amount) {
-		boolean r = super.hurtServer(level, source, amount);
+	public boolean hurt(final DamageSource source, final float amount) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, amount);
+		}
+		boolean r = super.hurt(source, amount);
 		if (r && this.erguido == 0 && !this.isInWater()) {
 			this.erguido = 40;
 			this.animacionEspecial(ESP_RUGIR);

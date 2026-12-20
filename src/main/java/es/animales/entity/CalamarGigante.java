@@ -49,12 +49,15 @@ public class CalamarGigante extends AnimalBase {
 		objetivo.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2), this);
 		Vec3 tiron = this.position().subtract(objetivo.position()).normalize().scale(0.6);
 		objetivo.push(tiron.x, tiron.y, tiron.z);
-		objetivo.hurtServer(level, this.damageSources().mobAttack(this), 0.0F);
+		objetivo.hurt(this.damageSources().mobAttack(this), 0.0F);
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
-		boolean r = super.hurtServer(level, source, damage);
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
+		boolean r = super.hurt(source, damage);
 		if (r && this.recargaTinta == 0) {
 			this.recargaTinta = 200;
 			this.playSound(SoundEvents.SQUID_SQUIRT, 1.5F, 0.6F);

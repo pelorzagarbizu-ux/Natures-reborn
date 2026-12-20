@@ -39,8 +39,11 @@ public class Mofeta extends AnimalBase {
 	@Override public Sonidos sonidos() { return SONIDOS; }
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
-		boolean r = super.hurtServer(level, source, damage);
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
+		boolean r = super.hurt(source, damage);
 		if (r && this.recarga == 0 && source.getEntity() != null) {
 			this.rociar(level);
 		}

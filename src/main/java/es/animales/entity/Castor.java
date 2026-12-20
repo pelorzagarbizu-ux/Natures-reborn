@@ -25,8 +25,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -140,9 +140,12 @@ public class Castor extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		this.entityData.set(DATA_DORMIDO, false);
-		boolean r = super.hurtServer(level, source, damage);
+		boolean r = super.hurt(source, damage);
 		if (r && this.isAlive()) {
 			// coletazo de alarma: todos los castores cercanos se sumergen
 			this.animacionEspecial(ESP_COLETAZO);

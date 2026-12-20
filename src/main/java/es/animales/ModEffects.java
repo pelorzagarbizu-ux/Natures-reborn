@@ -24,7 +24,7 @@ public final class ModEffects {
 
 		@Override
 		public boolean applyEffectTick(final ServerLevel level, final LivingEntity e, final int nivel) {
-			e.hurtServer(level, e.damageSources().magic(), 1.0F);
+			e.hurt(e.damageSources().magic(), 1.0F);
 			return true;
 		}
 

@@ -81,8 +81,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -132,14 +132,17 @@ public class Equidna extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		boolean ya = this.escondida > 0;
 		this.escondida = 120;
 		if (!ya) {
 			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
 				this.getX(), this.getY() + 0.1, this.getZ(), 15, 0.3, 0.1, 0.3, 0.05);
 		}
-		return super.hurtServer(level, source, ya ? damage * 0.4F : damage);
+		return super.hurt(source, ya ? damage * 0.4F : damage);
 	}
 
 	private int huevo;   // ticks que le quedan al huevo en la bolsa

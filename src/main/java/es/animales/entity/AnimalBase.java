@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -35,8 +36,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -119,7 +120,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	public void baseTick() {
 		super.baseTick();
 		if (this.acuatico() && this.isAlive() && !this.isInWater() && this.level() instanceof ServerLevel sl && this.tickCount % 20 == 0) {
-			this.hurtServer(sl, this.damageSources().dryOut(), 2.0F);
+			this.hurt(this.damageSources().dryOut(), 2.0F);
 		}
 	}
 
@@ -284,16 +285,18 @@ public abstract class AnimalBase extends TamableAnimal {
 	protected void ponerTinte(final int color) { this.entityData.set(DATA_TINTE, color); }
 
 	@Override
-	protected void addAdditionalSaveData(final ValueOutput out) {
-		super.addAdditionalSaveData(out);
+	public void addAdditionalSaveData(final CompoundTag tag) {
+		final ValueOutput out = new ValueOutput(tag);
+		super.addAdditionalSaveData(tag);
 		out.putInt("variante", this.variante());
 		out.putBoolean("collar", this.collar);
 		this.guardarPropio(out);
 	}
 
 	@Override
-	protected void readAdditionalSaveData(final ValueInput in) {
-		super.readAdditionalSaveData(in);
+	public void readAdditionalSaveData(final CompoundTag tag) {
+		final ValueInput in = new ValueInput(tag);
+		super.readAdditionalSaveData(tag);
 		this.entityData.set(DATA_VARIANTE, in.getIntOr("variante", this.variante()));
 		this.collar = in.getBooleanOr("collar", false);
 		this.leerPropio(in);

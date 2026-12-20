@@ -79,9 +79,12 @@ public class Escorpion extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		this.entityData.set(DATA_ENTERRADO, false);
-		return super.hurtServer(level, source, damage);
+		return super.hurt(source, damage);
 	}
 
 	@Override

@@ -81,8 +81,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -123,7 +123,7 @@ public class Puercoespin extends AnimalBase {
 					if (this.erizado <= 0) this.playSound(SoundEvents.ARMADILLO_ROLL, 0.8F, 1.6F);
 					this.erizado = 60;
 					if (v.getBoundingBox().inflate(0.3).intersects(this.getBoundingBox())) {
-						v.hurtServer(sl, this.damageSources().thorns(this), 2.0F);
+						v.hurt(this.damageSources().thorns(this), 2.0F);
 					}
 				}
 			}
@@ -131,12 +131,15 @@ public class Puercoespin extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		if (source.getDirectEntity() instanceof LivingEntity atacante && atacante != this) {
-			atacante.hurtServer(level, this.damageSources().thorns(this), 3.0F);   // se pincha
+			atacante.hurt(this.damageSources().thorns(this), 3.0F);   // se pincha
 		}
 		this.erizado = 100;
-		return super.hurtServer(level, source, damage);
+		return super.hurt(source, damage);
 	}
 
 	@Override

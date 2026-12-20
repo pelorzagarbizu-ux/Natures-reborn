@@ -48,7 +48,7 @@ public class Jaguar extends AnimalBase {
 	@Override
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
 		if (this.estaAcechando() || objetivo.getHealth() < objetivo.getMaxHealth() * 0.4F) {
-			objetivo.hurtServer(level, this.damageSources().mobAttack(this), 6.0F);   // mordisco al cráneo
+			objetivo.hurt(this.damageSources().mobAttack(this), 6.0F);   // mordisco al cráneo
 			this.playSound(SoundEvents.PLAYER_ATTACK_CRIT, 1.0F, 0.6F);
 		}
 	}

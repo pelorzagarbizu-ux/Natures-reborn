@@ -51,7 +51,7 @@ public class Cocodrilo extends AnimalBase {
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
 		if (this.random.nextInt(3) == 0) {
 			this.animacionEspecial(ESP_GIRO);
-			objetivo.hurtServer(level, this.damageSources().mobAttack(this), 3.0F);
+			objetivo.hurt(this.damageSources().mobAttack(this), 3.0F);
 			this.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, 0.6F);
 		}
 	}

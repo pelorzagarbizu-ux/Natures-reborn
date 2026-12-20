@@ -43,14 +43,17 @@ public class TortugaGigante extends AnimalBase {
 	public boolean escondida() { return this.entityData.get(DATA_ESCONDIDA); }
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		boolean yaEscondida = this.escondida();
 		this.escondida = TICKS_ESCONDIDA;
 		if (!yaEscondida) {
 			this.entityData.set(DATA_ESCONDIDA, true);
 			this.playSound(SoundEvents.ARMADILLO_ROLL, 0.8F, 0.5F);
 		}
-		return super.hurtServer(level, source, yaEscondida ? damage * 0.2F : damage);
+		return super.hurt(source, yaEscondida ? damage * 0.2F : damage);
 	}
 
 	@Override

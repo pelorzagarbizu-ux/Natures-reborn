@@ -35,12 +35,15 @@ public class Ornitorrinco extends AnimalBase {
 	@Override protected boolean anfibio() { return true; }
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		Entity a = source.getEntity();
 		if (a instanceof LivingEntity vivo && a == source.getDirectEntity() && vivo != this) {
 			vivo.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 1), this);   // espolón
 		}
-		return super.hurtServer(level, source, damage);
+		return super.hurt(source, damage);
 	}
 
 	@Override

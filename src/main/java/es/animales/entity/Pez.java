@@ -77,7 +77,7 @@ public class Pez extends AbstractSchoolingFish {
 	@Override
 	public void playerTouch(final Player player) {
 		if ("pez_leon".equals(this.especie()) && player instanceof ServerPlayer sp && !player.isCreative()
-				&& player.hurtServer(sp.level(), this.damageSources().mobAttack(this), 1.0F)) {
+				&& player.hurt(this.damageSources().mobAttack(this), 1.0F)) {
 			player.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
 		}
 	}

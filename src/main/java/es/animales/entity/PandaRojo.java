@@ -45,7 +45,7 @@ public class PandaRojo extends AnimalBase {
 
 	@Override
 	public boolean hurtServer(final net.minecraft.server.level.ServerLevel level, final net.minecraft.world.damagesource.DamageSource source, final float damage) {
-		boolean r = super.hurtServer(level, source, damage);
+		boolean r = super.hurt(source, damage);
 		if (r) {
 			this.animacionEspecial(ESP_SUSTO);
 		}

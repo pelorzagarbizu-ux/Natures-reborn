@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import es.animales.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -39,8 +40,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 /** Erizo: pacífico y domesticable con bayas dulces. Si le atacan se hace bola y pincha. */
@@ -121,14 +122,16 @@ public class Erizo extends TamableAnimal {
 	}
 
 	@Override
-	protected void addAdditionalSaveData(final ValueOutput out) {
-		super.addAdditionalSaveData(out);
+	public void addAdditionalSaveData(final CompoundTag tag) {
+		final ValueOutput out = new ValueOutput(tag);
+		super.addAdditionalSaveData(tag);
 		out.putInt("variante", this.variante());
 	}
 
 	@Override
-	protected void readAdditionalSaveData(final ValueInput in) {
-		super.readAdditionalSaveData(in);
+	public void readAdditionalSaveData(final CompoundTag tag) {
+		final ValueInput in = new ValueInput(tag);
+		super.readAdditionalSaveData(tag);
 		this.fijarVariante(in.getIntOr("variante", this.variante()));
 	}
 
@@ -294,7 +297,10 @@ public class Erizo extends TamableAnimal {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
 		if (this.isInvulnerableTo(level, source)) {
 			return false;
 		}
@@ -306,12 +312,12 @@ public class Erizo extends TamableAnimal {
 			boolean eraBola = this.estaHechoBola();
 			this.hacerseBola();
 			if (cuerpoACuerpo && !this.isOwnedBy(vivo)) {
-				vivo.hurtServer(level, this.damageSources().thorns(this), DANO_PINCHAZO);
+				vivo.hurt(this.damageSources().thorns(this), DANO_PINCHAZO);
 			}
 			// Hecho bola, las púas le protegen: la mitad de daño.
-			return super.hurtServer(level, source, eraBola ? damage * 0.5F : damage);
+			return super.hurt(source, eraBola ? damage * 0.5F : damage);
 		}
-		return super.hurtServer(level, source, damage);
+		return super.hurt(source, damage);
 	}
 
 	@Override

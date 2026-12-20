@@ -81,8 +81,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import es.animales.port.ValueInput;
+import es.animales.port.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -142,7 +142,7 @@ public class Chimpance extends AnimalBase {
 				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.STICK), p.x, p.y, p.z, 1, 0, 0, 0, 0);
 			}
 			if (this.random.nextFloat() < 0.7F) {
-				t.hurtServer(level, this.damageSources().mobAttack(this), 2.0F);
+				t.hurt(this.damageSources().mobAttack(this), 2.0F);
 			}
 		}
 	}

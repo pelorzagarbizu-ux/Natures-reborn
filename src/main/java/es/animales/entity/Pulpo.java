@@ -71,8 +71,11 @@ public class Pulpo extends AnimalBase {
 	}
 
 	@Override
-	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
-		boolean r = super.hurtServer(level, source, damage);
+	public boolean hurt(final DamageSource source, final float damage) {
+		if (!(this.level() instanceof ServerLevel level)) {
+			return super.hurt(source, damage);
+		}
+		boolean r = super.hurt(source, damage);
 		if (r && this.tinta == 0 && this.isAlive()) {
 			this.tinta = 100;
 			this.playSound(SoundEvents.SQUID_SQUIRT, 1.0F, 1.0F);
