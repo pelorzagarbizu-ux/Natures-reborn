@@ -114,6 +114,11 @@ public class Castor extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		boolean dia = Util.esDeDia(level);
 		boolean enCasa = this.hogar != null && this.blockPosition().closerThan(this.hogar, 2.5);
 		boolean dormir = dia && (enCasa || this.hogar == null && this.random.nextInt(10) == 0 && !this.isInWater())
@@ -175,6 +180,36 @@ public class Castor extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, LIMPIARSE = 2, MASTICAR = 3, OLFATEAR = 4, RASCARSE = 5, SACUDIRSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 18 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(ERGUIRSE, 110);
+		} else if (dado >= 18 && dado < 36 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(LIMPIARSE, 100);
+		} else if (dado >= 36 && dado < 52 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(MASTICAR, 100);
+		} else if (dado >= 52 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(OLFATEAR, 90);
+		} else if (dado >= 74 && dado < 88 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 88 && dado < 102 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.dormido()) {
+			this.empezarAccion(SACUDIRSE, 60);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 42 ? 0 : dado < 72 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
