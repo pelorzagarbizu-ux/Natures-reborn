@@ -160,13 +160,13 @@ def modelo():
         C((-1, 0.5, -2.5 - 0.5), (2, 2, 1), pelo, clave='pecho'),
     ], hijos=[
         P('right_wing', (-1.5, -2, -2.5 + 0.5), cajas=[
-            C((-1, 0, 0), (1, 5, 7), ala_l, clave='ala'),
-            C((-1.5, 0, 0), (1, 5, 1), hueso_l, clave='brazo'),
+            C((-1, 0, 0), (1, 12, 7), ala_l, clave='ala'),
+            C((-1.5, 0, 0), (1, 12, 1), hueso_l, clave='brazo'),
             C((-1.5, -1, -0.5), (1, 1, 1), garra_l, clave='pulgar'),
             C((-1.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')]),
         P('left_wing', (1.5, -2, -2.5 + 0.5), cajas=[
-            C((0, 0, 0), (1, 5, 7), ala_l, clave='ala'),
-            C((0.5, 0, 0), (1, 5, 1), hueso_l, clave='brazo'),
+            C((0, 0, 0), (1, 12, 7), ala_l, clave='ala'),
+            C((0.5, 0, 0), (1, 12, 1), hueso_l, clave='brazo'),
             C((0.5, -1, -0.5), (1, 1, 1), garra_l, clave='pulgar'),
             C((0.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')]),
         cola,

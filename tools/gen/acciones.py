@@ -1337,7 +1337,7 @@ def animales():
         dict(n='ORIENTAR_OREJAS', peso=20, dur=90, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('re', 'rz', 0.0, 0.35, 5.0), P_('le', 'rz', 0.0, -0.35, 5.0, 1.5), P_('head', 'ry', 0.0, 0.3, 1.0)], vista=2),
         dict(n='HUSMEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.15, 6.0), P_('head', 'ry', 0.0, 0.25, 1.2)], vista=2),
         dict(n='ENVOLVERSE', peso=14, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', -0.35), P_('lw', 'rz', 0.35), P_('head', 'rx', 0.45), P_('body', 'y', 0.5)], vista=0),
-        dict(n='ESTIRAR_ALA', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', 1.2, 0.05, 1.0), P_('head', 'rz', 0.2), P_('body', 'rz', -0.1)], vista=0),
+        dict(n='ESTIRAR_ALA', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', 1.2, 0.05, 1.0), P_('rw', 'sy', 0.65), P_('head', 'rz', 0.2), P_('body', 'rz', -0.1)], vista=0),
         dict(n='ASEARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rl', 'rx', -1.2, 0.5, 7.0), P_('head', 'rz', 0.3)], vista=2),
         dict(n='CHILLAR', peso=12, dur=70, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.4, 0.1, 8.0), P_('re', 'rz', 0.2, 0.15, 8.0), P_('le', 'rz', -0.2, -0.15, 8.0)], vista=2),
     ])

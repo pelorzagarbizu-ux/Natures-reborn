@@ -18,6 +18,8 @@ public class MurcielagoHerraduraModel extends Ave4Model {
 
 	@Override
 	protected void extra(final AnimalRenderState s, final float t) {
+		float abierta = 0.35F + 0.65F * s.valor[1];   // alas plegadas en reposo, desplegadas del todo en vuelo
+		rw.yScale = abierta; lw.yScale = abierta;
 		if (s.accion != 0) {
 			this.accion(s);
 		}
@@ -45,6 +47,7 @@ public class MurcielagoHerraduraModel extends Ave4Model {
 			}
 			case MurcielagoHerradura.ESTIRAR_ALA -> {
 				rw.zRot += (1.2F + 0.05F * Mth.sin(t * 1F)) * e;
+				rw.yScale += (0.65F) * e;
 				head.zRot += (0.2F) * e;
 				body.zRot += (-0.1F) * e;
 			}
