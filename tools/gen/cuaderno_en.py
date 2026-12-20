@@ -93,7 +93,7 @@ EN = {
  'cobra': ('Jungle and savanna', 'Rabbits and chickens', 'Neutral', 'King (olive banded), Indian spectacled (hood mark), black spitting (white throat) or Egyptian (golden, rare). It rears up and spreads its hood, sways, scans, yawns and undulates.'),
  'orca': ('Cold oceans', 'Fish, seals and penguins', 'Neutral, in groups', 'Classic, Antarctic (grey cape, yellowish tint), open-saddle or leucistic (almost white, rare). It glides with its fins out, sweeps its head, echolocates, slaps the water with a fin, rolls and stretches; it still spy-hops.'),
  'ballena': ('Deep ocean', 'Plankton', 'Passive', 'Dark humpback, white-finned, mottled grey (with barnacles) or white (albino, rare). It glides with its fins out, slaps the water, rolls slowly, stretches, nods and opens its mouth; it still sings, breaches and slaps its tail.'),
- 'narval': ('Frozen oceans', 'Fish', 'Neutral', 'Its spiral tusk is as long as two people.'),
+ 'narval': ('Frozen oceans', 'Fish', 'Neutral', 'Mottled, pale elder, blue-grey juvenile (smaller) or leucistic (white, rare). It glides with its fins out, fences with its tusk, echolocates, stretches, rolls and nods; it still rolls belly-up and crosses tusks.'),
  'medusa': ('Oceans', 'Plankton', 'Passive', 'Glows in the dark. Touch it and it stings.'),
  'cangrejo': ('Beaches and rocks', 'Algae and fish', 'Neutral', 'Walks sideways and threatens with its claws.'),
 }

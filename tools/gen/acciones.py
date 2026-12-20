@@ -1140,6 +1140,20 @@ def animales():
         dict(n='ABRIR_BOCA', peso=14, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('jaw', 'rx', 0.5, 0.06, 1.0), P_('head', 'rx', -0.12)], vista=1),
     ])
+    a['narval'] = dict(clase='Narval', cuello=False, partes={}, acciones=[
+        dict(n='PLANEAR', peso=22, dur=150, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rfin', 'rz', 0.3), P_('lfin', 'rz', -0.3), P_('body', 'rx', -0.05), P_('head', 'rx', -0.05)], vista=0),
+        dict(n='ESGRIMA', peso=18, dur=110, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.5, 2.5), P_('head', 'rx', -0.3), P_('body', 'rx', -0.15)], vista=3),
+        dict(n='ECOLOCALIZAR', peso=16, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.0, 0.06, 8.0), P_('head', 'ry', 0.0, 0.3, 1.0)], vista=1),
+        dict(n='ESTIRARSE', peso=12, dur=110, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.15), P_('tail', 'rx', -0.45), P_('head', 'rx', -0.25)], vista=1),
+        dict(n='BALANCEO', peso=16, dur=140, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.5, 1.0), P_('rfin', 'rz', 0.2, 0.2, 1.0), P_('lfin', 'rz', -0.2, -0.2, 1.0)], vista=3),
+        dict(n='CABECEO', peso=16, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.0, 0.3, 1.0), P_('body', 'rx', 0.0, 0.08, 1.0, 0.5)], vista=1),
+    ])
     return a
 
 

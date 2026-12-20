@@ -122,6 +122,11 @@ public class Narval extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 2 ? 0.75 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		// dos narvales juntos: a veces cruzan los colmillos ("tusking")
 		if (this.tickCount % 200 == 0 && this.random.nextInt(3) == 0) {
 			for (Narval o : Util.cerca(this, Narval.class, 4)) {
@@ -134,6 +139,36 @@ public class Narval extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PLANEAR = 1, ESGRIMA = 2, ECOLOCALIZAR = 3, ESTIRARSE = 4, BALANCEO = 5, CABECEO = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(PLANEAR, 150);
+		} else if (dado >= 22 && dado < 40 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ESGRIMA, 110);
+		} else if (dado >= 40 && dado < 56 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ECOLOCALIZAR, 100);
+		} else if (dado >= 56 && dado < 68 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ESTIRARSE, 110);
+		} else if (dado >= 68 && dado < 84 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(BALANCEO, 140);
+		} else if (dado >= 84 && dado < 100 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(CABECEO, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 50 ? 0 : dado < 74 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
