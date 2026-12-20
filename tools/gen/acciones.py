@@ -1397,6 +1397,14 @@ def animales():
         dict(n='ESTIRAR_PATAS', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rh', 'rx', 1.0), P_('lh', 'rx', 1.0), P_('body', 'rx', -0.1)], vista=1),
         dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3)], vista=2),
     ])
+    a['arana_ciega'] = dict(clase='AranaCiega', cuello=False, partes={}, acciones=[
+        dict(n='PALPAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.2, 0.12, 2.4), P_('rf', 'rx', -0.5, 0.25, 2.4), P_('lf', 'rx', -0.5, 0.25, 2.4, 1.5)], vista=2),
+        dict(n='LIMPIAR_PATAS', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -0.9, 0.3, 1.8), P_('lf', 'rx', -0.9, 0.3, 1.8, 1.5), P_('head', 'rx', 0.2)], vista=2),
+        dict(n='BALANCEARSE', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.1, 1.6), P_('head', 'rz', 0.0, 0.08, 1.6)], vista=2),
+        dict(n='ASEARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.3), P_('rf', 'rx', -1.0, 0.2, 2.0), P_('lf', 'rx', -1.0, 0.2, 2.0, 0.8)], vista=2),
+        dict(n='ENCOGERSE', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.2), P_('rf', 'rx', 0.5), P_('lf', 'rx', 0.5), P_('rh', 'rx', -0.4), P_('lh', 'rx', -0.4)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2)], vista=2),
+    ])
     return a
 
 

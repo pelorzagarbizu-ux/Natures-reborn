@@ -171,6 +171,7 @@ public final class CuadernoDatos {
 		ORDEN.add("salangana");
 		ORDEN.add("rana_cueva");
 		ORDEN.add("sapo_partero");
+		ORDEN.add("arana_ciega");
 		TOTAL = ORDEN.size();
 	}
 }
