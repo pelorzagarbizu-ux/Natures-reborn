@@ -75,7 +75,7 @@ EN = {
  'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Black crested, brown Indian, Cape (very white) or albino (rare). It sniffs, gnaws, rattles its quills, scratches, keeps watch and lies down; when angry it raises its quills.'),
  'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Black with a white stripe, double white patch, grey-brown or albino (rare). It sniffs, snarls with its mouth open, listens, scratches, stretches and lies down; it still screeches when attacking.'),
  'wombat': ('Plateaus', 'Wheat and carrots', 'Passive', 'Common brown, pale grey hairy-nosed, dark brown or albino (rare). It sniffs, scratches the ground, gnaws, scratches itself, listens and lies down; it still digs burrows.'),
- 'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Lays eggs. Buries itself when scared.'),
+ 'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Cream Australian, furry Tasmanian, black New Guinea or albino (rare). It sniffs, hunts ants with its tongue, scratches, keeps watch and lies down; it buries itself when scared.'),
  'tejon_miel': ('Savannas', 'Honey', 'Neutral, fearless', 'Raids beehives and venom does not affect it.'),
  'marmota': ('Meadows and mountains', 'Carrots and grass', 'Passive', 'Whistles to warn the others when it sees you.'),
  'liebre_artica': ('Snow', 'Carrots', 'Passive', 'White in the snow and brown away from it.'),
