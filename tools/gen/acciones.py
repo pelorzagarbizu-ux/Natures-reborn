@@ -1126,6 +1126,20 @@ def animales():
         dict(n='ESTIRARSE', peso=12, dur=110, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('body', 'rx', -0.15), P_('tail', 'rx', -0.5), P_('head', 'rx', -0.2), P_('jaw', 'rx', 0.25)], vista=1),
     ])
+    a['ballena'] = dict(clase='Ballena', cuello=False, partes={}, acciones=[
+        dict(n='PLANEAR', peso=22, dur=170, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rfin', 'rz', 0.35), P_('lfin', 'rz', -0.35), P_('body', 'rx', -0.05), P_('head', 'rx', -0.05)], vista=0),
+        dict(n='ALETA_AL_AGUA', peso=14, dur=120, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rfin', 'rz', 1.0, 0.45, 2.5), P_('body', 'rz', 0.2), P_('head', 'ry', 0.15)], vista=0),
+        dict(n='GIRAR_LENTO', peso=16, dur=160, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.55, 0.8), P_('rfin', 'rz', 0.25, 0.2, 0.8), P_('lfin', 'rz', -0.25, -0.2, 0.8)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=130, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.12), P_('tail', 'rx', -0.35), P_('head', 'rx', -0.15), P_('rfin', 'rz', 0.5), P_('lfin', 'rz', -0.5)], vista=1),
+        dict(n='CABECEO', peso=18, dur=110, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.0, 0.25, 1.0), P_('body', 'rx', 0.0, 0.07, 1.0, 0.5), P_('tail', 'rx', 0.0, 0.2, 1.0, 1.0)], vista=1),
+        dict(n='ABRIR_BOCA', peso=14, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.5, 0.06, 1.0), P_('head', 'rx', -0.12)], vista=1),
+    ])
     return a
 
 
