@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.PinguinoMacaroni;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -38,6 +39,48 @@ public class PinguinoMacaroniModel extends AnimalModel {
 		}
 		if (s.sentado) {
 			body.y += 1F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case PinguinoMacaroni.ALISARSE -> {
+				head.xRot += (0.7F + 0.1F * Mth.sin(t * 3F)) * e;
+				head.zRot += (0.5F + 0.2F * Mth.sin(t * 1.5F)) * e;
+				rw.zRot += (0.35F + 0.1F * Mth.sin(t * 3F)) * e;
+			}
+			case PinguinoMacaroni.SACUDIR_ALETAS -> {
+				rw.zRot += (0.9F + 0.45F * Mth.sin(t * 6F)) * e;
+				lw.zRot += (-0.9F + -0.45F * Mth.sin(t * 6F)) * e;
+				body.xRot += (-0.05F) * e;
+			}
+			case PinguinoMacaroni.MIRAR_AL_LADO -> {
+				head.yRot += (0.8F * Mth.sin(t * 0.8F)) * e;
+				head.zRot += (0.15F * Mth.sin(t * 1.6F)) * e;
+			}
+			case PinguinoMacaroni.RASCARSE -> {
+				rl.xRot += (-1F + 0.45F * Mth.sin(t * 4F)) * e;
+				body.zRot += (0.12F) * e;
+				head.zRot += (0.3F + 0.1F * Mth.sin(t * 4F)) * e;
+			}
+			case PinguinoMacaroni.ESTIRAR_ALETAS -> {
+				rw.zRot += (1.2F + 0.08F * Mth.sin(t * 1F)) * e;
+				lw.zRot += (-1.2F + -0.08F * Mth.sin(t * 1F)) * e;
+				head.xRot += (-0.55F) * e;
+				body.xRot += (-0.1F) * e;
+			}
+			case PinguinoMacaroni.AGITAR_PENACHOS -> {
+				rc.yRot += (0.45F * Mth.sin(t * 5F)) * e;
+				lc.yRot += (-0.45F * Mth.sin(t * 5F)) * e;
+				head.zRot += (0.2F * Mth.sin(t * 2.5F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

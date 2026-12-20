@@ -48,7 +48,7 @@ ANIMALES = {
     'pinguino': ('PinguinoLayer', {'variantes': 4}),
     'morsa': ('MorsaLayer', {'variantes': 4}),
     'mapache': ('MapacheLayer', {'variantes': 4}),
-    'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
+    'pinguino_macaroni': ('PinguinoMacaroniLayer', {'variantes': 4}),
     'panda_rojo': ('PandaRojoLayer', {'variantes': 4}),
     # ---- tercera tanda ----
     'lince': ('LinceLayer', {'variantes': 4}),

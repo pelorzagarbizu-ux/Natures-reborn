@@ -726,6 +726,20 @@ def animales():
         dict(n='ESTIRARSE', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()', sonido=None, polvo=None, pose=[
             P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', 0.25), P_('body', 'rx', 0.1), P_('rh', 'rx', 0.2), P_('lh', 'rx', 0.2)], vista=0),
     ])
+    a['pinguino_macaroni'] = dict(clase='PinguinoMacaroni', cuello=False, partes={}, acciones=[
+        dict(n='ALISARSE', peso=22, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.7, 0.1, 3.0), P_('head', 'rz', 0.5, 0.2, 1.5), P_('rw', 'rz', 0.35, 0.1, 3.0)], vista=0),
+        dict(n='SACUDIR_ALETAS', peso=16, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 0.9, 0.45, 6.0), P_('lw', 'rz', -0.9, -0.45, 6.0), P_('body', 'rx', -0.05)], vista=0),
+        dict(n='MIRAR_AL_LADO', peso=20, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.8, 0.8), P_('head', 'rz', 0.0, 0.15, 1.6)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rl', 'rx', -1.0, 0.45, 4.0), P_('body', 'rz', 0.12), P_('head', 'rz', 0.3, 0.1, 4.0)], vista=0),
+        dict(n='ESTIRAR_ALETAS', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 1.2, 0.08, 1.0), P_('lw', 'rz', -1.2, -0.08, 1.0), P_('head', 'rx', -0.55), P_('body', 'rx', -0.1)], vista=0),
+        dict(n='AGITAR_PENACHOS', peso=12, dur=80, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rc', 'ry', 0.0, 0.45, 5.0), P_('lc', 'ry', 0.0, -0.45, 5.0), P_('head', 'rz', 0.0, 0.2, 2.5)], vista=0),
+    ])
     return a
 
 
@@ -814,7 +828,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
+    nombres = dict(rc='right_crest', lc='left_crest', body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
