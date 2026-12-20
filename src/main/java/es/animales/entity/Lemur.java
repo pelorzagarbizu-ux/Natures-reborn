@@ -127,6 +127,46 @@ public class Lemur extends AnimalBase {
 		return i == 1 && this.getDeltaMovement().horizontalDistanceSqr() > 0.004 && this.onGround() && this.tickCount % 80 < 40 ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int LIMPIARSE_CARA = 1, SACUDIR_COLA = 2, OLFATEAR = 3, MOVER_OREJAS = 4, ESTIRARSE = 5, ALERTA = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(LIMPIARSE_CARA, 110);
+		} else if (dado >= 20 && dado < 38 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_COLA, 100);
+		} else if (dado >= 38 && dado < 58 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 58 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MOVER_OREJAS, 80);
+		} else if (dado >= 72 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 120);
+		} else if (dado >= 84 && dado < 100 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.1 : this.variante() == 2 ? 1.2 : this.variante() == 3 ? 1.2 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.APPLE) || s.is(Items.MELON_SLICE);

@@ -782,6 +782,20 @@ def animales():
         dict(n='BALANCEARSE', peso=16, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'rz', 0.0, 0.1, 2.0), P_('head', 'rz', 0.0, 0.12, 2.0, 1.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
     ])
+    a['lemur'] = dict(clase='Lemur', cuello=False, partes={}, acciones=[
+        dict(n='LIMPIARSE_CARA', peso=20, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -2.0, 0.35, 6.0), P_('la', 'rx', -2.0, -0.35, 6.0), P_('head', 'rx', 0.2), P_('body', 'rx', -0.2)], vista=0),
+        dict(n='SACUDIR_COLA', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rz', 0.0, 0.35, 3.0), P_('head', 'rz', 0.0, 0.1, 3.0, 1.0)], vista=2),
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.15, 0.12, 4.0), P_('head', 'ry', 0.0, 0.35, 0.8)], vista=0),
+        dict(n='MOVER_OREJAS', peso=14, dur=80, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('re', 'rz', 0.0, 0.35, 4.0), P_('le', 'rz', 0.0, -0.35, 4.0, 1.5), P_('head', 'ry', 0.0, 0.2, 0.7)], vista=0),
+        dict(n='ESTIRARSE', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -1.6), P_('la', 'rx', -1.6), P_('head', 'rx', -0.35), P_('body', 'rx', 0.15), P_('tail', 'rx', -0.2)], vista=0),
+        dict(n='ALERTA', peso=16, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.8, 0.7), P_('tail', 'rx', -0.4, 0.05, 2.0), P_('body', 'rx', -0.1)], vista=2),
+    ])
     return a
 
 

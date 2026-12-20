@@ -58,7 +58,7 @@ EN = {
  # cuarta tanda
  'orangutan': ('Jungles', 'Fruit', 'Neutral', 'Bornean (orange-red), Sumatran (paler and shaggier), Tapanuli (cinnamon, smaller) or blond (pale, rare). It sniffs its hand, combs its hair, scratches its belly, looks up, yawns and stretches its arms; it shelters from rain under a leaf and climbs trunks.'),
  'chimpance': ('Jungles', 'Fruit', 'Neutral, in groups', 'Common (pale face), dark-faced, grey elder (white beard, a bit bigger) or bonobo (smaller with pink lips, rare). It grooms itself, drums its chest, wiggles its ears, chews, yawns and sways; it also scratches, throws things and pretends to fish for termites.'),
- 'lemur': ('Jungles', 'Berries and fruit', 'Passive, tameable', 'Sunbathes with open arms and hops sideways.'),
+ 'lemur': ('Jungles', 'Berries and fruit', 'Passive, tameable', 'Ring-tailed, sifaka (white with a brown cap), red ruffed or black-and-white ruffed (rare). It washes its face, flicks its tail, sniffs, wiggles its ears, stretches and goes on alert; it sunbathes with arms open and hops sideways.'),
  'okapi': ('Jungle', 'Fruit and berries', 'Passive, very shy', 'A giraffe relative; only males have little horns. It browses with its tongue, listens, grooms itself and sleeps with its head on its back.'),
  'tapir': ('Jungle and mangroves', 'Melon and fruit', 'Passive', "Malayan, South American, Baird's or mountain tapir. It wallows in mud, browses with its trunk, sniffs the air and sleeps lying down. Loves water."),
  'nu': ('Savannas', 'Wheat', 'Passive', 'Blue, white-bearded or black white-tailed wildebeest. It bucks, drinks with legs apart, kneels to horn the ground and rolls. Travels in huge herds.'),
