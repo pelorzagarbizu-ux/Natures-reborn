@@ -135,6 +135,46 @@ public class Orangutan extends AnimalBase {
 		};
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR_MANO = 1, PEINARSE = 2, RASCAR_BARRIGA = 3, MIRAR_ARRIBA = 4, BOSTEZAR = 5, ESTIRAR_BRAZOS = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR_MANO, 110);
+		} else if (dado >= 20 && dado < 36 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(PEINARSE, 110);
+		} else if (dado >= 36 && dado < 50 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCAR_BARRIGA, 100);
+		} else if (dado >= 50 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_ARRIBA, 140);
+		} else if (dado >= 72 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 110);
+		} else if (dado >= 84 && dado < 96 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRAR_BRAZOS, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 75 ? 1 : dado < 93 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.APPLE) || s.is(Items.MELON_SLICE) || s.is(Items.SWEET_BERRIES);

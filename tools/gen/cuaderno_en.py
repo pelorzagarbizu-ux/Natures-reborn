@@ -56,7 +56,7 @@ EN = {
  'avestruz': ('Savannas and deserts', 'Wheat', 'Neutral, tameable', 'Common male (black and white), brown hen, Somali (blue-grey neck) or Masai (bright red neck). Runs at full speed and kicks if cornered; can be ridden with a saddle. Pecks, flaps, courts, stretches and shakes. Hens lay a huge egg.'),
  'manta_raya': ('Warm oceans', 'Plankton', 'Passive', 'Oceanic (large, white shoulders), reef (greyer, smaller), melanistic (almost black) or devil ray (small, bluish). It glides, beats its fins fast, does somersaults, feeds with its horns open, ripples its tail and looks around; it also leaps out of the water.'),
  # cuarta tanda
- 'orangutan': ('Jungles', 'Fruit', 'Neutral', 'Climbs trees and covers itself from the rain with a huge leaf.'),
+ 'orangutan': ('Jungles', 'Fruit', 'Neutral', 'Bornean (orange-red), Sumatran (paler and shaggier), Tapanuli (cinnamon, smaller) or blond (pale, rare). It sniffs its hand, combs its hair, scratches its belly, looks up, yawns and stretches its arms; it shelters from rain under a leaf and climbs trunks.'),
  'chimpance': ('Jungles', 'Fruit', 'Neutral, in groups', 'Fishes for termites with a twig and throws sticks if you annoy it.'),
  'lemur': ('Jungles', 'Berries and fruit', 'Passive, tameable', 'Sunbathes with open arms and hops sideways.'),
  'okapi': ('Jungle', 'Fruit and berries', 'Passive, very shy', 'A giraffe relative; only males have little horns. It browses with its tongue, listens, grooms itself and sleeps with its head on its back.'),

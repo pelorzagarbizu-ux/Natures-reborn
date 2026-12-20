@@ -103,7 +103,7 @@ ANIMALES = {
     'pez_napoleon': ('PezNapoleonLayer', {}),
     'lampuga': ('LampugaLayer', {}),
     # ---- cuarta tanda ----
-    'orangutan': ('OrangutanLayer', {}),
+    'orangutan': ('OrangutanLayer', {'variantes': 4}),
     'chimpance': ('ChimpanceLayer', {}),
     'lemur': ('LemurLayer', {}),
     'okapi': ('OkapiLayer', {'variantes': 2}),

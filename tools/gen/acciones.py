@@ -754,6 +754,20 @@ def animales():
         dict(n='ENCORVARSE', peso=10, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
             P_('tail', 'rx', 0.6), P_('tail3', 'rx', 0.3), P_('stinger', 'rx', 0.5, 0.15, 3.0), P_('rp', 'ry', -0.4), P_('lp', 'ry', 0.4), P_('body', 'rx', -0.05)], vista=0),
     ])
+    a['orangutan'] = dict(clase='Orangutan', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR_MANO', peso=20, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -2.1, 0.08, 2.0), P_('head', 'rx', 0.2, 0.08, 2.0), P_('head', 'ry', 0.0, 0.15, 0.7)], vista=0),
+        dict(n='PEINARSE', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('la', 'rx', -2.5, 0.2, 4.0), P_('la', 'rz', -0.3), P_('head', 'rz', -0.2), P_('body', 'rz', 0.0, 0.04, 2.0)], vista=0),
+        dict(n='RASCAR_BARRIGA', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -0.9, 0.3, 3.5), P_('ra', 'rz', 0.4), P_('body', 'rz', 0.1), P_('head', 'rx', 0.2)], vista=0),
+        dict(n='MIRAR_ARRIBA', peso=22, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.55, 0.05, 1.5), P_('head', 'ry', 0.0, 0.5, 0.6)], vista=2),
+        dict(n='BOSTEZAR', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.7, 0.1, 1.0), P_('body', 'rx', -0.1), P_('ra', 'rx', -0.4), P_('la', 'rx', -0.4)], vista=0),
+        dict(n='ESTIRAR_BRAZOS', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -2.8, 0.1, 1.5), P_('la', 'rx', -2.8, 0.1, 1.5, 0.8), P_('ra', 'rz', -0.3), P_('la', 'rz', 0.3), P_('head', 'rx', -0.3), P_('body', 'rx', -0.1)], vista=0),
+    ])
     return a
 
 
