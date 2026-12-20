@@ -148,6 +148,7 @@ public final class CuadernoDatos {
 		ORDEN.add("topo_nariz_estrellada");
 		ORDEN.add("rata_topo_desnuda");
 		ORDEN.add("geco_leopardo");
+		ORDEN.add("geco_tokay");
 		TOTAL = ORDEN.size();
 	}
 }
