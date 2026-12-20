@@ -114,11 +114,6 @@ public class LiebreArtica extends AnimalBase {
 	@Override protected double velocidadHuida() { return 2.0; }
 
 	@Override
-	protected int elegirVariante() {
-		return this.level().getBiome(this.blockPosition()).is(BiomeTags.SPAWNS_SNOW_FOXES) ? 0 : 1;
-	}
-
-	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
 		double talla = this.variante() == 3 ? 1.05 : 1.0;
