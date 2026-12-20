@@ -595,6 +595,7 @@ def main():
     hoja_de('wombat_posturas', de_datos('wombat'), (('OLFATEAR', 0), ('RASCAR_SUELO', 0), ('ROER', 0), ('RASCARSE', 0), ('ESCUCHAR', 0), ('TUMBARSE', 0)), 'wombat')
     hoja_de('equidna_posturas', de_datos('equidna'), (('OLFATEAR', 0), ('BUSCAR_HORMIGAS', 0), ('RASCARSE', 0), ('ALERTA', 0), ('TUMBARSE', 0)), 'equidna')
     hoja_de('tejon_miel_posturas', de_datos('tejon_miel'), (('OLFATEAR', 0), ('CAVAR', 0), ('GRUNIR', 0), ('RASCARSE', 0), ('ALERTA', 0), ('TUMBARSE', 0)), 'tejon_miel')
+    hoja_de('marmota_posturas', de_datos('marmota'), (('OLFATEAR', 0), ('ROER', 0), ('LIMPIARSE_CARA', 0), ('RASCARSE', 0), ('SACUDIR_COLA', 0), ('TUMBARSE', 0)), 'marmota')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
