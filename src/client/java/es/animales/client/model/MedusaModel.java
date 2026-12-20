@@ -37,7 +37,6 @@ public class MedusaModel extends AnimalModel {
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
 	private void accion(final AnimalRenderState s) {
 		float e = s.pesoAccion, t = s.edadAccion;
-		head.yRot *= 1 - e;
 		switch (s.accion) {
 			case Medusa.PULSAR_FUERTE -> {
 				body.yScale += (0.2F * Mth.sin(t * 0.5F)) * e;
