@@ -100,7 +100,7 @@ public class CerdoHormiguero extends AnimalBase {
 		super(type, level);
 	}
 
-	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.PIG_HURT, SoundEvents.PIG_DEATH, null, 1.5F, 0.15F);
+	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.RABBIT_HURT, SoundEvents.RABBIT_DEATH, null, 1.5F, 0.15F);
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 14.0).add(Attributes.MOVEMENT_SPEED, 0.23);
