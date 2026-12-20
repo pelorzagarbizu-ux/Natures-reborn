@@ -176,7 +176,7 @@ public class Puercoespin extends AnimalBase {
 		}
 		if (accion == ROER) {
 			if (pasados % 8 == 6) {
-				this.playSound(SoundEvents.GENERIC_EAT, 0.35F, 1.2F);
+				this.playSound(SoundEvents.FOX_EAT, 0.35F, 1.2F);
 			}
 		}
 		if (accion == SACUDIR_PUAS) {
