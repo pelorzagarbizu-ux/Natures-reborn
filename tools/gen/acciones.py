@@ -381,7 +381,7 @@ def animales():
         dict(n='ACECHAR', peso=18, dur=100, cond='this.onGround()', sonido=None, polvo=None, pose=[
             P_('rf', 'rx', -0.6, 0.05, 0.5), P_('head', 'rx', 0.15), P_('body', 'rx', -0.05), P_('re', 'ry', 0.9), P_('le', 'ry', -0.9), P_('tail', 'rx', -0.25)], vista=2),
         dict(n='INFLARSE', peso=16, dur=90, cond='this.onGround()', sonido=None, polvo=None, pose=[
-            P_('body', 'sy', 0.25, 0.03, 1.2), P_('body', 'sz', 0.08), P_('head', 'rx', -0.15), P_('tail', 'rx', -0.2)], vista=0),
+            P_('body', 'sy', 0.25, 0.03, 1.2), P_('body', 'sz', 0.08), P_('head', 'rx', -0.15), P_('tail', 'rx', 0.25)], vista=0),
         dict(n='ESCANEAR', peso=20, dur=130, cond='this.onGround()', sonido=None, polvo=None, pose=[
             P_('re', 'ry', 0.0, 1.2, 0.9), P_('le', 'ry', 0.0, 1.2, 0.9, 3.14), P_('re', 'rx', 0.0, 0.4, 0.5), P_('le', 'rx', 0.0, 0.4, 0.5, 1.5), P_('head', 'ry', 0.0, 0.25, 0.45)], vista=3),
     ])
@@ -792,9 +792,9 @@ def animales():
         dict(n='MOVER_OREJAS', peso=14, dur=80, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('re', 'rz', 0.0, 0.35, 4.0), P_('le', 'rz', 0.0, -0.35, 4.0, 1.5), P_('head', 'ry', 0.0, 0.2, 0.7)], vista=0),
         dict(n='ESTIRARSE', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
-            P_('ra', 'rx', -1.6), P_('la', 'rx', -1.6), P_('head', 'rx', -0.35), P_('body', 'rx', 0.15), P_('tail', 'rx', -0.2)], vista=0),
+            P_('ra', 'rx', -1.6), P_('la', 'rx', -1.6), P_('head', 'rx', -0.35), P_('body', 'rx', 0.15), P_('tail', 'rx', 0.25)], vista=0),
         dict(n='ALERTA', peso=16, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
-            P_('head', 'ry', 0.0, 0.8, 0.7), P_('tail', 'rx', -0.4, 0.05, 2.0), P_('body', 'rx', -0.1)], vista=2),
+            P_('head', 'ry', 0.0, 0.8, 0.7), P_('tail', 'rx', 0.4, 0.05, 2.0), P_('body', 'rx', -0.1)], vista=2),
     ])
     return a
 

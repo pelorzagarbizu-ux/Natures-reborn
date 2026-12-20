@@ -15,7 +15,7 @@ public class LemurModel extends Primate4Model {
 
 	@Override
 	protected void extra(final AnimalRenderState s, final float t) {
-		tail.xRot -= 0.3F + Mth.sin(t * 0.1F) * 0.15F;
+		tail.xRot += 0.05F + Mth.sin(t * 0.1F) * 0.08F;
 		float sol = progreso(s.especial[1], t, 160);
 		if (sol >= 0) {
 			float e = entrada(sol);
@@ -64,11 +64,11 @@ public class LemurModel extends Primate4Model {
 				la.xRot += (-1.6F) * e;
 				head.xRot += (-0.35F) * e;
 				body.xRot += (0.15F) * e;
-				tail.xRot += (-0.2F) * e;
+				tail.xRot += (0.25F) * e;
 			}
 			case Lemur.ALERTA -> {
 				head.yRot += (0.8F * Mth.sin(t * 0.7F)) * e;
-				tail.xRot += (-0.4F + 0.05F * Mth.sin(t * 2F)) * e;
+				tail.xRot += (0.4F + 0.05F * Mth.sin(t * 2F)) * e;
 				body.xRot += (-0.1F) * e;
 			}
 			default -> {}

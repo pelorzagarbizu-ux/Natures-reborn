@@ -37,6 +37,15 @@ def pelo(p, cara, r):
     pelaje(p, r, cara, LOMO if cara != 'abajo' else VIENTRE, FLANCO, mechon=0.12, densidad=0.3)
 
 
+def tronco_l(p, cara, r):
+    if cara == 'frente':
+        pelaje(p, r, cara, VIENTRE, mezcla(VIENTRE, CLARO, 0.5), mechon=0.12, densidad=0.25)
+    elif cara in ('lado_a', 'lado_b'):
+        pelaje(p, r, cara, FLANCO, mezcla(FLANCO, VIENTRE, 0.4), mechon=0.1, densidad=0.3)
+    else:
+        pelaje(p, r, cara, LOMO, mezcla(LOMO, FLANCO, 0.5), mechon=0.12, densidad=0.3)
+
+
 def flanco_l(p, cara, r):
     pelaje(p, r, cara, FLANCO, mezcla(FLANCO, CLARO, 0.5), mechon=0.1, densidad=0.3)
 
@@ -45,20 +54,25 @@ def vientre_l(p, cara, r):
     pelaje(p, r, cara, VIENTRE, mezcla(VIENTRE, CLARO, 0.5), mechon=0.1, densidad=0.25)
 
 
+def cara_l2(p, cara, r):
+    pelaje(p, r, cara, CARA, mezcla(CARA, FLANCO, 0.5), mechon=0.1, densidad=0.3)
+
+
 def cara_l(p, cara, r):
     u, v, w, h = r
     if cara == 'frente':
         for x in range(u, u + w):
             for y in range(v, v + h):
                 p.put(x, y, CARA)
-        for x in (u, u + 1, u + w - 2, u + w - 1):         # antifaz alrededor de los ojos
-            for y in (v + 1, v + 2):
-                p.put(x, y, NEGRO)
-        p.put(u + 2, v + 1, NEGRO) if w > 4 else None
-        for x in (u + 1, u + w - 2):
-            p.put(x, v + 1, OJO)
+        # antifaz: parche negro en rombo alrededor de cada ojo naranja
+        for ex in (u + 1, u + w - 2):
+            p.put(ex, v + 1, OJO)
+            p.put(ex, v, NEGRO); p.put(ex, v + 2, NEGRO)
+            p.put(ex - 1 if ex < u + 3 else ex + 1, v + 1, NEGRO)
+            p.put(ex - 1 if ex < u + 3 else ex + 1, v + 2, NEGRO)
+        p.put(u + 2, v + 1, mezcla(CARA, NEGRO, 0.25)); p.put(u + w - 3, v + 1, mezcla(CARA, NEGRO, 0.25))
     elif cara == 'arriba':
-        pelaje(p, r, cara, mezcla(LOMO, CARA, 0.4) if SEMILLA[0] // 13 == 0 else CARA, FLANCO, mechon=0.1, densidad=0.3)
+        pelaje(p, r, cara, mezcla(LOMO, CARA, 0.5) if SEMILLA[0] // 13 == 0 else CARA, FLANCO, mechon=0.1, densidad=0.3)
     else:
         pelaje(p, r, cara, CARA, mezcla(CARA, FLANCO, 0.5), mechon=0.1, densidad=0.3)
         if cara in ('lado_a', 'lado_b'):
@@ -96,57 +110,67 @@ def mano_l(p, cara, r):
             p.put(x, y, MANO if p.rng.random() > 0.15 else oscurecer(MANO, 0.12))
 
 
-def cola_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            if not ANILLOS:
-                p.put(x, y, COLA if p.rng.random() > 0.15 else oscurecer(COLA, 0.1))
-                continue
-            k = (x - u) if cara in ('lado_a', 'lado_b') else (y - v)
-            if cara in ('lado_a', 'lado_b'):
-                k = w - 1 - (x - u) if cara == 'lado_a' else (x - u)
-            p.put(x, y, COLA_OS if (k // 2) % 2 else COLA)
-
-
-ANG_PUNTA = -65
+def cola_l(desde, largo, punta=False):
+    """Un tramo de la cola; los anillos continúan de un tramo al siguiente (blanco y negro, punta negra)."""
+    def pintar(p, cara, r):
+        u, v, w, h = r
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                if cara in ('lado_a', 'lado_b'):
+                    k = (w - 1 - (x - u)) if cara == 'lado_a' else (x - u)
+                elif cara in ('arriba', 'abajo'):
+                    k = y - v
+                else:
+                    k = largo
+                if not ANILLOS:
+                    c = COLA if p.rng.random() > 0.2 else oscurecer(COLA, 0.1)
+                else:
+                    oscuro = punta or ((k + desde) // 2) % 2 == 1
+                    c = COLA_OS if oscuro else COLA
+                    if p.rng.random() < 0.12:
+                        c = oscurecer(c, 0.12) if not oscuro else aclarar(c, 0.1)
+                p.put(x, y, c)
+    return pintar
 
 
 def modelo():
     tipo()
-    cuerpo = P('body', (0, 17.5, 0), (55, 0, 0), cajas=[
-        C((-2.5, -6, -2.5), (5, 6, 5), pelo, clave='tronco'),
-        C((-2, -3.5, -3.4), (4, 4, 1), vientre_l, clave='pecho'),
-        C((-2, -6.8, -2), (4, 1, 4), pelo, clave='lomo'),
-        C((-3, -5, -2), (1, 3, 3), flanco_l, clave='hombro'),
-        C((2, -5, -2), (1, 3, 3), flanco_l, clave='hombro'),
+    cuerpo = P('body', (0, 17, 0), (75, 0, 0), cajas=[
+        C((-2, -8, -2), (4, 8, 4), tronco_l, clave='tronco'),
+        C((-2.5, -7, -1.5), (1, 4, 3), flanco_l, clave='costado'),
+        C((1.5, -7, -1.5), (1, 4, 3), flanco_l, clave='costado'),
+        C((-2.5, -2, -2), (5, 3, 4), flanco_l, clave='grupa'),
     ], hijos=[
-        P('tail', (0, -1, 2.5), (40, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 10), cola_l, clave='cola_base')], hijos=[
-            P('tail_tip', (0, 0, 10), (ANG_PUNTA, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 7), cola_l, clave='cola_punta')])])])
-    cabeza = P('head', (0, 11.4, -1.5), cajas=[
-        C((-2.5, -4, -2), (5, 4, 4), cara_l, clave='craneo'),
-        C((-1.5, -2.5, -5), (3, 2, 3), hocico_l, clave='hocico'),
-        C((-1, -2.8, -5.4), (2, 1, 1), nariz_l, clave='nariz'),
-        C((-2.6, -4.6, -1.5), (5, 1, 3), pelo, clave='copete'),
+        P('tail', (0, -0.5, 2.5), (-60, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 5), cola_l(0, 5), clave='cola1')], hijos=[
+            P('tail_2', (0, 0, 4), (25, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 5), cola_l(4, 5), clave='cola2')], hijos=[
+                P('tail_3', (0, 0, 4), (30, 0, 0), cajas=[C((-1.5, -1.5, 0), (3, 3, 5), cola_l(8, 5), clave='cola3')], hijos=[
+                    P('tail_tip', (0, 0, 4), (30, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 4), cola_l(12, 4, True), clave='cola4')])])])])])
+    cabeza = P('head', (0, 16, -7.5), cajas=[
+        C((-3, -4.5, -2), (6, 5, 4), cara_l, clave='craneo'),
+        C((-1.5, -2, -5), (3, 2, 3), hocico_l, clave='hocico'),
+        C((-1, -2.3, -5.6), (2, 1, 1), nariz_l, clave='nariz'),
+        C((-2.5, -5, -1.5), (5, 1, 3), pelo, clave='copete'),
+        C((-3.5, -2.5, -0.5), (1, 2, 2), cara_l2, clave='mejilla'),
+        C((2.5, -2.5, -0.5), (1, 2, 2), cara_l2, clave='mejilla'),
     ], hijos=[
-        P('right_ear', (-2.5, -3.5, 0), cajas=[C((-1.5, -1.5, -0.5), (2, 2, 1), oreja_l, clave='oreja')]),
-        P('left_ear', (2.5, -3.5, 0), cajas=[C((-0.5, -1.5, -0.5), (2, 2, 1), oreja_l, clave='oreja')]),
+        P('right_ear', (-2.5, -4, 0), cajas=[C((-1.5, -2, -0.5), (2, 2, 1), oreja_l, clave='oreja')]),
+        P('left_ear', (2.5, -4, 0), cajas=[C((-0.5, -2, -0.5), (2, 2, 1), oreja_l, clave='oreja')]),
     ])
 
     def brazo(n, x):
-        return P(n, (x, 13, -1.25), cajas=[
-            C((-1, -1, -1), (2, 4, 2), flanco_l, clave='brazo'),
-            C((-1, 3, -1), (2, 3, 2), flanco_l, clave='antebrazo'),
-            C((-1, 6, -1.5), (2, 1, 3), mano_l, clave='mano'),
-            C((-1, 6.5, -2.3), (1, 1, 1), mano_l, clave='dedo'),
-            C((0, 6.5, -2.3), (1, 1, 1), mano_l, clave='dedo'),
+        return P(n, (x, 16.3, -6.5), cajas=[
+            C((-1, -1, -1), (2, 5, 2), flanco_l, clave='brazo'),
+            C((-1, 3.5, -1), (2, 3, 2), flanco_l, clave='antebrazo'),
+            C((-1, 6.5, -1.5), (2, 1, 3), mano_l, clave='mano'),
+            C((-1, 6.5, -2.4), (1, 1, 1), mano_l, clave='dedo'),
+            C((0, 6.5, -2.4), (1, 1, 1), mano_l, clave='dedo'),
         ])
 
     def pierna(n, x):
-        return P(n, (x, 17, 1), cajas=[
-            C((-1, 0, -1.5), (2, 4, 3), flanco_l, clave='muslo'),
-            C((-1, 3.5, -1), (2, 2.5, 2), flanco_l, clave='pierna'),
-            C((-1, 6, -2.5), (2, 1, 4), mano_l, clave='pie'),
+        return P(n, (x, 16.5, 0.5), cajas=[
+            C((-1, -1, -2), (2, 5, 3), flanco_l, clave='muslo'),
+            C((-1, 3.5, -1.5), (2, 3, 2), flanco_l, clave='pierna'),
+            C((-1, 6.5, -3), (2, 1, 4), mano_l, clave='pie'),
         ])
-    return P('root', hijos=[cuerpo, cabeza, brazo('right_arm', -3.5), brazo('left_arm', 3.5),
+    return P('root', hijos=[cuerpo, cabeza, brazo('right_arm', -3), brazo('left_arm', 3),
                             pierna('right_leg', -1.75), pierna('left_leg', 1.75)])
