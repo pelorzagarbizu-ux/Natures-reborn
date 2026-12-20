@@ -1112,6 +1112,20 @@ def animales():
         dict(n='MIRAR_AL_LADO', peso=18, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 0.9, 0.7), P_('neck', 'rz', 0.0, 0.12, 0.7)], vista=2),
     ])
+    a['orca'] = dict(clase='Orca', cuello=False, partes={}, acciones=[
+        dict(n='PLANEAR', peso=22, dur=160, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rfin', 'rz', 0.3), P_('lfin', 'rz', -0.3), P_('body', 'rx', -0.06), P_('head', 'rx', -0.05)], vista=0),
+        dict(n='BARRIDO', peso=20, dur=120, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.45, 1.2), P_('tail', 'ry', 0.0, 0.2, 1.2, 1.0), P_('body', 'ry', 0.0, 0.07, 1.2, 0.5)], vista=3),
+        dict(n='ECOLOCALIZAR', peso=18, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('jaw', 'rx', 0.15, 0.08, 8.0), P_('head', 'rx', 0.0, 0.05, 8.0), P_('head', 'ry', 0.0, 0.3, 1.0)], vista=1),
+        dict(n='GOLPEAR_AGUA', peso=14, dur=90, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('rfin', 'rz', 0.9, 0.5, 3.0), P_('body', 'rz', 0.15), P_('head', 'ry', 0.2)], vista=0),
+        dict(n='BALANCEO', peso=16, dur=140, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.5, 1.0), P_('rfin', 'rz', 0.2, 0.2, 1.0), P_('lfin', 'rz', -0.2, -0.2, 1.0)], vista=3),
+        dict(n='ESTIRARSE', peso=12, dur=110, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.15), P_('tail', 'rx', -0.5), P_('head', 'rx', -0.2), P_('jaw', 'rx', 0.25)], vista=1),
+    ])
     return a
 
 

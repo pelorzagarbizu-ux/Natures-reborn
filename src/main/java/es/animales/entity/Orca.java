@@ -132,6 +132,11 @@ public class Orca extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.0 : this.variante() == 2 ? 1.05 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		LivingEntity t = this.getTarget();
 		// ola: si la presa está fuera del agua y cerca de la orilla, la empuja al agua
 		if (t != null && !t.isInWater() && this.isInWater() && this.distanceToSqr(t) < 25 && this.tickCount % 40 == 0) {
@@ -156,6 +161,36 @@ public class Orca extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.getTarget() != null ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PLANEAR = 1, BARRIDO = 2, ECOLOCALIZAR = 3, GOLPEAR_AGUA = 4, BALANCEO = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(PLANEAR, 160);
+		} else if (dado >= 22 && dado < 42 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(BARRIDO, 120);
+		} else if (dado >= 42 && dado < 60 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ECOLOCALIZAR, 100);
+		} else if (dado >= 60 && dado < 74 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(GOLPEAR_AGUA, 90);
+		} else if (dado >= 74 && dado < 90 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(BALANCEO, 140);
+		} else if (dado >= 90 && dado < 102 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ESTIRARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

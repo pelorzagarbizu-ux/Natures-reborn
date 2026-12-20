@@ -138,7 +138,7 @@ ANIMALES = {
     'iguana_marina': ('IguanaMarinaLayer', {'variantes': 4}),
     'anaconda': ('AnacondaLayer', {'variantes': 4}),
     'cobra': ('CobraLayer', {'variantes': 4}),
-    'orca': ('OrcaLayer', {}),
+    'orca': ('OrcaLayer', {'variantes': 4}),
     'ballena': ('BallenaLayer', {}),
     'narval': ('NarvalLayer', {}),
     'medusa': ('MedusaLayer', {}),
