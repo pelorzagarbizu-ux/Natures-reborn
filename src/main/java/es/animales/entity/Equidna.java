@@ -160,8 +160,9 @@ public class Equidna extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 1.2 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -171,7 +172,7 @@ public class Equidna extends AnimalBase {
 			Equidna cria = ModEntities_EQUIDNA().create(level, MobSpawnType.BREEDING);
 			if (cria != null) {
 				cria.setAge(-24000);
-				cria.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+				cria.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
 				level.addFreshEntity(cria);
 				level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.EGG), this.getX(), this.getY() + 0.3, this.getZ(), 10, 0.2, 0.1, 0.2, 0.05);
 				this.playSound(SoundEvents.TURTLE_DEATH, 0.5F, 2.0F);

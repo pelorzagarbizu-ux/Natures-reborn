@@ -152,8 +152,9 @@ public class Ciguena extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 1.1 : this.variante() == 3 ? 1.05 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

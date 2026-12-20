@@ -58,8 +58,9 @@ public class Nutria extends AnimalBase {
 	public boolean llevaPez() { return this.entityData.get(DATA_PEZ); }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.2 : this.variante() == 2 ? 1.3 : this.variante() == 3 ? 0.85 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -95,7 +96,7 @@ public class Nutria extends AnimalBase {
 	@Override
 	public void die(final DamageSource source) {
 		if (this.llevaPez() && this.level() instanceof ServerLevel sl) {
-			this.spawnAtLocation(sl, new ItemStack(Items.COD));
+			this.spawnAtLocation(new ItemStack(Items.COD));
 		}
 		super.die(source);
 	}

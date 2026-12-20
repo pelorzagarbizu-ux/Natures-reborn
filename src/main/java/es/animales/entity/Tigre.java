@@ -77,12 +77,12 @@ public class Tigre extends AnimalBase {
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
 		if (accion == BEBER) {
 			if (pasados % 24 == 6) {
-				this.playSound(SoundEvents.GENERIC_DRINK.value(), 0.5F, 1F);
+				this.playSound(SoundEvents.GENERIC_DRINK, 0.5F, 1F);
 			}
 		}
 		if (accion == AFILARSE) {
 			if (pasados % 14 == 6) {
-				this.playSound(SoundEvents.AXE_STRIP.value(), 0.5F, 1.3F);
+				this.playSound(SoundEvents.AXE_STRIP, 0.5F, 1.3F);
 			}
 			if (pasados % 7 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
@@ -105,8 +105,9 @@ public class Tigre extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 52 ? 0 : dado < 92 ? 1 : dado < 97 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.12 : this.variante() == 3 ? 0.95 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

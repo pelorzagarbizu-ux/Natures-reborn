@@ -127,8 +127,9 @@ public class Ciervo extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.hembra() ? 0.9 : this.variante() == 3 ? 0.88 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -140,7 +141,7 @@ public class Ciervo extends AnimalBase {
 				if (o != this && !o.hembra() && !o.isBaby()) {
 					this.getLookControl().setLookAt(o); o.getLookControl().setLookAt(this);
 					this.animacionEspecial(ESP_PELEA); o.animacionEspecial(ESP_PELEA);
-					this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.0F, 0.6F);
+					this.playSound(SoundEvents.SHIELD_BLOCK, 1.0F, 0.6F);
 					Vec3 d = o.position().subtract(this.position()).normalize().scale(0.3);
 					o.push(d.x, 0.1, d.z);
 					break;
@@ -177,7 +178,7 @@ public class Ciervo extends AnimalBase {
 		}
 		if (accion == FROTAR) {
 			if (pasados % 18 == 6) {
-				this.playSound(SoundEvents.AXE_STRIP.value(), 0.6F, 1.2F);
+				this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.2F);
 			}
 			if (pasados % 7 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,

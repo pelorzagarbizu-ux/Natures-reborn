@@ -39,7 +39,7 @@ public class Hiena extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Animal.class, 20, true, false,
-			(t, level) -> !(t instanceof Hiena) && !(t instanceof Leon) && !(t instanceof Elefante) && !(t instanceof Rinoceronte)
+			(t) -> !(t instanceof Hiena) && !(t instanceof Leon) && !(t instanceof Elefante) && !(t instanceof Rinoceronte)
 				&& t.getHealth() < t.getMaxHealth() * 0.5F && t.getBbWidth() < 1.6F));
 	}
 
@@ -57,8 +57,9 @@ public class Hiena extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.88 : this.variante() == 2 ? 1.05 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

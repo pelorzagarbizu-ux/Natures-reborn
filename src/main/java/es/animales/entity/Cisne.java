@@ -117,7 +117,7 @@ public class Cisne extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_ACICALARSE, 40, 400, m -> true, m -> {}));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (p, level) ->
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (p) ->
 			!this.isBaby() && !p.isShiftKeyDown() && level.getDifficulty() != Difficulty.PEACEFUL
 				&& Util.cerca(this, Cisne.class, 6).stream().anyMatch(c -> c.isBaby() && c.distanceTo(p) < 5)));
 	}
@@ -158,8 +158,9 @@ public class Cisne extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 44 ? 0 : dado < 68 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.0 : this.variante() == 2 ? 1.05 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

@@ -135,7 +135,7 @@ public final class PresaCastor {
 			if (c == null) {
 				continue;
 			}
-			c.snapTo(camara.getX() + 0.5 + rnd.nextDouble() - 0.5, camara.getY(), camara.getZ() + 0.5 + rnd.nextDouble() - 0.5, rnd.nextFloat() * 360, 0);
+			c.moveTo(camara.getX() + 0.5 + rnd.nextDouble() - 0.5, camara.getY(), camara.getZ() + 0.5 + rnd.nextDouble() - 0.5, rnd.nextFloat() * 360, 0);
 			if (i >= 2) {
 				c.setBaby(true);
 			}
@@ -148,7 +148,7 @@ public final class PresaCastor {
 		if (rnd.nextInt(3) == 0) {
 			Ornitorrinco o = ModEntities.ORNITORRINCO.create(level, MobSpawnType.STRUCTURE);
 			if (o != null) {
-				o.snapTo(agua.getX() + 0.5, sup, agua.getZ() + 0.5, 0, 0);
+				o.moveTo(agua.getX() + 0.5, sup, agua.getZ() + 0.5, 0, 0);
 				level.addFreshEntity(o);
 				animales.add(o.getUUID());
 			}
@@ -210,7 +210,7 @@ public final class PresaCastor {
 	private static @Nullable BlockPos excavarEstanque(final ServerLevel level, final BlockPos origen, final Tamano tam,
 			final Map<BlockPos, BlockState> antes) {
 		BlockPos suelo = origen;
-		while (suelo.getY() > level.getMinY() + 4 && level.getBlockState(suelo.below()).isAir()) {
+		while (suelo.getY() > level.getMinBuildHeight() + 4 && level.getBlockState(suelo.below()).isAir()) {
 			suelo = suelo.below();
 		}
 		int r = tam.radio + 4;

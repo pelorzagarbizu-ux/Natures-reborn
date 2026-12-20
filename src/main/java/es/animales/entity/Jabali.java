@@ -114,8 +114,9 @@ public class Jabali extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(10); return dado < 6 ? 0 : dado < 8 ? 1 : 2; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.92 : this.variante() == 2 ? 1.15 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

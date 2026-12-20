@@ -66,7 +66,7 @@ public class SeguirDuenoGoal extends Goal {
 				}
 				net.minecraft.world.phys.Vec3 destino = new net.minecraft.world.phys.Vec3(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
 				if (level.noCollision(this.mob, this.mob.getBoundingBox().move(destino.subtract(this.mob.position())))) {
-					this.mob.snapTo(destino.x, destino.y, destino.z, this.mob.getYRot(), this.mob.getXRot());
+					this.mob.moveTo(destino.x, destino.y, destino.z, this.mob.getYRot(), this.mob.getXRot());
 					this.mob.getNavigation().stop();
 					return;
 				}

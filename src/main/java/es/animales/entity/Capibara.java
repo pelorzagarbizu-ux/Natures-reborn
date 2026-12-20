@@ -46,8 +46,9 @@ public class Capibara extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 1.1 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -64,10 +65,10 @@ public class Capibara extends AnimalBase {
 					continue;
 				}
 				// domesticada: lleva a las mascotas del mismo dueño; salvaje: cualquier animalito
-				boolean vale = !this.isTame() || a instanceof TamableAnimal t && t.isTame() && this.getOwnerReference() != null
-					&& this.getOwnerReference().equals(t.getOwnerReference()) && !t.isOrderedToSit();
+				boolean vale = !this.isTame() || a instanceof TamableAnimal t && t.isTame() && this.getOwnerUUID() != null
+					&& this.getOwnerUUID().equals(t.getOwnerUUID()) && !t.isOrderedToSit();
 				if (vale && !(a instanceof AnimalBase ab && ab.subidoAlDueno())) {
-					a.startRiding(this, true, true);
+					a.startRiding(this, true);
 					this.conPasajero = 0;
 					break;
 				}

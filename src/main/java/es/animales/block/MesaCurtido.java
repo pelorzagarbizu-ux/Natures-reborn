@@ -60,7 +60,7 @@ public class MesaCurtido extends Block {
 			stack.consume(n, player);
 			ItemStack curtida = new ItemStack(resultado, n);
 			if (!player.getInventory().add(curtida)) {
-				player.spawnAtLocation(sl, curtida);
+				player.spawnAtLocation(curtida);
 			}
 			sl.playSound(null, pos, SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
 			sl.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8F, 0.6F);
@@ -74,7 +74,7 @@ public class MesaCurtido extends Block {
 	protected InteractionResult useWithoutItem(final BlockState state, final Level level, final BlockPos pos, final Player player,
 			final BlockHitResult hit) {
 		if (!level.isClientSide()) {
-			player.sendOverlayMessage(Component.translatable("animales.mesa.uso"));
+			player.displayClientMessage(Component.translatable("animales.mesa.uso"), true);
 		}
 		return InteractionResult.SUCCESS;
 	}

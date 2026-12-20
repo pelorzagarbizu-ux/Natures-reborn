@@ -121,13 +121,14 @@ public class Anaconda extends AnimalBase {
 
 	@Override
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
-		objetivo.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 4), this);   // enroscada
+		objetivo.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 4), this);   // enroscada
 		this.aprieta = 60;
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.9 : this.variante() == 2 ? 1.05 : this.variante() == 3 ? 0.95 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

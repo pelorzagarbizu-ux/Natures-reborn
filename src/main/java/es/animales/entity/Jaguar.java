@@ -37,7 +37,7 @@ public class Jaguar extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Capibara.class, 30, true, false, null));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Cocodrilo.class, 60, true, false, (t, l) -> !this.isBaby()));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Cocodrilo.class, 60, true, false, (t) -> !this.isBaby()));
 	}
 
 	@Override
@@ -105,8 +105,9 @@ public class Jaguar extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 62 ? 0 : dado < 74 ? 1 : dado < 96 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 2 ? 1.1 : this.variante() == 3 ? 0.95 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

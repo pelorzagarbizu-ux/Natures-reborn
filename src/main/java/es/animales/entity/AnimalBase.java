@@ -95,12 +95,12 @@ public abstract class AnimalBase extends TamableAnimal {
 			this.entityData.set(DATA_VARIANTE, this.elegirVariante());
 		}
 		if (this.anfibio() || this.acuatico()) {
-			this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.1F, 0.5F, true);
+			this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, true);
 			this.lookControl = new SmoothSwimmingLookControl(this, 20);
 			this.setPathfindingMalus(PathType.WATER, 0.0F);
 		}
 		if (this.vuela()) {
-			this.moveControl = new FlyingMoveControl<>(this, 20, true);
+			this.moveControl = new FlyingMoveControl(this, 20, true);
 			this.setPathfindingMalus(PathType.WATER, -1.0F);
 		}
 	}
@@ -111,10 +111,6 @@ public abstract class AnimalBase extends TamableAnimal {
 	/** Vuela (con atributo de velocidad de vuelo). */
 	protected boolean vuela() { return false; }
 
-	@Override
-	public boolean canBreatheUnderwater() {
-		return this.acuatico() || super.canBreatheUnderwater();
-	}
 
 	@Override
 	public void baseTick() {
@@ -141,13 +137,22 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	@Override
-	protected void travelInWater(final Vec3 input, final double baseGravity, final boolean isFalling, final double oldY) {
-		if (this.anfibio() || this.acuatico()) {
+	public void travel(final Vec3 input) {
+		if ((this.anfibio() || this.acuatico()) && this.isInWater()) {
 			this.moveRelative(this.getSpeed(), input);
 			this.move(MoverType.SELF, this.getDeltaMovement());
 			this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
 		} else {
-			super.travelInWater(input, baseGravity, isFalling, oldY);
+			super.travel(input);
+		}
+	}
+
+	protected void alimentar(final Player player, final ItemStack stack, final float vida) {
+		if (!this.level().isClientSide()) {
+			this.heal(vida);
+			if (!player.getAbilities().instabuild) {
+				stack.shrink(1);
+			}
 		}
 	}
 
@@ -351,7 +356,7 @@ public abstract class AnimalBase extends TamableAnimal {
 				return InteractionResult.SUCCESS;
 			}
 			if ((this.isFood(stack) || this.comidaDomesticar(stack)) && this.getHealth() < this.getMaxHealth()) {
-				this.feed(player, hand, stack, 2.0F, 2.0F);
+				this.alimentar(player, stack, 2.0F);
 				return InteractionResult.SUCCESS;
 			}
 			InteractionResult result = super.mobInteract(player, hand);
@@ -360,7 +365,7 @@ public abstract class AnimalBase extends TamableAnimal {
 				this.jumping = false;
 				this.navigation.stop();
 				this.setTarget(null);
-				return InteractionResult.SUCCESS.withoutItem();
+				return InteractionResult.SUCCESS;
 			}
 			return result;
 		}
@@ -426,7 +431,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.entityData.set(DATA_EN_DUENO, false);
 		this.noPhysics = false;
 		if (this.getOwner() instanceof Player p) {
-			this.snapTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
+			this.moveTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
 		}
 	}
 
@@ -453,7 +458,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	@Override
-	public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
+	public boolean isInvulnerableTo(final DamageSource source) {
 		// subido al dueño no le afectan los golpes que recibe el jugador alrededor
 		return this.subidoAlDueno() && (source.getEntity() == this.getOwner() || source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
 			|| source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
@@ -463,8 +468,9 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		LivingEntity objetivo = this.getTarget();
 		if (objetivo != null && objetivo != this.ultimoObjetivo) {
 			this.alVerObjetivo(objetivo);
@@ -515,7 +521,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		}
 		if (this.caracter() == Caracter.AGRESIVO) {
 			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-				(objetivo, level) -> level.getDifficulty() != Difficulty.PEACEFUL && !this.isBaby() && !this.isTame() && this.quiereCazar(objetivo, level)));
+				(objetivo) -> level.getDifficulty() != Difficulty.PEACEFUL && !this.isBaby() && !this.isTame() && this.quiereCazar(objetivo, level)));
 		}
 		if (this.domesticable()) {
 			this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
@@ -578,8 +584,9 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	@Override
-	public boolean doHurtTarget(final ServerLevel level, final Entity target) {
-		boolean golpe = super.doHurtTarget(level, target);
+	public boolean doHurtTarget(final Entity target) {
+		final ServerLevel level = (ServerLevel) this.level();
+		boolean golpe = super.doHurtTarget(target);
 		if (golpe) {
 			level.broadcastEntityEvent(this, EVENTO_ATAQUE);
 			if (target instanceof LivingEntity vivo) {
@@ -632,7 +639,7 @@ public abstract class AnimalBase extends TamableAnimal {
 			a.fijarVariante(de.variante());
 		}
 		if (cria instanceof AnimalBase a && this.isTame()) {
-			a.setOwnerReference(this.getOwnerReference());
+			a.setOwnerUUID(this.getOwnerUUID());
 			a.setTame(true, true);
 		}
 		return cria;

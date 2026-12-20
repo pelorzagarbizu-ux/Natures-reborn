@@ -116,10 +116,10 @@ public class OsoPolar extends AnimalBase {
 
 	@Override
 	protected void objetivosPropios() {
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Foca.class, 40, true, false, (t, l) -> !this.isBaby()));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, AbstractFish.class, 40, true, false, (t, l) -> this.isInWater()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Foca.class, 40, true, false, (t) -> !this.isBaby()));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, AbstractFish.class, 40, true, false, (t) -> this.isInWater()));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.player.Player.class, 10, true, false,
-			(t, l) -> !this.isBaby() && !Util.cerca(this, OsoPolar.class, 8).stream().filter(o -> o.isBaby()).toList().isEmpty()));
+			(t) -> !this.isBaby() && !Util.cerca(this, OsoPolar.class, 8).stream().filter(o -> o.isBaby()).toList().isEmpty()));
 	}
 
 	@Override
@@ -137,8 +137,9 @@ public class OsoPolar extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		if (this.erguido > 0) {
 			this.erguido--;
 		}

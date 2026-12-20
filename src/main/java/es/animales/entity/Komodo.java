@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 
 /** Dragón de Komodo: agresivo. Olfatea con la lengua, se mueve despacio pero su mordisco envenena mucho tiempo. */
 public class Komodo extends AnimalBase {
-	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.CAMEL_HUSK_AMBIENT, SoundEvents.TURTLE_HURT, SoundEvents.TURTLE_DEATH,
+	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.CAMEL_AMBIENT, SoundEvents.TURTLE_HURT, SoundEvents.TURTLE_DEATH,
 		SoundEvents.TURTLE_SHAMBLE, 0.6F, 0.2F);
 
 	public Komodo(final EntityType<? extends Komodo> type, final Level level) {
@@ -63,7 +63,7 @@ public class Komodo extends AnimalBase {
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
 		if (accion == BOSTEZAR) {
 			if (pasados % 20 == 6) {
-				this.playSound(SoundEvents.CAMEL_HUSK_AMBIENT, 0.6F, 0.6F);
+				this.playSound(SoundEvents.CAMEL_AMBIENT, 0.6F, 0.6F);
 			}
 		}
 	}
@@ -72,8 +72,9 @@ public class Komodo extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 68 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.92 : this.variante() == 2 ? 0.8 : this.variante() == 3 ? 0.45 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

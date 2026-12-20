@@ -175,7 +175,7 @@ public class Erizo extends TamableAnimal {
 	private void elegirAccion() {
 		boolean sentado = this.isOrderedToSit();
 		// Es nocturno: de día se echa siestas (domesticado, solo si está sentado).
-		if (this.level().isBrightOutside() && (!this.isTame() || sentado) && this.random.nextInt(4) == 0) {
+		if (this.level().isDay() && (!this.isTame() || sentado) && this.random.nextInt(4) == 0) {
 			this.empezar(Accion.DORMIR, 600 + this.random.nextInt(600));
 			return;
 		}
@@ -340,7 +340,7 @@ public class Erizo extends TamableAnimal {
 		}
 		if (this.isTame()) {
 			if (this.isFood(stack) && this.getHealth() < this.getMaxHealth()) {
-				this.feed(player, hand, stack, 2.0F, 2.0F);
+				this.alimentar(player, stack, 2.0F);
 				// un sabor nuevo: a veces le da por untarse
 				if (!this.level().isClientSide() && this.random.nextInt(4) == 0) {
 					this.empezar(Accion.UNTARSE, 100);
@@ -352,7 +352,7 @@ public class Erizo extends TamableAnimal {
 				this.setOrderedToSit(!this.isOrderedToSit());
 				this.jumping = false;
 				this.navigation.stop();
-				return InteractionResult.SUCCESS.withoutItem();
+				return InteractionResult.SUCCESS;
 			}
 			return result;
 		}
@@ -386,7 +386,7 @@ public class Erizo extends TamableAnimal {
 			cria.fijarVariante(madre.variante());
 		}
 		if (cria != null && this.isTame()) {
-			cria.setOwnerReference(this.getOwnerReference());
+			cria.setOwnerUUID(this.getOwnerUUID());
 			cria.setTame(true, true);
 		}
 		return cria;

@@ -67,7 +67,7 @@ public class Cuaderno extends Item {
 		int nuevos = vistos.size() - antes;
 		if (nuevos > 0) {
 			level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
-			player.sendOverlayMessage(Component.translatable("animales.cuaderno.nuevos", nuevos));
+			player.displayClientMessage(Component.translatable("animales.cuaderno.nuevos", nuevos), true);
 		}
 		s.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("Cuaderno de naturalista"),
 			player.getName().getString(), 0, paginas(vistos), true));

@@ -94,8 +94,9 @@ public class Hipopotamo extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		// el pigmeo es más pequeño (tamaño y caja de golpes)
 		double talla = this.variante() == PIGMEO ? 0.65 : 1.0;
 		AttributeInstance escala = this.getAttribute(Attributes.SCALE);

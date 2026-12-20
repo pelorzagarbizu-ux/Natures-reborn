@@ -47,8 +47,8 @@ public class Silbato extends Item {
 				}
 				n++;
 			}
-			player.sendOverlayMessage(Component.translatable(agachado ? (sentar ? "animales.silbato.sentados" : "animales.silbato.levantados")
-				: "animales.silbato.llamados", n));
+			player.displayClientMessage(Component.translatable(agachado ? (sentar ? "animales.silbato.sentados" : "animales.silbato.levantados")
+				: "animales.silbato.llamados", n), true);
 			player.getCooldowns().addCooldown(player.getItemInHand(hand), 40);
 		}
 		return InteractionResult.SUCCESS;

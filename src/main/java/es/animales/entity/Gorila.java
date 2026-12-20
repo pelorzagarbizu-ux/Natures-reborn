@@ -92,8 +92,9 @@ public class Gorila extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		if (this.golpeando > 0) {
 			this.golpeando--;
 			this.getNavigation().stop();

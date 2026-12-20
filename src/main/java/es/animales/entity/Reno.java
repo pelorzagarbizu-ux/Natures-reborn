@@ -24,7 +24,7 @@ public class Reno extends AnimalBase {
 	public static final int VARIANTE_NARIZ_ROJA = 1;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, SoundEvents.GOAT_DEATH,
 		SoundEvents.GOAT_STEP, 0.55F, 0.1F);
-	private static final DustParticleOptions ROJO = new DustParticleOptions(0xFF2020, 0.8F);
+	private static final DustParticleOptions ROJO = new DustParticleOptions(net.minecraft.world.phys.Vec3.fromRGB24(0xFF2020).toVector3f(), 0.8F);
 
 	public Reno(final EntityType<? extends Reno> type, final Level level) {
 		super(type, level);
@@ -58,8 +58,9 @@ public class Reno extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 3 ? 0.84 : this.variante() == 2 ? 1.06 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

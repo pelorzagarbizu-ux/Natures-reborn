@@ -50,8 +50,9 @@ public class Mapache extends AnimalBase {
 	public ItemStack enBoca() { return this.getItemBySlot(EquipmentSlot.MAINHAND); }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 2 ? 1.05 : this.variante() == 3 ? 0.95 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -91,7 +92,7 @@ public class Mapache extends AnimalBase {
 				this.heal(3.0F);
 			}
 		} else if (!comida && this.random.nextInt(400) == 0) {
-			this.spawnAtLocation(level, lleva.copy());
+			this.spawnAtLocation(lleva.copy());
 			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 		} else if (comida && agua == null && this.random.nextInt(600) == 0) {
 			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);   // se lo come sin lavar

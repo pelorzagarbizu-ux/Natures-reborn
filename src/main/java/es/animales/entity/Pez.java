@@ -59,7 +59,7 @@ public class Pez extends AbstractSchoolingFish {
 		if ("pirana".equals(e)) {
 			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.6, true));
 			this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false,
-				(t, level) -> t.isInWater() && !(t instanceof Pez) && t.getHealth() < t.getMaxHealth() * 0.5F
+				(t) -> t.isInWater() && !(t instanceof Pez) && t.getHealth() < t.getMaxHealth() * 0.5F
 					&& !(t instanceof Player p && (p.isCreative() || p.isSpectator()))));
 		}
 	}

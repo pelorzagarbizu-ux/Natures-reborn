@@ -119,8 +119,9 @@ public class OsoPardo extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		if (this.alzado > 0) {
 			this.alzado--;
 			this.getNavigation().stop();

@@ -51,8 +51,9 @@ public class Mofeta extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.8 : this.variante() == 2 ? 1.1 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -89,7 +90,7 @@ public class Mofeta extends AnimalBase {
 		nube.setDuration(140);
 		nube.setWaitTime(0);
 		nube.setCustomParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF9AB84A));
-		nube.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
+		nube.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
 		nube.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
 		level.addFreshEntity(nube);
 	}

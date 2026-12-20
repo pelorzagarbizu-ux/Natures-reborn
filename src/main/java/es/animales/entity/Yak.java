@@ -158,12 +158,12 @@ public class Yak extends AnimalBase {
 			player.playSound(SoundEvents.COMPOSTER_FILL, 1.0F, 0.8F);
 			stack.shrink(1);
 			ItemStack leche = new ItemStack(Items.MILK_BUCKET);
-			if (!player.getInventory().add(leche) && this.level() instanceof ServerLevel sl) this.spawnAtLocation(sl, leche);
+			if (!player.getInventory().add(leche) && this.level() instanceof ServerLevel sl) this.spawnAtLocation(leche);
 			return InteractionResult.SUCCESS;
 		}
 		if (!this.isBaby() && stack.is(Items.SHEARS) && this.lana <= 0) {   // esquilar
 			if (this.level() instanceof ServerLevel sl) {
-				this.spawnAtLocation(sl, new ItemStack(ModItems.LANA_YAK, 1 + this.random.nextInt(3)));
+				this.spawnAtLocation(new ItemStack(ModItems.LANA_YAK, 1 + this.random.nextInt(3)));
 				this.playSound(SoundEvents.SNOW_BREAK, 1.0F, 0.7F);
 				this.lana = 6000;
 			}
@@ -252,9 +252,9 @@ public class Yak extends AnimalBase {
 	public void die(final DamageSource fuente) {
 		if (this.level() instanceof ServerLevel sl && this.tieneCofre()) {   // suelta la carga y el cofre
 			for (int i = 0; i < this.carga.getContainerSize(); i++) {
-				if (!this.carga.getItem(i).isEmpty()) this.spawnAtLocation(sl, this.carga.removeItemNoUpdate(i));
+				if (!this.carga.getItem(i).isEmpty()) this.spawnAtLocation(this.carga.removeItemNoUpdate(i));
 			}
-			this.spawnAtLocation(sl, new ItemStack(Items.CHEST));
+			this.spawnAtLocation(new ItemStack(Items.CHEST));
 		}
 		super.die(fuente);
 	}

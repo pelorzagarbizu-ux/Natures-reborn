@@ -112,8 +112,9 @@ public class Castor extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.1 : this.variante() == 3 ? 0.9 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -329,7 +330,7 @@ public class Castor extends AnimalBase {
 				Castor.this.getLookControl().setLookAt(c.x, Castor.this.getEyeY(), c.z);
 				if (this.ticks % 12 == 0) {
 					Castor.this.animacionEspecial(ESP_ROER);
-					Castor.this.playSound(SoundEvents.AXE_STRIP.value(), 0.6F, 1.4F);
+					Castor.this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.4F);
 				}
 				if (this.ticks % 4 == 0 && Castor.this.level() instanceof ServerLevel sl) {
 					sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, sl.getBlockState(this.tronco)),
@@ -339,10 +340,10 @@ public class Castor extends AnimalBase {
 					if (Util.griefing(sl)) {
 						BlockState s = sl.getBlockState(this.tronco);
 						sl.destroyBlock(this.tronco, false, Castor.this);
-						Castor.this.spawnAtLocation(sl, new ItemStack(s.getBlock().asItem()));
-						Castor.this.spawnAtLocation(sl, new ItemStack(Items.STICK, 2 + Castor.this.random.nextInt(3)));
+						Castor.this.spawnAtLocation(new ItemStack(s.getBlock().asItem()));
+						Castor.this.spawnAtLocation(new ItemStack(Items.STICK, 2 + Castor.this.random.nextInt(3)));
 					} else {
-						Castor.this.spawnAtLocation(sl, new ItemStack(Items.STICK, 1 + Castor.this.random.nextInt(2)));
+						Castor.this.spawnAtLocation(new ItemStack(Items.STICK, 1 + Castor.this.random.nextInt(2)));
 					}
 					this.tronco = null;
 				}

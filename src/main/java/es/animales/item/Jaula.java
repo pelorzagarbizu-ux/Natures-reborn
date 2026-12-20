@@ -60,7 +60,7 @@ public class Jaula extends Item {
 			llena.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
 			llena.set(DataComponents.ITEM_NAME, Component.translatable("item.animales.jaula_con", a.getName()));
 			if (!player.getInventory().add(llena) && player.level() instanceof ServerLevel sl) {
-				player.spawnAtLocation(sl, llena);
+				player.spawnAtLocation(llena);
 			}
 			a.playSound(SoundEvents.CHAIN_PLACE, 1.0F, 1.2F);
 			a.discard();
@@ -79,7 +79,7 @@ public class Jaula extends Item {
 			Optional<EntityType<?>> tipo = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(t.getStringOr("animal", "")));
 			BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
 			if (tipo.isPresent() && tipo.get().create(sl, MobSpawnType.BUCKET) instanceof net.minecraft.world.entity.TamableAnimal a) {
-				a.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, ctx.getRotation() + 180, 0);
+				a.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, ctx.getRotation() + 180, 0);
 				if (a instanceof AnimalBase ab) {
 					ab.fijarVariante(t.getIntOr("variante", 0));
 				}

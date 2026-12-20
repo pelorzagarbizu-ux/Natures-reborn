@@ -46,8 +46,8 @@ public class Aguila extends AnimalBase {
 	protected void objetivosPropios() {
 		this.targetSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal(this));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Rabbit.class, 20, true, false, (t, l) -> !this.isTame()));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Chicken.class, 20, true, false, (t, l) -> !this.isTame()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Rabbit.class, 20, true, false, (t) -> !this.isTame()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Chicken.class, 20, true, false, (t) -> !this.isTame()));
 	}
 
 	@Override
@@ -99,8 +99,9 @@ public class Aguila extends AnimalBase {
 	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 65 ? 1 : dado < 87 ? 2 : 3; }
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 1.05 : this.variante() == 3 ? 1.1 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {

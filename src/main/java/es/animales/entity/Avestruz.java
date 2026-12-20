@@ -110,8 +110,9 @@ public class Avestruz extends AnimalBase {
 	// ---- huevos ----
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 1 ? 0.93 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -119,7 +120,7 @@ public class Avestruz extends AnimalBase {
 		}
 		if (this.hembra() && !this.isBaby() && --this.huevo <= 0) {
 			this.huevo = 6000 + this.random.nextInt(6000);
-			this.spawnAtLocation(level, new ItemStack(ModItems.HUEVO_AVESTRUZ));
+			this.spawnAtLocation(new ItemStack(ModItems.HUEVO_AVESTRUZ));
 			this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, 0.6F);
 		}
 	}

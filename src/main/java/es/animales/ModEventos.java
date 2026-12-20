@@ -43,7 +43,7 @@ public final class ModEventos {
 			if (source.is(DamageTypeTags.IS_PROJECTILE)) {
 				int n = ModItems.piezasPuestas(e, ModItems.CASCO_ESCAMAS, ModItems.PETO_ESCAMAS, ModItems.PANTALON_ESCAMAS, ModItems.BOTAS_ESCAMAS);
 				if (n > 0 && e.getRandom().nextFloat() < 0.12F * n) {
-					e.level().playSound(null, e.blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 0.8F, 1.4F);
+					e.level().playSound(null, e.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8F, 1.4F);
 					return false;
 				}
 			}

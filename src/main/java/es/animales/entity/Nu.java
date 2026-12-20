@@ -119,8 +119,9 @@ public class Nu extends AnimalBase {
 	}
 
 	@Override
-	protected void customServerAiStep(final ServerLevel level) {
-		super.customServerAiStep(level);
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		final ServerLevel level = (ServerLevel) this.level();
 		double talla = this.variante() == 2 ? 0.88 : 1.0;
 		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
@@ -186,7 +187,7 @@ public class Nu extends AnimalBase {
 		}
 		if (accion == BEBER) {
 			if (pasados % 24 == 6) {
-				this.playSound(SoundEvents.GENERIC_DRINK.value(), 0.5F, 0.8F);
+				this.playSound(SoundEvents.GENERIC_DRINK, 0.5F, 0.8F);
 			}
 		}
 		if (accion == ARRODILLARSE) {
