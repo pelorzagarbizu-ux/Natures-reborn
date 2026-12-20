@@ -164,6 +164,9 @@ public final class CuadernoDatos {
 		ORDEN.add("salamandra_china");
 		ORDEN.add("cecilia");
 		ORDEN.add("murcielago_herradura");
+		ORDEN.add("murcielago_vampiro");
+		ORDEN.add("murcielago_pescador");
+		ORDEN.add("murcielago_orejudo");
 		TOTAL = ORDEN.size();
 	}
 }

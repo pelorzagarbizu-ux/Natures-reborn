@@ -21,6 +21,9 @@ ANIMALES = {
     'salamandra_china': ('Salamandra gigante china', 'Chinese Giant Salamander', '6a5a44', '2e2418', []),
     'cecilia': ('Cecilia', 'Caecilian', '5a5a7a', '7a7a9a', []),
     'murcielago_herradura': ('Murciélago de herradura', 'Greater Horseshoe Bat', '6a5a4c', 'b88a86', []),
+    'murcielago_vampiro': ('Murciélago vampiro', 'Common Vampire Bat', '5a5052', 'a06a68', []),
+    'murcielago_pescador': ('Murciélago pescador', 'Greater Bulldog Bat', 'd8984e', 'f0dcb8', []),
+    'murcielago_orejudo': ('Murciélago orejudo', 'Brown Long-eared Bat', '8a7c6c', 'c89a94', []),
     # --ANIMALES--
 }
 
@@ -49,6 +52,9 @@ CUADERNO = {
     'salamandra_china': ('Ríos fríos y cuevas inundadas', 'Peces, cangrejos y ranas', 'Pacífico', 'Pardo oscuro con manchas, pardo claro, gris oscuro o anaranjado (raro, más grande). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
     'cecilia': ('Suelo húmedo y tierra blanda', 'Lombrices, termitas y larvas', 'Pacífico', 'Azul grisácea con anillos, rosada, negra o verdosa (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
     'murcielago_herradura': ('Cuevas oscuras y minas', 'Polillas, escarabajos y mosquitos', 'Pacífico, domesticable', 'Pardo, rojizo, ceniza o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla; se domestica con grillos.'),
+    'murcielago_vampiro': ('Cuevas oscuras y huecos de árboles', 'Sangre de animales dormidos', 'Pacífico', 'Pardo gris, canela, negro o albino (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
+    'murcielago_pescador': ('Cuevas cerca del agua', 'Peces pequeños e insectos', 'Pacífico', 'Anaranjado, gris, rojizo o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
+    'murcielago_orejudo': ('Cuevas, minas y bosques', 'Polillas y escarabajos', 'Pacífico', 'Pardo gris, ceniza, canela o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
     # --CUADERNO--
 }
 
@@ -72,5 +78,8 @@ CUADERNO_EN = {
     'salamandra_china': ('Cold rivers and flooded caves', 'Fish, crabs and frogs', 'Passive', 'Dark mottled brown, light brown, dark grey or orange (rare, larger). It waves its tail, bobs, scans, cleans, stretches and rests.'),
     'cecilia': ('Damp soil and soft earth', 'Earthworms, termites and larvae', 'Passive', 'Blue-grey ringed, pink, black or greenish (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
     'murcielago_herradura': ('Dark caves and mines', 'Moths, beetles and mosquitoes', 'Passive, tameable', 'Brown, reddish, ash grey or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks; tame it with crickets.'),
+    'murcielago_vampiro': ('Dark caves and tree hollows', 'Blood of sleeping animals', 'Passive', 'Grey-brown, cinnamon, black or albino (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
+    'murcielago_pescador': ('Caves near water', 'Small fish and insects', 'Passive', 'Orange, grey, russet or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
+    'murcielago_orejudo': ('Caves, mines and woods', 'Moths and beetles', 'Passive', 'Grey-brown, ash, russet or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
     # --CUADERNO_EN--
 }
