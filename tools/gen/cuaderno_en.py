@@ -29,7 +29,7 @@ EN = {
  'elefante': ('Savannas', 'Grass and fruit', 'Neutral', 'Grazes with its trunk, showers, dusts itself and fans its ears. Can toss you into the air.'),
  'rinoceronte': ('Savannas', 'Grass', 'Neutral', 'Grazes, wallows in mud, rubs its horn and naps lying down. Attack it and it charges in a straight line.'),
  'guepardo': ('Savannas', 'Rabbits', 'Hostile by day', 'Common, Saharan (pale), strawberry (reddish) or, very rarely, king with stripes on its back. It sits to watch, chirps like a bird, lies down and rolls. The fastest, but tires quickly.'),
- 'suricata': ('Deserts', 'Crickets', 'Passive, tameable', 'One of them always stands on guard.'),
+ 'suricata': ('Deserts', 'Crickets', 'Passive, tameable', 'Kalahari (sand), rufous Namib, silvery or cream (pale, rare). It stands as a sentinel, digs with its little hands, washes its face, sniffs, scratches and sunbathes belly to the sun.'),
  'escorpion': ('Deserts', 'Insects', 'Hostile', 'Buries itself in the sand. Its sting is venomous.'),
  'gorila': ('Jungles', 'Fruit and leaves', 'Neutral', 'Beats its chest as a warning, grooms, builds a leafy nest, naps and stands up to look around.'),
  'perezoso': ('Jungles', 'Leaves', 'Passive', 'Hangs upside down from branches, very slowly.'),

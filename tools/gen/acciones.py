@@ -628,6 +628,20 @@ def animales():
         dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('head', 'rx', 0.35), P_('body', 'rx', 0.0, 0.03, 1.0), P_('tail', 'rx', 0.2), P_('rh', 'rx', 0.2), P_('lh', 'rx', 0.2)], vista=0),
     ])
+    a['suricata'] = dict(clase='Suricata', cuello=False, partes={}, acciones=[
+        dict(n='ERGUIRSE', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -1.45), P_('head', 'rx', 1.45), P_('rf', 'rx', 1.3), P_('lf', 'rx', 1.3), P_('tail', 'rx', 1.5), P_('head', 'ry', 0.0, 0.9, 0.5)], vista=0),
+        dict(n='CAVAR', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', 0.2), P_('head', 'rx', 0.3), P_('rf', 'rx', 0.0, 0.9, 4.0), P_('lf', 'rx', 0.0, 0.9, 4.0, 3.14), P_('tail', 'rx', 0.3)], vista=0),
+        dict(n='LIMPIARSE', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -1.45), P_('head', 'rx', 1.45), P_('rf', 'rx', 1.3), P_('lf', 'rx', 1.3), P_('tail', 'rx', 1.5), P_('head', 'rx', 1.7), P_('rf', 'rx', 0.2, 0.3, 3.0), P_('lf', 'rx', 0.2, 0.3, 3.0, 1.5)], vista=0),
+        dict(n='OLFATEAR', peso=22, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.15, 0.12, 4.0), P_('head', 'ry', 0.0, 0.35, 0.8), P_('body', 'rx', 0.08)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.15), P_('head', 'rz', 0.2), P_('rh', 'rx', -1.2, 0.5, 3.5)], vista=0),
+        dict(n='ASOLEARSE', peso=12, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -1.45), P_('head', 'rx', 1.45), P_('rf', 'rx', 1.3), P_('lf', 'rx', 1.3), P_('tail', 'rx', 1.5), P_('head', 'rx', 1.75), P_('rf', 'rz', -0.6), P_('lf', 'rz', 0.6), P_('head', 'ry', 0.0, 0.1, 0.4)], vista=0),
+    ])
     return a
 
 
