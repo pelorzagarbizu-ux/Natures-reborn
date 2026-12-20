@@ -169,6 +169,8 @@ public final class CuadernoDatos {
 		ORDEN.add("murcielago_orejudo");
 		ORDEN.add("guacharo");
 		ORDEN.add("salangana");
+		ORDEN.add("rana_cueva");
+		ORDEN.add("sapo_partero");
 		TOTAL = ORDEN.size();
 	}
 }

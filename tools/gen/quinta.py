@@ -26,6 +26,8 @@ ANIMALES = {
     'murcielago_orejudo': ('Murciélago orejudo', 'Brown Long-eared Bat', '8a7c6c', 'c89a94', []),
     'guacharo': ('Guácharo', 'Oilbird', '8c5a38', 'f0e6d2', []),
     'salangana': ('Salangana', 'Edible-nest Swiftlet', '4a3e38', '9a8e84', []),
+    'rana_cueva': ('Rana de cueva', 'Cave Frog', 'd8c4b8', 'a8808a', []),
+    'sapo_partero': ('Sapo partero', 'Midwife Toad', '8a7458', 'ece0b0', []),
     # --ANIMALES--
 }
 
@@ -59,6 +61,8 @@ CUADERNO = {
     'murcielago_orejudo': ('Cuevas, minas y bosques', 'Polillas y escarabajos', 'Pacífico', 'Pardo gris, ceniza, canela o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
     'guacharo': ('Cuevas con frutales cerca', 'Frutos de palmera y laurel', 'Pacífico', 'Canela, chocolate, gris o claro (raro). Chilla, hace chasquidos para orientarse, estira las alas, se asea, se sacude y se encoge.'),
     'salangana': ('Cuevas y acantilados', 'Insectos voladores', 'Pacífico', 'Pardo, oscura, negruzca o clara (rara). Chasquea, trina, estira las alas, se asea, se sacude y se encoge.'),
+    'rana_cueva': ('Charcas y grutas húmedas', 'Grillos, gusanos y mosquitos', 'Pacífico', 'Pálida, verdosa, anaranjada o negra con manchas amarillas (rara). Croa, otea, se limpia el ojo, estira las patas, se hincha y descansa.'),
+    'sapo_partero': ('Grutas, bosques y pedregales húmedos', 'Grillos, gusanos y escarabajos', 'Pacífico', 'Pardo, verdoso, gris o rojizo (raro). Pita, se hincha, otea, revisa los huevos, estira las patas y descansa.'),
     # --CUADERNO--
 }
 
@@ -87,5 +91,7 @@ CUADERNO_EN = {
     'murcielago_orejudo': ('Caves, mines and woods', 'Moths and beetles', 'Passive', 'Grey-brown, ash, russet or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
     'guacharo': ('Caves near fruit trees', 'Palm and laurel fruits', 'Passive', 'Cinnamon, chocolate, grey or pale (rare). It screeches, clicks to find its way, stretches its wings, preens, shakes and hunkers down.'),
     'salangana': ('Caves and sea cliffs', 'Flying insects', 'Passive', 'Brown, pale-rumped, blackish or pale (rare). It clicks, twitters, stretches its wings, preens, shakes and hunkers down.'),
+    'rana_cueva': ('Pools and damp grottoes', 'Crickets, worms and gnats', 'Passive', 'Pale, greenish, orange or black with yellow spots (rare). It croaks, scans, cleans its eye, stretches its legs, puffs up and rests.'),
+    'sapo_partero': ('Damp grottoes, woods and scree', 'Crickets, worms and beetles', 'Passive', 'Brown, greenish, grey or reddish (rare). It peeps, puffs up, scans, checks its eggs, stretches its legs and rests.'),
     # --CUADERNO_EN--
 }

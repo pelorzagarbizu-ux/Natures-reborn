@@ -635,6 +635,8 @@ def main():
     hoja_de('murcielago_orejudo_posturas', de_datos('murcielago_orejudo'), (('ORIENTAR_OREJAS', 0), ('HUSMEAR', 0), ('ENVOLVERSE', 0), ('ESTIRAR_ALA', 0), ('ASEARSE', 0), ('CHILLAR', 0)), 'murcielago_orejudo')
     hoja_de('guacharo_posturas', de_datos('guacharo'), (('CHILLAR', 0), ('ECOLOCALIZAR', 0), ('ESTIRAR_ALAS', 0), ('ASEARSE', 0), ('SACUDIRSE', 0), ('ENCOGERSE', 0)), 'guacharo')
     hoja_de('salangana_posturas', de_datos('salangana'), (('CHASQUEAR', 0), ('TRINAR', 0), ('ESTIRAR_ALAS', 0), ('ASEARSE', 0), ('SACUDIRSE', 0), ('ENCOGERSE', 0)), 'salangana')
+    hoja_de('rana_cueva_posturas', de_datos('rana_cueva'), (('CROAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRAR_PATAS', 0), ('HINCHARSE', 0), ('DESCANSAR', 0)), 'rana_cueva')
+    hoja_de('sapo_partero_posturas', de_datos('sapo_partero'), (('PITAR', 0), ('HINCHARSE', 0), ('OTEAR', 0), ('REVISAR_HUEVOS', 0), ('ESTIRAR_PATAS', 0), ('DESCANSAR', 0)), 'sapo_partero')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
