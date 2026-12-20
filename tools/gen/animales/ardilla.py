@@ -84,8 +84,6 @@ def modelo():
                                                  C((-0.5, -3.2, -0.5), (1, 1, 1), liso(PINCEL), clave='pincel')]),
         P('left_ear', (1.3, -2, -1.2), cajas=[C((-1, -2, -0.5), (2, 2, 1), liso(ROJO_OS), clave='oreja'),
                                                C((-0.5, -3.2, -0.5), (1, 1, 1), liso(PINCEL), clave='pincel')]),
-        P('acorn', (0, 0.8, -5), cajas=[C((-1, -1, -1.5), (2, 2, 2), liso(BELL), clave='bellota'), C((-1.5, -1.5, -1.8), (3, 1, 3), liso(CAPUCHON), clave='capuchon'),
-                                         C((-0.5, -2.5, -0.8), (1, 1, 1), liso(CAPUCHON), clave='rabito')]),
     ])
 
     def brazo(n, x, z):

@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 public class ArdillaModel extends AnimalModel {
-	private final ModelPart body, tail, tailTop, head, acorn, rf, lf, rh, lh;
+	private final ModelPart body, tail, tailTop, head, rf, lf, rh, lh;
 
 	public ArdillaModel(final ModelPart root) {
 		super(root); this.ataqueComun = 1;
@@ -15,7 +15,6 @@ public class ArdillaModel extends AnimalModel {
 		this.tail = p("body", "tail");
 		this.tailTop = p("body", "tail", "tail_top");
 		this.head = p("head");
-		this.acorn = p("head", "acorn");
 		this.rf = p("right_front_leg");
 		this.lf = p("left_front_leg");
 		this.rh = p("right_hind_leg");
@@ -27,7 +26,6 @@ public class ArdillaModel extends AnimalModel {
 		super.setupAnim(s);
 		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
 		cabezaCria(this.head, s, 1.3F);
-		this.acorn.visible = false;
 
 		// carrera a saltitos: las patas traseras juntas, el lomo se encoge y estira
 		float salto = Mth.sin(pos * 1.6F) * vel;
@@ -48,7 +46,6 @@ public class ArdillaModel extends AnimalModel {
 		float r = progreso(s.especial[Ardilla.ESP_ROER], t, 60);
 		if (r >= 0) {
 			float e = entrada(r);
-			this.acorn.visible = e > 0.3F;
 			this.body.xRot -= 0.9F * e;
 			this.body.y -= 0.5F * e;
 			this.head.y -= 2.0F * e;
