@@ -167,6 +167,7 @@ def modelo():
         C((-4, -1, -4), (1, 4, 3), gorguera, clave='mejilla'), C((3, -1, -4), (1, 4, 3), gorguera, clave='mejilla'),
         C((-1.5, -0.5, -10), (3, 2, 5), hocico, clave='hocico'),
         C((-1, -0.8, -10.3), (2, 1, 1), color(NARIZ), clave='trufa'),
+        C((-2, -2.5, -0.5), (4, 5, 4), gorguera, clave='nuca'),
     ], hijos=[
         P('jaw', (0, 1.5, -5), cajas=[C((-1.5, 0, -4.8), (3, 1, 5), liso(LABIO), clave='mandibula')]),
         P('right_ear', (-2.2, -3, -1.5), (0, 0, -8), cajas=[C((-1.5, -4, -0.5), (3, 4, 1), oreja, clave='oreja')]),

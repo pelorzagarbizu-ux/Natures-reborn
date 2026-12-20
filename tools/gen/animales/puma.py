@@ -173,6 +173,7 @@ def modelo():
         C((-3.5, -1, -4), (1, 3, 3), mejilla, clave='mejilla'), C((2.5, -1, -4), (1, 3, 3), mejilla, clave='mejilla'),
         C((-1.5, -0.5, -7.5), (3, 2, 3), hocico, clave='hocico'),
         C((-1, -0.8, -7.8), (2, 1, 1), color(NARIZ), clave='trufa'),
+        C((-2, -2.5, -0.5), (4, 5, 4), cuello_l, clave='nuca'),   # se esconde dentro del cuello y lo sigue al bajar la cabeza
     ], hijos=[
         P('jaw', (0, 1.5, -4), cajas=[C((-1.5, 0, -3.8), (3, 1, 4), mandibula, clave='mandibula')]),
         P('right_ear', (-2.4, -3, -1.5), (0, 0, -12), cajas=[C((-1, -2, -0.5), (2, 2, 1), oreja, clave='oreja')]),
