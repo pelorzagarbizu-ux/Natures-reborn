@@ -609,6 +609,7 @@ def main():
     hoja_de('orca_posturas', de_datos('orca'), (('PLANEAR', 0), ('BARRIDO', 0), ('ECOLOCALIZAR', 0), ('GOLPEAR_AGUA', 0), ('BALANCEO', 0), ('ESTIRARSE', 0)), 'orca')
     hoja_de('ballena_posturas', de_datos('ballena'), (('PLANEAR', 0), ('ALETA_AL_AGUA', 0), ('GIRAR_LENTO', 0), ('ESTIRARSE', 0), ('CABECEO', 0), ('ABRIR_BOCA', 0)), 'ballena')
     hoja_de('narval_posturas', de_datos('narval'), (('PLANEAR', 0), ('ESGRIMA', 0), ('ECOLOCALIZAR', 0), ('ESTIRARSE', 0), ('BALANCEO', 0), ('CABECEO', 0)), 'narval')
+    hoja_de('medusa_posturas', de_datos('medusa'), (('PULSAR_FUERTE', 0), ('ONDULAR_TENTACULOS', 0), ('ABRIR_BRAZOS', 0), ('GIRAR', 0), ('ENCOGERSE', 0), ('INCLINARSE', 0)), 'medusa')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

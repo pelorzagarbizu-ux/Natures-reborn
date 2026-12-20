@@ -1154,6 +1154,20 @@ def animales():
         dict(n='CABECEO', peso=16, dur=100, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
             P_('head', 'rx', 0.0, 0.3, 1.0), P_('body', 'rx', 0.0, 0.08, 1.0, 0.5)], vista=1),
     ])
+    a['medusa'] = dict(clase='Medusa', cuello=False, partes={}, acciones=[
+        dict(n='PULSAR_FUERTE', peso=22, dur=90, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'sy', 0.0, 0.2, 0.5), P_('t0', 'rx', 0.0, 0.2, 0.5, 1.0), P_('t1', 'rz', 0.0, 0.2, 0.5, 1.0)], vista=0),
+        dict(n='ONDULAR_TENTACULOS', peso=20, dur=130, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('t0', 'rx', 0.0, 0.3, 0.35), P_('t1', 'rz', 0.0, 0.3, 0.35, 1.0), P_('t2', 'rz', 0.0, 0.3, 0.35, 2.0), P_('t3', 'rx', 0.0, 0.3, 0.35, 3.0)], vista=1),
+        dict(n='ABRIR_BRAZOS', peso=16, dur=110, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('a0', 'rx', 0.45, 0.1, 0.3), P_('a1', 'rz', 0.45, 0.1, 0.3, 1.0), P_('a2', 'rx', -0.45, 0.1, 0.3, 2.0), P_('a3', 'rz', -0.45, 0.1, 0.3, 3.0)], vista=1),
+        dict(n='GIRAR', peso=16, dur=130, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'ry', 0.0, 0.9, 0.35), P_('t0', 'rx', 0.2), P_('t1', 'rz', 0.2)], vista=3),
+        dict(n='ENCOGERSE', peso=12, dur=100, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'sy', -0.18), P_('a0', 'rx', 0.3), P_('a1', 'rz', 0.3), P_('t2', 'rx', 0.25), P_('t3', 'rz', 0.25)], vista=0),
+        dict(n='INCLINARSE', peso=14, dur=120, cond='this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.3, 0.3), P_('body', 'rx', 0.0, 0.15, 0.3, 1.0), P_('t0', 'rz', 0.0, 0.2, 0.3, 0.5)], vista=3),
+    ])
     return a
 
 

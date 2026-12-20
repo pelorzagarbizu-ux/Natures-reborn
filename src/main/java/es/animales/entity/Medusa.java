@@ -114,6 +114,11 @@ public class Medusa extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 1.2 : this.variante() == 3 ? 1.35 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		// sube con cada latido y baja despacio
 		if (this.isInWater() && this.tickCount % 42 == 0) {
 			this.setDeltaMovement(this.getDeltaMovement().add(0, 0.12, 0));
@@ -129,6 +134,36 @@ public class Medusa extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PULSAR_FUERTE = 1, ONDULAR_TENTACULOS = 2, ABRIR_BRAZOS = 3, GIRAR = 4, ENCOGERSE = 5, INCLINARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.isInWater()) {
+			this.empezarAccion(PULSAR_FUERTE, 90);
+		} else if (dado >= 22 && dado < 42 && this.isInWater()) {
+			this.empezarAccion(ONDULAR_TENTACULOS, 130);
+		} else if (dado >= 42 && dado < 58 && this.isInWater()) {
+			this.empezarAccion(ABRIR_BRAZOS, 110);
+		} else if (dado >= 58 && dado < 74 && this.isInWater()) {
+			this.empezarAccion(GIRAR, 130);
+		} else if (dado >= 74 && dado < 86 && this.isInWater()) {
+			this.empezarAccion(ENCOGERSE, 100);
+		} else if (dado >= 86 && dado < 100 && this.isInWater()) {
+			this.empezarAccion(INCLINARSE, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 70 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

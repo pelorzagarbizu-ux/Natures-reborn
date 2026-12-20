@@ -94,7 +94,7 @@ EN = {
  'orca': ('Cold oceans', 'Fish, seals and penguins', 'Neutral, in groups', 'Classic, Antarctic (grey cape, yellowish tint), open-saddle or leucistic (almost white, rare). It glides with its fins out, sweeps its head, echolocates, slaps the water with a fin, rolls and stretches; it still spy-hops.'),
  'ballena': ('Deep ocean', 'Plankton', 'Passive', 'Dark humpback, white-finned, mottled grey (with barnacles) or white (albino, rare). It glides with its fins out, slaps the water, rolls slowly, stretches, nods and opens its mouth; it still sings, breaches and slaps its tail.'),
  'narval': ('Frozen oceans', 'Fish', 'Neutral', 'Mottled, pale elder, blue-grey juvenile (smaller) or leucistic (white, rare). It glides with its fins out, fences with its tusk, echolocates, stretches, rolls and nods; it still rolls belly-up and crosses tusks.'),
- 'medusa': ('Oceans', 'Plankton', 'Passive', 'Glows in the dark. Touch it and it stings.'),
+ 'medusa': ('Oceans', 'Plankton', 'Passive', 'Moon (lavender with pink rings), golden (brown stripes), crystal (almost clear, larger) or crimson (rare, the biggest). It pulses hard, ripples its tentacles, spreads its arms, spins, contracts and tilts; it still drifts, glows in the dark and stings.'),
  'cangrejo': ('Beaches and rocks', 'Algae and fish', 'Neutral', 'Walks sideways and threatens with its claws.'),
 }
 
