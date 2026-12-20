@@ -31,7 +31,7 @@ public final class CapibaraLayer {
 			PartPose.offsetAndRotation(0.0F, 15.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(88, 0).addBox(-3.0F, -3.0F, -8.0F, 6.0F, 6.0F, 8.0F)
-				.texOffs(38, 49).addBox(-2.5F, -1.0F, -10.0F, 5.0F, 5.0F, 2.0F)
+				.texOffs(38, 49).addBox(-2.5F, -2.0F, -10.0F, 5.0F, 5.0F, 2.0F)
 				.texOffs(88, 49).addBox(-1.0F, -4.1F, -9.5F, 2.0F, 1.0F, 2.0F)
 				.texOffs(0, 49).addBox(-2.0F, -3.6F, -9.0F, 4.0F, 1.0F, 6.0F)
 				.texOffs(52, 49).addBox(-3.4F, -0.5F, -6.5F, 1.0F, 3.0F, 4.0F)

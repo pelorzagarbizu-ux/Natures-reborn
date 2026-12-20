@@ -43,7 +43,7 @@ def cabeza(p, cara, r):
 
 
 def hocico(p, cara, r):
-    pelaje(p, r, cara, mezcla(MAR, HOCICO, 0.4), MAR_OS, mechon=0.08)
+    p.liso(r, cara, mezcla(MAR, HOCICO, 0.3))
     u, v, w, h = r
     if cara == 'frente':
         for x in range(u + 1, u + w - 1):
@@ -52,6 +52,10 @@ def hocico(p, cara, r):
         p.put(u + 1, v + 1, hx('140e0a')); p.put(u + w - 2, v + 1, hx('140e0a'))
         for x in range(u + 1, u + w - 1):
             p.put(x, v + h - 1, MAR_OS)
+
+
+def mejilla(p, cara, r):
+    p.liso(r, cara, mezcla(MAR, MAR_CL, 0.3))
 
 
 def oreja(p, cara, r):
@@ -104,11 +108,11 @@ def modelo():
     ])
     cab = P('head', (0, 12, -7), cajas=[
         C((-3, -3, -8), (6, 6, 8), cabeza, clave='craneo'),
-        C((-2.5, -1, -10), (5, 5, 2), hocico, clave='hocico'),
+        C((-2.5, -2, -10), (5, 5, 2), hocico, clave='hocico'),
         C((-1, -4.1, -9.5), (2, 1, 2), morrillo, clave='morrillo'),
         C((-2, -3.6, -9), (4, 1, 6), cabeza, clave='puente'),
-        C((-3.4, -0.5, -6.5), (1, 3, 4), cabeza, clave='mejilla'),
-        C((2.4, -0.5, -6.5), (1, 3, 4), cabeza, clave='mejilla'),
+        C((-3.4, -0.5, -6.5), (1, 3, 4), mejilla, clave='mejilla'),
+        C((2.4, -0.5, -6.5), (1, 3, 4), mejilla, clave='mejilla'),
     ], hijos=[
         P('right_ear', (-2.6, -3, -1), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
         P('left_ear', (2.6, -3, -1), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
