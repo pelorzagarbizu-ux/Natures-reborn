@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import es.animales.ModItems;
 import es.animales.entity.ai.AccionQuietaGoal;
 import net.minecraft.sounds.SoundEvents;
@@ -39,6 +40,46 @@ public class Ardilla extends AnimalBase {
 
 	@Override
 	public int getAmbientSoundInterval() { return 160; }
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, LIMPIARSE = 2, SACUDIR_COLA = 3, OLFATEAR = 4, RASCARSE = 5, ENROLLAR_COLA = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(ERGUIRSE, 110);
+		} else if (dado >= 20 && dado < 38 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(LIMPIARSE, 100);
+		} else if (dado >= 38 && dado < 56 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(SACUDIR_COLA, 90);
+		} else if (dado >= 56 && dado < 78 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(OLFATEAR, 90);
+		} else if (dado >= 78 && dado < 92 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 92 && dado < 104 && this.onGround() && this.getTarget() == null) {
+			this.empezarAccion(ENROLLAR_COLA, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 40 ? 0 : dado < 68 ? 1 : dado < 86 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.15 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
 
 	@Override
 	public boolean isFood(final ItemStack s) {

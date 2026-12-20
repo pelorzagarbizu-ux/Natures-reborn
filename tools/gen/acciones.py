@@ -584,6 +584,22 @@ def animales():
         dict(n='SALTITOS', peso=14, dur=90, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'y', 0.0, 1.2, 0.9), P_('head', 'y', 0.0, 1.2, 0.9), P_('tail', 'rx', 0.0, 0.3, 0.9), P_('tailTip', 'rx', 0.0, 0.4, 0.9, -1.0)], vista=0),
     ])
+    a['ardilla'] = dict(clase='Ardilla', cuello=False, partes={}, acciones=[
+        dict(n='ERGUIRSE', peso=20, dur=110, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.9), P_('body', 'y', -0.5), P_('head', 'y', -2.0), P_('head', 'z', 1.2), P_('head', 'ry', 0.0, 0.5, 1.0),
+            P_('rf', 'rx', -1.2), P_('lf', 'rx', -1.2), P_('rf', 'y', -2.0), P_('lf', 'y', -2.0), P_('tail', 'rx', -0.3)], vista=0),
+        dict(n='LIMPIARSE', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.9), P_('body', 'y', -0.5), P_('head', 'y', -2.0), P_('head', 'z', 1.2), P_('head', 'rx', 0.25),
+            P_('rf', 'rx', -1.9, 0.3, 3.0), P_('lf', 'rx', -1.9, 0.3, 3.0, 1.5), P_('rf', 'y', -2.0), P_('lf', 'y', -2.0), P_('tail', 'rx', -0.3)], vista=0),
+        dict(n='SACUDIR_COLA', peso=18, dur=90, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.0, 0.3, 1.6), P_('tail', 'rz', 0.0, 0.25, 1.6, 1.0), P_('tailTop', 'rz', 0.0, 0.4, 1.6, 2.0), P_('tailTop', 'rx', 0.0, 0.2, 1.6)], vista=0),
+        dict(n='OLFATEAR', peso=22, dur=90, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.1, 0.12, 4.0), P_('head', 'ry', 0.0, 0.3, 0.8), P_('body', 'rx', 0.1)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.15), P_('head', 'rz', 0.2), P_('rh', 'rx', -1.2, 0.5, 3.5)], vista=0),
+        dict(n='ENROLLAR_COLA', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.5, 0.05, 1.0), P_('tailTop', 'rx', 0.8, 0.05, 1.0), P_('head', 'rx', 0.15)], vista=0),
+    ])
     return a
 
 

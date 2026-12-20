@@ -2,6 +2,7 @@ package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
 import es.animales.entity.Ardilla;
+import es.animales.entity.Ardilla;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -57,6 +58,63 @@ public class ArdillaModel extends AnimalModel {
 			this.rf.y -= 2.0F * e; this.lf.y -= 2.0F * e;
 			this.rf.z += 0.5F * e; this.lf.z += 0.5F * e;
 			this.tail.xRot -= 0.3F * e;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Ardilla.ERGUIRSE -> {
+				body.xRot += (-0.9F) * e;
+				body.y += (-0.5F) * e;
+				head.y += (-2F) * e;
+				head.z += (1.2F) * e;
+				head.yRot += (0.5F * Mth.sin(t * 1F)) * e;
+				rf.xRot += (-1.2F) * e;
+				lf.xRot += (-1.2F) * e;
+				rf.y += (-2F) * e;
+				lf.y += (-2F) * e;
+				tail.xRot += (-0.3F) * e;
+			}
+			case Ardilla.LIMPIARSE -> {
+				body.xRot += (-0.9F) * e;
+				body.y += (-0.5F) * e;
+				head.y += (-2F) * e;
+				head.z += (1.2F) * e;
+				head.xRot += (0.25F) * e;
+				rf.xRot += (-1.9F + 0.3F * Mth.sin(t * 3F)) * e;
+				lf.xRot += (-1.9F + 0.3F * Mth.sin(t * 3F + 1.5F)) * e;
+				rf.y += (-2F) * e;
+				lf.y += (-2F) * e;
+				tail.xRot += (-0.3F) * e;
+			}
+			case Ardilla.SACUDIR_COLA -> {
+				tail.xRot += (0.3F * Mth.sin(t * 1.6F)) * e;
+				tail.zRot += (0.25F * Mth.sin(t * 1.6F + 1F)) * e;
+				tailTop.zRot += (0.4F * Mth.sin(t * 1.6F + 2F)) * e;
+				tailTop.xRot += (0.2F * Mth.sin(t * 1.6F)) * e;
+			}
+			case Ardilla.OLFATEAR -> {
+				head.xRot += (-0.1F + 0.12F * Mth.sin(t * 4F)) * e;
+				head.yRot += (0.3F * Mth.sin(t * 0.8F)) * e;
+				body.xRot += (0.1F) * e;
+			}
+			case Ardilla.RASCARSE -> {
+				body.zRot += (0.15F) * e;
+				head.zRot += (0.2F) * e;
+				rh.xRot += (-1.2F + 0.5F * Mth.sin(t * 3.5F)) * e;
+			}
+			case Ardilla.ENROLLAR_COLA -> {
+				tail.xRot += (0.5F + 0.05F * Mth.sin(t * 1F)) * e;
+				tailTop.xRot += (0.8F + 0.05F * Mth.sin(t * 1F)) * e;
+				head.xRot += (0.15F) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

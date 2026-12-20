@@ -13,7 +13,7 @@ ANIMALES = {
     'flamenco': ('FlamencoLayer', {'variantes': 4}),
     'koala': ('KoalaLayer', {}),
     'jirafa': ('JirafaLayer', {'variantes': 3}),
-    'ardilla': ('ArdillaLayer', {}),
+    'ardilla': ('ArdillaLayer', {'variantes': 4}),
     'foca': ('FocaLayer', {'variantes': 4}),
     'tortuga_gigante': ('TortugaGiganteLayer', {'variantes': 4}),
     'bisonte': ('BisonteLayer', {'variantes': 4}),
