@@ -96,6 +96,52 @@ def pez(p, cara, r):
 OCULTAR = ('fish',)
 
 
+def mejilla(p, cara, r):
+    pelaje(p, r, cara, mezcla(PARDO, CREMA, 0.45), CREMA_OS, mechon=0.12, densidad=0.3)
+
+
+def bigotera(p, cara, r):
+    u, v, w, h = r
+    pelaje(p, r, cara, CREMA, CREMA_OS, mechon=0.05)
+    if cara in ('frente', 'lado_a', 'lado_b'):
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                if (x + y) % 2 == 0:
+                    p.put(x, y, PATA)          # puntos de donde salen los bigotes
+
+
+def nariz(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, NARIZ)
+    if cara == 'arriba':
+        p.put(u, v, BRILLO)
+
+
+def oreja(p, cara, r):
+    pelaje(p, r, cara, LOMO, PARDO, mechon=0.05)
+    u, v, w, h = r
+    if cara in ('frente', 'lado_a', 'lado_b'):
+        for x in range(u + 1, u + w - 1):
+            p.put(x, v, CREMA_OS)               # borde interior claro
+
+
+def dedo(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, hx('5a4636') if cara != 'abajo' else hx('1a120c'))
+
+
+def cresta(p, cara, r):
+    pelaje(p, r, cara, LOMO, PARDO, mechon=0.14, densidad=0.4)
+
+
+def pelusa(p, cara, r):
+    pelaje(p, r, cara, CREMA, CREMA_OS, mechon=0.14, densidad=0.35)
+
+
 def modelo():
     tipo()
     cuerpo = P('body', (0, 19.5, 0), cajas=[
@@ -103,33 +149,54 @@ def modelo():
         C((-3, -2.6, -1.5), (6, 5, 5), piel(1)),            # vientre
         C((-3.2, -2.8, 3.5), (6, 5, 4), piel(1)),           # caderas, lo más ancho
         C((-2, 1.5, -6.5), (4, 1, 4), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA_OS)),   # pecho crema
+        C((-1.5, -3.3, -5), (3, 1, 11), cresta, clave='lomo'),                              # cresta del lomo
+        C((-3.4, -1.6, -5), (1, 3, 3), piel(1), clave='hombro_i'),                          # hombros
+        C((2.4, -1.6, -5), (1, 3, 3), piel(1), clave='hombro_d'),
+        C((-4, -1.8, 4), (1, 4, 3), piel(1), clave='cadera_i'),                             # caderas marcadas
+        C((3, -1.8, 4), (1, 4, 3), piel(1), clave='cadera_d'),
+        C((-2, 1.4, -7), (4, 2, 1), pelusa, clave='pelusa_pecho'),                          # mechón del pecho
+        C((-2, 2.4, -2), (4, 1, 6), pelusa, clave='pelusa_vientre'),                        # pelusa de la barriga
     ], hijos=[
-        P('tail', (0, -1, 7.5), (-8, 0, 0), cajas=[C((-2, -1.4, 0), (4, 3, 4), piel())], hijos=[
-            P('tail_mid', (0, 0.2, 4), cajas=[C((-1.5, -1, 0), (3, 2, 4), piel())], hijos=[
-                P('tail_tip', (0, 0.2, 4), cajas=[C((-1, -0.7, 0), (2, 1, 5), piel())]),
+        P('tail', (0, -1, 7.5), (-8, 0, 0), cajas=[C((-2, -1.4, 0), (4, 3, 4), piel()), C((-1, -2.4, 0), (2, 1, 4), cresta, clave='cola_cresta')], hijos=[
+            P('tail_mid', (0, 0.2, 4), cajas=[C((-1.5, -1, 0), (3, 2, 4), piel()), C((-0.5, -1.7, 0), (1, 1, 4), cresta, clave='cola_cresta2')], hijos=[
+                P('tail_tip', (0, 0.2, 4), cajas=[C((-1, -0.7, 0), (2, 1, 5), piel()), C((-0.5, -0.9, 4), (1, 1, 1), piel(), clave='cola_punta')]),
             ]),
         ]),
     ])
     cabeza = P('head', (0, 18.3, -6.5), cajas=[
         C((-1.8, -1.6, -1.5), (4, 4, 2), piel(1)),                                   # cuello
         C((-2.7, -1.8, -5.5), (5, 4, 4), cabeza_pinta),                              # cráneo ancho y plano
+        C((-2.4, -2.6, -5.3), (5, 1, 2), cresta, clave='frente'),                    # frente / cejas
+        C((-3.4, -0.5, -4.7), (1, 3, 2), mejilla, clave='mejilla_i'),                # mejillas
+        C((2.4, -0.5, -4.7), (1, 3, 2), mejilla, clave='mejilla_d'),
         C((-2, -0.3, -7.5), (4, 2, 2), morro),
+        C((-1, -0.9, -8.3), (2, 1, 1), nariz, clave='nariz'),                        # trufa
+        C((-3, 0.4, -7.2), (1, 2, 2), bigotera, clave='bigotera_i'),                 # almohadillas de bigotes
+        C((2, 0.4, -7.2), (1, 2, 2), bigotera, clave='bigotera_d'),
         C((-4, 0.6, -7), (8, 2, 0), plano_recortado(BIGOTE, None, 0.35)),
         C((-1.5, 1.7, -7.2), (3, 1, 3), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA)),   # barbilla
     ], hijos=[
-        P('right_ear', (-2.5, -1.8, -2.5), cajas=[C((-0.5, -1, -0.5), (1, 1, 1), lambda p, c, r: pelaje(p, r, c, LOMO, LOMO), clave='oreja')]),
-        P('left_ear', (2.5, -1.8, -2.5), cajas=[C((-0.5, -1, -0.5), (1, 1, 1), lambda p, c, r: pelaje(p, r, c, LOMO, LOMO), clave='oreja')]),
+        P('right_ear', (-2.5, -1.8, -2.5), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
+        P('left_ear', (2.5, -1.8, -2.5), cajas=[C((-1, -1, -0.5), (2, 1, 1), oreja, clave='oreja')]),
         P('fish', (0, 1.5, -7), (0, 90, 0), cajas=[
             C((-0.5, -1, -3), (1, 2, 6), pez),
             C((0, -1.5, 3), (0, 3, 2), color(PEZ_OS)),
         ]),
     ])
-    pt = lambda n, x, z, h: P(n, (x, 24 - h, z), cajas=[
-        C((-1, 0, -1), (2, h, 2), pata, clave='pata%d' % h),
-        C((-1.5, h - 0.6, -2), (3, 1, 3), pata, clave='pie'),
-    ])
+
+    def pt(n, x, z, trasera):
+        cajas = [C((-1, 0, -1), (2, 2, 2), pata, clave='muslo_t' if trasera else 'brazo')]
+        if trasera:
+            cajas += [C((-1.5, -0.5, -1.5), (3, 2, 3), pata, clave='muslo'),
+                      C((-2, 2, -2), (4, 1, 5), pata, clave='pie_t')]           # pie trasero grande y palmeado
+            dz = -3
+        else:
+            cajas += [C((-1.5, 2, -2.5), (3, 1, 4), pata, clave='pie')]
+            dz = -3.5
+        cajas += [C((-1.5, 2, dz), (1, 1, 1), dedo, clave='dedo'), C((-0.5, 2, dz), (1, 1, 1), dedo, clave='dedo'), C((0.5, 2, dz), (1, 1, 1), dedo, clave='dedo')]
+        return P(n, (x, 21, z), cajas=cajas)
     return P('root', hijos=[
         cuerpo, cabeza,
-        pt('right_front_leg', -2, -4.5, 3), pt('left_front_leg', 2, -4.5, 3),
-        pt('right_hind_leg', -2.3, 5, 3), pt('left_hind_leg', 2.3, 5, 3),
+        pt('right_front_leg', -2, -4.5, False), pt('left_front_leg', 2, -4.5, False),
+        pt('right_hind_leg', -2.3, 5, True), pt('left_hind_leg', 2.3, 5, True),
     ])
