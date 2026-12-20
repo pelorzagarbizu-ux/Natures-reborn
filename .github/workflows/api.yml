@@ -14,7 +14,7 @@ jobs:
       - name: buscar
         run: |
           set +e
-          find / -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | grep -v sources | head -20 > jars.txt
+          find ~/.gradle -name 'binaryWithNeoForge*output.jar' | head -1 > jars.txt
           echo "JARS:"; cat jars.txt
           CP=$(tr '\n' ':' < jars.txt)
           find ~/.gradle -name '*.jar' | grep -E 'neoforge-21|client-extra|minecraft-merged|neoform' | head

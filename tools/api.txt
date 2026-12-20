@@ -1,1 +1,11 @@
+lista net/minecraft/client/model/EntityModel
+firmas net/minecraft/client/model/EntityModel
+firmas net/minecraft/client/model/geom/ModelPart
+firmas net/minecraft/client/renderer/entity/MobRenderer
+firmas net/minecraft/client/renderer/entity/EntityRenderer
+firmas net/minecraft/client/renderer/entity/LivingEntityRenderer
+firmas net/minecraft/client/model/geom/builders/PartDefinition
+firmas net/minecraft/client/model/geom/PartPose
+protegidas net/minecraft/world/entity/LivingEntity
 lista net/neoforged/neoforge/event/entity/EntityAttributeCreationEvent
+lista net/neoforged/neoforge/client/event/EntityRenderersEvent
