@@ -21,7 +21,7 @@ ANIMALES = {
     'tejon': ('TejonLayer', {'variantes': 4}),
     'alce': ('AlceLayer', {'variantes': 4}),
     'aguila': ('AguilaLayer', {'variantes': 4}),
-    'mofeta': ('MofetaLayer', {}),
+    'mofeta': ('MofetaLayer', {'variantes': 4}),
     'oso_pardo': ('OsoPardoLayer', {'variantes': 3}),
     'leopardo_nieves': ('LeopardoNievesLayer', {'variantes': 4}),
     'serpiente': ('SerpienteLayer', {'variantes': 4}),

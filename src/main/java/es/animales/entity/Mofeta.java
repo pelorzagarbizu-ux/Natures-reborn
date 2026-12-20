@@ -50,6 +50,11 @@ public class Mofeta extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.8 : this.variante() == 2 ? 1.1 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.recarga > 0) {
 			this.recarga--;
 			return;
@@ -85,6 +90,36 @@ public class Mofeta extends AnimalBase {
 		nube.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
 		level.addFreshEntity(nube);
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, OLFATEAR = 2, CAVAR = 3, RASCARSE = 4, ABANICAR_COLA = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 16 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 110);
+		} else if (dado >= 16 && dado < 40 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 40 && dado < 58 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(CAVAR, 100);
+		} else if (dado >= 58 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 72 && dado < 88 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ABANICAR_COLA, 100);
+		} else if (dado >= 88 && dado < 100 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 70 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

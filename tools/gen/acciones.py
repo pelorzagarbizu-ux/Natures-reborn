@@ -656,6 +656,20 @@ def animales():
         dict(n='MIRAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 0.8, 0.6), P_('head', 'rx', -0.15), P_('re', 'rz', 0.0, 0.1, 1.2), P_('le', 'rz', 0.0, -0.1, 1.2)], vista=0),
     ])
+    a['mofeta'] = dict(clase='Mofeta', cuello=False, partes={}, acciones=[
+        dict(n='ERGUIRSE', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.9), P_('body', 'y', -1.5), P_('body', 'z', 1.5), P_('head', 'y', -5.0), P_('head', 'z', 3.0), P_('rf', 'y', -4.0), P_('lf', 'y', -4.0), P_('rf', 'z', 3.0), P_('lf', 'z', 3.0), P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('tail', 'rx', 0.6), P_('head', 'ry', 0.0, 0.5, 1.0), P_('head', 'rx', -0.1, 0.08, 3.0)], vista=0),
+        dict(n='OLFATEAR', peso=24, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.4, 0.15, 4.5), P_('head', 'ry', 0.0, 0.3, 0.8), P_('body', 'rx', 0.06)], vista=0),
+        dict(n='CAVAR', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', 0.15), P_('head', 'rx', 0.45), P_('rf', 'rx', 0.0, 0.9, 4.5), P_('lf', 'rx', 0.0, 0.9, 4.5, 3.14), P_('tail', 'rx', 0.2)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.15), P_('head', 'rz', 0.2), P_('rh', 'rx', -1.2, 0.5, 3.5)], vista=0),
+        dict(n='ABANICAR_COLA', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.3, 0.12, 1.6), P_('tail', 'ry', 0.0, 0.3, 1.0), P_('tailTip', 'ry', 0.0, 0.4, 1.0, 1.5), P_('tailTip', 'rx', 0.0, 0.1, 1.6)], vista=0),
+        dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('head', 'rx', 0.35), P_('body', 'rx', 0.0, 0.03, 1.0), P_('tail', 'rx', 0.2), P_('rh', 'rx', 0.2), P_('lh', 'rx', 0.2)], vista=0),
+    ])
     return a
 
 
