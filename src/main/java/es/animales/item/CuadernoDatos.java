@@ -153,6 +153,16 @@ public final class CuadernoDatos {
 		ORDEN.add("chuckwalla");
 		ORDEN.add("monstruo_gila");
 		ORDEN.add("varano_roca");
+		ORDEN.add("oso_negro");
+		ORDEN.add("leopardo");
+		ORDEN.add("cerdo_hormiguero");
+		ORDEN.add("rata_monte");
+		ORDEN.add("musarana_cueva");
+		ORDEN.add("culebra_cuevas");
+		ORDEN.add("olm");
+		ORDEN.add("salamandra_cueva");
+		ORDEN.add("salamandra_china");
+		ORDEN.add("cecilia");
 		TOTAL = ORDEN.size();
 	}
 }

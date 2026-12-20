@@ -10,6 +10,16 @@ ANIMALES = {
     'chuckwalla': ('Chuckwalla', 'Chuckwalla', '9a7a58', 'b09068', []),
     'monstruo_gila': ('Monstruo de Gila', 'Gila Monster', '1a1612', 'e8884a', []),
     'varano_roca': ('Varano de roca', 'Rock Monitor', '6a6458', 'c8bc98', []),
+    'oso_negro': ('Oso negro', 'Black Bear', '2a2420', '14100e', []),
+    'leopardo': ('Leopardo', 'Leopard', 'd8b050', '3a2a18', []),
+    'cerdo_hormiguero': ('Cerdo hormiguero', 'Aardvark', 'b0a090', '5a4a40', []),
+    'rata_monte': ('Rata de monte', 'Woodrat', '8a7864', '3a2a20', []),
+    'musarana_cueva': ('Musaraña de cueva', 'Cave Shrew', '5a5a62', '1a1a20', []),
+    'culebra_cuevas': ('Culebra de cuevas', 'Cave Snake', '3a2e24', '6a5a3a', []),
+    'olm': ('Olm', 'Olm', 'ecd0c4', 'd8a8a0', []),
+    'salamandra_cueva': ('Salamandra de cueva', 'Cave Salamander', 'e8782a', '1a1210', []),
+    'salamandra_china': ('Salamandra gigante china', 'Chinese Giant Salamander', '6a5a44', '2e2418', []),
+    'cecilia': ('Cecilia', 'Caecilian', '5a5a7a', '7a7a9a', []),
     # --ANIMALES--
 }
 
@@ -27,6 +37,16 @@ CUADERNO = {
     'chuckwalla': ('Rocas y grietas de cuevas áridas', 'Hojas, flores y frutos secos', 'Pacífico y tímido', 'Pardo, arena, oscuro o rojizo (raro, más grande). Agita la cola, cabecea, otea, se hincha, se estira y se asolea.'),
     'monstruo_gila': ('Madrigueras y cuevas del desierto', 'Huevos, crías y carroña', 'Pacífico, pero su mordedura es venenosa', 'Negro con bandas naranja, marrón, negro con bandas rojizas o de bandas amarillas (raro). Agita la cola, cabecea, otea, olfatea, se estira y descansa.'),
     'varano_roca': ('Rocas, grietas y cuevas secas', 'Insectos, huevos y pequeños animales', 'Neutral y esquivo', 'Pardo grisáceo, marrón, oscuro o amarillento (raro). Agita la cola, cabecea, otea, olfatea, se estira y descansa.'),
+    'oso_negro': ('Bosques y cuevas, donde hiberna', 'Bayas, raíces, peces y miel', 'Pacífico, pero defiende a sus crías', 'Negro, pardo canela, marrón claro o color crema (raro). Olfatea, se rasca, se sacude, se estira, otea y descansa.'),
+    'leopardo': ('Cuevas, rocas y bosques', 'Ciervos, aves y roedores', 'Neutral y sigiloso', 'Dorado con rosetas, melánico (pantera negra), pálido o rojizo. Olfatea, se rasca, se sacude, se estira, otea y descansa.'),
+    'cerdo_hormiguero': ('Madrigueras y cuevas', 'Termitas y hormigas', 'Pacífico, domesticable', 'Gris pardo, oscuro, arena o claro (raro). Olfatea, cava, se sacude, se estira, otea y descansa; se domestica con gusanos.'),
+    'rata_monte': ('Cuevas, grietas y rocas', 'Semillas, hojas y frutos', 'Pacífico y curioso', 'Pardo, gris, canela o albino de ojos rojos (raro). Olfatea, se rasca, se sacude, se estira, otea y descansa.'),
+    'musarana_cueva': ('Rocas y suelo de cuevas', 'Insectos, gusanos y arañas', 'Pacífico, muy activo', 'Gris, pardo, negro o albino de ojos rojos (raro). Olfatea, se rasca, se sacude, se estira, otea y descansa.'),
+    'culebra_cuevas': ('Grietas y cuevas húmedas', 'Ranas, roedores y murciélagos', 'Neutral y esquivo', 'Oscura con bandas, verdosa, parda o albina (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
+    'olm': ('Aguas oscuras de cuevas', 'Gusanos, gambas y pequeños bichos', 'Pacífico, domesticable', 'Rosa pálida, blanca, rosada oscura o negra (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa; se domestica con gusanos.'),
+    'salamandra_cueva': ('Grutas y arroyos subterráneos', 'Gusanos, babosas e insectos', 'Pacífico', 'Naranja con manchas, amarilla, roja o negra con manchas naranjas (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
+    'salamandra_china': ('Ríos fríos y cuevas inundadas', 'Peces, cangrejos y ranas', 'Pacífico', 'Pardo oscuro con manchas, pardo claro, gris oscuro o anaranjado (raro, más grande). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
+    'cecilia': ('Suelo húmedo y tierra blanda', 'Lombrices, termitas y larvas', 'Pacífico', 'Azul grisácea con anillos, rosada, negra o verdosa (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
     # --CUADERNO--
 }
 
@@ -39,5 +59,15 @@ CUADERNO_EN = {
     'chuckwalla': ('Rocks and cracks in arid caves', 'Leaves, flowers and dry fruit', 'Passive and shy', 'Brown, sand, dark or reddish (rare, larger). It waves its tail, bobs, scans, puffs up, stretches and basks.'),
     'monstruo_gila': ('Desert burrows and caves', 'Eggs, nestlings and carrion', 'Passive, but its bite is venomous', 'Black with orange bands, brown, black with reddish bands or yellow-banded (rare). It waves its tail, bobs, scans, sniffs, stretches and rests.'),
     'varano_roca': ('Rocks, cracks and dry caves', 'Insects, eggs and small animals', 'Neutral and elusive', 'Grey-brown, brown, dark or yellowish (rare). It waves its tail, bobs, scans, sniffs, stretches and rests.'),
+    'oso_negro': ('Forests and caves, where it hibernates', 'Berries, roots, fish and honey', 'Passive, but defends its cubs', 'Black, cinnamon, light brown or cream (rare). It sniffs, scratches, shakes, stretches, scans and rests.'),
+    'leopardo': ('Caves, rocks and forests', 'Deer, birds and rodents', 'Neutral and stealthy', 'Golden with rosettes, melanistic (black panther), pale or reddish. It sniffs, scratches, shakes, stretches, scans and rests.'),
+    'cerdo_hormiguero': ('Burrows and caves', 'Termites and ants', 'Passive, tameable', 'Grey-brown, dark, sand or pale (rare). It sniffs, digs, shakes, stretches, scans and rests; tame it with worms.'),
+    'rata_monte': ('Caves, crevices and rocks', 'Seeds, leaves and fruit', 'Passive and curious', 'Brown, grey, cinnamon or red-eyed albino (rare). It sniffs, scratches, shakes, stretches, scans and rests.'),
+    'musarana_cueva': ('Cave rocks and floors', 'Insects, worms and spiders', 'Passive, very active', 'Grey, brown, black or red-eyed albino (rare). It sniffs, scratches, shakes, stretches, scans and rests.'),
+    'culebra_cuevas': ('Crevices and damp caves', 'Frogs, rodents and bats', 'Neutral and elusive', 'Dark banded, greenish, brown or albino (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
+    'olm': ('Dark cave waters', 'Worms, shrimp and tiny bugs', 'Passive, tameable', 'Pale pink, white, dark pink or black (rare). It waves its tail, bobs, scans, cleans, stretches and rests; tame it with worms.'),
+    'salamandra_cueva': ('Grottoes and underground streams', 'Worms, slugs and insects', 'Passive', 'Orange spotted, yellow, red or black with orange spots (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
+    'salamandra_china': ('Cold rivers and flooded caves', 'Fish, crabs and frogs', 'Passive', 'Dark mottled brown, light brown, dark grey or orange (rare, larger). It waves its tail, bobs, scans, cleans, stretches and rests.'),
+    'cecilia': ('Damp soil and soft earth', 'Earthworms, termites and larvae', 'Passive', 'Blue-grey ringed, pink, black or greenish (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
     # --CUADERNO_EN--
 }

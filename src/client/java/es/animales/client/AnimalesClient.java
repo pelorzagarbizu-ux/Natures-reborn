@@ -208,6 +208,16 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.NARVAL, "narval", es.animales.client.model.capas.NarvalLayer::create, es.animales.client.model.NarvalModel::new, 0.7F, 1.0F, false);
 		animal(ModEntities.MEDUSA, "medusa", es.animales.client.model.capas.MedusaLayer::create, es.animales.client.model.MedusaModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.CANGREJO, "cangrejo", es.animales.client.model.capas.CangrejoLayer::create, es.animales.client.model.CangrejoModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.CECILIA, "cecilia", es.animales.client.model.capas.CeciliaLayer::create, es.animales.client.model.CeciliaModel::new, 0.2F, 1.0F, false);
+		animal(ModEntities.SALAMANDRA_CHINA, "salamandra_china", es.animales.client.model.capas.SalamandraChinaLayer::create, es.animales.client.model.SalamandraChinaModel::new, 0.6F, 1.0F, false);
+		animal(ModEntities.SALAMANDRA_CUEVA, "salamandra_cueva", es.animales.client.model.capas.SalamandraCuevaLayer::create, es.animales.client.model.SalamandraCuevaModel::new, 0.25F, 1.0F, false);
+		animal(ModEntities.OLM, "olm", es.animales.client.model.capas.OlmLayer::create, es.animales.client.model.OlmModel::new, 0.2F, 1.0F, false);
+		animal(ModEntities.CULEBRA_CUEVAS, "culebra_cuevas", es.animales.client.model.capas.CulebraCuevasLayer::create, es.animales.client.model.CulebraCuevasModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.MUSARANA_CUEVA, "musarana_cueva", es.animales.client.model.capas.MusaranaCuevaLayer::create, es.animales.client.model.MusaranaCuevaModel::new, 0.2F, 1.0F, false);
+		animal(ModEntities.RATA_MONTE, "rata_monte", es.animales.client.model.capas.RataMonteLayer::create, es.animales.client.model.RataMonteModel::new, 0.25F, 1.0F, false);
+		animal(ModEntities.CERDO_HORMIGUERO, "cerdo_hormiguero", es.animales.client.model.capas.CerdoHormigueroLayer::create, es.animales.client.model.CerdoHormigueroModel::new, 0.6F, 1.0F, false);
+		animal(ModEntities.LEOPARDO, "leopardo", es.animales.client.model.capas.LeopardoLayer::create, es.animales.client.model.LeopardoModel::new, 0.6F, 1.0F, false);
+		animal(ModEntities.OSO_NEGRO, "oso_negro", es.animales.client.model.capas.OsoNegroLayer::create, es.animales.client.model.OsoNegroModel::new, 0.9F, 1.0F, false);
 		animal(ModEntities.VARANO_ROCA, "varano_roca", es.animales.client.model.capas.VaranoRocaLayer::create, es.animales.client.model.VaranoRocaModel::new, 0.35F, 1.0F, false);
 		animal(ModEntities.MONSTRUO_GILA, "monstruo_gila", es.animales.client.model.capas.MonstruoGilaLayer::create, es.animales.client.model.MonstruoGilaModel::new, 0.3F, 1.0F, false);
 		animal(ModEntities.CHUCKWALLA, "chuckwalla", es.animales.client.model.capas.ChuckwallaLayer::create, es.animales.client.model.ChuckwallaModel::new, 0.3F, 1.0F, false);

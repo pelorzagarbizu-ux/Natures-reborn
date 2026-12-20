@@ -1253,6 +1253,86 @@ def animales():
         dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
         dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
     ])
+    a['oso_negro'] = dict(clase='OsoNegro', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 3.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('lh', 'rx', -0.9, 0.5, 6.0), P_('body', 'rz', 0.0, 0.08, 6.0), P_('head', 'rz', 0.15)], vista=3),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.18, 9.0), P_('head', 'rz', 0.0, 0.25, 9.0), P_('tail', 'ry', 0.0, 0.5, 9.0)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.12), P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.35)], vista=1),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.5, 0.35)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('tail', 'ry', 0.3, 0.15, 0.8)], vista=2),
+    ])
+    a['leopardo'] = dict(clase='Leopardo', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 3.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('lh', 'rx', -0.9, 0.5, 6.0), P_('body', 'rz', 0.0, 0.08, 6.0), P_('head', 'rz', 0.15)], vista=3),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.18, 9.0), P_('head', 'rz', 0.0, 0.25, 9.0), P_('tail', 'ry', 0.0, 0.5, 9.0)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.12), P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.35)], vista=1),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.5, 0.35)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('tail', 'ry', 0.3, 0.15, 0.8)], vista=2),
+    ])
+    a['cerdo_hormiguero'] = dict(clase='CerdoHormiguero', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 3.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+        dict(n='CAVAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=('DIRT', 8), pose=[P_('rf', 'rx', -0.6, 0.7, 6.0), P_('lf', 'rx', -0.6, 0.7, 6.0, 1.5), P_('head', 'rx', 0.4)], vista=3),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.18, 9.0), P_('head', 'rz', 0.0, 0.25, 9.0), P_('tail', 'ry', 0.0, 0.5, 9.0)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.12), P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.35)], vista=1),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.5, 0.35)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('tail', 'ry', 0.3, 0.15, 0.8)], vista=2),
+    ])
+    a['rata_monte'] = dict(clase='RataMonte', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 3.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('lh', 'rx', -0.9, 0.5, 6.0), P_('body', 'rz', 0.0, 0.08, 6.0), P_('head', 'rz', 0.15)], vista=3),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.18, 9.0), P_('head', 'rz', 0.0, 0.25, 9.0), P_('tail', 'ry', 0.0, 0.5, 9.0)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.12), P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.35)], vista=1),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.5, 0.35)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('tail', 'ry', 0.3, 0.15, 0.8)], vista=2),
+    ])
+    a['musarana_cueva'] = dict(clase='MusaranaCueva', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 3.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('lh', 'rx', -0.9, 0.5, 6.0), P_('body', 'rz', 0.0, 0.08, 6.0), P_('head', 'rz', 0.15)], vista=3),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.18, 9.0), P_('head', 'rz', 0.0, 0.25, 9.0), P_('tail', 'ry', 0.0, 0.5, 9.0)], vista=3),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.12), P_('rf', 'rx', -0.8), P_('lf', 'rx', -0.8), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.35)], vista=1),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.5, 0.35)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=150, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('tail', 'ry', 0.3, 0.15, 0.8)], vista=2),
+    ])
+    a['culebra_cuevas'] = dict(clase='CulebraCuevas', cuello=False, partes={}, acciones=[
+        dict(n='AGITAR_COLA', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('tail', 'ry', 0.0, 0.6, 3.0), P_('tailMid', 'ry', 0.0, 0.5, 3.0, 1.0)], vista=3),
+        dict(n='CABECEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.1, 0.25, 1.6), P_('rf', 'rx', -0.3, 0.15, 1.6), P_('lf', 'rx', -0.3, 0.15, 1.6)], vista=2),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.45, 0.35)], vista=2),
+        dict(n='LIMPIARSE_OJO', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.2, 0.2, 1.8), P_('head', 'rx', 0.2), P_('head', 'rz', 0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
+    ])
+    a['olm'] = dict(clase='Olm', cuello=False, partes={}, acciones=[
+        dict(n='AGITAR_COLA', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('tail', 'ry', 0.0, 0.6, 3.0), P_('tailMid', 'ry', 0.0, 0.5, 3.0, 1.0)], vista=3),
+        dict(n='CABECEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.1, 0.25, 1.6), P_('rf', 'rx', -0.3, 0.15, 1.6), P_('lf', 'rx', -0.3, 0.15, 1.6)], vista=2),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.45, 0.35)], vista=2),
+        dict(n='LIMPIARSE_OJO', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.2, 0.2, 1.8), P_('head', 'rx', 0.2), P_('head', 'rz', 0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
+    ])
+    a['salamandra_cueva'] = dict(clase='SalamandraCueva', cuello=False, partes={}, acciones=[
+        dict(n='AGITAR_COLA', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('tail', 'ry', 0.0, 0.6, 3.0), P_('tailMid', 'ry', 0.0, 0.5, 3.0, 1.0)], vista=3),
+        dict(n='CABECEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.1, 0.25, 1.6), P_('rf', 'rx', -0.3, 0.15, 1.6), P_('lf', 'rx', -0.3, 0.15, 1.6)], vista=2),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.45, 0.35)], vista=2),
+        dict(n='LIMPIARSE_OJO', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.2, 0.2, 1.8), P_('head', 'rx', 0.2), P_('head', 'rz', 0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
+    ])
+    a['salamandra_china'] = dict(clase='SalamandraChina', cuello=False, partes={}, acciones=[
+        dict(n='AGITAR_COLA', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('tail', 'ry', 0.0, 0.6, 3.0), P_('tailMid', 'ry', 0.0, 0.5, 3.0, 1.0)], vista=3),
+        dict(n='CABECEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.1, 0.25, 1.6), P_('rf', 'rx', -0.3, 0.15, 1.6), P_('lf', 'rx', -0.3, 0.15, 1.6)], vista=2),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.45, 0.35)], vista=2),
+        dict(n='LIMPIARSE_OJO', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.2, 0.2, 1.8), P_('head', 'rx', 0.2), P_('head', 'rz', 0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
+    ])
+    a['cecilia'] = dict(clase='Cecilia', cuello=False, partes={}, acciones=[
+        dict(n='AGITAR_COLA', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('tail', 'ry', 0.0, 0.6, 3.0), P_('tailMid', 'ry', 0.0, 0.5, 3.0, 1.0)], vista=3),
+        dict(n='CABECEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.1, 0.25, 1.6), P_('rf', 'rx', -0.3, 0.15, 1.6), P_('lf', 'rx', -0.3, 0.15, 1.6)], vista=2),
+        dict(n='OTEAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45), P_('body', 'rx', -0.12), P_('head', 'ry', 0.0, 0.45, 0.35)], vista=2),
+        dict(n='LIMPIARSE_OJO', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.2, 0.2, 1.8), P_('head', 'rx', 0.2), P_('head', 'rz', 0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.15), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2), P_('tail', 'ry', 0.3)], vista=2),
+    ])
     return a
 
 
@@ -1345,6 +1425,11 @@ def pose_vista(raiz, d, accion, partes_nombres):
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
     nombres.update(dict(star='star'))
+    nombres.update({'tailMid': 'tail_mid'})
+    nombres.update({'tailMid': 'tail_mid'})
+    nombres.update({'tailMid': 'tail_mid'})
+    nombres.update({'tailMid': 'tail_mid'})
+    nombres.update({'tailMid': 'tail_mid'})
     nombres.update({'tailMid': 'tail_mid'})
     nombres.update({'tailMid': 'tail_mid'})
     nombres.update({'tailMid': 'tail_mid'})

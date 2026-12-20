@@ -94,6 +94,16 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.Cecilia;
+import es.animales.entity.SalamandraChina;
+import es.animales.entity.SalamandraCueva;
+import es.animales.entity.Olm;
+import es.animales.entity.CulebraCuevas;
+import es.animales.entity.MusaranaCueva;
+import es.animales.entity.RataMonte;
+import es.animales.entity.CerdoHormiguero;
+import es.animales.entity.Leopardo;
+import es.animales.entity.OsoNegro;
 import es.animales.entity.VaranoRoca;
 import es.animales.entity.MonstruoGila;
 import es.animales.entity.Chuckwalla;
@@ -320,6 +330,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Cecilia> CECILIA = animal("cecilia", Cecilia::new, MobCategory.AMBIENT, 0.4F, 0.2F, Cecilia::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<SalamandraChina> SALAMANDRA_CHINA = animal("salamandra_china", SalamandraChina::new, MobCategory.AMBIENT, 0.9F, 0.4F, SalamandraChina::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<SalamandraCueva> SALAMANDRA_CUEVA = animal("salamandra_cueva", SalamandraCueva::new, MobCategory.AMBIENT, 0.4F, 0.25F, SalamandraCueva::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<Olm> OLM = animal("olm", Olm::new, MobCategory.AMBIENT, 0.4F, 0.25F, Olm::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<CulebraCuevas> CULEBRA_CUEVAS = animal("culebra_cuevas", CulebraCuevas::new, MobCategory.AMBIENT, 0.5F, 0.3F, CulebraCuevas::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<MusaranaCueva> MUSARANA_CUEVA = animal("musarana_cueva", MusaranaCueva::new, MobCategory.AMBIENT, 0.3F, 0.25F, MusaranaCueva::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<RataMonte> RATA_MONTE = animal("rata_monte", RataMonte::new, MobCategory.AMBIENT, 0.4F, 0.3F, RataMonte::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<CerdoHormiguero> CERDO_HORMIGUERO = animal("cerdo_hormiguero", CerdoHormiguero::new, MobCategory.AMBIENT, 0.8F, 0.8F, CerdoHormiguero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<Leopardo> LEOPARDO = animal("leopardo", Leopardo::new, MobCategory.AMBIENT, 0.8F, 0.8F, Leopardo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<OsoNegro> OSO_NEGRO = animal("oso_negro", OsoNegro::new, MobCategory.AMBIENT, 1.2F, 1.1F, OsoNegro::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<VaranoRoca> VARANO_ROCA = animal("varano_roca", VaranoRoca::new, MobCategory.AMBIENT, 0.6F, 0.45F, VaranoRoca::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<MonstruoGila> MONSTRUO_GILA = animal("monstruo_gila", MonstruoGila::new, MobCategory.AMBIENT, 0.6F, 0.3F, MonstruoGila::createAttributes,
@@ -480,6 +510,16 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), CECILIA, 5, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), SALAMANDRA_CHINA, 3, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), SALAMANDRA_CUEVA, 6, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), OLM, 5, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), CULEBRA_CUEVAS, 5, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), MUSARANA_CUEVA, 7, 2, 3);
+		aparece(BiomeSelectors.foundInOverworld(), RATA_MONTE, 6, 2, 3);
+		aparece(BiomeSelectors.foundInOverworld(), CERDO_HORMIGUERO, 3, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), LEOPARDO, 2, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), OSO_NEGRO, 3, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), VARANO_ROCA, 4, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), MONSTRUO_GILA, 4, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), CHUCKWALLA, 5, 1, 2);

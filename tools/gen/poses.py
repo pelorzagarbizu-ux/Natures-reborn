@@ -619,6 +619,16 @@ def main():
     hoja_de('chuckwalla_posturas', de_datos('chuckwalla'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('HINCHARSE', 0), ('ESTIRARSE', 0), ('ASOLEARSE', 0)), 'chuckwalla')
     hoja_de('monstruo_gila_posturas', de_datos('monstruo_gila'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('OLFATEAR', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'monstruo_gila')
     hoja_de('varano_roca_posturas', de_datos('varano_roca'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('OLFATEAR', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'varano_roca')
+    hoja_de('oso_negro_posturas', de_datos('oso_negro'), (('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'oso_negro')
+    hoja_de('leopardo_posturas', de_datos('leopardo'), (('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'leopardo')
+    hoja_de('cerdo_hormiguero_posturas', de_datos('cerdo_hormiguero'), (('OLFATEAR', 0), ('CAVAR', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'cerdo_hormiguero')
+    hoja_de('rata_monte_posturas', de_datos('rata_monte'), (('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'rata_monte')
+    hoja_de('musarana_cueva_posturas', de_datos('musarana_cueva'), (('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'musarana_cueva')
+    hoja_de('culebra_cuevas_posturas', de_datos('culebra_cuevas'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'culebra_cuevas')
+    hoja_de('olm_posturas', de_datos('olm'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'olm')
+    hoja_de('salamandra_cueva_posturas', de_datos('salamandra_cueva'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'salamandra_cueva')
+    hoja_de('salamandra_china_posturas', de_datos('salamandra_china'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'salamandra_china')
+    hoja_de('cecilia_posturas', de_datos('cecilia'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'cecilia')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

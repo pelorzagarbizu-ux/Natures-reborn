@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/cerdo_hormiguero_spawn_egg"
+  }
+}
