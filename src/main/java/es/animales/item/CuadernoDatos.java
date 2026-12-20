@@ -145,30 +145,6 @@ public final class CuadernoDatos {
 		ORDEN.add("narval");
 		ORDEN.add("medusa");
 		ORDEN.add("cangrejo");
-		ORDEN.add("topo_nariz_estrellada");
-		ORDEN.add("rata_topo_desnuda");
-		ORDEN.add("geco_leopardo");
-		ORDEN.add("geco_tokay");
-		ORDEN.add("geco_cueva");
-		ORDEN.add("chuckwalla");
-		ORDEN.add("monstruo_gila");
-		ORDEN.add("varano_roca");
-		ORDEN.add("oso_negro");
-		ORDEN.add("leopardo");
-		ORDEN.add("cerdo_hormiguero");
-		ORDEN.add("rata_monte");
-		ORDEN.add("musarana_cueva");
-		ORDEN.add("culebra_cuevas");
-		ORDEN.add("olm");
-		ORDEN.add("salamandra_cueva");
-		ORDEN.add("salamandra_china");
-		ORDEN.add("cecilia");
-		ORDEN.add("murcielago_herradura");
-		ORDEN.add("murcielago_vampiro");
-		ORDEN.add("murcielago_pescador");
-		ORDEN.add("murcielago_orejudo");
-		ORDEN.add("guacharo");
-		ORDEN.add("salangana");
 		TOTAL = ORDEN.size();
 	}
 }
