@@ -149,6 +149,7 @@ public final class CuadernoDatos {
 		ORDEN.add("rata_topo_desnuda");
 		ORDEN.add("geco_leopardo");
 		ORDEN.add("geco_tokay");
+		ORDEN.add("geco_cueva");
 		TOTAL = ORDEN.size();
 	}
 }
