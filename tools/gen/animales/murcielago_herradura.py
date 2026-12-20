@@ -135,12 +135,12 @@ def modelo():
     tipo()
     cabeza = P('head', (0, 20, -2), cajas=[
         C((-1.5, -1.5, -3), (3, 3, 3), cara_l, clave='craneo'),
-        C((-1, 0, -4), (2, 1, 1), morro_l, clave='hocico'),
         C((-1.5, -0.5, -3.6), (3, 1, 1), hoja_l, clave='hoja'),
         C((-1.5, 0.5, -3.3), (1, 1, 1), hoja_l, clave='herradura'),
         C((0.5, 0.5, -3.3), (1, 1, 1), hoja_l, clave='herradura'),
         C((-1.5, 1, -3 + 0.5), (3, 1, 3 - 1), pelo, clave='mejillas'),
     ], hijos=[
+        P('beak', (0, 0.5, -3), cajas=[C((-1, -0.5, -1), (2, 1, 1), morro_l, clave='hocico')]),
         P('right_ear', (-1, -1.5, -0.5), (0, 0, -28), cajas=[
             C((-3 + 1, -2, -0.5), (3, 2, 1), oreja_l, clave='oreja'),
             C((-3 + 1.5, -3, -0.5), (2, 1, 1), oreja_l, clave='oreja_m'),

@@ -38,28 +38,30 @@ public final class MurcielagoHerraduraLayer {
 			PartPose.offsetAndRotation(0.0F, 0.5F, 2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(32, 0).addBox(-1.5F, -1.5F, -3.0F, 3.0F, 3.0F, 3.0F)
-				.texOffs(8, 16).addBox(-1.0F, 0.0F, -4.0F, 2.0F, 1.0F, 1.0F)
 				.texOffs(0, 16).addBox(-1.5F, -0.5F, -3.6F, 3.0F, 1.0F, 1.0F)
 				.texOffs(24, 16).addBox(-1.5F, 0.5F, -3.3F, 1.0F, 1.0F, 1.0F)
 				.texOffs(24, 16).addBox(0.5F, 0.5F, -3.3F, 1.0F, 1.0F, 1.0F)
 				.texOffs(24, 12).addBox(-1.5F, 1.0F, -2.5F, 3.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 20.0F, -2.0F, 0.0F, 0.0F, 0.0F));
-		PartDefinition p6 = p5.addOrReplaceChild("right_ear", CubeListBuilder.create()
+		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
+				.texOffs(8, 16).addBox(-1.0F, -0.5F, -1.0F, 2.0F, 1.0F, 1.0F),
+			PartPose.offsetAndRotation(0.0F, 0.5F, -3.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p7 = p5.addOrReplaceChild("right_ear", CubeListBuilder.create()
 				.texOffs(34, 12).addBox(-2.0F, -2.0F, -0.5F, 3.0F, 2.0F, 1.0F)
 				.texOffs(14, 16).addBox(-1.5F, -3.0F, -0.5F, 2.0F, 1.0F, 1.0F)
 				.texOffs(28, 16).addBox(-1.0F, -4.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(-1.0F, -1.5F, -0.5F, 0.0F, 0.0F, -0.4887F));
-		PartDefinition p7 = p5.addOrReplaceChild("left_ear", CubeListBuilder.create()
+		PartDefinition p8 = p5.addOrReplaceChild("left_ear", CubeListBuilder.create()
 				.texOffs(34, 12).addBox(0.0F, -2.0F, -0.5F, 3.0F, 2.0F, 1.0F)
 				.texOffs(14, 16).addBox(0.5F, -3.0F, -0.5F, 2.0F, 1.0F, 1.0F)
 				.texOffs(28, 16).addBox(1.0F, -4.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(1.0F, -1.5F, -0.5F, 0.0F, 0.0F, 0.4887F));
-		PartDefinition p8 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+		PartDefinition p9 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
 				.texOffs(32, 16).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
 				.texOffs(48, 12).addBox(-0.5F, 1.0F, -1.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(36, 16).addBox(-0.5F, 1.5F, -2.0F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(-1.0F, 22.0F, 1.5F, 0.0F, 0.0F, 0.0F));
-		PartDefinition p9 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+		PartDefinition p10 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(32, 16).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
 				.texOffs(48, 12).addBox(-0.5F, 1.0F, -1.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(36, 16).addBox(-0.5F, 1.5F, -2.0F, 1.0F, 1.0F, 1.0F),
