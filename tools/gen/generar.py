@@ -49,7 +49,7 @@ ANIMALES = {
     'morsa': ('MorsaLayer', {'variantes': 4}),
     'mapache': ('MapacheLayer', {'variantes': 4}),
     'pinguino_macaroni': ('PinguinoMacaroniLayer', {}),
-    'panda_rojo': ('PandaRojoLayer', {}),
+    'panda_rojo': ('PandaRojoLayer', {'variantes': 4}),
     # ---- tercera tanda ----
     'lince': ('LinceLayer', {'variantes': 4}),
     'reno': ('RenoLayer', {'variantes': 4}),   # reno_1 = nariz roja (rara, 1/40)

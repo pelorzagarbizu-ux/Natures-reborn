@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import es.animales.entity.ai.AccionQuietaGoal;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -54,6 +55,46 @@ public class PandaRojo extends AnimalBase {
 	@Override
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.subidoAlDueno() ? 1.0F : 0.0F;   // enroscado en el cuello
+	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ERGUIRSE = 1, LIMPIARSE = 2, OLFATEAR = 3, RASCARSE = 4, SACUDIR_COLA = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 110);
+		} else if (dado >= 20 && dado < 38 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(LIMPIARSE, 100);
+		} else if (dado >= 38 && dado < 60 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 90);
+		} else if (dado >= 60 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 74 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_COLA, 90);
+		} else if (dado >= 90 && dado < 102 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 42 ? 0 : dado < 72 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.08 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 	}
 
 	@Override
