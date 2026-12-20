@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "animales:ballena",
+  "animales:calamar_gigante",
+  "animales:manta_raya",
+  "animales:medusa",
+  "animales:narval",
+  "animales:orca",
+  "animales:pulpo",
+  "animales:tiburon"
+ ]
+}

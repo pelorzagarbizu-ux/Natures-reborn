@@ -1,5 +1,6 @@
 package es.animales.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import es.animales.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -35,7 +36,7 @@ public class Avestruz extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.32)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.32)
 			.add(Attributes.ATTACK_DAMAGE, 5.0).add(Attributes.ATTACK_KNOCKBACK, 1.5).add(Attributes.STEP_HEIGHT, 1.1)
 			.add(Attributes.JUMP_STRENGTH, 0.6);
 	}
@@ -54,18 +55,37 @@ public class Avestruz extends AnimalBase {
 	}
 
 	// ---- montura ----
+	private boolean ensillado;
+
+	public boolean isSaddled() { return this.ensillado; }
 
 	@Override
-	public boolean canUseSlot(final EquipmentSlot slot) {
-		return slot != EquipmentSlot.SADDLE ? super.canUseSlot(slot) : this.isAlive() && !this.isBaby() && this.isTame();
+	public void addAdditionalSaveData(final CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		tag.putBoolean("ensillado", this.ensillado);
 	}
+
+	@Override
+	public void readAdditionalSaveData(final CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		this.ensillado = tag.getBoolean("ensillado");
+	}
+
+
 
 	@Override
 	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (this.isTame() && this.isOwnedBy(player) && !this.isBaby()) {
-			if (!this.isSaddled() && this.isEquippableInSlot(stack, EquipmentSlot.SADDLE)) {
-				return stack.interactLivingEntity(player, this, hand);
+			if (!this.isSaddled() && stack.is(net.minecraft.world.item.Items.SADDLE)) {
+				if (!this.level().isClientSide()) {
+					this.ensillado = true;
+					if (!player.getAbilities().instabuild) {
+						stack.shrink(1);
+					}
+					this.playSound(net.minecraft.sounds.SoundEvents.HORSE_SADDLE, 0.5F, 1.0F);
+				}
+				return InteractionResult.SUCCESS;
 			}
 			if (this.isSaddled() && !this.isVehicle() && !player.isSecondaryUseActive() && !this.isFood(stack) && !this.comidaDomesticar(stack)) {
 				if (!this.level().isClientSide()) {

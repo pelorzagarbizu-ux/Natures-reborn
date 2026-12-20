@@ -22,7 +22,7 @@ public class Foca extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 14.0).add(Attributes.MOVEMENT_SPEED, 0.14)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 14.0).add(Attributes.MOVEMENT_SPEED, 0.14)
 			.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0);
 	}
 

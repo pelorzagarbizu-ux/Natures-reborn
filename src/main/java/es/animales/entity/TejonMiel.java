@@ -107,7 +107,7 @@ public class TejonMiel extends AnimalBase {
 	private BlockPos colmena;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 5.0)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 5.0)
 			.add(Attributes.ARMOR, 6.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.4);
 	}
 
@@ -150,7 +150,7 @@ public class TejonMiel extends AnimalBase {
 				this.animacionEspecial(ESP_COLMENA);
 				level.setBlockAndUpdate(this.colmena, b.setValue(BeehiveBlock.HONEY_LEVEL, 0));
 				this.spawnAtLocation(new ItemStack(Items.HONEYCOMB, 1 + this.random.nextInt(2)));
-				this.playSound(SoundEvents.AXE_STRIP, 1.0F, 0.8F);
+				this.playSound(es.animales.port.S.v(SoundEvents.AXE_STRIP), 1.0F, 0.8F);
 				this.heal(6.0F);
 				this.colmena = null;
 			}

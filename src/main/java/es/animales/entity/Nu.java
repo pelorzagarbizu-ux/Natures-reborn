@@ -106,7 +106,7 @@ public class Nu extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, SoundEvents.GOAT_DEATH, SoundEvents.GOAT_STEP, 0.55F, 0.15F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.27);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.27);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
@@ -187,7 +187,7 @@ public class Nu extends AnimalBase {
 		}
 		if (accion == BEBER) {
 			if (pasados % 24 == 6) {
-				this.playSound(SoundEvents.GENERIC_DRINK, 0.5F, 0.8F);
+				this.playSound(es.animales.port.S.v(SoundEvents.GENERIC_DRINK), 0.5F, 0.8F);
 			}
 		}
 		if (accion == ARRODILLARSE) {

@@ -107,7 +107,7 @@ public class Ciervo extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, SoundEvents.GOAT_DEATH, SoundEvents.GOAT_STEP, 0.7F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 5.0)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 5.0)
 			.add(Attributes.ATTACK_KNOCKBACK, 1.2);
 	}
 
@@ -141,7 +141,7 @@ public class Ciervo extends AnimalBase {
 				if (o != this && !o.hembra() && !o.isBaby()) {
 					this.getLookControl().setLookAt(o); o.getLookControl().setLookAt(this);
 					this.animacionEspecial(ESP_PELEA); o.animacionEspecial(ESP_PELEA);
-					this.playSound(SoundEvents.SHIELD_BLOCK, 1.0F, 0.6F);
+					this.playSound(es.animales.port.S.v(SoundEvents.SHIELD_BLOCK), 1.0F, 0.6F);
 					Vec3 d = o.position().subtract(this.position()).normalize().scale(0.3);
 					o.push(d.x, 0.1, d.z);
 					break;
@@ -178,7 +178,7 @@ public class Ciervo extends AnimalBase {
 		}
 		if (accion == FROTAR) {
 			if (pasados % 18 == 6) {
-				this.playSound(SoundEvents.AXE_STRIP, 0.6F, 1.2F);
+				this.playSound(es.animales.port.S.v(SoundEvents.AXE_STRIP), 0.6F, 1.2F);
 			}
 			if (pasados % 7 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,

@@ -62,9 +62,9 @@ public class MesaCurtido extends Block {
 			if (!player.getInventory().add(curtida)) {
 				player.spawnAtLocation(curtida);
 			}
-			sl.playSound(null, pos, SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
+			sl.playSound(null, pos, es.animales.port.S.v(SoundEvents.ARMOR_EQUIP_LEATHER), SoundSource.BLOCKS, 1.0F, 0.8F);
 			sl.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8F, 0.6F);
-			sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, origen.getItem()), pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
+			sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, origen), pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
 				12, 0.25, 0.05, 0.25, 0.05);
 		}
 		return InteractionResult.SUCCESS;

@@ -26,7 +26,7 @@ public class Cocodrilo extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 40.0).add(Attributes.MOVEMENT_SPEED, 0.18)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40.0).add(Attributes.MOVEMENT_SPEED, 0.18)
 			.add(Attributes.ATTACK_DAMAGE, 8.0).add(Attributes.ARMOR, 4.0);
 	}
 

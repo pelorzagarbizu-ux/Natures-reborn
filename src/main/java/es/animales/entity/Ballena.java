@@ -107,7 +107,7 @@ public class Ballena extends AnimalBase {
 	private int salto;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.MOVEMENT_SPEED, 0.7).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.MOVEMENT_SPEED, 0.7).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
@@ -117,7 +117,7 @@ public class Ballena extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_CANTAR, 100, 600, m -> m.isInWater(), m -> {
-			if (m.tickCount % 25 == 0) m.playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 3.0F, 0.5F + m.getRandom().nextFloat() * 0.3F);
+			if (m.tickCount % 25 == 0) m.playSound(es.animales.port.S.v(SoundEvents.NOTE_BLOCK_FLUTE), 3.0F, 0.5F + m.getRandom().nextFloat() * 0.3F);
 		}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, 2, 60, 1200, m -> m.isInWater(), m -> {
 			if (m.tickCount % 60 == 40 && m.level() instanceof ServerLevel sl) {

@@ -32,7 +32,7 @@ public class Elefante extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 80.0).add(Attributes.MOVEMENT_SPEED, 0.2)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 80.0).add(Attributes.MOVEMENT_SPEED, 0.2)
 			.add(Attributes.ATTACK_DAMAGE, 10.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.9).add(Attributes.ATTACK_KNOCKBACK, 2.5)
 			.add(Attributes.STEP_HEIGHT, 1.1);
 	}
@@ -100,7 +100,7 @@ public class Elefante extends AnimalBase {
 		} else if (accion == COMER && pasados % 60 == 50) {
 			this.playSound(SoundEvents.CAMEL_EAT, 1.2F, 0.6F);
 		} else if (accion == ABANICAR && pasados % 18 == 9) {
-			this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.7F, 0.5F);
+			this.playSound(es.animales.port.S.v(SoundEvents.ARMOR_EQUIP_LEATHER), 0.7F, 0.5F);
 		}
 	}
 

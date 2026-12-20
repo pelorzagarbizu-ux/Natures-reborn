@@ -351,7 +351,7 @@ public abstract class AnimalBase extends TamableAnimal {
 					this.entityData.set(DATA_EN_DUENO, true);
 					this.ticksMontado = 0;
 					this.duenoAgachado = true;
-					this.playSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.6F, 1.5F);
+					this.playSound(es.animales.port.S.v(SoundEvents.ARMOR_EQUIP_LEATHER), 0.6F, 1.5F);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -464,7 +464,7 @@ public abstract class AnimalBase extends TamableAnimal {
 			|| source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
 			|| source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING))
 			|| (this.collar && this.getOwner() != null && source.getEntity() == this.getOwner())
-			|| super.isInvulnerableTo(level, source);
+			|| super.isInvulnerableTo(source);
 	}
 
 	@Override

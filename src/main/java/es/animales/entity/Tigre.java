@@ -22,7 +22,7 @@ public class Tigre extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes()
+		return net.minecraft.world.entity.Mob.createMobAttributes()
 			.add(Attributes.MAX_HEALTH, 30.0)
 			.add(Attributes.MOVEMENT_SPEED, 0.3)
 			.add(Attributes.ATTACK_DAMAGE, 7.0)
@@ -77,12 +77,12 @@ public class Tigre extends AnimalBase {
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
 		if (accion == BEBER) {
 			if (pasados % 24 == 6) {
-				this.playSound(SoundEvents.GENERIC_DRINK, 0.5F, 1F);
+				this.playSound(es.animales.port.S.v(SoundEvents.GENERIC_DRINK), 0.5F, 1F);
 			}
 		}
 		if (accion == AFILARSE) {
 			if (pasados % 14 == 6) {
-				this.playSound(SoundEvents.AXE_STRIP, 0.5F, 1.3F);
+				this.playSound(es.animales.port.S.v(SoundEvents.AXE_STRIP), 0.5F, 1.3F);
 			}
 			if (pasados % 7 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,

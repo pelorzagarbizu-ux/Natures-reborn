@@ -28,7 +28,7 @@ public class Jirafa extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 30.0).add(Attributes.MOVEMENT_SPEED, 0.2)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30.0).add(Attributes.MOVEMENT_SPEED, 0.2)
 			.add(Attributes.STEP_HEIGHT, 1.1);
 	}
 
@@ -68,9 +68,9 @@ public class Jirafa extends AnimalBase {
 	@Override
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
 		if (accion == BEBER && pasados % 16 == 8) {
-			this.playSound(SoundEvents.GENERIC_DRINK, 0.7F, 0.7F);
+			this.playSound(es.animales.port.S.v(SoundEvents.GENERIC_DRINK), 0.7F, 0.7F);
 		} else if (accion == CUELLO && pasados % 32 == 8) {
-			this.playSound(SoundEvents.LLAMA_SWAG, 1.0F, 0.6F);
+			this.playSound(es.animales.port.S.v(SoundEvents.LLAMA_SWAG), 1.0F, 0.6F);
 		} else if (accion == LENGUA && pasados == 20) {
 			this.playSound(SoundEvents.LLAMA_EAT, 0.6F, 0.8F);
 		}

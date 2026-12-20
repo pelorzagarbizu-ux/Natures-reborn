@@ -104,7 +104,7 @@ public class Medusa extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.SQUID_HURT, SoundEvents.SQUID_DEATH, null, 1.5F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 6.0).add(Attributes.MOVEMENT_SPEED, 0.3);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 6.0).add(Attributes.MOVEMENT_SPEED, 0.3);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

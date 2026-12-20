@@ -13,7 +13,7 @@ public final class Util {
 	private Util() {}
 
 	public static boolean griefing(final ServerLevel level) {
-		return level.getGameRules().get(GameRules.MOB_GRIEFING);
+		return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
 	}
 
 	public static <T extends Entity> List<T> cerca(final Entity e, final Class<T> clase, final double radio) {

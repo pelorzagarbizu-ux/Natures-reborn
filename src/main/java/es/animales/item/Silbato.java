@@ -23,7 +23,7 @@ public class Silbato extends Item {
 
 	@Override
 	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
-		level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, 1.5F, 1.8F);
+		level.playSound(null, player.blockPosition(), es.animales.port.S.v(SoundEvents.NOTE_BLOCK_FLUTE), SoundSource.PLAYERS, 1.5F, 1.8F);
 		if (level instanceof ServerLevel) {
 			int n = 0;
 			boolean agachado = player.isShiftKeyDown();

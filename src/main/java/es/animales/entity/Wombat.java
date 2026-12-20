@@ -107,7 +107,7 @@ public class Wombat extends AnimalBase {
 	private int caca = 3000 + this.random.nextInt(4000);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 18.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.ARMOR, 4.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 18.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.ARMOR, 4.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

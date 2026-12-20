@@ -107,7 +107,7 @@ public class Gacela extends AnimalBase {
 	private int brinco;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.34);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.34);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

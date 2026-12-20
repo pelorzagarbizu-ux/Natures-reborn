@@ -106,7 +106,7 @@ public class Colibri extends AnimalBase {
 	private BlockPos flor;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 4.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.SAFE_FALL_DISTANCE, 200.0).add(Attributes.FLYING_SPEED, 0.8);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.SAFE_FALL_DISTANCE, 200.0).add(Attributes.FLYING_SPEED, 0.8);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

@@ -106,7 +106,7 @@ public class Narval extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(null, SoundEvents.DOLPHIN_HURT, SoundEvents.DOLPHIN_DEATH, null, 0.8F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 36.0).add(Attributes.MOVEMENT_SPEED, 1.0).add(Attributes.ATTACK_DAMAGE, 6.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 36.0).add(Attributes.MOVEMENT_SPEED, 1.0).add(Attributes.ATTACK_DAMAGE, 6.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }
@@ -134,7 +134,7 @@ public class Narval extends AnimalBase {
 				if (o != this) {
 					this.getLookControl().setLookAt(o); o.getLookControl().setLookAt(this);
 					this.animacionEspecial(2); o.animacionEspecial(2);
-					this.playSound(SoundEvents.SHIELD_BLOCK, 0.5F, 1.6F);
+					this.playSound(es.animales.port.S.v(SoundEvents.SHIELD_BLOCK), 0.5F, 1.6F);
 					break;
 				}
 			}

@@ -83,8 +83,9 @@ public class Pez extends AbstractSchoolingFish {
 	}
 
 	@Override
-	public boolean doHurtTarget(final ServerLevel level, final net.minecraft.world.entity.Entity target) {
-		boolean r = super.doHurtTarget(level, target);
+	public boolean doHurtTarget(final net.minecraft.world.entity.Entity target) {
+		final ServerLevel level = (ServerLevel) this.level();
+		boolean r = super.doHurtTarget(target);
 		if (r) {
 			this.playSound(SoundEvents.FOX_BITE, 0.6F, 1.6F);
 		}

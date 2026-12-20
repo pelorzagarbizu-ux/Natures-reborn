@@ -106,7 +106,7 @@ public class Casuario extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, SoundEvents.CAMEL_STEP, 0.6F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 30.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 8.0)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 8.0)
 			.add(Attributes.ATTACK_KNOCKBACK, 1.5).add(Attributes.STEP_HEIGHT, 1.1);
 	}
 
@@ -117,7 +117,7 @@ public class Casuario extends AnimalBase {
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PICOTEAR, 30, 200, m -> true, m -> {}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_RETUMBAR, 40, 700, m -> true, m -> {
-			if (m.tickCount % 20 == 0) m.playSound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.0F, 0.5F);
+			if (m.tickCount % 20 == 0) m.playSound(es.animales.port.S.v(SoundEvents.NOTE_BLOCK_BASEDRUM), 1.0F, 0.5F);
 		}));
 	}
 

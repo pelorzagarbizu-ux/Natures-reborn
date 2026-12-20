@@ -106,7 +106,7 @@ public class Kiwi extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP, 0.6F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 8.0).add(Attributes.MOVEMENT_SPEED, 0.25);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 8.0).add(Attributes.MOVEMENT_SPEED, 0.25);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
@@ -135,7 +135,7 @@ public class Kiwi extends AnimalBase {
 	}
 
 	@Override
-	protected @org.jspecify.annotations.Nullable SoundEvent getAmbientSound() {
+	protected @org.jetbrains.annotations.Nullable SoundEvent getAmbientSound() {
 		return this.durmiendo() ? null : super.getAmbientSound();
 	}
 

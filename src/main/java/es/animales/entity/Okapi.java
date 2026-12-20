@@ -106,7 +106,7 @@ public class Okapi extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.LLAMA_EAT, SoundEvents.LLAMA_HURT, SoundEvents.LLAMA_DEATH, SoundEvents.LLAMA_STEP, 1.1F, 0.1F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.26);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.26);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

@@ -107,7 +107,7 @@ public class Equidna extends AnimalBase {
 	private int escondida;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.15).add(Attributes.ARMOR, 4.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.15).add(Attributes.ARMOR, 4.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

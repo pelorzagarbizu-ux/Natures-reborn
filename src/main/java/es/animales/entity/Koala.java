@@ -1,5 +1,7 @@
 package es.animales.entity;
 
+import es.animales.port.ValueOutput;
+import es.animales.port.ValueInput;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +34,7 @@ public class Koala extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.15);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.15);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }

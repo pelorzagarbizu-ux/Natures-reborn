@@ -84,7 +84,7 @@ public class Erizo extends TamableAnimal {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return Animal.createAnimalAttributes()
+		return Animal.net.minecraft.world.entity.Mob.createMobAttributes()
 			.add(Attributes.MAX_HEALTH, 8.0)
 			.add(Attributes.MOVEMENT_SPEED, 0.2F);
 	}
@@ -301,7 +301,7 @@ public class Erizo extends TamableAnimal {
 		if (!(this.level() instanceof ServerLevel level)) {
 			return super.hurt(source, damage);
 		}
-		if (this.isInvulnerableTo(level, source)) {
+		if (this.isInvulnerableTo(source)) {
 			return false;
 		}
 		this.setOrderedToSit(false);
@@ -380,7 +380,7 @@ public class Erizo extends TamableAnimal {
 
 	@Override
 	public @Nullable Erizo getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
-		Erizo cria = ModEntities.ERIZO.create(level, MobSpawnType.BREEDING);
+		Erizo cria = ModEntities.ERIZO.create(level);
 		if (cria != null) {
 			Erizo madre = partner instanceof Erizo otro && this.random.nextBoolean() ? otro : this;
 			cria.fijarVariante(madre.variante());

@@ -21,7 +21,7 @@ public class LeopardoNieves extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.32)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 22.0).add(Attributes.MOVEMENT_SPEED, 0.32)
 			.add(Attributes.ATTACK_DAMAGE, 5.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.FALL_DAMAGE_MULTIPLIER, 0.0)
 			.add(Attributes.JUMP_STRENGTH, 0.6).add(Attributes.STEP_HEIGHT, 1.1);
 	}

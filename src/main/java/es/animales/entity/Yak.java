@@ -118,7 +118,7 @@ public class Yak extends AnimalBase {
 	public net.minecraft.world.SimpleContainer carga() { return this.carga; }
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 40.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.ATTACK_DAMAGE, 5.0)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40.0).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.ATTACK_DAMAGE, 5.0)
 			.add(Attributes.STEP_HEIGHT, 1.1).add(Attributes.KNOCKBACK_RESISTANCE, 0.5);
 	}
 
@@ -146,10 +146,6 @@ public class Yak extends AnimalBase {
 		}));
 	}
 
-	@Override
-	public boolean canUseSlot(final EquipmentSlot slot) {
-		return slot != EquipmentSlot.SADDLE ? super.canUseSlot(slot) : this.isAlive() && !this.isBaby() && this.isTame();
-	}
 
 	@Override
 	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
@@ -173,7 +169,7 @@ public class Yak extends AnimalBase {
 			if (!this.tieneCofre() && stack.is(Items.CHEST)) {   // le pone las alforjas
 				if (!player.getAbilities().instabuild) stack.shrink(1);
 				this.entityData.set(DATA_COFRE, true);
-				this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 0.8F);
+				this.playSound(es.animales.port.S.v(SoundEvents.ARMOR_EQUIP_LEATHER), 1.0F, 0.8F);
 				return InteractionResult.SUCCESS;
 			}
 			if (this.tieneCofre() && player.isSecondaryUseActive()) {   // agachado: abre la carga
@@ -183,8 +179,15 @@ public class Yak extends AnimalBase {
 				}
 				return InteractionResult.SUCCESS;
 			}
-			if (!this.isSaddled() && this.isEquippableInSlot(stack, EquipmentSlot.SADDLE)) {
-				return stack.interactLivingEntity(player, this, hand);
+			if (!this.isSaddled() && stack.is(net.minecraft.world.item.Items.SADDLE)) {
+				if (!this.level().isClientSide()) {
+					this.ensillado = true;
+					if (!player.getAbilities().instabuild) {
+						stack.shrink(1);
+					}
+					this.playSound(net.minecraft.sounds.SoundEvents.HORSE_SADDLE, 0.5F, 1.0F);
+				}
+				return InteractionResult.SUCCESS;
 			}
 			if (this.isSaddled() && !this.isVehicle() && !player.isSecondaryUseActive() && !this.isFood(stack) && !this.comidaDomesticar(stack)) {
 				if (!this.level().isClientSide()) {
@@ -204,7 +207,7 @@ public class Yak extends AnimalBase {
 	}
 
 	@Override
-	public @org.jspecify.annotations.Nullable LivingEntity getControllingPassenger() {
+	public @org.jetbrains.annotations.Nullable LivingEntity getControllingPassenger() {
 		return this.isSaddled() && this.getFirstPassenger() instanceof Player p ? p : super.getControllingPassenger();
 	}
 

@@ -32,7 +32,7 @@ public class Gorila extends AnimalBase {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 50.0).add(Attributes.MOVEMENT_SPEED, 0.24)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 50.0).add(Attributes.MOVEMENT_SPEED, 0.24)
 			.add(Attributes.ATTACK_DAMAGE, 9.0).add(Attributes.ATTACK_KNOCKBACK, 1.5).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
 	}
 
@@ -80,7 +80,7 @@ public class Gorila extends AnimalBase {
 
 	private static void tamborear(final AnimalBase m) {
 		if (m.tickCount % 5 == 0) {
-			m.playSound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.5F, 0.5F + m.getRandom().nextFloat() * 0.2F);
+			m.playSound(es.animales.port.S.v(SoundEvents.NOTE_BLOCK_BASEDRUM), 1.5F, 0.5F + m.getRandom().nextFloat() * 0.2F);
 		}
 	}
 

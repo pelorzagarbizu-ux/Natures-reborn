@@ -107,7 +107,7 @@ public class Marmota extends AnimalBase {
 	private int alerta;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 10.0).add(Attributes.MOVEMENT_SPEED, 0.28);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0).add(Attributes.MOVEMENT_SPEED, 0.28);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
@@ -134,7 +134,7 @@ public class Marmota extends AnimalBase {
 			for (Player p : Util.cerca(this, Player.class, 12)) {
 				if (!p.isShiftKeyDown() && !p.isCreative() && !p.isSpectator()) {
 					this.animacionEspecial(ESP_SILBAR);
-					this.playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 1.5F, 2.0F);
+					this.playSound(es.animales.port.S.v(SoundEvents.NOTE_BLOCK_FLUTE), 1.5F, 2.0F);
 					for (Marmota o : Util.cerca(this, Marmota.class, 16)) o.alerta = 120;
 					break;
 				}

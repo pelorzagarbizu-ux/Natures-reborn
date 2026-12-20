@@ -31,7 +31,7 @@ public class Collar extends Item {
 			a.setCustomNameVisible(true);
 			a.setPersistenceRequired();
 			a.ponerCollar();
-			a.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 1.3F);
+			a.playSound(es.animales.port.S.v(SoundEvents.ARMOR_EQUIP_LEATHER), 1.0F, 1.3F);
 			stack.consume(1, player);
 		}
 		return InteractionResult.SUCCESS;

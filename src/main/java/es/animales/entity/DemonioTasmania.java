@@ -106,7 +106,7 @@ public class DemonioTasmania extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.FOX_SCREECH, SoundEvents.FOX_HURT, SoundEvents.FOX_DEATH, null, 0.6F, 0.2F);
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 18.0).add(Attributes.MOVEMENT_SPEED, 0.28).add(Attributes.ATTACK_DAMAGE, 6.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 18.0).add(Attributes.MOVEMENT_SPEED, 0.28).add(Attributes.ATTACK_DAMAGE, 6.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.NEUTRAL; }

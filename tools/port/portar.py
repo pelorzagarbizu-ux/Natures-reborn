@@ -30,8 +30,17 @@ REGLAS_REGEX = [
     (r'InteractionResult\.SUCCESS\.withoutItem\(\)', 'InteractionResult.SUCCESS'),
     (r'protected void customServerAiStep\(final ServerLevel level\) \{\n\t\tsuper\.customServerAiStep\(level\);',
      'protected void customServerAiStep() {\n\t\tsuper.customServerAiStep();\n\t\tfinal ServerLevel level = (ServerLevel) this.level();'),
-    (r'public boolean doHurtTarget\(final ServerLevel level, final Entity target\) \{\n\t\tboolean golpe = super\.doHurtTarget\(level, target\);',
-     'public boolean doHurtTarget(final Entity target) {\n\t\tfinal ServerLevel level = (ServerLevel) this.level();\n\t\tboolean golpe = super.doHurtTarget(target);'),
+    (r'public boolean doHurtTarget\(final ServerLevel level, final ((?:net\.minecraft\.world\.entity\.)?Entity) target\) \{',
+     r'public boolean doHurtTarget(final \1 target) {\n\t\tfinal ServerLevel level = (ServerLevel) this.level();'),
+    (r'super\.doHurtTarget\(level, target\)', 'super.doHurtTarget(target)'),
+    (r'isInvulnerableTo\(\s*(?:sl|level)\s*,\s*', 'isInvulnerableTo('),
+    (r'createAnimalAttributes\(\)', 'net.minecraft.world.entity.Mob.createMobAttributes()'),
+    (r'(ModEntities\.[A-Z_0-9]+\.create)\((\w+), [^;]*?\);', r'\1(\2);'),
+    (r'new ItemParticleOption\(ParticleTypes\.ITEM, origen\.getItem\(\)\)', 'new ItemParticleOption(ParticleTypes.ITEM, origen)'),
+    (r'org\.jspecify\.annotations\.', 'org.jetbrains.annotations.'),
+    (r'getGameRules\(\)\.get\(GameRules\.MOB_GRIEFING\)', 'getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)'),
+    (r'net\.minecraft\.sounds\.SoundEvents\.', 'SoundEvents.'),
+    (r'(?<![\w.])SoundEvents\.([A-Z][A-Z0-9_]*)\.value\(\)', r'es.animales.port.S.v(SoundEvents.\1)'),
     (r'\t@Override\n\tprotected void travelInWater\(.*?\n\t\}\n',
      '\t@Override\n\tpublic void travel(final Vec3 input) {\n\t\tif ((this.anfibio() || this.acuatico()) && this.isInWater()) {\n\t\t\tthis.moveRelative(this.getSpeed(), input);\n\t\t\tthis.move(MoverType.SELF, this.getDeltaMovement());\n\t\t\tthis.setDeltaMovement(this.getDeltaMovement().scale(0.9));\n\t\t} else {\n\t\t\tsuper.travel(input);\n\t\t}\n\t}\n\n\tprotected void alimentar(final Player player, final ItemStack stack, final float vida) {\n\t\tif (!this.level().isClientSide()) {\n\t\t\tthis.heal(vida);\n\t\t\tif (!player.getAbilities().instabuild) {\n\t\t\t\tstack.shrink(1);\n\t\t\t}\n\t\t}\n\t}\n'),
     (r'\t@Override\n\tpublic boolean canBreatheUnderwater\(\) \{\n.*?\n\t\}\n', ''),
@@ -42,7 +51,6 @@ REGLAS_REGEX = [
     (r'boolean isInvulnerableTo\(final ServerLevel \w+, ', 'boolean isInvulnerableTo('),
     (r'\bgetOwnerReference\(\)', 'getOwnerUUID()'),
     (r'\bsetOwnerReference\(', 'setOwnerUUID('),
-    (r'(SoundEvents\.(?!ARMOR_EQUIP|NOTE_BLOCK)[A-Z0-9_]+)\.value\(\)', r'\1'),
     (r'\.isBrightOutside\(\)', '.isDay()'),
     (r'MobEffects\.SLOWNESS\b', 'MobEffects.MOVEMENT_SLOWDOWN'),
     (r'MobEffects\.NAUSEA\b', 'MobEffects.CONFUSION'),
@@ -69,9 +77,51 @@ REGLAS_REGEX = [
 ]
 
 
+SILLA_CAMPO = """// ---- montura ----
+	private boolean ensillado;
+
+	public boolean isSaddled() { return this.ensillado; }
+
+	@Override
+	public void addAdditionalSaveData(final CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		tag.putBoolean("ensillado", this.ensillado);
+	}
+
+	@Override
+	public void readAdditionalSaveData(final CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		this.ensillado = tag.getBoolean("ensillado");
+	}
+"""
+
+SILLA_PONER = """if (!this.isSaddled() && stack.is(net.minecraft.world.item.Items.SADDLE)) {
+				if (!this.level().isClientSide()) {
+					this.ensillado = true;
+					if (!player.getAbilities().instabuild) {
+						stack.shrink(1);
+					}
+					this.playSound(net.minecraft.sounds.SoundEvents.HORSE_SADDLE, 0.5F, 1.0F);
+				}
+				return InteractionResult.SUCCESS;
+			}"""
+
+
+def parche_silla(t):
+    if 'EquipmentSlot.SADDLE' not in t:
+        return t
+    t = re.sub(r'\t@Override\n\tpublic boolean canUseSlot\(final EquipmentSlot slot\) \{.*?\n\t\}\n', '', t, count=1, flags=re.S)
+    t = re.sub(r'if \(!this\.isSaddled\(\) && this\.isEquippableInSlot\(stack, EquipmentSlot\.SADDLE\)\) \{\n\t*return stack\.interactLivingEntity\(player, this, hand\);\n\t*\}', lambda m: SILLA_PONER, t, count=1)
+    return t.replace('// ---- montura ----', SILLA_CAMPO, 1)
+
+
 def portar_java(t):
     for a, b in REGLAS_REGEX:
         t = re.sub(a, b, t, flags=re.S)
+    for nom in ('ValueInput', 'ValueOutput'):
+        if nom in t and ('import es.animales.port.%s;' % nom) not in t and 'package es.animales.port' not in t:
+            t = re.sub(r'(?m)^(package [^\n]+\n)', r'\1\nimport es.animales.port.%s;' % nom, t, count=1)
+    t = parche_silla(t)
     t = '\n'.join(re.sub(r'\((\w+), \w+\) ->', r'(\1) ->', l) if 'NearestAttackableTargetGoal' in l else l for l in t.split('\n'))
     if 'CompoundTag' in t and 'import net.minecraft.nbt.CompoundTag;' not in t:
         t = re.sub(r'(?m)^(package [^\n]+\n)', r'\1\nimport net.minecraft.nbt.CompoundTag;', t, 1)
@@ -129,6 +179,8 @@ def generar_etiqueta_agua(destj):
     ent = open(os.path.join(destj, 'es', 'animales', 'ModEntities.java'), encoding='utf-8').read()
     ed = os.path.join(destj, 'es', 'animales', 'entity')
     for f in sorted(os.listdir(ed)):
+        if not f.endswith('.java'):
+            continue
         t = open(os.path.join(ed, f), encoding='utf-8').read()
         if re.search(r'boolean acuatico\(\) \{ return true; \}', t):
             c = f[:-5]
@@ -141,6 +193,19 @@ def generar_etiqueta_agua(destj):
     os.makedirs(d, exist_ok=True)
     json.dump({'replace': False, 'values': ['animales:' + i for i in ids]}, open(os.path.join(d, 'can_breathe_under_water.json'), 'w'), indent=1)
     print('acuáticos', len(ids))
+
+
+SHIM_S = '''package es.animales.port;
+
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+
+/** Da el sonido tanto si el juego lo guarda suelto como dentro de un Holder. */
+public final class S {
+	public static SoundEvent v(final SoundEvent s) { return s; }
+	public static SoundEvent v(final Holder<SoundEvent> h) { return h.value(); }
+}
+'''
 
 
 def main():
@@ -160,6 +225,7 @@ def main():
     os.makedirs(shim, exist_ok=True)
     open(os.path.join(shim, 'ValueInput.java'), 'w').write(VALUE_INPUT)
     open(os.path.join(shim, 'ValueOutput.java'), 'w').write(VALUE_OUTPUT)
+    open(os.path.join(shim, 'S.java'), 'w').write(SHIM_S)
     generar_etiqueta_agua(destj)
     print('java copiado')
 

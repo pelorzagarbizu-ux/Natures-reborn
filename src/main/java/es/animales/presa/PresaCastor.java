@@ -131,7 +131,7 @@ public final class PresaCastor {
 		// la familia
 		List<UUID> animales = new ArrayList<>();
 		for (int i = 0; i < tam.familia; i++) {
-			Castor c = ModEntities.CASTOR.create(level, natural ? MobSpawnType.STRUCTURE : MobSpawnType.COMMAND);
+			Castor c = ModEntities.CASTOR.create(level);
 			if (c == null) {
 				continue;
 			}
@@ -146,7 +146,7 @@ public final class PresaCastor {
 		}
 		// a veces un ornitorrinco vive en el remanso
 		if (rnd.nextInt(3) == 0) {
-			Ornitorrinco o = ModEntities.ORNITORRINCO.create(level, MobSpawnType.STRUCTURE);
+			Ornitorrinco o = ModEntities.ORNITORRINCO.create(level);
 			if (o != null) {
 				o.moveTo(agua.getX() + 0.5, sup, agua.getZ() + 0.5, 0, 0);
 				level.addFreshEntity(o);

@@ -107,7 +107,7 @@ public class Condor extends AnimalBase {
 	private float angulo;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.SAFE_FALL_DISTANCE, 200.0).add(Attributes.FLYING_SPEED, 0.6)
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.SAFE_FALL_DISTANCE, 200.0).add(Attributes.FLYING_SPEED, 0.6)
 			.add(Attributes.ATTACK_DAMAGE, 4.0);
 	}
 

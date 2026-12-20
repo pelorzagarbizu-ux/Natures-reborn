@@ -106,7 +106,7 @@ public class Pangolin extends AnimalBase {
 	private int bola;
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAnimalAttributes().add(Attributes.MAX_HEALTH, 14.0).add(Attributes.MOVEMENT_SPEED, 0.18).add(Attributes.ARMOR, 6.0);
+		return net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 14.0).add(Attributes.MOVEMENT_SPEED, 0.18).add(Attributes.ARMOR, 6.0);
 	}
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
