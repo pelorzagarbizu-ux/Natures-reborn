@@ -122,6 +122,11 @@ public class Frailecillo extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 1.15 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.isInWater() && this.tickCount % 20 == 0 && this.peces < 3) {   // pesca bajo el agua
 			for (AbstractFish pez : Util.cerca(this, AbstractFish.class, 2.5)) {
 				pez.discard();
@@ -141,6 +146,36 @@ public class Frailecillo extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 2 ? this.peces / 3.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ALETEAR_DE_PIE = 1, SACUDIR_CABEZA = 2, ALISARSE = 3, MIRAR_AL_LADO = 4, RASCARSE = 5, ERGUIRSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 18 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALETEAR_DE_PIE, 70);
+		} else if (dado >= 18 && dado < 34 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_CABEZA, 60);
+		} else if (dado >= 34 && dado < 54 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALISARSE, 120);
+		} else if (dado >= 54 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_AL_LADO, 120);
+		} else if (dado >= 74 && dado < 86 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 86 && dado < 100 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 70 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

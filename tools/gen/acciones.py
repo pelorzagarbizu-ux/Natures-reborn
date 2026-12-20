@@ -1056,6 +1056,20 @@ def animales():
         dict(n='RASCARSE', peso=10, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rl', 'rx', -1.0, 0.45, 4.0), P_('body', 'rz', 0.1), P_('head', 'rz', 0.2)], vista=2),
     ])
+    a['frailecillo'] = dict(clase='Frailecillo', cuello=False, partes={}, acciones=[
+        dict(n='ALETEAR_DE_PIE', peso=18, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 0.6, 0.7, 9.0), P_('lw', 'rz', -0.6, -0.7, 9.0), P_('body', 'rx', -0.15)], vista=0),
+        dict(n='SACUDIR_CABEZA', peso=16, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.5, 8.0), P_('head', 'rz', 0.0, 0.12, 8.0)], vista=0),
+        dict(n='ALISARSE', peso=20, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.7), P_('head', 'ry', 0.8), P_('rw', 'rz', 0.2, 0.08, 3.0)], vista=0),
+        dict(n='MIRAR_AL_LADO', peso=20, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.9, 0.7), P_('head', 'rz', 0.0, 0.15, 0.7)], vista=2),
+        dict(n='RASCARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rl', 'rx', -1.2, 0.45, 5.0), P_('head', 'rz', 0.25), P_('body', 'rz', 0.1)], vista=2),
+        dict(n='ERGUIRSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.25), P_('head', 'rx', -0.35), P_('rw', 'rz', 0.3), P_('lw', 'rz', -0.3)], vista=2),
+    ])
     return a
 
 
