@@ -4,7 +4,7 @@ from comun import *
 from pintura import mezcla, oscurecer, aclarar
 
 SEMILLA = [0]
-BASE = {'LOMO': '2c2622', 'LOMO2': '1c1816', 'VIENTRE': '3a322c', 'HOCICO': 'a88458', 'NARIZ': '0a0a0a', 'OJO': '2a1a10', 'GARRA': 'd8d0b8'}
+BASE = {'LOMO': '2c2622', 'LOMO2': '1c1816', 'VIENTRE': '3a322c', 'HOCICO': 'a88458', 'NARIZ': '0a0a0a', 'OJO': 'c08030', 'GARRA': 'd8d0b8'}
 TIPOS = [None] + [
     {'LOMO': '6a4228', 'LOMO2': '583420', 'VIENTRE': '7a5234', 'HOCICO': 'c09c68'},
     {'LOMO': '7a5a38', 'LOMO2': '64482c', 'VIENTRE': '8a6a48', 'HOCICO': 'c8a878'},
@@ -45,6 +45,7 @@ def cara_l(p, cara, r):
     if cara == 'frente':
         for x in range(u + 1, u + w - 1):
             p.put(x, v + h - 1, mezcla(HOCICO, LOMO, 0.3))          # nace el hocico
+        p.put(u + 1, v + 2, OJO); p.put(u + w - 2, v + 2, OJO)       # ojos de frente
 
 
 def hocico_l(p, cara, r):
@@ -77,7 +78,7 @@ def ojo_l(p, cara, r):
     for x in range(u, u + w):
         for y in range(v, v + h):
             p.put(x, y, OJO)
-    p.put(u, v, (150, 110, 70))                                     # reflejo
+    p.put(u, v, (240, 210, 140))                                    # reflejo
 
 
 def ceja_l(p, cara, r):
@@ -151,8 +152,8 @@ def modelo():
         C((-1.5, 0, -7), (3, 3, 3), hocico_l, clave='hocico'),
         C((-1, 0, -7.5), (2, 1, 1), nariz_l, clave='nariz'),
         C((-3, -3.5, -3.2), (6, 1, 2), ceja_l, clave='ceja'),
-        C((-3.4, -1, -3), (1, 1, 1), ojo_l, clave='ojo'),
-        C((2.4, -1, -3), (1, 1, 1), ojo_l, clave='ojo'),
+        C((-3.2, -1.2, -3.2), (1, 2, 1), ojo_l, clave='ojo'),
+        C((2.2, -1.2, -3.2), (1, 2, 1), ojo_l, clave='ojo'),
         C((-3.5, 0, -2.5), (1, 3, 2), mejilla_l, clave='mejilla'),
         C((2.5, 0, -2.5), (1, 3, 2), mejilla_l, clave='mejilla'),
         C((-3.5, -4.5, -2.5), (2, 2, 2), oreja_l, clave='orejaD'),
