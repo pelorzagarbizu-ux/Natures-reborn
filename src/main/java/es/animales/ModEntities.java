@@ -424,7 +424,7 @@ public final class ModEntities {
 	}
 
 	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<?> tipo, final int peso, final int min, final int max) {
-		BiomeModifications.addSpawn(donde, tipo.getCategory(), tipo, peso, min, max);
+		BiomeModifications.addSpawn(donde, tipo.getCategory(), tipo, peso * 5, Math.max(1, min * 2), Math.max(1, max * 2));
 	}
 
 	public static void init() {
