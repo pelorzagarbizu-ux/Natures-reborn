@@ -599,6 +599,7 @@ def main():
     hoja_de('liebre_artica_posturas', de_datos('liebre_artica'), (('OLFATEAR', 0), ('ESCUCHAR', 0), ('LIMPIARSE_CARA', 0), ('ROER', 0), ('RASCARSE', 0), ('ESTIRARSE', 0)), 'liebre_artica')
     hoja_de('kiwi_posturas', de_datos('kiwi'), (('SONDEAR', 0), ('OLFATEAR', 0), ('ACICALARSE', 0), ('RASCARSE', 0), ('ALERTA', 0), ('SACUDIR_PLUMAS', 0)), 'kiwi')
     hoja_de('casuario_posturas', de_datos('casuario'), (('BUSCAR_FRUTA', 0), ('ALERTA', 0), ('SACUDIR_PLUMAS', 0), ('RASCARSE', 0), ('ALISARSE', 0), ('MIRAR_AL_LADO', 0)), 'casuario')
+    hoja_de('pelicano_posturas', de_datos('pelicano'), (('ALISARSE', 0), ('ESTIRAR_ALAS', 0), ('SACUDIR_PLUMAS', 0), ('DESCANSAR_PICO', 0), ('MIRAR_AL_LADO', 0), ('RASCARSE', 0)), 'pelicano')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

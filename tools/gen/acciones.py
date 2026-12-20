@@ -1014,6 +1014,20 @@ def animales():
         dict(n='MIRAR_AL_LADO', peso=18, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 1.0, 0.7), P_('neck', 'rz', 0.0, 0.1, 0.7), P_('neck', 'rx', -0.1)], vista=2),
     ])
+    a['pelicano'] = dict(clase='Pelicano', cuello=False, partes={}, acciones=[
+        dict(n='ALISARSE', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', 0.45), P_('neck', 'ry', 0.9), P_('head', 'rx', 0.5, 0.15, 3.0), P_('rw', 'rz', 0.15, 0.08, 3.0)], vista=0),
+        dict(n='ESTIRAR_ALAS', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 1.2, 0.08, 1.0), P_('lw', 'rz', -1.2, -0.08, 1.0), P_('neck', 'rx', -0.4), P_('body', 'rx', -0.1)], vista=0),
+        dict(n='SACUDIR_PLUMAS', peso=14, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.08, 6.0), P_('rw', 'rz', 0.2, 0.15, 6.0), P_('lw', 'rz', -0.2, -0.15, 6.0), P_('tail', 'rx', 0.0, 0.2, 5.0)], vista=0),
+        dict(n='DESCANSAR_PICO', peso=20, dur=180, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', 0.9), P_('head', 'rx', 0.7), P_('body', 'y', 0.5)], vista=0),
+        dict(n='MIRAR_AL_LADO', peso=20, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.9, 0.7), P_('neck', 'rz', 0.0, 0.12, 0.7)], vista=2),
+        dict(n='RASCARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rl', 'rx', -1.0, 0.45, 4.0), P_('body', 'rz', 0.1), P_('head', 'rz', 0.2)], vista=2),
+    ])
     return a
 
 

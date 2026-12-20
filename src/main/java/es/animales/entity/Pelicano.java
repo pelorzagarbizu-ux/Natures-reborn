@@ -129,6 +129,46 @@ public class Pelicano extends AnimalBase {
 		}));
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ALISARSE = 1, ESTIRAR_ALAS = 2, SACUDIR_PLUMAS = 3, DESCANSAR_PICO = 4, MIRAR_AL_LADO = 5, RASCARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALISARSE, 120);
+		} else if (dado >= 22 && dado < 36 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRAR_ALAS, 110);
+		} else if (dado >= 36 && dado < 50 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_PLUMAS, 70);
+		} else if (dado >= 50 && dado < 70 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(DESCANSAR_PICO, 180);
+		} else if (dado >= 70 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_AL_LADO, 120);
+		} else if (dado >= 90 && dado < 102 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 70 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.85 : this.variante() == 2 ? 1.15 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.COD) || s.is(Items.SALMON);

@@ -128,7 +128,7 @@ ANIMALES = {
     'liebre_artica': ('LiebreArticaLayer', {'variantes': 4}),
     'kiwi': ('KiwiLayer', {'variantes': 4}),
     'casuario': ('CasuarioLayer', {'variantes': 4}),
-    'pelicano': ('PelicanoLayer', {}),
+    'pelicano': ('PelicanoLayer', {'variantes': 4}),
     'ciguena': ('CiguenaLayer', {}),
     'condor': ('CondorLayer', {}),
     'frailecillo': ('FrailecilloLayer', {}),
