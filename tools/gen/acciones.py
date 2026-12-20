@@ -1365,6 +1365,14 @@ def animales():
         dict(n='ASEARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rl', 'rx', -1.2, 0.5, 7.0), P_('head', 'rz', 0.3)], vista=2),
         dict(n='CHILLAR', peso=12, dur=70, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.4, 0.1, 8.0), P_('re', 'rz', 0.2, 0.15, 8.0), P_('le', 'rz', -0.2, -0.15, 8.0)], vista=2),
     ])
+    a['guacharo'] = dict(clase='Guacharo', cuello=False, partes={}, acciones=[
+        dict(n='CHILLAR', peso=18, dur=80, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.5, 0.1, 8.0), P_('beak', 'rx', 0.5, 0.25, 8.0), P_('body', 'rx', -0.1)], vista=2),
+        dict(n='ECOLOCALIZAR', peso=20, dur=110, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'ry', 0.0, 0.7, 2.0), P_('head', 'rx', -0.15, 0.08, 9.0), P_('body', 'ry', 0.0, 0.15, 2.0)], vista=2),
+        dict(n='ESTIRAR_ALAS', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', 1.2, 0.08, 1.0), P_('lw', 'rz', -1.2, -0.08, 1.0), P_('head', 'rx', -0.2), P_('tail', 'rx', -0.4)], vista=0),
+        dict(n='ASEARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.9, 0.1, 1.2), P_('head', 'ry', 0.0, 0.6, 0.35), P_('rw', 'rz', 0.35, 0.08, 0.6)], vista=2),
+        dict(n='SACUDIRSE', peso=10, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.12, 12.0), P_('rw', 'rz', 0.3, 0.1, 12.0), P_('lw', 'rz', -0.3, -0.1, 12.0), P_('head', 'rz', 0.0, 0.1, 12.0)], vista=2),
+        dict(n='ENCOGERSE', peso=12, dur=160, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', -0.3), P_('lw', 'rz', 0.3), P_('head', 'rx', 0.4), P_('body', 'y', 0.8)], vista=0),
+    ])
     return a
 
 

@@ -167,6 +167,7 @@ public final class CuadernoDatos {
 		ORDEN.add("murcielago_vampiro");
 		ORDEN.add("murcielago_pescador");
 		ORDEN.add("murcielago_orejudo");
+		ORDEN.add("guacharo");
 		TOTAL = ORDEN.size();
 	}
 }

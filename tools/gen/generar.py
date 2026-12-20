@@ -143,6 +143,7 @@ ANIMALES = {
     'narval': ('NarvalLayer', {'variantes': 4}),
     'medusa': ('MedusaLayer', {'variantes': 4}),
     'cangrejo': ('CangrejoLayer', {'variantes': 4}),
+    'guacharo': ('GuacharoLayer', {'variantes': 4}),
     'murcielago_orejudo': ('MurcielagoOrejudoLayer', {'variantes': 4}),
     'murcielago_pescador': ('MurcielagoPescadorLayer', {'variantes': 4}),
     'murcielago_vampiro': ('MurcielagoVampiroLayer', {'variantes': 4}),

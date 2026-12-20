@@ -633,6 +633,7 @@ def main():
     hoja_de('murcielago_vampiro_posturas', de_datos('murcielago_vampiro'), (('ORIENTAR_OREJAS', 0), ('HUSMEAR', 0), ('ENVOLVERSE', 0), ('ESTIRAR_ALA', 0), ('ASEARSE', 0), ('CHILLAR', 0)), 'murcielago_vampiro')
     hoja_de('murcielago_pescador_posturas', de_datos('murcielago_pescador'), (('ORIENTAR_OREJAS', 0), ('HUSMEAR', 0), ('ENVOLVERSE', 0), ('ESTIRAR_ALA', 0), ('ASEARSE', 0), ('CHILLAR', 0)), 'murcielago_pescador')
     hoja_de('murcielago_orejudo_posturas', de_datos('murcielago_orejudo'), (('ORIENTAR_OREJAS', 0), ('HUSMEAR', 0), ('ENVOLVERSE', 0), ('ESTIRAR_ALA', 0), ('ASEARSE', 0), ('CHILLAR', 0)), 'murcielago_orejudo')
+    hoja_de('guacharo_posturas', de_datos('guacharo'), (('CHILLAR', 0), ('ECOLOCALIZAR', 0), ('ESTIRAR_ALAS', 0), ('ASEARSE', 0), ('SACUDIRSE', 0), ('ENCOGERSE', 0)), 'guacharo')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

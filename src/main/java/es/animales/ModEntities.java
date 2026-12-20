@@ -94,6 +94,7 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.Guacharo;
 import es.animales.entity.MurcielagoOrejudo;
 import es.animales.entity.MurcielagoPescador;
 import es.animales.entity.MurcielagoVampiro;
@@ -334,6 +335,8 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Guacharo> GUACHARO = animal("guacharo", Guacharo::new, MobCategory.AMBIENT, 0.6F, 0.7F, Guacharo::createAttributes,
+		SpawnPlacementTypes.NO_RESTRICTIONS, ModEntities::reglasCueva);
 	public static final EntityType<MurcielagoOrejudo> MURCIELAGO_OREJUDO = animal("murcielago_orejudo", MurcielagoOrejudo::new, MobCategory.AMBIENT, 0.5F, 0.5F, MurcielagoOrejudo::createAttributes,
 		SpawnPlacementTypes.NO_RESTRICTIONS, ModEntities::reglasCueva);
 	public static final EntityType<MurcielagoPescador> MURCIELAGO_PESCADOR = animal("murcielago_pescador", MurcielagoPescador::new, MobCategory.AMBIENT, 0.5F, 0.5F, MurcielagoPescador::createAttributes,
@@ -522,6 +525,7 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), GUACHARO, 6, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), MURCIELAGO_OREJUDO, 6, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), MURCIELAGO_PESCADOR, 6, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), MURCIELAGO_VAMPIRO, 6, 2, 4);
