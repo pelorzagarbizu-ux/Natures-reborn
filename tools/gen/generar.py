@@ -126,7 +126,7 @@ ANIMALES = {
     'tejon_miel': ('TejonMielLayer', {'variantes': 4}),
     'marmota': ('MarmotaLayer', {'variantes': 4}),
     'liebre_artica': ('LiebreArticaLayer', {'variantes': 4}),
-    'kiwi': ('KiwiLayer', {}),
+    'kiwi': ('KiwiLayer', {'variantes': 4}),
     'casuario': ('CasuarioLayer', {}),
     'pelicano': ('PelicanoLayer', {}),
     'ciguena': ('CiguenaLayer', {}),

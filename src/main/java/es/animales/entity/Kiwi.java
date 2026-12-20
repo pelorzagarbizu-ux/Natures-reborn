@@ -144,6 +144,51 @@ public class Kiwi extends AnimalBase {
 		return i == 2 && this.durmiendo() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int SONDEAR = 1, OLFATEAR = 2, ACICALARSE = 3, RASCARSE = 4, ALERTA = 5, SACUDIR_PLUMAS = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 28 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(SONDEAR, 120);
+		} else if (dado >= 28 && dado < 52 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 52 && dado < 70 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(ACICALARSE, 110);
+		} else if (dado >= 70 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 84 && dado < 102 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(ALERTA, 100);
+		} else if (dado >= 102 && dado < 114 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()) {
+			this.empezarAccion(SACUDIR_PLUMAS, 70);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.15F, 1.9F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 48 ? 0 : dado < 75 ? 1 : dado < 94 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.15 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(ModItems.GRILLO) || s.is(Items.SWEET_BERRIES);

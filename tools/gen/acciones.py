@@ -986,6 +986,20 @@ def animales():
         dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rf', 'rx', -0.9), P_('lf', 'rx', -0.9), P_('body', 'rx', -0.2), P_('head', 'rx', -0.3), P_('re', 'rx', -0.2), P_('le', 'rx', -0.2)], vista=2),
     ])
+    a['kiwi'] = dict(clase='Kiwi', cuello=False, partes={}, acciones=[
+        dict(n='SONDEAR', peso=28, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.9, 0.18, 5.0), P_('body', 'rx', 0.12), P_('beak', 'rx', 0.15, 0.08, 5.0)], vista=0),
+        dict(n='OLFATEAR', peso=24, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=('SNIFFER_SNIFFING', 22, 0.15, 1.9), polvo=None, pose=[
+            P_('head', 'rx', 0.4, 0.08, 1.8), P_('head', 'ry', 0.0, 0.6, 0.12)], vista=0),
+        dict(n='ACICALARSE', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 1.1), P_('head', 'rx', 0.7, 0.15, 3.0), P_('body', 'rz', 0.08)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=None, polvo=None, pose=[
+            P_('rl', 'rx', -1.0, 0.45, 5.0), P_('body', 'rz', 0.12), P_('head', 'rz', 0.15)], vista=2),
+        dict(n='ALERTA', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.7, 0.09), P_('body', 'rx', -0.1)], vista=0),
+        dict(n='SACUDIR_PLUMAS', peso=12, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.1, 6.0), P_('head', 'rz', 0.0, 0.1, 6.0, 1.0)], vista=2),
+    ])
     return a
 
 

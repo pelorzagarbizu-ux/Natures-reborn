@@ -597,6 +597,7 @@ def main():
     hoja_de('tejon_miel_posturas', de_datos('tejon_miel'), (('OLFATEAR', 0), ('CAVAR', 0), ('GRUNIR', 0), ('RASCARSE', 0), ('ALERTA', 0), ('TUMBARSE', 0)), 'tejon_miel')
     hoja_de('marmota_posturas', de_datos('marmota'), (('OLFATEAR', 0), ('ROER', 0), ('LIMPIARSE_CARA', 0), ('RASCARSE', 0), ('SACUDIR_COLA', 0), ('TUMBARSE', 0)), 'marmota')
     hoja_de('liebre_artica_posturas', de_datos('liebre_artica'), (('OLFATEAR', 0), ('ESCUCHAR', 0), ('LIMPIARSE_CARA', 0), ('ROER', 0), ('RASCARSE', 0), ('ESTIRARSE', 0)), 'liebre_artica')
+    hoja_de('kiwi_posturas', de_datos('kiwi'), (('SONDEAR', 0), ('OLFATEAR', 0), ('ACICALARSE', 0), ('RASCARSE', 0), ('ALERTA', 0), ('SACUDIR_PLUMAS', 0)), 'kiwi')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
