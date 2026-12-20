@@ -94,6 +94,9 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.VaranoRoca;
+import es.animales.entity.MonstruoGila;
+import es.animales.entity.Chuckwalla;
 import es.animales.entity.GecoCueva;
 import es.animales.entity.GecoTokay;
 import es.animales.entity.GecoLeopardo;
@@ -317,6 +320,12 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<VaranoRoca> VARANO_ROCA = animal("varano_roca", VaranoRoca::new, MobCategory.AMBIENT, 0.6F, 0.45F, VaranoRoca::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<MonstruoGila> MONSTRUO_GILA = animal("monstruo_gila", MonstruoGila::new, MobCategory.AMBIENT, 0.6F, 0.3F, MonstruoGila::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
+	public static final EntityType<Chuckwalla> CHUCKWALLA = animal("chuckwalla", Chuckwalla::new, MobCategory.AMBIENT, 0.6F, 0.35F, Chuckwalla::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<GecoCueva> GECO_CUEVA = animal("geco_cueva", GecoCueva::new, MobCategory.AMBIENT, 0.4F, 0.25F, GecoCueva::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<GecoTokay> GECO_TOKAY = animal("geco_tokay", GecoTokay::new, MobCategory.AMBIENT, 0.6F, 0.35F, GecoTokay::createAttributes,
@@ -471,6 +480,9 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), VARANO_ROCA, 4, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), MONSTRUO_GILA, 4, 1, 2);
+		aparece(BiomeSelectors.foundInOverworld(), CHUCKWALLA, 5, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), GECO_CUEVA, 6, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), GECO_TOKAY, 5, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), GECO_LEOPARDO, 6, 1, 2);

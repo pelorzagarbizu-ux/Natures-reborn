@@ -150,6 +150,9 @@ public final class CuadernoDatos {
 		ORDEN.add("geco_leopardo");
 		ORDEN.add("geco_tokay");
 		ORDEN.add("geco_cueva");
+		ORDEN.add("chuckwalla");
+		ORDEN.add("monstruo_gila");
+		ORDEN.add("varano_roca");
 		TOTAL = ORDEN.size();
 	}
 }

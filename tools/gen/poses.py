@@ -616,6 +616,9 @@ def main():
     hoja_de('geco_leopardo_posturas', de_datos('geco_leopardo'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'geco_leopardo')
     hoja_de('geco_tokay_posturas', de_datos('geco_tokay'), (('TOKEAR', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('AGAZAPARSE', 0)), 'geco_tokay')
     hoja_de('geco_cueva_posturas', de_datos('geco_cueva'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'geco_cueva')
+    hoja_de('chuckwalla_posturas', de_datos('chuckwalla'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('HINCHARSE', 0), ('ESTIRARSE', 0), ('ASOLEARSE', 0)), 'chuckwalla')
+    hoja_de('monstruo_gila_posturas', de_datos('monstruo_gila'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('OLFATEAR', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'monstruo_gila')
+    hoja_de('varano_roca_posturas', de_datos('varano_roca'), (('AGITAR_COLA', 0), ('CABECEAR', 0), ('OTEAR', 0), ('OLFATEAR', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'varano_roca')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
