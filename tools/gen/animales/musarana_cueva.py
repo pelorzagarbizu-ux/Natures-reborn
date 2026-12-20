@@ -90,7 +90,7 @@ def mejilla_l(p, cara, r):
     u, v, w, h = r
     for x in range(u, u + w):
         for y in range(v, v + h):
-            c = mezcla(LOMO, VIENTRE, 0.6) if p.rng.random() > 0.3 else aclarar(mezcla(LOMO, VIENTRE, 0.6), 0.1)
+            c = mezcla(LOMO, VIENTRE, 0.35) if p.rng.random() > 0.3 else aclarar(mezcla(LOMO, VIENTRE, 0.35), 0.1)
             p.put(x, y, c)
 
 
@@ -104,6 +104,66 @@ def oreja_l(p, cara, r):
             if y == v:
                 c = oscurecer(c, 0.2)                               # borde
             p.put(x, y, c)
+
+
+def ojo_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, OJO)
+    p.put(u, v, aclarar(OJO, 0.55) if cara in ('frente', 'lado_a', 'lado_b') else OJO)   # brillo
+
+
+def ceja_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, oscurecer(mezcla(LOMO2, MOTA2, 0.4), 0.1) if p.rng.random() > 0.3 else MOTA2)
+
+
+def mandibula_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, mezcla(VIENTRE, LOMO, 0.25) if p.rng.random() > 0.2 else aclarar(VIENTRE, 0.05))
+
+
+def vientre_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, mezcla(VIENTRE, LOMO2, 0.3) if p.rng.random() > 0.25 else VIENTRE)
+
+
+def colmillo_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, (240, 236, 220))
+
+
+def bigote_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, mezcla(LOMO2, VIENTRE, 0.45))
+
+
+def cerda_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, mezcla(LOMO2, MOTA2, 0.5) if p.rng.random() > 0.3 else oscurecer(LOMO2, 0.25))
+
+
+def muslo_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            col = LOMO if p.rng.random() > 0.3 else LOMO2
+            if (x * 3 + y * 5) % 7 < 2:
+                col = mezcla(col, LOMO2, 0.5)
+            p.put(x, y, col)
 
 
 def pata_l(p, cara, r):
@@ -141,15 +201,27 @@ def modelo():
     cabeza = P('head', (0, 20.2, -2.5), cajas=[
         C((-1, -1, -3), (2, 2, 3), cara_l, clave='craneo'),
         C((-0.5, -0.5, -6), (1, 1, 3), hocico_l, clave='hocico'),
+        C((-0.5, 0.5, -5.5), (1, 1, 4), mandibula_l, clave='mandibula'),
         C((-0.5, -0.5, -7), (1, 1, 1), nariz_l, clave='nariz'),
-        C((-2, 0, -3), (1, 1, 2), mejilla_l, clave='mejilla'),
-        C((1, 0, -3), (1, 1, 2), mejilla_l, clave='mejilla'),
+        C((-1, -2, -2.5), (2, 1, 2), ceja_l, clave='ceja'),
+        C((-1.5, 0, -2.5), (1, 1, 1), ojo_l, clave='ojo'),
+        C((0.5, 0, -2.5), (1, 1, 1), ojo_l, clave='ojo'),
+        C((-2, 0.5, -2), (1, 1, 2), mejilla_l, clave='mejilla'),
+        C((1, 0.5, -2), (1, 1, 2), mejilla_l, clave='mejilla'),
+        C((-3, 0, -3.5), (2, 1, 1), bigote_l, clave='bigote'),
+        C((1, 0, -3.5), (2, 1, 1), bigote_l, clave='bigote'),
+        C((-3, 1, -2.5), (2, 1, 1), bigote_l, clave='bigote'),
+        C((1, 1, -2.5), (2, 1, 1), bigote_l, clave='bigote'),
     ])
     cola = P('tail', (0, -0.3, 3), cajas=[
         C((-0.5, -0.5, 0), (1, 1, 2), cola_l, clave='cola'),
         C((-0.5, -0.5, 2), (1, 1, 2), punta_l, clave='punta')])
     body = P('body', (0, 20.5, 0), cajas=[
         C((-1.5, -1.5, -3), (3, 3, 6), pelo, clave='torso'),
+        C((-1.5, -2, -3), (3, 3, 2), pelo, clave='pecho'),
+        C((-1.5, -1.5, 1), (3, 3, 2), pelo, clave='grupa'),
+        C((-0.5, -1.5, -4.5), (1, 2, 2), pelo, clave='cuello'),
+        C((-0.5, 1.5, -1), (1, 1, 2), vientre_l, clave='barriga'),
         C((-2.5, -1, 0), (1, 2, 3), pelo, clave='anca'),
         C((1.5, -1, 0), (1, 2, 3), pelo, clave='anca'),
         C((-2.5, -1, -3), (1, 2, 3), pelo, clave='hombro'),
@@ -158,8 +230,9 @@ def modelo():
 
     def pata(n, x, z):
         return P(n, (x, 21.5, z), cajas=[
-            C((-0.5, 0, -0.5), (1, 2, 1), pata_l, clave='pata'),
-            C((-0.5, 1.5, -0.5), (1, 1, 1), pata_l, clave='zarpa'),
+            C((-0.5, 0, -0.5), (1, 1, 1), muslo_l, clave='muslo'),
+            C((-0.5, 1, -0.5), (1, 1, 1), pata_l, clave='canilla'),
+            C((-1, 1.5, -2), (2, 1, 3), pata_l, clave='zarpa'),
         ])
     return P('root', hijos=[body, cabeza, pata('right_front_leg', -1, -2), pata('left_front_leg', 1, -2),
                             pata('right_hind_leg', -1, 2), pata('left_hind_leg', 1, 2)])
