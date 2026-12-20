@@ -216,6 +216,12 @@ def punta_l(p, cara, r):
 
 def cola_l(p, cara, r):
     pelo(p, cara, r)
+    u, v, w, h = r
+    if 0:
+        for x in range(u, u + w):
+            for y in range(v, v + h):
+                if (x - u + y - v) % 4 < 1 and cara != 'abajo':
+                    p.put(x, y, MOTA2)                              # anillos de la cola
 
 
 def modelo():
@@ -224,6 +230,11 @@ def modelo():
         C((-1.5, -1.5, -3), (3, 3, 3), cara_l, clave='craneo'),
         C((-1, -1, -5), (2, 2, 2), hocico_l, clave='hocico'),
         C((-1, 1, -4.5), (2, 1, 3), mandibula_l, clave='mandibula'),
+        C((-0.5, -2, -5), (1, 1, 2), hocico_l, clave='puente'),
+        C((-2, -0.5, -4.5), (1, 1, 1), mejilla_l, clave='belfo'),
+        C((1, -0.5, -4.5), (1, 1, 1), mejilla_l, clave='belfo'),
+        C((-2.5, 1, -2), (1, 1, 1), mejilla_l, clave='barba'),
+        C((1.5, 1, -2), (1, 1, 1), mejilla_l, clave='barba'),
         C((-0.5, -1, -6), (1, 1, 1), nariz_l, clave='nariz'),
         C((-1.5, -2.5, -2.5), (3, 1, 2), ceja_l, clave='ceja'),
         C((-2, -0.5, -2.5), (1, 1, 1), ojo_l, clave='ojo'),
@@ -253,6 +264,10 @@ def modelo():
         C((2, -1, 0.5), (1, 2, 3), pelo, clave='anca'),
         C((-3, -1, -3.5), (1, 2, 3), pelo, clave='hombro'),
         C((2, -1, -3.5), (1, 2, 3), pelo, clave='hombro'),
+        C((-1, -2.5, -1.4), (2, 1, 3), pelo, clave='lomo'),
+        C((-1.5, 1, -4), (3, 1, 2), vientre_l, clave='gola'),
+        C((-1, 2, -0.5), (1, 1, 1), vientre_l, clave='fleco'),
+        C((0, 2, -0.5), (1, 1, 1), vientre_l, clave='fleco'),
     ], hijos=[cola])
 
     def pata(n, x, z):
@@ -260,6 +275,7 @@ def modelo():
             C((-0.5, 0, -0.5), (1, 1, 1), muslo_l, clave='muslo'),
             C((-0.5, 1, -0.5), (1, 1, 1), pata_l, clave='canilla'),
             C((-1, 1.5, -2), (2, 1, 3), pata_l, clave='zarpa'),
+            C((-0.5, 0, 0.5), (1, 1, 1), pata_l, clave='jarrete'),
             C((-1, 1.5, -3), (1, 1, 1), garra_l, clave='dedo'),
             C((0, 1.5, -3), (1, 1, 1), garra_l, clave='dedo'),
         ])
