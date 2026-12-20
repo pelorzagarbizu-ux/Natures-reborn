@@ -80,7 +80,7 @@ EN = {
  'marmota': ('Meadows and mountains', 'Carrots and grass', 'Passive', 'Alpine, yellow-bellied, ochre steppe bobak or dark brown (rare). It sniffs, gnaws, cleans its face, scratches, flicks its tail and lies down; it stands up to watch and whistle.'),
  'liebre_artica': ('Snow', 'Carrots', 'Passive', 'Winter white, summer grey-brown, moulting (patchy) or blue-grey. It changes coat with the biome. It sniffs, listens, cleans its face, gnaws, scratches and stretches; it still flees in long leaps.'),
  'kiwi': ('Forests', 'Worms', 'Passive, tameable', 'Common brown, grey spotted (larger), reddish mountain or white (very rare). It probes the ground with its beak, sniffs, preens, scratches, keeps watch and ruffles its feathers. It sleeps hidden by day.'),
- 'casuario': ('Jungles', 'Fruit', 'Neutral', 'The most dangerous bird: kicks with a dagger-like claw.'),
+ 'casuario': ('Jungles', 'Fruit', 'Neutral', 'Southern (blue and red), single-wattled (violet and yellow), dwarf Bennett (smaller) or striped brown juvenile (rare). It looks for fruit, keeps watch, ruffles its feathers, scratches, preens and looks sideways; it still kicks with its dagger claw.'),
  'pelicano': ('Beaches and mangroves', 'Fish', 'Passive', 'Fishes with the pouch in its beak.'),
  'ciguena': ('Plains', 'Crickets', 'Passive', 'Clatters its beak to call.'),
  'condor': ('Mountains', 'Carrion', 'Neutral', 'Glides in high circles, barely flapping.'),

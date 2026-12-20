@@ -127,6 +127,46 @@ public class Casuario extends AnimalBase {
 	}
 
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int BUSCAR_FRUTA = 1, ALERTA = 2, SACUDIR_PLUMAS = 3, RASCARSE = 4, ALISARSE = 5, MIRAR_AL_LADO = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BUSCAR_FRUTA, 110);
+		} else if (dado >= 26 && dado < 48 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 110);
+		} else if (dado >= 48 && dado < 62 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_PLUMAS, 70);
+		} else if (dado >= 62 && dado < 76 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 76 && dado < 92 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALISARSE, 110);
+		} else if (dado >= 92 && dado < 110 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_AL_LADO, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 68 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 0.85 : this.variante() == 3 ? 0.6 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES) || s.is(Items.MELON_SLICE);
