@@ -57,6 +57,11 @@ public class Perezoso extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.15 : this.variante() == 2 ? 0.8 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.colgado()) {
 			this.setDeltaMovement(Vec3.ZERO);
 			BlockPos arriba = BlockPos.containing(this.getX(), this.getBoundingBox().maxY + 0.2, this.getZ());
@@ -97,6 +102,36 @@ public class Perezoso extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.colgado() ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int MIRAR_ARRIBA = 1, ESTIRAR_BRAZO = 2, RASCARSE = 3, BOSTEZAR = 4, OLFATEAR = 5, SACUDIR_CABEZA = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(MIRAR_ARRIBA, 140);
+		} else if (dado >= 24 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(ESTIRAR_BRAZO, 160);
+		} else if (dado >= 44 && dado < 60 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(RASCARSE, 130);
+		} else if (dado >= 60 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(BOSTEZAR, 120);
+		} else if (dado >= 74 && dado < 92 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(OLFATEAR, 120);
+		} else if (dado >= 92 && dado < 102 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()) {
+			this.empezarAccion(SACUDIR_CABEZA, 70);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

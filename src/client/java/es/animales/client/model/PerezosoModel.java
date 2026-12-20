@@ -1,6 +1,7 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Perezoso;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -31,6 +32,42 @@ public class PerezosoModel extends AnimalModel {
 			rf.xRot = Mth.sin(t * 0.03F) * 0.1F; lf.xRot = -Mth.sin(t * 0.03F) * 0.1F;
 			body.zRot += Mth.sin(t * 0.04F) * 0.06F;
 			head.xRot -= 0.6F;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Perezoso.MIRAR_ARRIBA -> {
+				head.xRot += (-0.5F + 0.05F * Mth.sin(t * 1.5F)) * e;
+				head.yRot += (0.3F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Perezoso.ESTIRAR_BRAZO -> {
+				rf.xRot += (-1.1F + 0.1F * Mth.sin(t * 1.5F)) * e;
+				body.zRot += (0.1F) * e;
+				head.zRot += (-0.15F) * e;
+				head.yRot += (0.4F) * e;
+			}
+			case Perezoso.RASCARSE -> {
+				lf.xRot += (-1.8F + 0.35F * Mth.sin(t * 2F)) * e;
+				head.zRot += (0.2F) * e;
+				body.zRot += (0.04F * Mth.sin(t * 2F)) * e;
+			}
+			case Perezoso.BOSTEZAR -> {
+				head.xRot += (-0.7F + 0.1F * Mth.sin(t * 1F)) * e;
+				body.xRot += (-0.05F) * e;
+			}
+			case Perezoso.OLFATEAR -> {
+				head.xRot += (0.1F + 0.1F * Mth.sin(t * 2F)) * e;
+				head.yRot += (0.35F * Mth.sin(t * 0.7F)) * e;
+			}
+			case Perezoso.SACUDIR_CABEZA -> {
+				head.zRot += (0.25F * Mth.sin(t * 4F)) * e;
+				head.yRot += (0.2F * Mth.sin(t * 4F + 1F)) * e;
+			}
+			default -> {}
 		}
 	}
 }

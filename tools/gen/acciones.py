@@ -698,6 +698,20 @@ def animales():
         dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6), P_('head', 'rx', 0.25), P_('body', 'rx', 0.0, 0.02, 1.0), P_('rh', 'rx', 0.2), P_('lh', 'rx', 0.2)], vista=0),
     ])
+    a['perezoso'] = dict(clase='Perezoso', cuello=False, partes={}, acciones=[
+        dict(n='MIRAR_ARRIBA', peso=24, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.5, 0.05, 1.5), P_('head', 'ry', 0.0, 0.3, 0.5)], vista=0),
+        dict(n='ESTIRAR_BRAZO', peso=20, dur=160, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.1, 0.1, 1.5), P_('body', 'rz', 0.1), P_('head', 'rz', -0.15), P_('head', 'ry', 0.4)], vista=0),
+        dict(n='RASCARSE', peso=16, dur=130, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('lf', 'rx', -1.8, 0.35, 2.0), P_('head', 'rz', 0.2), P_('body', 'rz', 0.0, 0.04, 2.0)], vista=0),
+        dict(n='BOSTEZAR', peso=14, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.7, 0.1, 1.0), P_('body', 'rx', -0.05)], vista=0),
+        dict(n='OLFATEAR', peso=18, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.1, 0.1, 2.0), P_('head', 'ry', 0.0, 0.35, 0.7)], vista=0),
+        dict(n='SACUDIR_CABEZA', peso=10, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.colgado()', sonido=None, polvo=None, pose=[
+            P_('head', 'rz', 0.0, 0.25, 4.0), P_('head', 'ry', 0.0, 0.2, 4.0, 1.0)], vista=0),
+    ])
     return a
 
 
