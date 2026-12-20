@@ -18,7 +18,7 @@ public final class CastorLayer {
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(32, 0).addBox(-3.5F, -3.0F, -6.0F, 7.0F, 6.0F, 6.0F)
 				.texOffs(0, 0).addBox(-4.5F, -4.0F, -1.0F, 9.0F, 8.0F, 7.0F)
-				.texOffs(90, 0).addBox(-3.5F, -4.6F, -4.0F, 7.0F, 1.0F, 9.0F)
+				.texOffs(90, 0).addBox(-3.5F, -4.0F, -5.0F, 7.0F, 1.0F, 9.0F)
 				.texOffs(58, 0).addBox(-3.0F, 3.0F, -5.0F, 6.0F, 1.0F, 10.0F)
 				.texOffs(82, 15).addBox(-4.5F, -2.0F, -5.5F, 1.0F, 3.0F, 3.0F)
 				.texOffs(82, 15).addBox(3.5F, -2.0F, -5.5F, 1.0F, 3.0F, 3.0F)

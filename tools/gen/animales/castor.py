@@ -118,7 +118,7 @@ def modelo():
     cuerpo = P('body', (0, 18, 0), cajas=[
         C((-3.5, -3, -6), (7, 6, 6), piel(), clave='pecho'),
         C((-4.5, -4, -1), (9, 8, 7), piel(), clave='grupa'),
-        C((-3.5, -4.6, -4), (7, 1, 9), piel(False), clave='lomo'),
+        C((-3.5, -4, -5), (7, 1, 9), piel(False), clave='lomo'),
         C((-3, 3, -5), (6, 1, 10), vientre_f, clave='barriga'),
         C((-4.5, -2, -5.5), (1, 3, 3), piel(False), clave='hombro'),
         C((3.5, -2, -5.5), (1, 3, 3), piel(False), clave='hombro'),
