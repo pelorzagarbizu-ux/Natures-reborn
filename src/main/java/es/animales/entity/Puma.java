@@ -125,6 +125,11 @@ public class Puma extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 0.95 : this.variante() == 3 ? 1.0 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.salto > 0) this.salto--;
 		LivingEntity t = this.getTarget();
 		if (t != null && this.salto == 0 && this.onGround() && this.distanceToSqr(t) < 36 && this.distanceToSqr(t) > 4) {
@@ -139,6 +144,60 @@ public class Puma extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.salto > 45 ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ESCUCHAR = 1, OLFATEAR = 2, AFILAR_GARRAS = 3, ESTIRARSE = 4, BOSTEZAR = 5, TUMBARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESCUCHAR, 110);
+		} else if (dado >= 26 && dado < 48 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 48 && dado < 64 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(AFILAR_GARRAS, 110);
+		} else if (dado >= 64 && dado < 82 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 120);
+		} else if (dado >= 82 && dado < 96 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 90);
+		} else if (dado >= 96 && dado < 122 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.3F, 1.6F);
+			}
+		}
+		if (accion == AFILAR_GARRAS) {
+			if (pasados % 50 == 6) {
+				this.playSound(SoundEvents.GOAT_SCREAMING_AMBIENT, 0.1F, 1.5F);
+			}
+			if (pasados % 4 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == BOSTEZAR) {
+			if (pasados % 30 == 6) {
+				this.playSound(SoundEvents.OCELOT_AMBIENT, 0.2F, 0.7F);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 140 == 6) {
+				this.playSound(SoundEvents.OCELOT_AMBIENT, 0.15F, 0.7F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

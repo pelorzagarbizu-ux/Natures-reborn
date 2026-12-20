@@ -815,6 +815,25 @@ def animales():
         dict(n='REVOLCARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('FOX_AMBIENT', 40, 0.15, 0.7), polvo=('COARSE_DIRT', 6), pose=
              tumbar(8, False) + rodar(1.1, 0.8, 0.25) + [P_('rf', 'rx', 0.0, 0.5, 0.5), P_('lh', 'rx', 0.0, 0.5, 0.45, 2), P_('tail', 'rz', 0.0, 0.4, 0.4)], vista=2),
     ])
+    a['puma'] = dict(clase='Puma', cuello=False, partes={}, acciones=[
+        dict(n='ESCUCHAR', peso=26, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.8, 0.12), P_('re', 'ry', 0.0, 0.7, 0.35), P_('le', 'ry', 0.0, 0.7, 0.29, 1.7),
+            P_('rf', 'rx', -0.3), P_('tail', 'rz', 0.0, 0.3, 0.3)], vista=0),
+        dict(n='OLFATEAR', peso=22, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('SNIFFER_SNIFFING', 22, 0.3, 1.6), polvo=None, pose=[
+            P_('head', 'rx', 0.75, 0.1, 1.6), P_('head', 'y', 3.0), P_('head', 'z', -1.0), P_('head', 'ry', 0.0, 0.6, 0.12),
+            P_('body', 'rx', 0.08), P_('tail', 'rz', 0.0, 0.3, 0.5)], vista=0),
+        dict(n='AFILAR_GARRAS', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('GOAT_SCREAMING_AMBIENT', 50, 0.1, 1.5), polvo=('COARSE_DIRT', 4), pose=[
+            P_('body', 'rx', -0.5), P_('body', 'y', -2.0), P_('head', 'rx', -0.3), P_('rf', 'rx', -2.3, 0.5, 2.4), P_('lf', 'rx', -2.3, 0.5, 2.4, 3.1),
+            P_('rf', 'y', -3.0), P_('lf', 'y', -3.0), P_('tail', 'rz', 0.0, 0.3, 0.4)], vista=0),
+        dict(n='ESTIRARSE', peso=18, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.0), P_('lf', 'rx', -1.0), P_('body', 'rx', 0.3), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.6),
+            P_('jaw', 'rx', 0.0, 0.25, 0.5)], vista=0),
+        dict(n='BOSTEZAR', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('OCELOT_AMBIENT', 30, 0.2, 0.7), polvo=None, pose=[
+            P_('head', 'rx', -0.45), P_('jaw', 'rx', 0.9), P_('re', 'rz', 0.3), P_('le', 'rz', -0.3)], vista=0),
+        dict(n='TUMBARSE', peso=26, dur=260, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('OCELOT_AMBIENT', 140, 0.15, 0.7), polvo=None, pose=
+             tumbar(11, False) + [P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
+                                  P_('re', 'rz', 0.0, 0.2, 0.2), P_('tail', 'rz', 0.0, 0.2, 0.2)], vista=0),
+    ])
     return a
 
 
