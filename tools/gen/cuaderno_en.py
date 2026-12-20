@@ -70,7 +70,7 @@ EN = {
  'lobo_iberico': ('Forests and meadows', 'Meat', 'Neutral, in packs', 'Grey-brown, tawny red, cold grey or black (rare). It sniffs, watches with pricked ears, scratches, lies down, stretches and rolls; at night it howls at the sky and, angry, lowers its head.'),
  'puma': ('Mountains and badlands', 'Rabbits and mutton', 'Neutral', 'Tawny, silvery, reddish or pale (rare). It listens, sniffs, sharpens its claws, stretches, yawns and lies down; it stalks low to the ground and pounces claws first.'),
  'caracal': ('Desert and savanna', 'Chickens and rabbits', 'Neutral', 'Reddish sand, pale gold, dark red or black (rare). It listens with its tufted ears, sniffs, licks a paw, stretches, yawns and lies down; it leaps straight up to catch birds in flight.'),
- 'fenec': ('Deserts', 'Crickets and worms', 'Passive, tameable', 'Giant ears. Digs and sometimes finds crickets.'),
+ 'fenec': ('Deserts', 'Crickets and worms', 'Passive, tameable', 'Light sand, reddish gold, pale white or dark tan (rare). It swivels its ears like radars, sniffs, scratches, shakes off sand, stretches and lies down; it digs with its front paws.'),
  'pangolin': ('Savanna and jungle', 'Crickets and worms', 'Passive', 'Rolls into an armoured ball if someone runs at it.'),
  'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Raises its quills: whoever touches it gets pricked.'),
  'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Screeches loudly and eats even the bones.'),

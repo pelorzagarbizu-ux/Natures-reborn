@@ -117,7 +117,7 @@ ANIMALES = {
     'lobo_iberico': ('LoboIbericoLayer', {'variantes': 4}),
     'puma': ('PumaLayer', {'variantes': 4}),
     'caracal': ('CaracalLayer', {'variantes': 4}),
-    'fenec': ('FenecLayer', {}),
+    'fenec': ('FenecLayer', {'variantes': 4}),
     'pangolin': ('PangolinLayer', {}),
     'puercoespin': ('PuercoespinLayer', {}),
     'demonio_tasmania': ('DemonioTasmaniaLayer', {}),
