@@ -143,41 +143,43 @@ def dedo_p(p, cara, r):
 
 def modelo():
     tipo()
-    cuerpo = P('body', (0, 17.5, 0), (-22, 0, 0), cajas=[
-        C((-3, -4, -3), (6, 5, 6), cuerpo_p),                              # pecho y hombros
-        C((-2.5, 1, -2.5), (5, 3, 5), cuerpo_p),                           # barriga
-        C((-2, 4, -1.5), (4, 1, 3), cuerpo_p),                             # rabadilla
-        C((-2.5, -3.5, -3.5), (5, 4, 1), cuerpo_p),                        # pecho saliente
+    cuerpo = P('body', (0, 16, 0), (50, 0, 0), cajas=[
+        C((-3.5, -4, -3), (7, 6, 6), cuerpo_p),                            # pecho ancho
+        C((-3, 2, -2.5), (6, 4, 5), cuerpo_p),                             # lomo y barriga
+        C((-2.5, 6, -2), (5, 2, 4), cuerpo_p),                             # rabadilla
+        C((-3, -3.5, -3.8), (6, 5, 1), cuerpo_p),                          # pecho saliente
     ], hijos=[
-        P('right_wing', (-3, -3.5, -1), cajas=[
-            C((-1, 0, -1), (1, 6, 5), ala_p, clave='ala'),
-            C((-2, 0, -1), (1, 4, 4), ala_p, clave='ala'),                 # cobertoras
-            C((-1, 6, 0), (1, 6, 4), remera_p, clave='rem'),               # remeras largas
+        P('right_wing', (-3.5, -3.5, -1), cajas=[
+            C((-1, 0, -1), (1, 7, 5), ala_p, clave='ala'),
+            C((-2, 0, -1.5), (1, 5, 5), ala_p, clave='ala'),               # cobertoras
+            C((-1, 7, 0), (1, 7, 4), remera_p, clave='rem'),               # remeras largas
         ]),
-        P('left_wing', (3, -3.5, -1), cajas=[
-            C((0, 0, -1), (1, 6, 5), ala_p, clave='ala'),
-            C((1, 0, -1), (1, 4, 4), ala_p, clave='ala'),
-            C((0, 6, 0), (1, 6, 4), remera_p, clave='rem'),
+        P('left_wing', (3.5, -3.5, -1), cajas=[
+            C((0, 0, -1), (1, 7, 5), ala_p, clave='ala'),
+            C((1, 0, -1.5), (1, 5, 5), ala_p, clave='ala'),
+            C((0, 7, 0), (1, 7, 4), remera_p, clave='rem'),
         ]),
-        P('tail', (0, 3.5, 2.5), (62, 0, 0), cajas=[
-            C((-2, 0, -0.5), (4, 5, 1), cola_p, clave='cola'),
-            C((-2.5, 4, -0.5), (5, 3, 1), cola_p, clave='cola'),
+        P('tail', (0, 7, 0.5), (-15, 0, 0), cajas=[
+            C((-2.5, 0, -0.5), (5, 5, 1), cola_p, clave='cola'),
+            C((-3, 4, -0.5), (6, 3, 1), cola_p, clave='cola'),
         ]),
     ])
-    cabeza = P('head', (0, 14, -3.5), cajas=[
-        C((-2.5, -4, -2.5), (5, 4, 5), cabeza_p),
-        C((-2.8, -3, -1.5), (1, 2, 3), plumas(BASE_C, OSC, ROJIZO)),       # mejillas
-        C((1.8, -3, -1.5), (1, 2, 3), plumas(BASE_C, OSC, ROJIZO)),
+    cabeza = P('head', (0, 14.5, -3.5), cajas=[
+        C((-3, -4.5, -3), (6, 5, 5), cabeza_p),
+        C((-3.4, -3.5, -2), (1, 3, 3), plumas(BASE_C, OSC, ROJIZO)),       # mejillas
+        C((2.4, -3.5, -2), (1, 3, 3), plumas(BASE_C, OSC, ROJIZO)),
+        C((-2.5, -5, -2.5), (5, 1, 4), plumas(OSC, OSC, BASE_C)),          # frente oscura
     ], hijos=[
-        P('beak', (0, -1.5, -2.5), cajas=[
-            C((-1, -0.5, -2), (2, 1, 2), pico_p),
-            C((-0.5, 0.5, -2), (1, 1, 1), gancho_p),                       # gancho
-            C((-2, -0.2, -1.5), (1, 1, 2), cerda_p, clave='cerda'),        # cerdas largas
-            C((1, -0.2, -1.5), (1, 1, 2), cerda_p, clave='cerda'),
+        P('beak', (0, -1.5, -3), cajas=[
+            C((-1.5, -0.5, -2), (3, 1, 2), pico_p),
+            C((-1, 0.5, -2), (2, 1, 1), gancho_p),                         # gancho
+            C((-0.5, 1.5, -2), (1, 1, 1), gancho_p),
+            C((-2.5, -0.3, -1.5), (1, 1, 3), cerda_p, clave='cerda'),      # cerdas largas
+            C((1.5, -0.3, -1.5), (1, 1, 3), cerda_p, clave='cerda'),
         ]),
     ])
-    pata = lambda n, x: P(n, (x, 21, 0), cajas=[
+    pata = lambda n, x: P(n, (x, 21, 2), cajas=[
         C((-0.5, 0, -0.5), (1, 3, 1), pata_p, clave='pata'),
-        C((-1, 2.5, -2), (2, 0.5, 2.5), dedo_p, clave='dedo'),
+        C((-1.5, 2.5, -2.5), (3, 0.5, 3), dedo_p, clave='dedo'),
     ])
-    return P('root', hijos=[cuerpo, cabeza, pata('right_leg', -1.5), pata('left_leg', 1.5)])
+    return P('root', hijos=[cuerpo, cabeza, pata('right_leg', -2), pata('left_leg', 2)])
