@@ -53,6 +53,46 @@ public class Ornitorrinco extends AnimalBase {
 		return i == 1 && this.isInWater() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int HURGAR = 1, LIMPIARSE = 2, GOLPEAR_COLA = 3, ESTIRARSE = 4, OLFATEAR = 5, SACUDIRSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(HURGAR, 110);
+		} else if (dado >= 22 && dado < 40 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(LIMPIARSE, 100);
+		} else if (dado >= 40 && dado < 54 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(GOLPEAR_COLA, 80);
+		} else if (dado >= 54 && dado < 68 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		} else if (dado >= 68 && dado < 88 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 88 && dado < 102 && this.onGround() && !this.isInWater()) {
+			this.empezarAccion(SACUDIRSE, 70);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 68 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.12 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(ModItems.GUSANO);

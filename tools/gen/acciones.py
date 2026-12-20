@@ -556,6 +556,20 @@ def animales():
         dict(n='ABANICAR', peso=16, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rf', 'rz', 0.0, 0.45, 1.2), P_('lf', 'rz', 0.0, -0.45, 1.2), P_('rhf', 'ry', 0.0, 0.3, 1.2), P_('lhf', 'ry', 0.0, -0.3, 1.2)], vista=1),
     ])
+    a['ornitorrinco'] = dict(clase='Ornitorrinco', cuello=False, partes={}, acciones=[
+        dict(n='HURGAR', peso=22, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.45, 0.15, 2.2), P_('head', 'ry', 0.0, 0.3, 0.9), P_('rf', 'rx', 0.0, 0.3, 2.2)], vista=0),
+        dict(n='LIMPIARSE', peso=18, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -1.5, 0.3, 2.0), P_('head', 'rz', 0.2), P_('head', 'rx', 0.15)], vista=0),
+        dict(n='GOLPEAR_COLA', peso=14, dur=80, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.0, 0.5, 1.6), P_('body', 'rz', 0.0, 0.05, 1.6)], vista=0),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -0.45), P_('lf', 'rx', -0.45), P_('head', 'rx', 0.3), P_('tail', 'rx', -0.4), P_('rh', 'rx', 0.3), P_('lh', 'rx', 0.3)], vista=0),
+        dict(n='OLFATEAR', peso=20, dur=100, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.45, 0.9), P_('bill', 'rx', 0.0, 0.12, 3.0), P_('head', 'rx', -0.1)], vista=0),
+        dict(n='SACUDIRSE', peso=14, dur=70, cond='this.onGround() && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.25, 2.8), P_('head', 'rz', 0.0, 0.3, 2.8, 0.5), P_('tail', 'ry', 0.0, 0.5, 2.8, 1.0)], vista=0),
+    ])
     return a
 
 
@@ -651,6 +665,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
     nombres.update(dict(back='rear', rFlip='right_flipper', lFlip='left_flipper'))
     nombres.update(dict(rhf='right_hind_flipper', lhf='left_hind_flipper', rTusk='right_tusk', lTusk='left_tusk'))
+    nombres.update(dict(bill='bill'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)
