@@ -95,7 +95,7 @@ EN = {
  'ballena': ('Deep ocean', 'Plankton', 'Passive', 'Dark humpback, white-finned, mottled grey (with barnacles) or white (albino, rare). It glides with its fins out, slaps the water, rolls slowly, stretches, nods and opens its mouth; it still sings, breaches and slaps its tail.'),
  'narval': ('Frozen oceans', 'Fish', 'Neutral', 'Mottled, pale elder, blue-grey juvenile (smaller) or leucistic (white, rare). It glides with its fins out, fences with its tusk, echolocates, stretches, rolls and nods; it still rolls belly-up and crosses tusks.'),
  'medusa': ('Oceans', 'Plankton', 'Passive', 'Moon (lavender with pink rings), golden (brown stripes), crystal (almost clear, larger) or crimson (rare, the biggest). It pulses hard, ripples its tentacles, spreads its arms, spins, contracts and tilts; it still drifts, glows in the dark and stings.'),
- 'cangrejo': ('Beaches and rocks', 'Algae and fish', 'Neutral', 'Walks sideways and threatens with its claws.'),
+ 'cangrejo': ('Beaches and rocks', 'Algae and fish', 'Neutral', 'Red rock crab, sand-coloured, blue mangrove (orange claws) or albino (pale pink, rare). It raises its claws, swivels its eyes, cleans a claw, kicks its legs, tucks in and waves a claw; it still scuttles sideways and threatens with its claws.'),
 }
 
 # Peces

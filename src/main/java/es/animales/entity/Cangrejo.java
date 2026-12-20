@@ -117,6 +117,11 @@ public class Cangrejo extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.9 : this.variante() == 2 ? 1.1 : this.variante() == 3 ? 0.85 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tickCount % 20 == 0) {
 			for (Player p : Util.cerca(this, Player.class, 3)) {
 				if (!p.isShiftKeyDown() && !p.isCreative()) {
@@ -127,6 +132,36 @@ public class Cangrejo extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ALZAR_PINZAS = 1, MIRAR_OJOS = 2, LIMPIAR_PINZA = 3, PATALEAR = 4, ENCOGERSE = 5, SALUDAR = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALZAR_PINZAS, 110);
+		} else if (dado >= 20 && dado < 38 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_OJOS, 100);
+		} else if (dado >= 38 && dado < 54 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(LIMPIAR_PINZA, 110);
+		} else if (dado >= 54 && dado < 70 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(PATALEAR, 100);
+		} else if (dado >= 70 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ENCOGERSE, 110);
+		} else if (dado >= 84 && dado < 100 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SALUDAR, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 46 ? 0 : dado < 70 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

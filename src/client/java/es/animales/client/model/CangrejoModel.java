@@ -1,12 +1,13 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
+import es.animales.entity.Cangrejo;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 /** Cangrejo: anda de lado moviendo las ocho patas, mueve los ojos y abre y cierra las pinzas. */
 public class CangrejoModel extends AnimalModel {
-	private final ModelPart body, ojos, rc, lc, rp, lp;
+	private final ModelPart body, ojos, rc, lc, rp, lp, pincR, pincL, tipR, tipL, pr0, pr1, pr2, pr3, pl0, pl1, pl2, pl3;
 	private final ModelPart[] patas = new ModelPart[8];
 
 	public CangrejoModel(final ModelPart root) {
@@ -18,6 +19,8 @@ public class CangrejoModel extends AnimalModel {
 			patas[k] = p("body", "right_leg_" + k);
 			patas[k + 4] = p("body", "left_leg_" + k);
 		}
+		pincR = rc; pincL = lc; tipR = rp; tipL = lp;
+		pr0 = patas[0]; pr1 = patas[1]; pr2 = patas[2]; pr3 = patas[3]; pl0 = patas[4]; pl1 = patas[5]; pl2 = patas[6]; pl3 = patas[7];
 	}
 
 	@Override
@@ -41,5 +44,57 @@ public class CangrejoModel extends AnimalModel {
 		}
 		float a = progreso(s.ataque, t, 8);
 		if (a >= 0) { rc.yRot -= 0.8F * campana(a); rp.xRot += 0.7F * campana(a); }
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		switch (s.accion) {
+			case Cangrejo.ALZAR_PINZAS -> {
+				pincR.xRot += (-0.8F) * e;
+				pincL.xRot += (-0.8F) * e;
+				tipR.xRot += (0.3F + 0.3F * Mth.sin(t * 1.2F)) * e;
+				tipL.xRot += (0.3F + 0.3F * Mth.sin(t * 1.2F + 1F)) * e;
+			}
+			case Cangrejo.MIRAR_OJOS -> {
+				ojos.xRot += (0.25F * Mth.sin(t * 0.35F)) * e;
+				ojos.zRot += (0.2F * Mth.sin(t * 0.2F + 1F)) * e;
+			}
+			case Cangrejo.LIMPIAR_PINZA -> {
+				pincR.yRot += (0.5F) * e;
+				pincR.xRot += (-0.4F + 0.25F * Mth.sin(t * 1F)) * e;
+				tipR.xRot += (0.3F * Mth.sin(t * 1F)) * e;
+			}
+			case Cangrejo.PATALEAR -> {
+				pr0.zRot += (-0.1F + -0.3F * Mth.sin(t * 1.2F)) * e;
+				pr1.zRot += (-0.1F + -0.3F * Mth.sin(t * 1.2F + 1.5F)) * e;
+				pr2.zRot += (-0.1F + -0.3F * Mth.sin(t * 1.2F + 3F)) * e;
+				pr3.zRot += (-0.1F + -0.3F * Mth.sin(t * 1.2F + 4.5F)) * e;
+				pl0.zRot += (0.1F + 0.3F * Mth.sin(t * 1.2F + 0.8F)) * e;
+				pl1.zRot += (0.1F + 0.3F * Mth.sin(t * 1.2F + 2.3F)) * e;
+				pl2.zRot += (0.1F + 0.3F * Mth.sin(t * 1.2F + 3.8F)) * e;
+				pl3.zRot += (0.1F + 0.3F * Mth.sin(t * 1.2F + 5.3F)) * e;
+				body.zRot += (0.04F * Mth.sin(t * 1.2F)) * e;
+			}
+			case Cangrejo.ENCOGERSE -> {
+				body.y += (1F) * e;
+				pincR.xRot += (0.3F) * e;
+				pincL.xRot += (0.3F) * e;
+				ojos.xRot += (0.5F) * e;
+				pr0.zRot += (-0.3F) * e;
+				pl0.zRot += (0.3F) * e;
+				pr3.zRot += (-0.3F) * e;
+				pl3.zRot += (0.3F) * e;
+			}
+			case Cangrejo.SALUDAR -> {
+				pincL.xRot += (-0.7F) * e;
+				pincL.zRot += (0.4F * Mth.sin(t * 1.4F)) * e;
+				tipL.xRot += (0.2F + 0.2F * Mth.sin(t * 1.4F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 }

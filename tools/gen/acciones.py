@@ -1168,6 +1168,21 @@ def animales():
         dict(n='INCLINARSE', peso=14, dur=120, cond='this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'rz', 0.0, 0.3, 0.3), P_('body', 'rx', 0.0, 0.15, 0.3, 1.0), P_('t0', 'rz', 0.0, 0.2, 0.3, 0.5)], vista=3),
     ])
+    a['cangrejo'] = dict(clase='Cangrejo', cuello=False, partes={}, acciones=[
+        dict(n='ALZAR_PINZAS', peso=20, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('pincR', 'rx', -0.8), P_('pincL', 'rx', -0.8), P_('tipR', 'rx', 0.3, 0.3, 1.2), P_('tipL', 'rx', 0.3, 0.3, 1.2, 1.0)], vista=2),
+        dict(n='MIRAR_OJOS', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ojos', 'rx', 0.0, 0.25, 0.35), P_('ojos', 'rz', 0.0, 0.2, 0.2, 1.0)], vista=2),
+        dict(n='LIMPIAR_PINZA', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('pincR', 'ry', 0.5), P_('pincR', 'rx', -0.4, 0.25, 1.0), P_('tipR', 'rx', 0.0, 0.3, 1.0)], vista=2),
+        dict(n='PATALEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('pr0', 'rz', -0.1, -0.3, 1.2), P_('pr1', 'rz', -0.1, -0.3, 1.2, 1.5), P_('pr2', 'rz', -0.1, -0.3, 1.2, 3.0), P_('pr3', 'rz', -0.1, -0.3, 1.2, 4.5),
+            P_('pl0', 'rz', 0.1, 0.3, 1.2, 0.8), P_('pl1', 'rz', 0.1, 0.3, 1.2, 2.3), P_('pl2', 'rz', 0.1, 0.3, 1.2, 3.8), P_('pl3', 'rz', 0.1, 0.3, 1.2, 5.3), P_('body', 'rz', 0.0, 0.04, 1.2)], vista=3),
+        dict(n='ENCOGERSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'y', 1.0), P_('pincR', 'rx', 0.3), P_('pincL', 'rx', 0.3), P_('ojos', 'rx', 0.5), P_('pr0', 'rz', -0.3), P_('pl0', 'rz', 0.3), P_('pr3', 'rz', -0.3), P_('pl3', 'rz', 0.3)], vista=2),
+        dict(n='SALUDAR', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('pincL', 'rx', -0.7), P_('pincL', 'rz', 0.0, 0.4, 1.4), P_('tipL', 'rx', 0.2, 0.2, 1.4)], vista=2),
+    ])
     return a
 
 
@@ -1259,6 +1274,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres = dict(puas='quills', puasD='right_quills', puasI='left_quills', rc='right_crest', lc='left_crest', body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
+    nombres.update(dict(pincR='right_claw', pincL='left_claw', tipR='right_pincer_tip', tipL='left_pincer_tip', ojos='eyes', **{'pr%d' % k: 'right_leg_%d' % k for k in range(4)}, **{'pl%d' % k: 'left_leg_%d' % k for k in range(4)}))
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))
     nombres.update(dict(rTip2='right_wing_tip2', lTip2='left_wing_tip2', hornR='right_horn', hornL='left_horn'))
     nombres.update(dict(back='rear', rFlip='right_flipper', lFlip='left_flipper'))
