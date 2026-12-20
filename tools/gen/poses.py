@@ -579,6 +579,7 @@ def main():
     hoja_de('castor_posturas', de_datos('castor'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('MASTICAR', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0)), 'castor')
     hoja_de('capibara_posturas', de_datos('capibara'), (('OLFATEAR', 0), ('PASTAR', 0), ('MOVER_OREJAS', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0)), 'capibara')
     hoja_de('perezoso_posturas', de_datos('perezoso'), (('MIRAR_ARRIBA', 0), ('ESTIRAR_BRAZO', 0), ('RASCARSE', 0), ('BOSTEZAR', 0), ('OLFATEAR', 0), ('SACUDIR_CABEZA', 0)), 'perezoso')
+    hoja_de('koala_posturas', de_datos('koala'), (('MASTICAR', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('MOVER_OREJAS', 0), ('BOSTEZAR', 0), ('ESTIRARSE', 0)), 'koala')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

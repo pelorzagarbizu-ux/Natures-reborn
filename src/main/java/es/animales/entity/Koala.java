@@ -56,6 +56,11 @@ public class Koala extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.9 : this.variante() == 2 ? 1.1 : this.variante() == 3 ? 1.0 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		// de día casi siempre duerme; de noche se despierta
 		boolean dia = level.getSkyDarken() < 4;
 		if (!this.durmiendo() && dia && this.getTarget() == null && this.random.nextInt(this.abrazado() ? 60 : 400) == 0) {
@@ -114,6 +119,36 @@ public class Koala extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int MASTICAR = 1, OLFATEAR = 2, RASCARSE = 3, MOVER_OREJAS = 4, BOSTEZAR = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(MASTICAR, 120);
+		} else if (dado >= 24 && dado < 42 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 42 && dado < 56 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(RASCARSE, 100);
+		} else if (dado >= 56 && dado < 72 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(MOVER_OREJAS, 80);
+		} else if (dado >= 72 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(BOSTEZAR, 110);
+		} else if (dado >= 84 && dado < 96 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.durmiendo() && !this.abrazado()) {
+			this.empezarAccion(ESTIRARSE, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

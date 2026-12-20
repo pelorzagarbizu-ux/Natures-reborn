@@ -11,7 +11,7 @@ ANIMALES = {
     'tigre': ('TigreLayer', {'variantes': 4}),
     'nutria': ('NutriaLayer', {'variantes': 4}),
     'flamenco': ('FlamencoLayer', {'variantes': 4}),
-    'koala': ('KoalaLayer', {}),
+    'koala': ('KoalaLayer', {'variantes': 4}),
     'jirafa': ('JirafaLayer', {'variantes': 3}),
     'ardilla': ('ArdillaLayer', {'variantes': 4}),
     'foca': ('FocaLayer', {'variantes': 4}),
