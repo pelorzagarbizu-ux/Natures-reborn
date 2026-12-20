@@ -6,7 +6,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 public class KoalaModel extends AnimalModel {
-	private final ModelPart body, head, rEar, lEar, rf, lf, rh, lh;
+	private final ModelPart body, head, rEar, lEar, re, le, rf, lf, rh, lh;
 
 	public KoalaModel(final ModelPart root) {
 		super(root); this.ataqueComun = 1;
@@ -14,6 +14,7 @@ public class KoalaModel extends AnimalModel {
 		this.head = p("head");
 		this.rEar = p("head", "right_ear");
 		this.lEar = p("head", "left_ear");
+		this.re = this.rEar; this.le = this.lEar;
 		this.rf = p("right_front_leg");
 		this.lf = p("left_front_leg");
 		this.rh = p("right_hind_leg");
