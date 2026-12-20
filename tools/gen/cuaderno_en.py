@@ -74,7 +74,7 @@ EN = {
  'pangolin': ('Savanna and jungle', 'Crickets and worms', 'Passive', 'Olive brown, reddish, lead grey (the giant) or pink albino (rare). It sniffs, digs with its claws, rises on its hind legs, shakes its scales, scratches and keeps watch; it curls into an armoured ball.'),
  'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Black crested, brown Indian, Cape (very white) or albino (rare). It sniffs, gnaws, rattles its quills, scratches, keeps watch and lies down; when angry it raises its quills.'),
  'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Black with a white stripe, double white patch, grey-brown or albino (rare). It sniffs, snarls with its mouth open, listens, scratches, stretches and lies down; it still screeches when attacking.'),
- 'wombat': ('Plateaus', 'Wheat and carrots', 'Passive', 'Digs burrows and makes cube-shaped droppings.'),
+ 'wombat': ('Plateaus', 'Wheat and carrots', 'Passive', 'Common brown, pale grey hairy-nosed, dark brown or albino (rare). It sniffs, scratches the ground, gnaws, scratches itself, listens and lies down; it still digs burrows.'),
  'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Lays eggs. Buries itself when scared.'),
  'tejon_miel': ('Savannas', 'Honey', 'Neutral, fearless', 'Raids beehives and venom does not affect it.'),
  'marmota': ('Meadows and mountains', 'Carrots and grass', 'Passive', 'Whistles to warn the others when it sees you.'),

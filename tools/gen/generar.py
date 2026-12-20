@@ -121,7 +121,7 @@ ANIMALES = {
     'pangolin': ('PangolinLayer', {'variantes': 4}),
     'puercoespin': ('PuercoespinLayer', {'variantes': 4}),
     'demonio_tasmania': ('DemonioTasmaniaLayer', {'variantes': 4}),
-    'wombat': ('WombatLayer', {}),
+    'wombat': ('WombatLayer', {'variantes': 4}),
     'equidna': ('EquidnaLayer', {}),
     'tejon_miel': ('TejonMielLayer', {}),
     'marmota': ('MarmotaLayer', {}),

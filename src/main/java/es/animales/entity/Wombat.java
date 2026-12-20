@@ -128,11 +128,61 @@ public class Wombat extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (!this.isBaby() && --this.caca <= 0) {
 			this.caca = 3000 + this.random.nextInt(4000);
 			this.spawnAtLocation(level, new ItemStack(ModItems.CACA_WOMBAT));
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, RASCAR_SUELO = 2, ROER = 3, RASCARSE = 4, ESCUCHAR = 5, TUMBARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCAR_SUELO, 100);
+		} else if (dado >= 44 && dado < 60 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ROER, 110);
+		} else if (dado >= 60 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 74 && dado < 92 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESCUCHAR, 90);
+		} else if (dado >= 92 && dado < 118 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 280);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 1.1F);
+			}
+		}
+		if (accion == RASCAR_SUELO) {
+			if (pasados % 9 == 6) {
+				this.playSound(SoundEvents.ARMADILLO_STEP, 0.3F, 0.8F);
+			}
+		}
+		if (accion == ROER) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.FOX_EAT, 0.35F, 0.8F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 48 ? 0 : dado < 74 ? 1 : dado < 95 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

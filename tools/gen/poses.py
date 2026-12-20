@@ -592,6 +592,7 @@ def main():
     hoja_de('pangolin_posturas', de_datos('pangolin'), (('OLFATEAR', 0), ('CAVAR', 0), ('ERGUIRSE', 0), ('SACUDIRSE', 0), ('RASCARSE', 0), ('ALERTA', 0)), 'pangolin')
     hoja_de('puercoespin_posturas', de_datos('puercoespin'), (('OLFATEAR', 0), ('ROER', 0), ('SACUDIR_PUAS', 0), ('RASCARSE', 0), ('ALERTA', 0), ('TUMBARSE', 0)), 'puercoespin')
     hoja_de('demonio_tasmania_posturas', de_datos('demonio_tasmania'), (('OLFATEAR', 0), ('GRUNIR', 0), ('ESCUCHAR', 0), ('RASCARSE', 0), ('ESTIRARSE', 0), ('TUMBARSE', 0)), 'demonio_tasmania')
+    hoja_de('wombat_posturas', de_datos('wombat'), (('OLFATEAR', 0), ('RASCAR_SUELO', 0), ('ROER', 0), ('RASCARSE', 0), ('ESCUCHAR', 0), ('TUMBARSE', 0)), 'wombat')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

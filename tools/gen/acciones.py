@@ -918,6 +918,20 @@ def animales():
         dict(n='TUMBARSE', peso=24, dur=260, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=
              tumbar(5, False) + [P_('head', 'rx', 0.3), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
     ])
+    a['wombat'] = dict(clase='Wombat', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('SNIFFER_SNIFFING', 22, 0.25, 1.1), polvo=None, pose=[
+            P_('head', 'rx', 0.6, 0.1, 1.6), P_('head', 'ry', 0.0, 0.5, 0.1), P_('body', 'rx', 0.04)], vista=0),
+        dict(n='RASCAR_SUELO', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('ARMADILLO_STEP', 9, 0.3, 0.8), polvo=None, pose=[
+            P_('head', 'rx', 0.5), P_('body', 'rx', 0.12), P_('rf', 'rx', -0.5, -0.8, 4.0), P_('lf', 'rx', -0.5, 0.8, 4.0)], vista=0),
+        dict(n='ROER', peso=16, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('FOX_EAT', 8, 0.35, 0.8), polvo=None, pose=[
+            P_('head', 'rx', 0.45, 0.12, 6.0), P_('body', 'rx', 0.1), P_('rf', 'rx', -0.6), P_('lf', 'rx', -0.6)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('lh', 'rx', -1.2, 0.5, 5.0), P_('head', 'rz', 0.2), P_('body', 'rz', 0.06)], vista=2),
+        dict(n='ESCUCHAR', peso=18, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('re', 'rz', 0.0, 0.2, 0.2), P_('le', 'rz', 0.0, -0.2, 0.2), P_('head', 'ry', 0.0, 0.5, 0.08), P_('head', 'rx', -0.15)], vista=0),
+        dict(n='TUMBARSE', peso=26, dur=280, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=
+             tumbar(6, False) + [P_('head', 'rx', 0.3), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
+    ])
     return a
 
 
