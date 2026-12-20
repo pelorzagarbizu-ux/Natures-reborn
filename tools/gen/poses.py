@@ -574,6 +574,7 @@ def main():
     hoja_de('mapache_posturas', de_datos('mapache'), (('ERGUIRSE', 0), ('MIRAR_MANOS', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIR_COLA', 0), ('ESTIRARSE', 0)), 'mapache')
     hoja_de('panda_rojo_posturas', de_datos('panda_rojo'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIR_COLA', 0), ('ESTIRARSE', 0)), 'panda_rojo')
     hoja_de('suricata_posturas', de_datos('suricata'), (('ERGUIRSE', 0), ('CAVAR', 0), ('LIMPIARSE', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('ASOLEARSE', 0)), 'suricata')
+    hoja_de('tejon_posturas', de_datos('tejon'), (('ERGUIRSE', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('ESTIRARSE', 0), ('SACUDIRSE', 0), ('MIRAR', 0)), 'tejon')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

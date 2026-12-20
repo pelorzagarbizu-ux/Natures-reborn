@@ -18,7 +18,7 @@ ANIMALES = {
     'tortuga_gigante': ('TortugaGiganteLayer', {'variantes': 4}),
     'bisonte': ('BisonteLayer', {'variantes': 4}),
     'hipopotamo': ('HipopotamoLayer', {'variantes': 3}),
-    'tejon': ('TejonLayer', {}),
+    'tejon': ('TejonLayer', {'variantes': 4}),
     'alce': ('AlceLayer', {'variantes': 4}),
     'aguila': ('AguilaLayer', {'variantes': 4}),
     'mofeta': ('MofetaLayer', {}),

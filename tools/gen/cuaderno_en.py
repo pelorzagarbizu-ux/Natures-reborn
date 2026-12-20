@@ -13,7 +13,7 @@ EN = {
  'tortuga_gigante': ('Beaches', 'Grass and fruit', 'Passive', 'Galapagos (brown), Aldabra (big and dark grey), sulcata (pale sand) or Indian star tortoise (black with yellow stars, small and rare). It stretches its neck, eats, basks with its legs out, yawns and scratches; if hit it hides in its shell.'),
  'bisonte': ('Plains', 'Grass', 'Neutral', 'Moves in herds; if they charge, get out of the way. It rolls in dust, sweeps snow with its head and, very rarely, is born white.'),
  'hipopotamo': ('Swamps', 'Grass', 'Neutral', 'Grazes, splashes, naps and spins its tail to mark territory. Far more dangerous than it looks.'),
- 'tejon': ('Forests', 'Worms and roots', 'Neutral', 'Digs burrows and defends itself fiercely.'),
+ 'tejon': ('Forests', 'Worms and roots', 'Neutral', 'European (silver grey), American (sandy brown), Japanese (pale brown, a bit smaller) or ruddy (rare). It stands up to look, sniffs the ground, scratches, stretches, shakes and keeps watch; it digs at full speed and, if bothered, huffs with its back puffed up.'),
  'alce': ('Taigas', 'Leaves and wheat', 'Neutral', 'Huge; bellows and charges with its antlers. It dips for water plants, rubs its antlers on trees and a few are born white.'),
  'aguila': ('Mountains', 'Rabbits and chickens', 'Neutral, tameable', 'Golden, bald (white head and tail), imperial (dark with white shoulders) or white-tailed. Perched, it preens, stretches its wings, scans with its head and sleeps with its beak tucked in. Dives on rabbits and chickens.'),
  'mofeta': ('Forests and plains', 'Insects and berries', 'Passive', 'Scare it and it lets out an awful smell.'),
