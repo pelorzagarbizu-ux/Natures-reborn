@@ -1,0 +1,451 @@
+package es.animales;
+
+import es.animales.entity.Erizo;
+import es.animales.entity.Castor;
+import es.animales.entity.Leon;
+import es.animales.entity.Cebra;
+import es.animales.entity.Elefante;
+import es.animales.entity.Rinoceronte;
+import es.animales.entity.Guepardo;
+import es.animales.entity.Suricata;
+import es.animales.entity.Escorpion;
+import es.animales.entity.Gorila;
+import es.animales.entity.Perezoso;
+import es.animales.entity.Tucan;
+import es.animales.entity.Camaleon;
+import es.animales.entity.Cocodrilo;
+import es.animales.entity.Capibara;
+import es.animales.entity.Ornitorrinco;
+import es.animales.entity.Tiburon;
+import es.animales.entity.Pulpo;
+import es.animales.entity.Pinguino;
+import es.animales.entity.Morsa;
+import es.animales.entity.Mapache;
+import es.animales.entity.PinguinoMacaroni;
+import es.animales.entity.PandaRojo;
+import es.animales.entity.Jabali;
+import es.animales.entity.Tigre;
+import es.animales.entity.Alce;
+import es.animales.entity.Aguila;
+import es.animales.entity.Mofeta;
+import es.animales.entity.OsoPardo;
+import es.animales.entity.LeopardoNieves;
+import es.animales.entity.Serpiente;
+import es.animales.entity.LoboArtico;
+import es.animales.entity.CalamarGigante;
+import es.animales.entity.Komodo;
+import es.animales.entity.Ardilla;
+import es.animales.entity.Foca;
+import es.animales.entity.TortugaGigante;
+import es.animales.entity.Bisonte;
+import es.animales.entity.Hipopotamo;
+import es.animales.entity.Tejon;
+import es.animales.entity.Nutria;
+import es.animales.entity.Flamenco;
+import es.animales.entity.Koala;
+import es.animales.entity.Jirafa;
+import es.animales.entity.Lince;
+import es.animales.entity.Reno;
+import es.animales.entity.Hiena;
+import es.animales.entity.PavoReal;
+import es.animales.entity.Buho;
+import es.animales.entity.OsoHormiguero;
+import es.animales.entity.OsoPolar;
+import es.animales.entity.Jaguar;
+import es.animales.entity.Avestruz;
+import es.animales.entity.MantaRaya;
+import es.animales.entity.Orangutan;
+import es.animales.entity.Chimpance;
+import es.animales.entity.Lemur;
+import es.animales.entity.Okapi;
+import es.animales.entity.Tapir;
+import es.animales.entity.Nu;
+import es.animales.entity.Bufalo;
+import es.animales.entity.Gacela;
+import es.animales.entity.Ciervo;
+import es.animales.entity.CabraMontes;
+import es.animales.entity.Yak;
+import es.animales.entity.LoboIberico;
+import es.animales.entity.Puma;
+import es.animales.entity.Caracal;
+import es.animales.entity.Fenec;
+import es.animales.entity.Pangolin;
+import es.animales.entity.Puercoespin;
+import es.animales.entity.DemonioTasmania;
+import es.animales.entity.Wombat;
+import es.animales.entity.Equidna;
+import es.animales.entity.TejonMiel;
+import es.animales.entity.Marmota;
+import es.animales.entity.LiebreArtica;
+import es.animales.entity.Kiwi;
+import es.animales.entity.Casuario;
+import es.animales.entity.Pelicano;
+import es.animales.entity.Ciguena;
+import es.animales.entity.Condor;
+import es.animales.entity.Frailecillo;
+import es.animales.entity.Colibri;
+import es.animales.entity.MartinPescador;
+import es.animales.entity.Cisne;
+import es.animales.entity.IguanaMarina;
+import es.animales.entity.Anaconda;
+import es.animales.entity.Cobra;
+import es.animales.entity.Orca;
+import es.animales.entity.Ballena;
+import es.animales.entity.Narval;
+import es.animales.entity.Medusa;
+import es.animales.entity.Cangrejo;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+public final class ModEntities {
+	public static final EntityType<Erizo> ERIZO = animal("erizo", Erizo::new, MobCategory.CREATURE, 0.6F, 0.5F, Erizo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Jabali> JABALI = animal("jabali", Jabali::new, MobCategory.CREATURE, 1.0F, 1.0F, Jabali::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+
+	public static final EntityType<Tigre> TIGRE = animal("tigre", Tigre::new, MobCategory.CREATURE, 1.3F, 1.25F, Tigre::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+
+	public static final EntityType<Nutria> NUTRIA = animal("nutria", Nutria::new, MobCategory.CREATURE, 0.7F, 0.5F, Nutria::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Flamenco> FLAMENCO = animal("flamenco", Flamenco::new, MobCategory.CREATURE, 0.6F, 1.6F, Flamenco::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Koala> KOALA = animal("koala", Koala::new, MobCategory.CREATURE, 0.7F, 0.9F, Koala::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Jirafa> JIRAFA = animal("jirafa", Jirafa::new, MobCategory.CREATURE, 1.38F, 4.05F, Jirafa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Ardilla> ARDILLA = animal("ardilla", Ardilla::new, MobCategory.CREATURE, 0.45F, 0.5F, Ardilla::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Foca> FOCA = animal("foca", Foca::new, MobCategory.CREATURE, 0.9F, 0.6F, Foca::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<TortugaGigante> TORTUGA_GIGANTE = animal("tortuga_gigante", TortugaGigante::new, MobCategory.CREATURE, 1.0F, 1.0F, TortugaGigante::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Bisonte> BISONTE = animal("bisonte", Bisonte::new, MobCategory.CREATURE, 2.18F, 2.14F, Bisonte::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Hipopotamo> HIPOPOTAMO = animal("hipopotamo", Hipopotamo::new, MobCategory.CREATURE, 1.72F, 1.60F, Hipopotamo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Tejon> TEJON = animal("tejon", Tejon::new, MobCategory.CREATURE, 0.75F, 0.55F, Tejon::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Alce> ALCE = animal("alce", Alce::new, MobCategory.CREATURE, 1.61F, 2.50F, Alce::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Aguila> AGUILA = animal("aguila", Aguila::new, MobCategory.CREATURE, 0.8F, 0.8F, Aguila::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Mofeta> MOFETA = animal("mofeta", Mofeta::new, MobCategory.CREATURE, 0.5F, 0.5F, Mofeta::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<OsoPardo> OSO_PARDO = animal("oso_pardo", OsoPardo::new, MobCategory.CREATURE, 1.61F, 1.72F, OsoPardo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<LeopardoNieves> LEOPARDO_NIEVES = animal("leopardo_nieves", LeopardoNieves::new, MobCategory.CREATURE, 1.0F, 1.0F, LeopardoNieves::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Serpiente> SERPIENTE = animal("serpiente", Serpiente::new, MobCategory.CREATURE, 0.6F, 0.3F, Serpiente::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<LoboArtico> LOBO_ARTICO = animal("lobo_artico", LoboArtico::new, MobCategory.CREATURE, 0.8F, 0.9F, LoboArtico::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<CalamarGigante> CALAMAR_GIGANTE = animal("calamar_gigante", CalamarGigante::new, MobCategory.WATER_CREATURE, 1.4F, 1.0F, CalamarGigante::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<Komodo> KOMODO = animal("komodo", Komodo::new, MobCategory.CREATURE, 0.9F, 0.6F, Komodo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+
+	public static final EntityType<Castor> CASTOR = animal("castor", Castor::new, MobCategory.CREATURE, 0.7F, 0.65F, Castor::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Leon> LEON = animal("leon", Leon::new, MobCategory.CREATURE, 1.43F, 1.43F, Leon::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Cebra> CEBRA = animal("cebra", Cebra::new, MobCategory.CREATURE, 1.3F, 1.6F, Cebra::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Elefante> ELEFANTE = animal("elefante", Elefante::new, MobCategory.CREATURE, 2.76F, 3.32F, Elefante::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Rinoceronte> RINOCERONTE = animal("rinoceronte", Rinoceronte::new, MobCategory.CREATURE, 2.07F, 1.81F, Rinoceronte::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Guepardo> GUEPARDO = animal("guepardo", Guepardo::new, MobCategory.CREATURE, 0.9F, 1.0F, Guepardo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Suricata> SURICATA = animal("suricata", Suricata::new, MobCategory.CREATURE, 0.4F, 0.6F, Suricata::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Escorpion> ESCORPION = animal("escorpion", Escorpion::new, MobCategory.CREATURE, 0.8F, 0.45F, Escorpion::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Gorila> GORILA = animal("gorila", Gorila::new, MobCategory.CREATURE, 1.54F, 1.90F, Gorila::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Perezoso> PEREZOSO = animal("perezoso", Perezoso::new, MobCategory.CREATURE, 0.7F, 0.7F, Perezoso::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Tucan> TUCAN = animal("tucan", Tucan::new, MobCategory.CREATURE, 0.5F, 0.6F, Tucan::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Camaleon> CAMALEON = animal("camaleon", Camaleon::new, MobCategory.CREATURE, 0.4F, 0.4F, Camaleon::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Cocodrilo> COCODRILO = animal("cocodrilo", Cocodrilo::new, MobCategory.CREATURE, 1.61F, 0.75F, Cocodrilo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Capibara> CAPIBARA = animal("capibara", Capibara::new, MobCategory.CREATURE, 0.9F, 0.9F, Capibara::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Ornitorrinco> ORNITORRINCO = animal("ornitorrinco", Ornitorrinco::new, MobCategory.CREATURE, 0.6F, 0.35F, Ornitorrinco::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Tiburon> TIBURON = animal("tiburon", Tiburon::new, MobCategory.WATER_CREATURE, 1.84F, 1.30F, Tiburon::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Pulpo> PULPO = animal("pulpo", Pulpo::new, MobCategory.WATER_CREATURE, 0.8F, 0.8F, Pulpo::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Pinguino> PINGUINO = animal("pinguino", Pinguino::new, MobCategory.CREATURE, 0.6F, 1.2F, Pinguino::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Morsa> MORSA = animal("morsa", Morsa::new, MobCategory.CREATURE, 1.72F, 1.56F, Morsa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Mapache> MAPACHE = animal("mapache", Mapache::new, MobCategory.CREATURE, 0.6F, 0.6F, Mapache::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<PinguinoMacaroni> PINGUINO_MACARONI = animal("pinguino_macaroni", PinguinoMacaroni::new, MobCategory.CREATURE, 0.5F, 0.85F, PinguinoMacaroni::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<PandaRojo> PANDA_ROJO = animal("panda_rojo", PandaRojo::new, MobCategory.CREATURE, 0.6F, 0.6F, PandaRojo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+
+	// ---- tercera tanda ----
+	public static final EntityType<Lince> LINCE = animal("lince", Lince::new, MobCategory.CREATURE, 0.64F, 0.72F, Lince::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Reno> RENO = animal("reno", Reno::new, MobCategory.CREATURE, 1.1F, 1.6F, Reno::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Hiena> HIENA = animal("hiena", Hiena::new, MobCategory.CREATURE, 0.9F, 1.0F, Hiena::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<PavoReal> PAVO_REAL = animal("pavo_real", PavoReal::new, MobCategory.CREATURE, 0.6F, 1.1F, PavoReal::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Buho> BUHO = animal("buho", Buho::new, MobCategory.CREATURE, 0.5F, 0.8F, Buho::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<OsoHormiguero> OSO_HORMIGUERO = animal("oso_hormiguero", OsoHormiguero::new, MobCategory.CREATURE, 1.0F, 1.0F,
+		OsoHormiguero::createAttributes, SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<OsoPolar> OSO_POLAR = animal("oso_polar", OsoPolar::new, MobCategory.CREATURE, 1.72F, 1.64F, OsoPolar::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Jaguar> JAGUAR = animal("jaguar", Jaguar::new, MobCategory.CREATURE, 1.0F, 1.0F, Jaguar::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Avestruz> AVESTRUZ = animal("avestruz", Avestruz::new, MobCategory.CREATURE, 1.0F, 2.4F, Avestruz::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<MantaRaya> MANTA_RAYA = animal("manta_raya", MantaRaya::new, MobCategory.WATER_CREATURE, 2.2F, 0.5F,
+		MantaRaya::createAttributes, SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+
+	// ---- cuarta tanda ----
+	public static final EntityType<Orangutan> ORANGUTAN = animal("orangutan", Orangutan::new, MobCategory.CREATURE, 1.0F, 1.5F, Orangutan::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Chimpance> CHIMPANCE = animal("chimpance", Chimpance::new, MobCategory.CREATURE, 0.8F, 1.2F, Chimpance::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Lemur> LEMUR = animal("lemur", Lemur::new, MobCategory.CREATURE, 0.5F, 0.7F, Lemur::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Okapi> OKAPI = animal("okapi", Okapi::new, MobCategory.CREATURE, 1.0F, 1.9F, Okapi::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Tapir> TAPIR = animal("tapir", Tapir::new, MobCategory.CREATURE, 1.1F, 1.1F, Tapir::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Nu> NU = animal("nu", Nu::new, MobCategory.CREATURE, 1.1F, 1.6F, Nu::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Bufalo> BUFALO = animal("bufalo", Bufalo::new, MobCategory.CREATURE, 1.84F, 1.71F, Bufalo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Gacela> GACELA = animal("gacela", Gacela::new, MobCategory.CREATURE, 0.7F, 1.2F, Gacela::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Ciervo> CIERVO = animal("ciervo", Ciervo::new, MobCategory.CREATURE, 1.0F, 1.6F, Ciervo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<CabraMontes> CABRA_MONTES = animal("cabra_montes", CabraMontes::new, MobCategory.CREATURE, 0.9F, 1.2F, CabraMontes::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Yak> YAK = animal("yak", Yak::new, MobCategory.CREATURE, 1.72F, 1.70F, Yak::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<LoboIberico> LOBO_IBERICO = animal("lobo_iberico", LoboIberico::new, MobCategory.CREATURE, 0.8F, 0.9F, LoboIberico::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Puma> PUMA = animal("puma", Puma::new, MobCategory.CREATURE, 0.9F, 0.9F, Puma::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Caracal> CARACAL = animal("caracal", Caracal::new, MobCategory.CREATURE, 0.59F, 0.68F, Caracal::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Fenec> FENEC = animal("fenec", Fenec::new, MobCategory.CREATURE, 0.4F, 0.5F, Fenec::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Pangolin> PANGOLIN = animal("pangolin", Pangolin::new, MobCategory.CREATURE, 0.6F, 0.5F, Pangolin::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Puercoespin> PUERCOESPIN = animal("puercoespin", Puercoespin::new, MobCategory.CREATURE, 0.7F, 0.7F, Puercoespin::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<DemonioTasmania> DEMONIO_TASMANIA = animal("demonio_tasmania", DemonioTasmania::new, MobCategory.CREATURE, 0.6F, 0.6F, DemonioTasmania::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Wombat> WOMBAT = animal("wombat", Wombat::new, MobCategory.CREATURE, 0.8F, 0.6F, Wombat::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Equidna> EQUIDNA = animal("equidna", Equidna::new, MobCategory.CREATURE, 0.6F, 0.4F, Equidna::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<TejonMiel> TEJON_MIEL = animal("tejon_miel", TejonMiel::new, MobCategory.CREATURE, 0.7F, 0.6F, TejonMiel::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Marmota> MARMOTA = animal("marmota", Marmota::new, MobCategory.CREATURE, 0.6F, 0.6F, Marmota::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<LiebreArtica> LIEBRE_ARTICA = animal("liebre_artica", LiebreArtica::new, MobCategory.CREATURE, 0.5F, 0.7F, LiebreArtica::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Kiwi> KIWI = animal("kiwi", Kiwi::new, MobCategory.CREATURE, 0.5F, 0.5F, Kiwi::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Casuario> CASUARIO = animal("casuario", Casuario::new, MobCategory.CREATURE, 0.9F, 2.0F, Casuario::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Pelicano> PELICANO = animal("pelicano", Pelicano::new, MobCategory.CREATURE, 0.8F, 1.2F, Pelicano::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Ciguena> CIGUENA = animal("ciguena", Ciguena::new, MobCategory.CREATURE, 0.6F, 1.6F, Ciguena::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Condor> CONDOR = animal("condor", Condor::new, MobCategory.CREATURE, 1.3F, 1.3F, Condor::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Frailecillo> FRAILECILLO = animal("frailecillo", Frailecillo::new, MobCategory.CREATURE, 0.4F, 0.6F, Frailecillo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Colibri> COLIBRI = animal("colibri", Colibri::new, MobCategory.CREATURE, 0.3F, 0.3F, Colibri::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<MartinPescador> MARTIN_PESCADOR = animal("martin_pescador", MartinPescador::new, MobCategory.CREATURE, 0.3F, 0.4F, MartinPescador::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Cisne> CISNE = animal("cisne", Cisne::new, MobCategory.CREATURE, 0.8F, 1.4F, Cisne::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<IguanaMarina> IGUANA_MARINA = animal("iguana_marina", IguanaMarina::new, MobCategory.CREATURE, 0.6F, 0.4F, IguanaMarina::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Anaconda> ANACONDA = animal("anaconda", Anaconda::new, MobCategory.CREATURE, 0.9F, 0.4F, Anaconda::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Cobra> COBRA = animal("cobra", Cobra::new, MobCategory.CREATURE, 0.6F, 0.4F, Cobra::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Orca> ORCA = animal("orca", Orca::new, MobCategory.WATER_CREATURE, 2.30F, 1.68F, Orca::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Ballena> BALLENA = animal("ballena", Ballena::new, MobCategory.WATER_CREATURE, 2.8F, 2.4F, Ballena::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<Narval> NARVAL = animal("narval", Narval::new, MobCategory.WATER_CREATURE, 1.4F, 1.0F, Narval::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Medusa> MEDUSA = animal("medusa", Medusa::new, MobCategory.WATER_CREATURE, 0.8F, 0.9F, Medusa::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+
+	public static final ResourceKey<EntityType<?>> CLAVE_FLECHA = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id("flecha_aguila"));
+	public static final EntityType<es.animales.entity.FlechaAguila> FLECHA_AGUILA = Registry.register(BuiltInRegistries.ENTITY_TYPE, CLAVE_FLECHA,
+		EntityType.Builder.<es.animales.entity.FlechaAguila>of(es.animales.entity.FlechaAguila::new, MobCategory.MISC).noLootTable()
+			.sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build(CLAVE_FLECHA));
+
+	private ModEntities() {}
+
+	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
+	private static <T extends Mob> boolean reglasAgua(final EntityType<T> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
+			final net.minecraft.world.entity.EntitySpawnReason razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
+		return nivel.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() < nivel.getSeaLevel() - 3;
+	}
+
+	/** El calamar gigante solo aparece en agua profunda, lejos de la superficie. */
+	private static <T extends Mob> boolean reglasProfundo(final EntityType<T> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
+			final net.minecraft.world.entity.EntitySpawnReason razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
+		return nivel.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() < nivel.getSeaLevel() - 15;
+	}
+
+	private static <T extends Mob> EntityType<T> animal(final String name, final EntityType.EntityFactory<T> factory,
+			final MobCategory cat, final float ancho, final float alto, final Supplier<AttributeSupplier.Builder> atributos,
+			final SpawnPlacementType colocacion, final SpawnPlacements.SpawnPredicate<T> reglas) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id(name));
+		Heightmap.Types altura = colocacion == SpawnPlacementTypes.IN_WATER ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+			FabricEntityType.Builder.createMob(factory, cat, mob -> mob.spawnPlacement(colocacion, altura, reglas).defaultAttributes(atributos))
+				.sized(ancho, alto)
+				.eyeHeight(alto * 0.8F)
+				.clientTrackingRange(10)
+				.build(key));
+	}
+
+	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<?> tipo, final int peso, final int min, final int max) {
+		BiomeModifications.addSpawn(donde, tipo.getCategory(), tipo, peso, min, max);
+	}
+
+	public static void init() {
+		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TIGRE, 2, 1, 1);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER), NUTRIA, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), FLAMENCO, 8, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE, Biomes.SAVANNA_PLATEAU), KOALA, 5, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), JIRAFA, 5, 2, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), ARDILLA, 8, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.STONY_SHORE), FOCA, 8, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH), TORTUGA_GIGANTE, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SNOWY_PLAINS, Biomes.MEADOW), BISONTE, 5, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), HIPOPOTAMO, 3, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST, Biomes.BIRCH_FOREST), TEJON, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA), ALCE, 4, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN).or(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS)), AGUILA, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.PLAINS, Biomes.FLOWER_FOREST), MOFETA, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.GROVE), OSO_PARDO, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_SLOPES, Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS, Biomes.GROVE), LEOPARDO_NIEVES, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.WOODED_BADLANDS), SERPIENTE, 6, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.SNOWY_TAIGA), LOBO_ARTICO, 4, 3, 5);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN), CALAMAR_GIGANTE, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), KOMODO, 2, 1, 1);
+
+		// ---- segunda tanda ----
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER), CASTOR, 3, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), LEON, 3, 2, 4);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), CEBRA, 7, 3, 6);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), ELEFANTE, 2, 2, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), RINOCERONTE, 2, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), GUEPARDO, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT), SURICATA, 6, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS), ESCORPION, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), GORILA, 3, 2, 3);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), PEREZOSO, 4, 1, 1);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TUCAN, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), CAMALEON, 5, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), COCODRILO, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP).or(BiomeSelectors.tag(BiomeTags.IS_RIVER)), CAPIBARA, 4, 2, 4);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER), ORNITORRINCO, 3, 1, 1);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN).or(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN)), TIBURON, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), PULPO, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.ICE_SPIKES, Biomes.FROZEN_RIVER), PINGUINO, 6, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.STONY_SHORE), MORSA, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST), MAPACHE, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.STONY_SHORE, Biomes.SNOWY_BEACH), PINGUINO_MACARONI, 5, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.BAMBOO_JUNGLE, Biomes.CHERRY_GROVE), PANDA_ROJO, 4, 1, 2);
+
+		// ---- tercera tanda ----
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.FOREST, Biomes.MEADOW), LINCE, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.TAIGA), RENO, 6, 3, 6);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_SAVANNA), HIENA, 3, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), PAVO_REAL, 4, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.TAIGA, Biomes.WINDSWEPT_FOREST), BUHO, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE), OSO_HORMIGUERO, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.ICE_SPIKES, Biomes.FROZEN_OCEAN, Biomes.SNOWY_PLAINS), OSO_POLAR, 2, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), JAGUAR, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.DESERT), AVESTRUZ, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), MANTA_RAYA, 2, 1, 1);
+
+		// ---- cuarta tanda ----
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), ORANGUTAN, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), CHIMPANCE, 3, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE, Biomes.JUNGLE), LEMUR, 4, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE), OKAPI, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.MANGROVE_SWAMP), TAPIR, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), NU, 6, 6, 10);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), BUFALO, 4, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), GACELA, 5, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST), CIERVO, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.STONY_PEAKS), CABRA_MONTES, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_SLOPES, Biomes.GROVE, Biomes.FROZEN_PEAKS), YAK, 3, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.WINDSWEPT_FOREST, Biomes.MEADOW), LOBO_IBERICO, 3, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_FOREST, Biomes.WOODED_BADLANDS, Biomes.WINDSWEPT_HILLS), PUMA, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.SAVANNA), CARACAL, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT), FENEC, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE), PANGOLIN, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.FOREST), PUERCOESPIN, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_FOREST, Biomes.DARK_FOREST), DEMONIO_TASMANIA, 2, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), WOMBAT, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA_PLATEAU, Biomes.SPARSE_JUNGLE), EQUIDNA, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), TEJON_MIEL, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.WINDSWEPT_HILLS), MARMOTA, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.SNOWY_TAIGA), LIEBRE_ARTICA, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.OLD_GROWTH_PINE_TAIGA), KIWI, 2, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE), CASUARIO, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.MANGROVE_SWAMP), PELICANO, 4, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW), CIGUENA, 4, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS, Biomes.STONY_PEAKS, Biomes.JAGGED_PEAKS), CONDOR, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.STONY_SHORE), FRAILECILLO, 6, 3, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST, Biomes.MEADOW, Biomes.JUNGLE, Biomes.CHERRY_GROVE), COLIBRI, 5, 1, 2);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER), MARTIN_PESCADOR, 3, 1, 1);
+		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER).or(BiomeSelectors.includeByKey(Biomes.SWAMP)), CISNE, 3, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.MANGROVE_SWAMP), IGUANA_MARINA, 3, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.JUNGLE), ANACONDA, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.SAVANNA), COBRA, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), ORCA, 2, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), BALLENA, 1, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		ModPeces.init();
+	}
+}
