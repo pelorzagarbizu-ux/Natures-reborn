@@ -55,6 +55,11 @@ public class Escorpion extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.25 : this.variante() == 2 ? 0.9 : this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		boolean arena = level.getBlockState(this.blockPosition().below()).is(BlockTags.SAND);
 		if (this.enterrado()) {
 			this.getNavigation().stop();
@@ -92,6 +97,36 @@ public class Escorpion extends AnimalBase {
 			default -> 0.0F;
 		};
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int PALPAR = 1, LIMPIAR_PINZAS = 2, AGITAR_COLA = 3, ALZAR_COLA = 4, ESCUCHAR = 5, ENCORVARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 24 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(PALPAR, 100);
+		} else if (dado >= 24 && dado < 42 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(LIMPIAR_PINZAS, 100);
+		} else if (dado >= 42 && dado < 58 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(AGITAR_COLA, 90);
+		} else if (dado >= 58 && dado < 70 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(ALZAR_COLA, 110);
+		} else if (dado >= 70 && dado < 88 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(ESCUCHAR, 120);
+		} else if (dado >= 88 && dado < 98 && this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()) {
+			this.empezarAccion(ENCORVARSE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 70 ? 1 : dado < 90 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

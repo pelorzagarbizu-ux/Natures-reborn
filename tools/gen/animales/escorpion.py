@@ -4,8 +4,29 @@ from modelo import C, P
 from comun import *
 from pintura import mezcla, oscurecer, aclarar
 
-AMBAR = hx('c99b4c'); AMBAR_OS = hx('8e6528'); AMBAR_CL = hx('e3bd72'); JUNTA = hx('5e4219'); NEGRO = hx('1a120a')
-AGUIJON = hx('2a1c10'); BRILLO = hx('f2d898'); OJO = hx('0a0603')
+SEMILLA = [0]
+BASE = dict(AMBAR='c99b4c', AMBAR_OS='8e6528', AMBAR_CL='e3bd72', JUNTA='5e4219', NEGRO='1a120a', AGUIJON='2a1c10', BRILLO='f2d898',
+            OJO='0a0603', BULBO='d38a2c')
+# 0 del desierto (ámbar), 1 emperador (negro azulado), 2 amarillo pálido (cola fina), 3 asiático verdoso (raro)
+TIPOS = [None,
+         dict(AMBAR='2c2c36', AMBAR_OS='14141a', AMBAR_CL='484a5c', JUNTA='0a0a0e', NEGRO='050508', AGUIJON='0e0e12', BRILLO='6a6e86', BULBO='1e1e28'),
+         dict(AMBAR='e0cc72', AMBAR_OS='b09a42', AMBAR_CL='f2e6a0', JUNTA='7a6828', NEGRO='3a2e10', AGUIJON='5a4418', BRILLO='fff2b8', BULBO='d8b848'),
+         dict(AMBAR='4c5a30', AMBAR_OS='2a3418', AMBAR_CL='6a7a48', JUNTA='161c0c', NEGRO='0c1006', AGUIJON='1a1208', BRILLO='a8b878', BULBO='5a6a38')]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v)
+
+
+def restaurar():
+    globals().update({k: hx(v) for k, v in BASE.items()})
+
 
 
 def placa(p, cara, r):
@@ -51,7 +72,7 @@ def bulbo(p, cara, r):
     u, v, w, h = r
     for x in range(u, u + w):
         for y in range(v, v + h):
-            p.put(x, y, mezcla(AMBAR, hx('d38a2c'), 0.5))
+            p.put(x, y, mezcla(AMBAR, BULBO, 0.5))
     p.put(u, v, BRILLO)
 
 
@@ -71,6 +92,7 @@ def pata(p, cara, r):
 
 
 def modelo():
+    tipo()
     tramo = lambda n, rot, tam, hijos=(), pintar=segmento, z0=0: P(n, (0, 0, z0), (rot, 0, 0), cajas=[
         C((-tam[0] / 2, -tam[1] / 2, 0), tam, pintar)], hijos=hijos)
     cola = P('tail', (0, -1, 5), (45, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 2), segmento, clave='seg')], hijos=[
@@ -89,8 +111,9 @@ def modelo():
         C((-0.5, -0.5, -3), (1, 1, 3), pata, clave='brazo'),
     ], hijos=[
         P(('right' if lado < 0 else 'left') + '_pincer', (0, 0, -3), (0, 35 * lado, 0), cajas=[
-            C((-1, -0.5, -3), (2, 1, 3), pinza, clave='pinza'),
-            C((-1.5 if lado < 0 else 0.5, -0.5, -4), (1, 1, 1), pinza, clave='dedo'),
+            C((-1.5, -1, -3), (3, 2, 3), pinza, clave='pinza'),
+            C((-1.5 if lado < 0 else 0.5, -0.5, -5), (1, 1, 2), pinza, clave='dedo'),
+            C((-0.5, -0.5, -5), (1, 1, 2), pinza, clave='dedo2'),
         ]),
     ])
     patas = []
@@ -102,5 +125,9 @@ def modelo():
     cuerpo = P('body', (0, 21.5, 0), cajas=[
         C((-2.5, -1.5, -4), (5, 2, 4), cabeza),
         C((-2, -1.5, 0), (4, 2, 5), segmento, clave='abdomen'),
+        C((-2.5, -1, -4.4), (5, 1, 1), segmento, clave='frente_c'),
+        C((-1.5, 0.5, -4.8), (1, 1, 1), pinza, clave='quelicero'),
+        C((0.5, 0.5, -4.8), (1, 1, 1), pinza, clave='quelicero'),
+        C((-1.5, 0.4, -1), (3, 1, 6), segmento, clave='vientre'),
     ], hijos=[cola, brazo(-1), brazo(1)] + patas)
     return P('root', hijos=[cuerpo])

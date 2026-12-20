@@ -740,6 +740,20 @@ def animales():
         dict(n='AGITAR_PENACHOS', peso=12, dur=80, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rc', 'ry', 0.0, 0.45, 5.0), P_('lc', 'ry', 0.0, -0.45, 5.0), P_('head', 'rz', 0.0, 0.2, 2.5)], vista=0),
     ])
+    a['escorpion'] = dict(clase='Escorpion', cuello=False, partes={}, acciones=[
+        dict(n='PALPAR', peso=24, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('rc', 'ry', 0.0, 0.3, 4.0), P_('lc', 'ry', 0.0, -0.3, 4.0, 1.6), P_('body', 'ry', 0.0, 0.12, 0.8)], vista=0),
+        dict(n='LIMPIAR_PINZAS', peso=18, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('rp', 'ry', -0.2, 0.5, 6.0), P_('lp', 'ry', 0.2, -0.5, 6.0, 1.5), P_('tail', 'rx', 0.1)], vista=0),
+        dict(n='AGITAR_COLA', peso=16, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.15, 0.12, 2.5), P_('tail4', 'rx', 0.0, 0.2, 2.5, 0.8), P_('stinger', 'rx', 0.1, 0.25, 4.0)], vista=0),
+        dict(n='ALZAR_COLA', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.45), P_('tail2', 'rx', 0.2), P_('stinger', 'rx', 0.4, 0.1, 2.0), P_('rc', 'ry', -0.25), P_('lc', 'ry', 0.25)], vista=0),
+        dict(n='ESCUCHAR', peso=18, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('body', 'ry', 0.0, 0.35, 0.7), P_('rp', 'ry', 0.0, 0.15, 3.0), P_('lp', 'ry', 0.0, -0.15, 3.0)], vista=2),
+        dict(n='ENCORVARSE', peso=10, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater() && !this.enterrado()', sonido=None, polvo=None, pose=[
+            P_('tail', 'rx', 0.6), P_('tail3', 'rx', 0.3), P_('stinger', 'rx', 0.5, 0.15, 3.0), P_('rp', 'ry', -0.4), P_('lp', 'ry', 0.4), P_('body', 'rx', -0.05)], vista=0),
+    ])
     return a
 
 
@@ -836,6 +850,8 @@ def pose_vista(raiz, d, accion, partes_nombres):
     nombres.update(dict(back='rear', rFlip='right_flipper', lFlip='left_flipper'))
     nombres.update(dict(rhf='right_hind_flipper', lhf='left_hind_flipper', rTusk='right_tusk', lTusk='left_tusk'))
     nombres.update(dict(bill='bill'))
+    if any(q.nombre == 'right_claw' for q in raiz.todas()):
+        nombres.update(dict(rc='right_claw', lc='left_claw', rp='right_pincer', lp='left_pincer', tail3='tail3', tail4='tail4', stinger='stinger'))
     partes = {}
     for k, v in nombres.items():
         p = next((q for q in raiz.todas() if q.nombre == v), None)
