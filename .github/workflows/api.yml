@@ -1,0 +1,30 @@
+name: api
+on:
+  push:
+    paths: ['tools/api.txt', '.github/workflows/api.yml']
+  workflow_dispatch:
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '21', distribution: 'temurin' }
+      - run: chmod +x ./gradlew && ./gradlew compileJava -q
+      - name: buscar
+        run: |
+          set +e
+          find / -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | grep -v sources | head -20 > jars.txt
+          echo "JARS:"; cat jars.txt
+          CP=$(tr '\n' ':' < jars.txt)
+          find ~/.gradle -name '*.jar' | grep -E 'neoforge-21|client-extra|minecraft-merged|neoform' | head
+          VF=$(curl -s https://repo1.maven.org/maven2/org/vineflower/vineflower/maven-metadata.xml | grep -oP '(?<=<release>)[^<]+')
+          curl -sLo vf.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/$VF/vineflower-$VF.jar
+          grep -v '^#' tools/api.txt | while read -r cmd arg; do
+            case "$cmd" in
+              firmas) echo "=== FIRMAS $arg"; javap -public -cp "$CP" "$(echo $arg | tr / .)";;
+              protegidas) echo "=== PROTEGIDAS $arg"; javap -protected -cp "$CP" "$(echo $arg | tr / .)";;
+              lista) echo "=== LISTA $arg"; for f in $(cat jars.txt); do unzip -Z1 "$f" 2>/dev/null; done | grep -E "$arg" | sort -u | head -80;;
+              archivo) echo "=== ARCHIVO $arg"; for f in $(cat jars.txt); do unzip -p "$f" "$arg" 2>/dev/null; done; echo;;
+            esac
+          done

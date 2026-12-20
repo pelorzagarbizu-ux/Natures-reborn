@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animales:item/pez_mariposa_spawn_egg"
-  }
-}

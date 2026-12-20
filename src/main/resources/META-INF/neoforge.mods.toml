@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All-Rights-Reserved"
+issueTrackerURL = "https://github.com/pelorzagarbizu-ux/Natures-reborn/issues"
+
+[[mods]]
+modId = "animales"
+version = "${mod_version}"
+displayName = "Nature's Reborn"
+description = '''Adds real-life animals and fish, each with its own model, animations, sounds and drops, plus taming, armor, tools and a Naturalist villager.'''
+authors = "pelorzagarbizu-ux"
+logoFile = "icon.png"
+
+[[dependencies.animales]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.animales]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
