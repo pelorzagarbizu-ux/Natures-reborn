@@ -83,7 +83,7 @@ EN = {
  'casuario': ('Jungles', 'Fruit', 'Neutral', 'Southern (blue and red), single-wattled (violet and yellow), dwarf Bennett (smaller) or striped brown juvenile (rare). It looks for fruit, keeps watch, ruffles its feathers, scratches, preens and looks sideways; it still kicks with its dagger claw.'),
  'pelicano': ('Beaches and mangroves', 'Fish', 'Passive', 'White, brown (white and yellow neck), Dalmatian (curly grey, larger) or pink (rare). It preens, stretches and ruffles its wings, rests its bill on its chest, looks sideways and scratches; it still fishes with its pouch.'),
  'ciguena': ('Plains', 'Crickets', 'Passive', 'White, black (dark with a white belly), yellow-billed (red face) or oriental (black bill, rare). It preens, stretches and ruffles its wings, rests on one leg, looks sideways and scratches; it still clacks its bill.'),
- 'condor': ('Mountains', 'Carrion', 'Neutral', 'Glides in high circles, barely flapping.'),
+ 'condor': ('Mountains', 'Carrion', 'Neutral', 'Andean male with a comb, comb-less female, brown juvenile or California (orange head, rare). It spreads its wings in the sun, preens, ruffles its feathers, looks sideways, sniffs the ground and scratches; it still soars.'),
  'frailecillo': ('Rocky coasts', 'Fish', 'Passive', 'Carries several fish at once in its beak.'),
  'colibri': ('Flower forests and meadows', 'Flower nectar', 'Passive', 'Hovers in the air and makes flowers grow.'),
  'martin_pescador': ('Rivers', 'Fish', 'Passive', 'Dives headfirst into the water for fish.'),

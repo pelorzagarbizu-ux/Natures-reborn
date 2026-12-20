@@ -118,6 +118,11 @@ public class Condor extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 0.9 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.getTarget() != null) return;
 		// planeo en círculos amplios y altos
 		if (this.centro == null || this.tickCount % 1200 == 0) {
@@ -146,6 +151,36 @@ public class Condor extends AnimalBase {
 		return i == 1 && !this.onGround() ? 1.0F : 0.0F;
 	}
 
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ESTIRAR_ALAS = 1, ALISARSE = 2, SACUDIR_PLUMAS = 3, MIRAR_AL_LADO = 4, OLISQUEAR_SUELO = 5, RASCARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRAR_ALAS, 180);
+		} else if (dado >= 22 && dado < 42 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALISARSE, 120);
+		} else if (dado >= 42 && dado < 56 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_PLUMAS, 70);
+		} else if (dado >= 56 && dado < 76 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_AL_LADO, 120);
+		} else if (dado >= 76 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLISQUEAR_SUELO, 130);
+		} else if (dado >= 90 && dado < 100 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 100);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 42 ? 0 : dado < 66 ? 1 : dado < 84 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
