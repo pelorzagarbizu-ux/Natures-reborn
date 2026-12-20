@@ -603,6 +603,7 @@ def main():
     hoja_de('ciguena_posturas', de_datos('ciguena'), (('ALISARSE', 0), ('ESTIRAR_ALAS', 0), ('SACUDIR_PLUMAS', 0), ('UNA_PATA', 0), ('MIRAR_AL_LADO', 0), ('RASCARSE', 0)), 'ciguena')
     hoja_de('condor_posturas', de_datos('condor'), (('ESTIRAR_ALAS', 0), ('ALISARSE', 0), ('SACUDIR_PLUMAS', 0), ('MIRAR_AL_LADO', 0), ('OLISQUEAR_SUELO', 0), ('RASCARSE', 0)), 'condor')
     hoja_de('frailecillo_posturas', de_datos('frailecillo'), (('ALETEAR_DE_PIE', 0), ('SACUDIR_CABEZA', 0), ('ALISARSE', 0), ('MIRAR_AL_LADO', 0), ('RASCARSE', 0), ('ERGUIRSE', 0)), 'frailecillo')
+    hoja_de('colibri_posturas', de_datos('colibri'), (('MIRAR_RAPIDO', 0), ('ALISARSE', 0), ('SACUDIR_PLUMAS', 0), ('ESTIRAR_ALA', 0), ('LIMPIAR_PICO', 0), ('RASCARSE', 0)), 'colibri')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -147,10 +147,7 @@ def modelo():
     ], hijos=[
         P('beak', (0, -2, -2), cajas=[
             C((-1, -1.5, -3), (2, 3, 3), pico, clave='pico'),
-        ], hijos=[P('fish', (0, 1, -1.5), cajas=[
-            C((-2.5, 0, -0.5), (5, 1, 1), pez, clave='pez1'),
-            C((-2, 1, -0.3), (4, 1, 1), pez, clave='pez2'),
-            C((-2.5, 2, -0.6), (5, 1, 1), pez, clave='pez1')])]),
+        ]),
     ])
     pata = lambda n, x: P(n, (x, 21, 0.5), cajas=[
         C((-0.5, 0, -0.5), (1, 2, 1), pata_l, clave='tarso'),

@@ -116,6 +116,11 @@ public class Colibri extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.0 : this.variante() == 2 ? 1.1 : this.variante() == 3 ? 0.7 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tickCount % 3 == 0) this.playSound(SoundEvents.ELYTRA_FLYING, 0.03F, 3.0F);
 		if (this.flor == null && this.tickCount % 60 == 0) {
 			for (BlockPos p : BlockPos.betweenClosed(this.blockPosition().offset(-6, -3, -6), this.blockPosition().offset(6, 3, 6))) {
@@ -145,6 +150,36 @@ public class Colibri extends AnimalBase {
 		return i == 1 && !this.onGround() ? 1.0F : 0.0F;
 	}
 
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int MIRAR_RAPIDO = 1, ALISARSE = 2, SACUDIR_PLUMAS = 3, ESTIRAR_ALA = 4, LIMPIAR_PICO = 5, RASCARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MIRAR_RAPIDO, 70);
+		} else if (dado >= 22 && dado < 40 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALISARSE, 110);
+		} else if (dado >= 40 && dado < 54 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_PLUMAS, 60);
+		} else if (dado >= 54 && dado < 68 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRAR_ALA, 90);
+		} else if (dado >= 68 && dado < 82 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(LIMPIAR_PICO, 90);
+		} else if (dado >= 82 && dado < 92 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 44 ? 0 : dado < 68 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

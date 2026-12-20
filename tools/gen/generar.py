@@ -132,7 +132,7 @@ ANIMALES = {
     'ciguena': ('CiguenaLayer', {'variantes': 4}),
     'condor': ('CondorLayer', {'variantes': 4}),
     'frailecillo': ('FrailecilloLayer', {'variantes': 4}),
-    'colibri': ('ColibriLayer', {}),
+    'colibri': ('ColibriLayer', {'variantes': 4}),
     'martin_pescador': ('MartinPescadorLayer', {}),
     'cisne': ('CisneLayer', {}),
     'iguana_marina': ('IguanaMarinaLayer', {'variantes': 4}),

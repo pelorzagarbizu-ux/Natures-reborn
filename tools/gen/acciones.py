@@ -1070,6 +1070,20 @@ def animales():
         dict(n='ERGUIRSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('body', 'rx', -0.25), P_('head', 'rx', -0.35), P_('rw', 'rz', 0.3), P_('lw', 'rz', -0.3)], vista=2),
     ])
+    a['colibri'] = dict(clase='Colibri', cuello=False, partes={}, acciones=[
+        dict(n='MIRAR_RAPIDO', peso=22, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.8, 3.5), P_('head', 'rx', 0.0, 0.1, 2.0)], vista=0),
+        dict(n='ALISARSE', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.6), P_('head', 'ry', 0.9), P_('rw', 'rz', 0.15, 0.08, 4.0)], vista=0),
+        dict(n='SACUDIR_PLUMAS', peso=14, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.12, 9.0), P_('rw', 'rz', 0.2, 0.15, 9.0), P_('lw', 'rz', -0.2, -0.15, 9.0)], vista=0),
+        dict(n='ESTIRAR_ALA', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 1.1, 0.05, 1.0), P_('head', 'rz', 0.2), P_('body', 'rz', -0.1)], vista=0),
+        dict(n='LIMPIAR_PICO', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.5, 5.0), P_('head', 'rz', 0.3)], vista=2),
+        dict(n='RASCARSE', peso=10, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rl', 'rx', -1.2, 0.5, 6.0), P_('head', 'rz', 0.25)], vista=2),
+    ])
     return a
 
 

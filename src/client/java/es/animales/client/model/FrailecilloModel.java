@@ -5,18 +5,15 @@ import es.animales.entity.Frailecillo;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Frailecillo: guarda varios peces a la vez en el pico y anda bamboleándose. */
+/** Frailecillo: anda bamboleándose sobre sus patas palmeadas. */
 public class FrailecilloModel extends Ave4Model {
-	private final ModelPart peces;
-
 	public FrailecilloModel(final ModelPart root) {
 		super(root);
-		peces = p("head", "beak", "fish"); ritmo = 1.6F;
+		ritmo = 1.6F;
 	}
 
 	@Override
 	protected void extra(final AnimalRenderState s, final float t) {
-		peces.visible = s.valor[2] > 0;
 		body.zRot += Mth.cos(s.walkAnimationPos * 1.6F) * 0.12F * s.walkAnimationSpeed;
 		if (s.accion != 0) {
 			this.accion(s);
