@@ -69,12 +69,17 @@ def craneo(p, cara, r):
     u, v, w, h = r
     pelaje(p, r, cara, CARA if cara != 'arriba' else mezcla(CARA, LOMO, 0.4), mezcla(CARA, CLARO, 0.4), mechon=0.06)
     if cara == 'frente':
-        for x0 in (u + 1, u + w - 3):
-            p.put(x0, v + 2, IRIS); p.put(x0 + 1, v + 2, IRIS)
-            p.put(x0 + (1 if x0 == u + 1 else 0), v + 2, NARIZ)       # pupila hacia el hocico
-            p.put(x0, v + 1, oscurecer(CARA, 0.3)); p.put(x0 + 1, v + 1, oscurecer(CARA, 0.3))    # ceja
-            p.put(x0 + (0 if x0 == u + 1 else 1), v + 3, RAYA)        # lagrimal oscuro hacia la boca
+        for x0, x1 in ((u, u + 1), (u + w - 1, u + w - 2)):       # ojo ámbar: borde oscuro fuera, iris dentro
+            p.put(x0, v + 2, RAYA); p.put(x1, v + 2, IRIS)
+            p.put(x0, v + 1, oscurecer(CARA, 0.3)); p.put(x1, v + 1, oscurecer(CARA, 0.3))
+            p.put(x1, v + 3, RAYA)
+        p.put(u + 2, v + 2, NARIZ); p.put(u + w - 3, v + 2, NARIZ)   # pupilas
         p.put(u + w // 2, v, mezcla(CARA, LOMO, 0.5)); p.put(u + w // 2 - 1, v, mezcla(CARA, LOMO, 0.5))
+    elif cara in ('lado_a', 'lado_b'):
+        d = 1 if cara == 'lado_a' else -1
+        xf = u + w - 1 if cara == 'lado_a' else u
+        p.put(xf - d, v + 2, IRIS); p.put(xf - 2 * d, v + 2, IRIS)
+        p.put(xf, v + 2, IRIS); p.put(xf - 3 * d, v + 2, RAYA); p.put(xf - d, v + 1, oscurecer(CARA, 0.3)); p.put(xf - d, v + 3, RAYA)
 
 
 def hocico(p, cara, r):

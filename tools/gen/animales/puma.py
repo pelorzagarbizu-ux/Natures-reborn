@@ -57,13 +57,17 @@ def craneo(p, cara, r):
     u, v, w, h = r
     pelaje(p, r, cara, LEON, LEON_CL, mechon=0.05)
     if cara == 'frente':
-        for x0, dx in ((u + 1, 1), (u + w - 3, 0)):
-            p.put(x0, v + 2, OJO); p.put(x0 + 1, v + 2, OJO)
-            p.put(x0 + dx, v + 2, NEGRO)                              # pupila hacia dentro
-            p.put(x0, v + 1, BLANCO); p.put(x0 + 1, v + 1, BLANCO)    # ceja clara
-            p.put(x0 + (1 - dx), v + 3, NEGRO)                        # lagrimal oscuro
-        p.put(u + w // 2, v, LEON_OS)
+        for x0, x1 in ((u, u + 1), (u + w - 1, u + w - 2)):       # ojo grande: borde oscuro por fuera, iris y pupila hacia dentro
+            p.put(x0, v + 2, NEGRO); p.put(x1, v + 2, OJO)
+            p.put(x0, v + 1, LEON_OS); p.put(x1, v + 1, BLANCO)      # ceja
+            p.put(x1, v + 3, NEGRO)                                 # lagrimal
+        p.put(u + 2, v + 2, NEGRO); p.put(u + w - 3, v + 2, NEGRO)    # pupilas
+        p.put(u + w // 2, v, LEON_OS); p.put(u + w // 2 - 1, v, LEON_OS)
     elif cara in ('lado_a', 'lado_b'):
+        d = 1 if cara == 'lado_a' else -1
+        xf = u + w - 1 if cara == 'lado_a' else u                 # borde de delante de la cara lateral
+        p.put(xf - d, v + 2, OJO); p.put(xf - 2 * d, v + 2, OJO)
+        p.put(xf, v + 2, NEGRO); p.put(xf - d, v + 1, BLANCO); p.put(xf - d, v + 3, NEGRO)
         for x in range(u, u + w):
             p.put(x, v + h - 1, BLANCO)
 
