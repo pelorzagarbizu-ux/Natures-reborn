@@ -54,7 +54,6 @@ public class EscorpionModel extends AnimalModel {
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
 	private void accion(final AnimalRenderState s) {
 		float e = s.pesoAccion, t = s.edadAccion;
-		head.yRot *= 1 - e;
 		switch (s.accion) {
 			case Escorpion.PALPAR -> {
 				rc.yRot += (0.3F * Mth.sin(t * 4F)) * e;
