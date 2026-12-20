@@ -244,7 +244,7 @@ def cuello_l(p, cara, r):
 
 def modelo():
     tipo()
-    cabeza = P('head', (0, 14, -7), cajas=[
+    cabeza = P('head', (0, 15, -7), cajas=[
         C((-2.5, -2.5, -4), (5, 5, 4), cara_l, clave='craneo'),
         C((-1.5, 0, -6), (3, 2, 2), hocico_l, clave='hocico'),
         C((-1, 1.7, -5.5), (2, 1, 2), mandibula_l, clave='mandibula'),
@@ -260,26 +260,27 @@ def modelo():
         C((-3, -4, -1.5), (2, 2, 1), oreja_l, clave='orejaD'),
         C((1, -4, -1.5), (2, 2, 1), oreja_l, clave='orejaI'),
     ])
-    cola = P('tail', (0, -1.5, 6.5), cajas=[
-        C((-1, -1, 0), (2, 2, 6), cola_l, clave='cola1'),
-        C((-1, -2, 6), (2, 2, 4), cola_l, clave='cola2'),
-        C((-1, -3, 10), (2, 2, 3), cola_l, clave='cola3'),
-        C((-1, -3.5, 13), (2, 2, 2), punta_l, clave='punta'),
+    cola = P('tail', (0, -1, 6.5), cajas=[
+        C((-1, -1, 0), (2, 2, 7), cola_l, clave='cola1'),
+        C((-1, -0.5, 7), (2, 2, 4), cola_l, clave='cola2'),
+        C((-1, -1, 11), (2, 2, 3), cola_l, clave='cola3'),
+        C((-1, -2, 14), (2, 2, 2), punta_l, clave='punta'),
     ])
     body = P('body', (0, 15.5, 0), cajas=[
-        C((-2.5, -2.5, -6), (5, 5, 12), pelo, clave='torso'),
         C((-3, -3, -6.5), (6, 6, 4), pelo, clave='pecho'),
-        C((-2.5, -3, -2.5), (5, 1, 5), pelo, clave='lomo'),
+        C((-2, -2.5, -2.5), (4, 4, 6), pelo, clave='cintura'),
         C((-2.5, -2.5, 3.5), (5, 5, 3), pelo, clave='grupa'),
-        C((-2, -3, -9), (4, 5, 3), cuello_l, clave='cuello'),
-        C((-1.5, 2.5, -3), (3, 1, 7), vientre_l, clave='barriga'),
-        C((-3.5, -2, 2.5), (1, 5, 4), pelo, clave='anca'),
-        C((2.5, -2, 2.5), (1, 5, 4), pelo, clave='anca'),
+        C((-2.5, -3.5, -5), (2, 1, 3), pelo, clave='escapula'),
+        C((0.5, -3.5, -5), (2, 1, 3), pelo, clave='escapula'),
+        C((-2.5, -2, -9.5), (5, 4, 3), cuello_l, clave='cuello'),
+        C((-1.5, 2.5, -2.5), (3, 1, 5), vientre_l, clave='barriga'),
+        C((-3.5, -2, 2), (1, 5, 5), pelo, clave='anca'),
+        C((2.5, -2, 2), (1, 5, 5), pelo, clave='anca'),
     ], hijos=[cola])
 
     def pata(n, x, z, tras):
         cajas = [
-            C((-1.5, 0, -1.5), (3, 3, 3), muslo_l, clave='muslo'),
+            C((-2, -1, -2), (4, 4, 4), muslo_l, clave='muslot') if tras else C((-1.5, 0, -1.5), (3, 3, 3), muslo_l, clave='muslo'),
             C((-1, 3, -1), (2, 2, 2), pata_l, clave='canilla'),
             C((-1.5, 5, -2.5), (3, 1, 4), pata_l, clave='zarpa'),
             C((-1.5, 5, -3.2), (1, 1, 1), garra_l, clave='dedo'),
@@ -291,4 +292,4 @@ def modelo():
         return P(n, (x, 18, z), cajas=cajas)
     return P('root', hijos=[body, cabeza,
                             pata('right_front_leg', -2, -4.5, False), pata('left_front_leg', 2, -4.5, False),
-                            pata('right_hind_leg', -2, 4.5, True), pata('left_hind_leg', 2, 4.5, True)])
+                            pata('right_hind_leg', -1.5, 4.5, True), pata('left_hind_leg', 1.5, 4.5, True)])
