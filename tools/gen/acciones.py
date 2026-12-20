@@ -768,6 +768,20 @@ def animales():
         dict(n='ESTIRAR_BRAZOS', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('ra', 'rx', -2.8, 0.1, 1.5), P_('la', 'rx', -2.8, 0.1, 1.5, 0.8), P_('ra', 'rz', -0.3), P_('la', 'rz', 0.3), P_('head', 'rx', -0.3), P_('body', 'rx', -0.1)], vista=0),
     ])
+    a['chimpance'] = dict(clase='Chimpance', cuello=False, partes={}, acciones=[
+        dict(n='DESPIOJARSE', peso=20, dur=130, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('la', 'rx', -1.4, 0.12, 3.0), P_('ra', 'rx', -0.9, 0.2, 3.0, 1.5), P_('head', 'rx', 0.4), P_('head', 'rz', 0.25), P_('body', 'rz', 0.08)], vista=0),
+        dict(n='TAMBORILEAR_PECHO', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('ra', 'rx', -1.2, 0.5, 8.0), P_('la', 'rx', -1.2, -0.5, 8.0), P_('body', 'rx', -0.25), P_('head', 'rx', -0.25)], vista=0),
+        dict(n='MOVER_OREJAS', peso=16, dur=80, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('re', 'rz', 0.0, 0.3, 4.0), P_('le', 'rz', 0.0, -0.3, 4.0, 1.5), P_('head', 'ry', 0.0, 0.15, 0.7)], vista=0),
+        dict(n='MASTICAR', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', 0.15, 0.08, 7.0), P_('head', 'ry', 0.0, 0.1, 3.0), P_('la', 'rx', -1.1)], vista=0),
+        dict(n='BOSTEZAR', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.7, 0.1, 1.0), P_('body', 'rx', -0.1), P_('ra', 'rx', -0.4), P_('la', 'rx', -0.4)], vista=0),
+        dict(n='BALANCEARSE', peso=16, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.1, 2.0), P_('head', 'rz', 0.0, 0.12, 2.0, 1.0), P_('head', 'ry', 0.0, 0.3, 0.8)], vista=2),
+    ])
     return a
 
 

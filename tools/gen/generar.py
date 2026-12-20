@@ -104,7 +104,7 @@ ANIMALES = {
     'lampuga': ('LampugaLayer', {}),
     # ---- cuarta tanda ----
     'orangutan': ('OrangutanLayer', {'variantes': 4}),
-    'chimpance': ('ChimpanceLayer', {}),
+    'chimpance': ('ChimpanceLayer', {'variantes': 4}),
     'lemur': ('LemurLayer', {}),
     'okapi': ('OkapiLayer', {'variantes': 2}),
     'tapir': ('TapirLayer', {'variantes': 4}),

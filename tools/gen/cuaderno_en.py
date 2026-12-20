@@ -57,7 +57,7 @@ EN = {
  'manta_raya': ('Warm oceans', 'Plankton', 'Passive', 'Oceanic (large, white shoulders), reef (greyer, smaller), melanistic (almost black) or devil ray (small, bluish). It glides, beats its fins fast, does somersaults, feeds with its horns open, ripples its tail and looks around; it also leaps out of the water.'),
  # cuarta tanda
  'orangutan': ('Jungles', 'Fruit', 'Neutral', 'Bornean (orange-red), Sumatran (paler and shaggier), Tapanuli (cinnamon, smaller) or blond (pale, rare). It sniffs its hand, combs its hair, scratches its belly, looks up, yawns and stretches its arms; it shelters from rain under a leaf and climbs trunks.'),
- 'chimpance': ('Jungles', 'Fruit', 'Neutral, in groups', 'Fishes for termites with a twig and throws sticks if you annoy it.'),
+ 'chimpance': ('Jungles', 'Fruit', 'Neutral, in groups', 'Common (pale face), dark-faced, grey elder (white beard, a bit bigger) or bonobo (smaller with pink lips, rare). It grooms itself, drums its chest, wiggles its ears, chews, yawns and sways; it also scratches, throws things and fishes for termites with a stick.'),
  'lemur': ('Jungles', 'Berries and fruit', 'Passive, tameable', 'Sunbathes with open arms and hops sideways.'),
  'okapi': ('Jungle', 'Fruit and berries', 'Passive, very shy', 'A giraffe relative; only males have little horns. It browses with its tongue, listens, grooms itself and sleeps with its head on its back.'),
  'tapir': ('Jungle and mangroves', 'Melon and fruit', 'Passive', "Malayan, South American, Baird's or mountain tapir. It wallows in mud, browses with its trunk, sniffs the air and sleeps lying down. Loves water."),

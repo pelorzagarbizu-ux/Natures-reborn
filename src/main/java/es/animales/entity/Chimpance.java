@@ -125,6 +125,11 @@ public class Chimpance extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 1.05 : this.variante() == 3 ? 0.9 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.lanzar > 0) this.lanzar--;
 		LivingEntity t = this.getTarget();
 		if (t != null && this.lanzar == 0 && this.distanceToSqr(t) > 25 && this.distanceToSqr(t) < 225 && this.hasLineOfSight(t)) {
@@ -141,6 +146,36 @@ public class Chimpance extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int DESPIOJARSE = 1, TAMBORILEAR_PECHO = 2, MOVER_OREJAS = 3, MASTICAR = 4, BOSTEZAR = 5, BALANCEARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 20 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(DESPIOJARSE, 130);
+		} else if (dado >= 20 && dado < 34 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TAMBORILEAR_PECHO, 90);
+		} else if (dado >= 34 && dado < 50 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MOVER_OREJAS, 80);
+		} else if (dado >= 50 && dado < 68 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(MASTICAR, 110);
+		} else if (dado >= 68 && dado < 80 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BOSTEZAR, 110);
+		} else if (dado >= 80 && dado < 96 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(BALANCEARSE, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 92 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
