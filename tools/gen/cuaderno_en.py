@@ -67,7 +67,7 @@ EN = {
  'ciervo': ('Forests', 'Wheat and apples', 'Neutral', 'Stags carry antlers and roar; hinds have none. They rub their antlers, lie down to rest and shake themselves.'),
  'cabra_montes': ('Hills and peaks', 'Wheat', 'Neutral', 'Iberian, Alpine or Siberian ibex. It browses standing on its hind legs, scans from above, scratches with its horns and lies down. Climbs almost vertical walls.'),
  'yak': ('Snowy slopes', 'Wheat and hay', 'Passive, tameable', 'Wild, red, golden or piebald. It lies chewing the cud, rolls, grunts and sweeps the snow. Gives milk and wool, and can be ridden with a saddle.'),
- 'lobo_iberico': ('Forests and meadows', 'Meat', 'Neutral, in packs', 'Hunts in packs and howls at night.'),
+ 'lobo_iberico': ('Forests and meadows', 'Meat', 'Neutral, in packs', 'Grey-brown, tawny red, cold grey or black (rare). It sniffs, watches with pricked ears, scratches, lies down, stretches and rolls; at night it howls at the sky and, angry, lowers its head.'),
  'puma': ('Mountains and badlands', 'Rabbits and mutton', 'Neutral', 'Stalks and makes huge leaps.'),
  'caracal': ('Desert and savanna', 'Chickens and rabbits', 'Neutral', 'Leaps straight up and catches birds in flight.'),
  'fenec': ('Deserts', 'Crickets and worms', 'Passive, tameable', 'Giant ears. Digs and sometimes finds crickets.'),

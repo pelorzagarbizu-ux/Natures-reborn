@@ -585,6 +585,7 @@ def main():
     hoja_de('orangutan_posturas', de_datos('orangutan'), (('OLFATEAR_MANO', 0), ('PEINARSE', 0), ('RASCAR_BARRIGA', 0), ('MIRAR_ARRIBA', 0), ('BOSTEZAR', 0), ('ESTIRAR_BRAZOS', 0)), 'orangutan')
     hoja_de('chimpance_posturas', de_datos('chimpance'), (('DESPIOJARSE', 0), ('TAMBORILEAR_PECHO', 0), ('MOVER_OREJAS', 0), ('MASTICAR', 0), ('BOSTEZAR', 0), ('BALANCEARSE', 0)), 'chimpance')
     hoja_de('lemur_posturas', de_datos('lemur'), (('LIMPIARSE_CARA', 0), ('SACUDIR_COLA', 0), ('OLFATEAR', 0), ('MOVER_OREJAS', 0), ('ESTIRARSE', 0), ('ALERTA', 0)), 'lemur')
+    hoja_de('lobo_iberico_posturas', de_datos('lobo_iberico'), (('OLFATEAR', 0), ('VIGILAR', 0), ('RASCARSE', 0), ('TUMBARSE', 0), ('ESTIRARSE', 0), ('REVOLCARSE', 0)), 'lobo_iberico')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -123,6 +123,65 @@ public class LoboIberico extends AnimalBase {
 		}));
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, VIGILAR = 2, RASCARSE = 3, TUMBARSE = 4, ESTIRARSE = 5, REVOLCARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 48 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(VIGILAR, 120);
+		} else if (dado >= 48 && dado < 64 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 64 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 90 && dado < 104 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		} else if (dado >= 104 && dado < 116 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(REVOLCARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.3F, 1.6F);
+			}
+		}
+		if (accion == TUMBARSE) {
+			if (pasados % 140 == 6) {
+				this.playSound(SoundEvents.FOX_AMBIENT, 0.15F, 0.5F);
+			}
+		}
+		if (accion == REVOLCARSE) {
+			if (pasados % 40 == 6) {
+				this.playSound(SoundEvents.FOX_AMBIENT, 0.15F, 0.7F);
+			}
+			if (pasados % 6 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 70 ? 1 : dado < 92 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.05 : this.variante() == 2 ? 0.95 : this.variante() == 3 ? 1.0 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.MUTTON) || s.is(Items.RABBIT) || s.is(Items.CHICKEN);

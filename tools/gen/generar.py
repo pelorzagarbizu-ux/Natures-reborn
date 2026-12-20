@@ -114,7 +114,7 @@ ANIMALES = {
     'ciervo': ('CiervoLayer', {'variantes': 4}),
     'cabra_montes': ('CabraMontesLayer', {'variantes': 3}),
     'yak': ('YakLayer', {'variantes': 4}),
-    'lobo_iberico': ('LoboIbericoLayer', {}),
+    'lobo_iberico': ('LoboIbericoLayer', {'variantes': 4}),
     'puma': ('PumaLayer', {}),
     'caracal': ('CaracalLayer', {}),
     'fenec': ('FenecLayer', {}),
