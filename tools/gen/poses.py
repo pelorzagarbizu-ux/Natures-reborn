@@ -571,6 +571,7 @@ def main():
     hoja_de('ornitorrinco_posturas', de_datos('ornitorrinco'), (('HURGAR', 0), ('LIMPIARSE', 0), ('GOLPEAR_COLA', 0), ('ESTIRARSE', 0), ('OLFATEAR', 0), ('SACUDIRSE', 0)), 'ornitorrinco')
     hoja_de('nutria_posturas', de_datos('nutria'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('RASCARSE', 0), ('REVOLCARSE', 0), ('OLFATEAR', 0), ('SALTITOS', 0)), 'nutria')
     hoja_de('ardilla_posturas', de_datos('ardilla'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('SACUDIR_COLA', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('ENROLLAR_COLA', 0)), 'ardilla')
+    hoja_de('mapache_posturas', de_datos('mapache'), (('ERGUIRSE', 0), ('MIRAR_MANOS', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIR_COLA', 0), ('ESTIRARSE', 0)), 'mapache')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
