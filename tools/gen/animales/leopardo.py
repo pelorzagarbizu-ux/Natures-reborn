@@ -78,11 +78,6 @@ def cara_l(p, cara, r):
         p.put(u + 1, v, oscurecer(LOMO2, 0.3)); p.put(u + w - 2, v, oscurecer(LOMO2, 0.3))
         for x in range(u + 1, u + w - 1):
             p.put(x, v + h - 1, mezcla(VIENTRE, LOMO, 0.3))
-    if cara in ('lado_a', 'lado_b'):
-        ex = u + w - 2 if cara == 'lado_a' else u + 1
-        p.put(ex, v + 1, OJO)
-        p.put(ex, v + 2, MOTA2)
-        p.put(ex + (-1 if cara == 'lado_a' else 1), v + 3, MOTA2)     # lágrima hacia la boca
 
 
 def hocico_l(p, cara, r):

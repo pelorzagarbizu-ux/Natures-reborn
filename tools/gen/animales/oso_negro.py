@@ -47,12 +47,6 @@ def cara_l(p, cara, r):
             p.put(x, v + h - 1, mezcla(HOCICO, LOMO, 0.3))          # nace el hocico
         for ex in (u + 1, u + w - 2):                                # ojos de frente: ámbar con pupila y ceja
             p.put(ex, v + 2, OJO); p.put(ex, v + 3, (14, 10, 8)); p.put(ex, v + 1, oscurecer(LOMO2, 0.3))
-    if cara in ('lado_a', 'lado_b'):
-        fr = u + w - 1 if cara == 'lado_a' else u                   # borde que mira al frente
-        ex = fr + (-1 if cara == 'lado_a' else 1)
-        p.put(ex, v + 2, (14, 10, 8))                               # pupila
-        p.put(ex + (-1 if cara == 'lado_a' else 1), v + 2, OJO)     # iris ámbar
-        p.put(ex, v + 1, oscurecer(LOMO2, 0.3)); p.put(ex + (-1 if cara == 'lado_a' else 1), v + 1, oscurecer(LOMO2, 0.3))   # ceja
 
 
 def hocico_l(p, cara, r):
