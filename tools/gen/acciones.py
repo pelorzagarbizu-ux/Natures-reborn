@@ -972,6 +972,20 @@ def animales():
         dict(n='TUMBARSE', peso=26, dur=300, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=
              tumbar(6, False) + [P_('head', 'rx', 0.3), P_('body', 'sy', 0.0, 0.04, 0.08)], vista=0),
     ])
+    a['liebre_artica'] = dict(clase='LiebreArtica', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('SNIFFER_SNIFFING', 22, 0.2, 1.8), polvo=None, pose=[
+            P_('head', 'rx', 0.5, 0.1, 1.8), P_('head', 'ry', 0.0, 0.5, 0.12), P_('re', 'rx', 0.0, 0.1, 0.3)], vista=0),
+        dict(n='ESCUCHAR', peso=22, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('re', 'rz', 0.0, 0.18, 0.2), P_('le', 'rz', 0.0, -0.18, 0.2), P_('head', 'ry', 0.0, 0.5, 0.08), P_('head', 'rx', -0.15)], vista=0),
+        dict(n='LIMPIARSE_CARA', peso=18, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.35), P_('rf', 'rx', -1.5, 0.3, 6.0), P_('lf', 'rx', -1.5, -0.3, 6.0), P_('head', 'rx', 0.3), P_('re', 'rx', 0.5), P_('le', 'rx', 0.5)], vista=0),
+        dict(n='ROER', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('RABBIT_AMBIENT', 12, 0.2, 1.6), polvo=None, pose=[
+            P_('head', 'rx', 0.45, 0.12, 6.0), P_('body', 'rx', 0.08), P_('re', 'rx', 0.3), P_('le', 'rx', 0.3)], vista=0),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('lh', 'rx', -1.2, 0.5, 6.0), P_('head', 'rz', 0.2), P_('body', 'rz', 0.05)], vista=2),
+        dict(n='ESTIRARSE', peso=12, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rf', 'rx', -0.9), P_('lf', 'rx', -0.9), P_('body', 'rx', -0.2), P_('head', 'rx', -0.3), P_('re', 'rx', -0.2), P_('le', 'rx', -0.2)], vista=2),
+    ])
     return a
 
 

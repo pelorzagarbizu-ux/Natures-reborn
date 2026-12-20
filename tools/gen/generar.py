@@ -125,7 +125,7 @@ ANIMALES = {
     'equidna': ('EquidnaLayer', {'variantes': 4}),
     'tejon_miel': ('TejonMielLayer', {'variantes': 4}),
     'marmota': ('MarmotaLayer', {'variantes': 4}),
-    'liebre_artica': ('LiebreArticaLayer', {'hembra': True}),
+    'liebre_artica': ('LiebreArticaLayer', {'variantes': 4}),
     'kiwi': ('KiwiLayer', {}),
     'casuario': ('CasuarioLayer', {}),
     'pelicano': ('PelicanoLayer', {}),

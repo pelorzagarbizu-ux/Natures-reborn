@@ -78,7 +78,7 @@ EN = {
  'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Cream Australian, furry Tasmanian, black New Guinea or albino (rare). It sniffs, hunts ants with its tongue, scratches, keeps watch and lies down; it buries itself when scared.'),
  'tejon_miel': ('Savannas', 'Honey', 'Neutral, fearless', 'Silver grey, cream white, Cape ochre or melanistic (rare). It sniffs, digs, growls, scratches, keeps watch and lies down; it stands up to raid beehives.'),
  'marmota': ('Meadows and mountains', 'Carrots and grass', 'Passive', 'Alpine, yellow-bellied, ochre steppe bobak or dark brown (rare). It sniffs, gnaws, cleans its face, scratches, flicks its tail and lies down; it stands up to watch and whistle.'),
- 'liebre_artica': ('Snow', 'Carrots', 'Passive', 'White in the snow and brown away from it.'),
+ 'liebre_artica': ('Snow', 'Carrots', 'Passive', 'Winter white, summer grey-brown, moulting (patchy) or blue-grey. It changes coat with the biome. It sniffs, listens, cleans its face, gnaws, scratches and stretches; it still flees in long leaps.'),
  'kiwi': ('Forests', 'Worms', 'Passive, tameable', 'Cannot fly. Sleeps by day and looks for worms at night.'),
  'casuario': ('Jungles', 'Fruit', 'Neutral', 'The most dangerous bird: kicks with a dagger-like claw.'),
  'pelicano': ('Beaches and mangroves', 'Fish', 'Passive', 'Fishes with the pouch in its beak.'),

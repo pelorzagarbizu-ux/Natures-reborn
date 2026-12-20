@@ -111,7 +111,6 @@ public class LiebreArtica extends AnimalBase {
 
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
-	@Override public int variantes() { return 2; }
 	@Override protected double velocidadHuida() { return 2.0; }
 
 	@Override
@@ -122,6 +121,11 @@ public class LiebreArtica extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = this.variante() == 3 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		if (this.tickCount % 200 == 0) {   // muda de pelaje
 			int v = this.elegirVariante();
 			if (v != this.variante()) {
@@ -143,6 +147,46 @@ public class LiebreArtica extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return i == 1 && !this.onGround() && !this.isInWater() ? 1.0F : 0.0F;
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, ESCUCHAR = 2, LIMPIARSE_CARA = 3, ROER = 4, RASCARSE = 5, ESTIRARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 48 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESCUCHAR, 100);
+		} else if (dado >= 48 && dado < 66 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(LIMPIARSE_CARA, 90);
+		} else if (dado >= 66 && dado < 84 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ROER, 110);
+		} else if (dado >= 84 && dado < 98 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 98 && dado < 110 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.2F, 1.8F);
+			}
+		}
+		if (accion == ROER) {
+			if (pasados % 12 == 6) {
+				this.playSound(SoundEvents.RABBIT_AMBIENT, 0.2F, 1.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { if (this.level().getBiome(this.blockPosition()).is(BiomeTags.SPAWNS_SNOW_FOXES)) return 0; int h = this.getUUID().hashCode() & 7; return h < 4 ? 1 : h < 6 ? 2 : h < 7 ? 3 : 1; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {
