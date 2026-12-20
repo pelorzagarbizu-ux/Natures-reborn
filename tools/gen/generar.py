@@ -41,7 +41,7 @@ ANIMALES = {
     'tucan': ('TucanLayer', {'variantes': 4}),
     'camaleon': ('CamaleonLayer', {'variantes': 4}),
     'cocodrilo': ('CocodriloLayer', {'variantes': 4}),
-    'capibara': ('CapibaraLayer', {}),
+    'capibara': ('CapibaraLayer', {'variantes': 4}),
     'ornitorrinco': ('OrnitorrincoLayer', {'variantes': 4}),
     'tiburon': ('TiburonLayer', {'variantes': 4}),
     'pulpo': ('PulpoLayer', {'variantes': 4}),
