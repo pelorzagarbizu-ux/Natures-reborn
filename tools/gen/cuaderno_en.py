@@ -73,7 +73,7 @@ EN = {
  'fenec': ('Deserts', 'Crickets and worms', 'Passive, tameable', 'Light sand, reddish gold, pale white or dark tan (rare). It swivels its ears like radars, sniffs, scratches, shakes off sand, stretches and lies down; it digs with its front paws.'),
  'pangolin': ('Savanna and jungle', 'Crickets and worms', 'Passive', 'Olive brown, reddish, lead grey (the giant) or pink albino (rare). It sniffs, digs with its claws, rises on its hind legs, shakes its scales, scratches and keeps watch; it curls into an armoured ball.'),
  'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Black crested, brown Indian, Cape (very white) or albino (rare). It sniffs, gnaws, rattles its quills, scratches, keeps watch and lies down; when angry it raises its quills.'),
- 'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Screeches loudly and eats even the bones.'),
+ 'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Black with a white stripe, double white patch, grey-brown or albino (rare). It sniffs, snarls with its mouth open, listens, scratches, stretches and lies down; it still screeches when attacking.'),
  'wombat': ('Plateaus', 'Wheat and carrots', 'Passive', 'Digs burrows and makes cube-shaped droppings.'),
  'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Lays eggs. Buries itself when scared.'),
  'tejon_miel': ('Savannas', 'Honey', 'Neutral, fearless', 'Raids beehives and venom does not affect it.'),

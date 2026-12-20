@@ -128,6 +128,11 @@ public class DemonioTasmania extends AnimalBase {
 	@Override
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
+		double talla = 1.0F;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
 		// se come los huesos del suelo y se cura
 		if (this.tickCount % 20 == 0) {
 			for (ItemEntity it : Util.cerca(this, ItemEntity.class, 6)) {
@@ -145,6 +150,46 @@ public class DemonioTasmania extends AnimalBase {
 			}
 		}
 	}
+
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, GRUNIR = 2, ESCUCHAR = 3, RASCARSE = 4, ESTIRARSE = 5, TUMBARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(GRUNIR, 80);
+		} else if (dado >= 44 && dado < 64 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESCUCHAR, 90);
+		} else if (dado >= 64 && dado < 78 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 78 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ESTIRARSE, 110);
+		} else if (dado >= 90 && dado < 114 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 1.5F);
+			}
+		}
+		if (accion == GRUNIR) {
+			if (pasados % 16 == 6) {
+				this.playSound(SoundEvents.FOX_AGGRO, 0.4F, 0.6F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
 
 	@Override
 	public boolean isFood(final ItemStack s) {

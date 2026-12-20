@@ -120,7 +120,7 @@ ANIMALES = {
     'fenec': ('FenecLayer', {'variantes': 4}),
     'pangolin': ('PangolinLayer', {'variantes': 4}),
     'puercoespin': ('PuercoespinLayer', {'variantes': 4}),
-    'demonio_tasmania': ('DemonioTasmaniaLayer', {}),
+    'demonio_tasmania': ('DemonioTasmaniaLayer', {'variantes': 4}),
     'wombat': ('WombatLayer', {}),
     'equidna': ('EquidnaLayer', {}),
     'tejon_miel': ('TejonMielLayer', {}),
