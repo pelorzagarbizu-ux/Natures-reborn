@@ -147,6 +147,7 @@ public final class CuadernoDatos {
 		ORDEN.add("cangrejo");
 		ORDEN.add("topo_nariz_estrellada");
 		ORDEN.add("rata_topo_desnuda");
+		ORDEN.add("geco_leopardo");
 		TOTAL = ORDEN.size();
 	}
 }
