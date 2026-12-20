@@ -15,7 +15,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -622,7 +622,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	@SuppressWarnings("unchecked")
 	@Override
 	public @Nullable AgeableMob getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
-		AgeableMob cria = ((EntityType<? extends AgeableMob>) this.getType()).create(level, EntitySpawnReason.BREEDING);
+		AgeableMob cria = ((EntityType<? extends AgeableMob>) this.getType()).create(level, MobSpawnType.BREEDING);
 		// la cría sale a su padre o a su madre
 		if (cria instanceof AnimalBase a && this.variantes() > 1) {
 			AnimalBase de = partner instanceof AnimalBase otro && this.random.nextBoolean() ? otro : this;

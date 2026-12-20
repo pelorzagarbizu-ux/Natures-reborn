@@ -318,13 +318,13 @@ public final class ModEntities {
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
 	private static <T extends Mob> boolean reglasAgua(final EntityType<T> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
-			final net.minecraft.world.entity.EntitySpawnReason razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
+			final net.minecraft.world.entity.MobSpawnType razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
 		return nivel.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() < nivel.getSeaLevel() - 3;
 	}
 
 	/** El calamar gigante solo aparece en agua profunda, lejos de la superficie. */
 	private static <T extends Mob> boolean reglasProfundo(final EntityType<T> tipo, final net.minecraft.world.level.ServerLevelAccessor nivel,
-			final net.minecraft.world.entity.EntitySpawnReason razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
+			final net.minecraft.world.entity.MobSpawnType razon, final net.minecraft.core.BlockPos pos, final net.minecraft.util.RandomSource rnd) {
 		return nivel.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && pos.getY() < nivel.getSeaLevel() - 15;
 	}
 

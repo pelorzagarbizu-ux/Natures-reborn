@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -131,7 +131,7 @@ public final class PresaCastor {
 		// la familia
 		List<UUID> animales = new ArrayList<>();
 		for (int i = 0; i < tam.familia; i++) {
-			Castor c = ModEntities.CASTOR.create(level, natural ? EntitySpawnReason.STRUCTURE : EntitySpawnReason.COMMAND);
+			Castor c = ModEntities.CASTOR.create(level, natural ? MobSpawnType.STRUCTURE : MobSpawnType.COMMAND);
 			if (c == null) {
 				continue;
 			}
@@ -146,7 +146,7 @@ public final class PresaCastor {
 		}
 		// a veces un ornitorrinco vive en el remanso
 		if (rnd.nextInt(3) == 0) {
-			Ornitorrinco o = ModEntities.ORNITORRINCO.create(level, EntitySpawnReason.STRUCTURE);
+			Ornitorrinco o = ModEntities.ORNITORRINCO.create(level, MobSpawnType.STRUCTURE);
 			if (o != null) {
 				o.snapTo(agua.getX() + 0.5, sup, agua.getZ() + 0.5, 0, 0);
 				level.addFreshEntity(o);

@@ -17,7 +17,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
@@ -374,7 +374,7 @@ public class Erizo extends TamableAnimal {
 
 	@Override
 	public @Nullable Erizo getBreedOffspring(final ServerLevel level, final AgeableMob partner) {
-		Erizo cria = ModEntities.ERIZO.create(level, EntitySpawnReason.BREEDING);
+		Erizo cria = ModEntities.ERIZO.create(level, MobSpawnType.BREEDING);
 		if (cria != null) {
 			Erizo madre = partner instanceof Erizo otro && this.random.nextBoolean() ? otro : this;
 			cria.fijarVariante(madre.variante());

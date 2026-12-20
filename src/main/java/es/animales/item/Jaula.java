@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -78,7 +78,7 @@ public class Jaula extends Item {
 			CompoundTag t = stack.get(DataComponents.CUSTOM_DATA).copyTag();
 			Optional<EntityType<?>> tipo = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(t.getStringOr("animal", "")));
 			BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
-			if (tipo.isPresent() && tipo.get().create(sl, EntitySpawnReason.BUCKET) instanceof net.minecraft.world.entity.TamableAnimal a) {
+			if (tipo.isPresent() && tipo.get().create(sl, MobSpawnType.BUCKET) instanceof net.minecraft.world.entity.TamableAnimal a) {
 				a.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, ctx.getRotation() + 180, 0);
 				if (a instanceof AnimalBase ab) {
 					ab.fijarVariante(t.getIntOr("variante", 0));
