@@ -1,5 +1,7 @@
 package es.animales.block;
 
+import net.minecraft.world.ItemInteractionResult;
+
 import es.animales.ModItems;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -48,11 +50,11 @@ public class MesaCurtido extends Block {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
+	protected ItemInteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
 			final Player player, final InteractionHand hand, final BlockHitResult hit) {
 		Item resultado = recetas().get(stack.getItem());
 		if (resultado == null) {
-			return stack.isEmpty() ? InteractionResult.PASS : InteractionResult.TRY_WITH_EMPTY_HAND;
+			return stack.isEmpty() ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION_TO_DEFAULT_BLOCK_INTERACTION;
 		}
 		if (level instanceof ServerLevel sl) {
 			int n = player.isShiftKeyDown() ? stack.getCount() : 1;
@@ -67,7 +69,7 @@ public class MesaCurtido extends Block {
 			sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, origen), pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
 				12, 0.25, 0.05, 0.25, 0.05);
 		}
-		return InteractionResult.SUCCESS;
+		return ItemInteractionResult.SUCCESS;
 	}
 
 	@Override

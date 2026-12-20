@@ -1,6 +1,8 @@
 """Pasa el código de 26.3 Fabric (carpeta /tmp/orig, sin animales de cuevas) a 1.21.1 NeoForge.
 Uso: python3 tools/port/portar.py   (se puede repetir: vuelve a generar todo desde el origen)"""
 import os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import parches
 ORIG = '/tmp/orig/src'
 DEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main')
 DEST = os.path.normpath(DEST)
@@ -208,6 +210,66 @@ public final class S {
 '''
 
 
+def generar_tratos(orig_res, destj):
+    import json
+    base = os.path.join(orig_res, 'data', 'animales')
+    lineas = []
+    for n in range(1, 6):
+        ruta = os.path.join(base, 'tags', 'villager_trade', 'naturalista', 'level_%d.json' % n)
+        ids = json.load(open(ruta))['values'] if os.path.isfile(ruta) else []
+        lineas.append('\t\tcase %d -> java.util.List.of(' % n)
+        trozos = []
+        for i in ids:
+            t = json.load(open(os.path.join(base, 'villager_trade', i.split(':')[1] + '.json')))
+            trozos.append('\t\t\ttrato("%s", %d, "%s", %d, %d, %d, %sF)' % (
+                t['wants']['id'], t['wants'].get('count', 1), t['gives']['id'], t['gives'].get('count', 1),
+                t['max_uses'], t['xp'], t.get('reputation_discount', 0.05)))
+        lineas.append(',\n'.join(trozos) + '),')
+    codigo = '''package es.animales.port;
+
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.BasicItemListing;
+
+/** Intercambios del aldeano naturalista (generado desde los datos de la versión 26.3). */
+public final class TratosNaturalista {
+	private TratosNaturalista() {}
+
+	private static VillagerTrades.ItemListing trato(final String pide, final int nPide, final String da, final int nDa, final int usos, final int xp, final float desc) {
+		return new BasicItemListing(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(pide)), nPide),
+			new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(da)), nDa), usos, xp, desc);
+	}
+
+	public static List<VillagerTrades.ItemListing> nivel(final int n) {
+		return switch (n) {
+%s
+			default -> List.of();
+		};
+	}
+}
+''' % '\n'.join(lineas)
+    d = os.path.join(destj, 'es', 'animales', 'port')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'TratosNaturalista.java'), 'w').write(codigo)
+
+
+def parches_archivos(destj):
+    parches.aplicar(destj)
+
+
+def copiar_manuales(destj):
+    raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manual')
+    for r, _, fs in os.walk(raiz):
+        for f in fs:
+            rel = os.path.relpath(os.path.join(r, f), raiz)
+            salida = os.path.join(destj, rel)
+            os.makedirs(os.path.dirname(salida), exist_ok=True)
+            shutil.copy(os.path.join(r, f), salida)
+
+
 def main():
     destj = os.path.join(DEST, 'java')
     if os.path.isdir(destj):
@@ -227,6 +289,9 @@ def main():
     open(os.path.join(shim, 'ValueOutput.java'), 'w').write(VALUE_OUTPUT)
     open(os.path.join(shim, 'S.java'), 'w').write(SHIM_S)
     generar_etiqueta_agua(destj)
+    generar_tratos(os.path.join(ORIG, 'main', 'resources'), destj)
+    parches_archivos(destj)
+    copiar_manuales(destj)
     print('java copiado')
 
 

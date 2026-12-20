@@ -22,12 +22,12 @@ public class CanaNutria extends FishingRodItem {
 	}
 
 	@Override
-	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+	public net.minecraft.world.InteractionResultHolder<ItemStack> use(final Level level, final Player player, final InteractionHand hand) {
 		ItemStack caña = player.getItemInHand(hand);
 		if (player.fishing != null) {
 			return super.use(level, player, hand);
 		}
 		Cebo.lanzar(level, player, hand, 200, 1);
-		return InteractionResult.SUCCESS;
+		return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 	}
 }

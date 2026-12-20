@@ -1,5 +1,7 @@
 package es.animales.block;
 
+import net.minecraft.world.ItemInteractionResult;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +18,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -63,7 +65,7 @@ public class Pecera extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
+	protected ItemInteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
 			final Player player, final InteractionHand hand, final BlockHitResult hit) {
 		if (stack.getItem() instanceof MobBucketItem cubo) {
 			if (!level.isClientSide()) {
@@ -76,18 +78,17 @@ public class Pecera extends Block implements SimpleWaterloggedBlock {
 					player.setItemInHand(hand, new ItemStack(Items.BUCKET));
 				}
 			}
-			return InteractionResult.SUCCESS;
+			return ItemInteractionResult.SUCCESS;
 		}
-		return InteractionResult.TRY_WITH_EMPTY_HAND;
+		return ItemItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override
-	protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos,
-			final Direction dir, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random) {
+	protected BlockState updateShape(final BlockState state, final Direction dir, final BlockState neighbourState, final LevelAccessor level, final BlockPos pos, final BlockPos neighbourPos) {
 		if (state.getValue(WATERLOGGED)) {
-			ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+			level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
 		}
-		return super.updateShape(state, level, ticks, pos, dir, neighbourPos, neighbourState, random);
+		return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
 	}
 
 	@Override

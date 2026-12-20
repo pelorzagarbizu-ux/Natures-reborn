@@ -1,5 +1,9 @@
 package es.animales;
 
+import es.animales.port.BiomeSelectors;
+import es.animales.port.Registro;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
 import es.animales.entity.Erizo;
 import es.animales.entity.Castor;
 import es.animales.entity.Leon;
@@ -310,9 +314,8 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 
 	public static final ResourceKey<EntityType<?>> CLAVE_FLECHA = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id("flecha_aguila"));
-	public static final EntityType<es.animales.entity.FlechaAguila> FLECHA_AGUILA = Registry.register(BuiltInRegistries.ENTITY_TYPE, CLAVE_FLECHA,
-		EntityType.Builder.<es.animales.entity.FlechaAguila>of(es.animales.entity.FlechaAguila::new, MobCategory.MISC).noLootTable()
-			.sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build(CLAVE_FLECHA));
+	public static final EntityType<es.animales.entity.FlechaAguila> FLECHA_AGUILA = Registro.entidad(CLAVE_FLECHA.location(), EntityType.Builder.<es.animales.entity.FlechaAguila>of(es.animales.entity.FlechaAguila::new, MobCategory.MISC)
+			.sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build("flecha_aguila"));
 
 	private ModEntities() {}
 
@@ -333,16 +336,15 @@ public final class ModEntities {
 			final SpawnPlacementType colocacion, final SpawnPlacements.SpawnPredicate<T> reglas) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id(name));
 		Heightmap.Types altura = colocacion == SpawnPlacementTypes.IN_WATER ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
-			FabricEntityType.Builder.createMob(factory, cat, mob -> mob.spawnPlacement(colocacion, altura, reglas).defaultAttributes(atributos))
-				.sized(ancho, alto)
-				.eyeHeight(alto * 0.8F)
-				.clientTrackingRange(10)
-				.build(key));
+		final EntityType<T> tipo = Registro.entidad(key.location(), EntityType.Builder.of(factory, cat)
+			.sized(ancho, alto).eyeHeight(alto * 0.8F).clientTrackingRange(10).build(name));
+		Registro.ATRIBUTOS.add(ev -> ev.put(tipo, atributos.get().build()));
+		Registro.COLOCACIONES.add(ev -> ev.register(tipo, colocacion, altura, reglas, RegisterSpawnPlacementsEvent.Operation.REPLACE));
+		return tipo;
 	}
 
-	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<?> tipo, final int peso, final int min, final int max) {
-		BiomeModifications.addSpawn(donde, tipo.getCategory(), tipo, peso, min, max);
+	private static void aparece(final Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> donde, final EntityType<?> tipo, final int peso, final int min, final int max) {
+		es.animales.port.Spawns.add(donde, tipo.getCategory(), tipo, peso, min, max);
 	}
 
 	public static void init() {

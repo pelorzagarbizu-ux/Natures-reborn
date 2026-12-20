@@ -1,5 +1,8 @@
 package es.animales;
 
+import es.animales.port.Registro;
+import net.minecraft.world.item.ArmorItem;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
@@ -29,14 +32,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TridentItem;
-import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.item.equipment.EquipmentAsset;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class ModItems {
 	private static final List<Item> HUEVOS = new ArrayList<>();
@@ -48,25 +46,36 @@ public final class ModItems {
 	// ---- materiales de armadura y herramientas ----
 	private static TagKey<Item> etiqueta(final String n) { return TagKey.create(Registries.ITEM, AnimalesMod.id(n)); }
 
-	private static ResourceKey<EquipmentAsset> aspecto(final String n) { return ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalesMod.id(n)); }
+	public static final net.neoforged.neoforge.registries.DeferredRegister<ArmorMaterial> MATERIALES_ARMADURA =
+		net.neoforged.neoforge.registries.DeferredRegister.create(Registries.ARMOR_MATERIAL, AnimalesMod.MOD_ID);
+	private static final java.util.Map<Holder<ArmorMaterial>, Integer> DURABILIDAD = new java.util.HashMap<>();
 
-	private static java.util.Map<ArmorType, Integer> defensa(final int botas, final int pantalon, final int peto, final int casco) {
-		return java.util.Map.of(ArmorType.BOOTS, botas, ArmorType.LEGGINGS, pantalon, ArmorType.CHESTPLATE, peto, ArmorType.HELMET, casco,
-			ArmorType.BODY, peto);
+	/** Atributo extra de una pieza de armadura (velocidad, aire bajo el agua...). */
+	public record Extra(Holder<Attribute> atributo, net.minecraft.resources.ResourceLocation id, double valor,
+			AttributeModifier.Operation operacion, EquipmentSlotGroup ranura) {}
+
+	public static final java.util.Map<Item, Extra> EXTRAS = new java.util.HashMap<>();
+
+	private static java.util.Map<ArmorItem.Type, Integer> defensa(final int botas, final int pantalon, final int peto, final int casco) {
+		return java.util.Map.of(ArmorItem.Type.BOOTS, botas, ArmorItem.Type.LEGGINGS, pantalon, ArmorItem.Type.CHESTPLATE, peto, ArmorItem.Type.HELMET, casco,
+			ArmorItem.Type.BODY, peto);
 	}
 
-	public static final ArmorMaterial POLAR = new ArmorMaterial(14, defensa(1, 3, 4, 2), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 0.5F, 0.0F,
-		etiqueta("repara_polar"), aspecto("polar"));
-	public static final ArmorMaterial SABANA = new ArmorMaterial(13, defensa(1, 3, 4, 2), 16, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
-		etiqueta("repara_sabana"), aspecto("sabana"));
-	public static final ArmorMaterial ESCAMAS = new ArmorMaterial(18, defensa(2, 4, 5, 2), 12, SoundEvents.ARMOR_EQUIP_TURTLE, 1.0F, 0.0F,
-		etiqueta("repara_escamas"), aspecto("escamas"));
-	public static final ArmorMaterial COLOSO = new ArmorMaterial(26, defensa(3, 6, 7, 3), 9, SoundEvents.ARMOR_EQUIP_IRON, 2.5F, 0.15F,
-		etiqueta("repara_coloso"), aspecto("coloso"));
-	public static final ArmorMaterial PLUMAS = new ArmorMaterial(9, defensa(1, 1, 1, 1), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
-		etiqueta("repara_plumas"), aspecto("plumas"));
-	public static final ToolMaterial MAT_CASTOR = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 500, 9.0F, 2.0F, 14, etiqueta("repara_diente"));
-	public static final ToolMaterial MAT_TIBURON = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 300, 6.0F, 2.0F, 14, etiqueta("repara_diente"));
+	private static Holder<ArmorMaterial> armaduraMat(final String nombre, final int durabilidad, final java.util.Map<ArmorItem.Type, Integer> def,
+			final int encantamiento, final Holder<net.minecraft.sounds.SoundEvent> sonido, final float dureza, final float retroceso, final String repara) {
+		Holder<ArmorMaterial> h = MATERIALES_ARMADURA.register(nombre, () -> new ArmorMaterial(def, encantamiento, sonido,
+			() -> net.minecraft.world.item.crafting.Ingredient.of(etiqueta(repara)), List.of(new ArmorMaterial.Layer(AnimalesMod.id(nombre))), dureza, retroceso));
+		DURABILIDAD.put(h, durabilidad);
+		return h;
+	}
+
+	public static final Holder<ArmorMaterial> POLAR = armaduraMat("polar", 14, defensa(1, 3, 4, 2), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 0.5F, 0.0F, "repara_polar");
+	public static final Holder<ArmorMaterial> SABANA = armaduraMat("sabana", 13, defensa(1, 3, 4, 2), 16, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, "repara_sabana");
+	public static final Holder<ArmorMaterial> ESCAMAS = armaduraMat("escamas", 18, defensa(2, 4, 5, 2), 12, SoundEvents.ARMOR_EQUIP_TURTLE, 1.0F, 0.0F, "repara_escamas");
+	public static final Holder<ArmorMaterial> COLOSO = armaduraMat("coloso", 26, defensa(3, 6, 7, 3), 9, SoundEvents.ARMOR_EQUIP_IRON, 2.5F, 0.15F, "repara_coloso");
+	public static final Holder<ArmorMaterial> PLUMAS = armaduraMat("plumas", 9, defensa(1, 1, 1, 1), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, "repara_plumas");
+	public static final net.minecraft.world.item.Tier MAT_CASTOR = new net.neoforged.neoforge.common.SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 500, 9.0F, 2.0F, 14, () -> net.minecraft.world.item.crafting.Ingredient.of(etiqueta("repara_diente")));
+	public static final net.minecraft.world.item.Tier MAT_TIBURON = new net.neoforged.neoforge.common.SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 300, 6.0F, 2.0F, 14, () -> net.minecraft.world.item.crafting.Ingredient.of(etiqueta("repara_diente")));
 
 	// ---- lo que sueltan los animales (su uso se decidirá más adelante) ----
 	public static final Item PUAS_ERIZO = material("puas_erizo");
@@ -119,43 +128,38 @@ public final class ModItems {
 	public static final Item PESCADO_AHUMADO = comida("pescado_ahumado", 7, 0.8F);
 
 	// ---- herramientas y armas ----
-	public static final Item HACHA_CASTOR = herramienta("hacha_castor", Item::new, p -> p.axe(MAT_CASTOR, 6.0F, -3.0F));
-	public static final Item CANA_NUTRIA = herramienta("cana_nutria", CanaNutria::new, p -> p.durability(160).enchantable(1));
-	public static final Item DAGA_TIBURON = arma("daga_tiburon", Item::new, p -> p.sword(MAT_TIBURON, 2.0F, -1.6F));
+	public static final Item HACHA_CASTOR = herramienta("hacha_castor", p -> new net.minecraft.world.item.AxeItem(MAT_CASTOR, p.attributes(net.minecraft.world.item.AxeItem.createAttributes(MAT_CASTOR, 6.0F, -3.0F))), p -> p);
+	public static final Item CANA_NUTRIA = herramienta("cana_nutria", CanaNutria::new, p -> p.durability(160));
+	public static final Item DAGA_TIBURON = arma("daga_tiburon", p -> new net.minecraft.world.item.SwordItem(MAT_TIBURON, p.attributes(net.minecraft.world.item.SwordItem.createAttributes(MAT_TIBURON, 2, -1.6F))), p -> p);
 	public static final Item ARPON_MORSA = arma("arpon_morsa", TridentItem::new, p -> p.rarity(Rarity.UNCOMMON).durability(200)
-		.attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()).enchantable(1));
+		.attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()));
 	public static final Item FLECHA_AGUILA = arma("flecha_aguila", FlechaAguilaItem::new, p -> p);
-	public static final Item ESCUDO_CAPARAZON = arma("escudo_caparazon", Item::new, p -> p.durability(600).repairable(etiqueta("repara_caparazon"))
-		.equippable(EquipmentSlot.OFFHAND).enchantable(1)
-		.component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.25F, 0.8F,
-			List.of(new BlocksAttacks.DamageReduction(100.0F, Optional.empty(), 0.0F, 1.0F)),
-			new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 0.6F), Optional.empty(),
-			Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK))));
+	public static final Item ESCUDO_CAPARAZON = arma("escudo_caparazon", net.minecraft.world.item.ShieldItem::new, p -> p.durability(600));
 
 	// ---- armaduras ----
-	public static final Item CASCO_POLAR = armadura("casco_polar", POLAR, ArmorType.HELMET, null, 0);
-	public static final Item PETO_POLAR = armadura("peto_polar", POLAR, ArmorType.CHESTPLATE, null, 0);
-	public static final Item PANTALON_POLAR = armadura("pantalon_polar", POLAR, ArmorType.LEGGINGS, null, 0);
-	public static final Item BOTAS_POLAR = armadura("botas_polar", POLAR, ArmorType.BOOTS, null, 0);
-	public static final Item CASCO_SABANA = armadura("casco_sabana", SABANA, ArmorType.HELMET, Attributes.MOVEMENT_SPEED, 0.04);
-	public static final Item PETO_SABANA = armadura("peto_sabana", SABANA, ArmorType.CHESTPLATE, Attributes.MOVEMENT_SPEED, 0.04);
-	public static final Item PANTALON_SABANA = armadura("pantalon_sabana", SABANA, ArmorType.LEGGINGS, Attributes.MOVEMENT_SPEED, 0.04);
-	public static final Item BOTAS_SABANA = armadura("botas_sabana", SABANA, ArmorType.BOOTS, Attributes.MOVEMENT_SPEED, 0.04);
-	public static final Item CASCO_ESCAMAS = armadura("casco_escamas", ESCAMAS, ArmorType.HELMET, Attributes.OXYGEN_BONUS, 1.0);
-	public static final Item PETO_ESCAMAS = armadura("peto_escamas", ESCAMAS, ArmorType.CHESTPLATE, Attributes.OXYGEN_BONUS, 1.0);
-	public static final Item PANTALON_ESCAMAS = armadura("pantalon_escamas", ESCAMAS, ArmorType.LEGGINGS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
-	public static final Item BOTAS_ESCAMAS = armadura("botas_escamas", ESCAMAS, ArmorType.BOOTS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
-	public static final Item CASCO_COLOSO = armadura("casco_coloso", COLOSO, ArmorType.HELMET, Attributes.MOVEMENT_SPEED, -0.03);
-	public static final Item PETO_COLOSO = armadura("peto_coloso", COLOSO, ArmorType.CHESTPLATE, Attributes.MOVEMENT_SPEED, -0.03);
-	public static final Item PANTALON_COLOSO = armadura("pantalon_coloso", COLOSO, ArmorType.LEGGINGS, Attributes.MOVEMENT_SPEED, -0.03);
-	public static final Item BOTAS_COLOSO = armadura("botas_coloso", COLOSO, ArmorType.BOOTS, Attributes.MOVEMENT_SPEED, -0.03);
-	public static final Item BOTAS_PLUMAS = armadura("botas_plumas", PLUMAS, ArmorType.BOOTS, null, 0);
+	public static final Item CASCO_POLAR = armadura("casco_polar", POLAR, ArmorItem.Type.HELMET, null, 0);
+	public static final Item PETO_POLAR = armadura("peto_polar", POLAR, ArmorItem.Type.CHESTPLATE, null, 0);
+	public static final Item PANTALON_POLAR = armadura("pantalon_polar", POLAR, ArmorItem.Type.LEGGINGS, null, 0);
+	public static final Item BOTAS_POLAR = armadura("botas_polar", POLAR, ArmorItem.Type.BOOTS, null, 0);
+	public static final Item CASCO_SABANA = armadura("casco_sabana", SABANA, ArmorItem.Type.HELMET, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item PETO_SABANA = armadura("peto_sabana", SABANA, ArmorItem.Type.CHESTPLATE, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item PANTALON_SABANA = armadura("pantalon_sabana", SABANA, ArmorItem.Type.LEGGINGS, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item BOTAS_SABANA = armadura("botas_sabana", SABANA, ArmorItem.Type.BOOTS, Attributes.MOVEMENT_SPEED, 0.04);
+	public static final Item CASCO_ESCAMAS = armadura("casco_escamas", ESCAMAS, ArmorItem.Type.HELMET, Attributes.OXYGEN_BONUS, 1.0);
+	public static final Item PETO_ESCAMAS = armadura("peto_escamas", ESCAMAS, ArmorItem.Type.CHESTPLATE, Attributes.OXYGEN_BONUS, 1.0);
+	public static final Item PANTALON_ESCAMAS = armadura("pantalon_escamas", ESCAMAS, ArmorItem.Type.LEGGINGS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
+	public static final Item BOTAS_ESCAMAS = armadura("botas_escamas", ESCAMAS, ArmorItem.Type.BOOTS, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.15);
+	public static final Item CASCO_COLOSO = armadura("casco_coloso", COLOSO, ArmorItem.Type.HELMET, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item PETO_COLOSO = armadura("peto_coloso", COLOSO, ArmorItem.Type.CHESTPLATE, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item PANTALON_COLOSO = armadura("pantalon_coloso", COLOSO, ArmorItem.Type.LEGGINGS, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item BOTAS_COLOSO = armadura("botas_coloso", COLOSO, ArmorItem.Type.BOOTS, Attributes.MOVEMENT_SPEED, -0.03);
+	public static final Item BOTAS_PLUMAS = armadura("botas_plumas", PLUMAS, ArmorItem.Type.BOOTS, null, 0);
 
 	// ---- bloques ----
-	public static final Item MESA_CURTIDO = registrarCon("mesa_curtido", p -> new BlockItem(ModBlocks.MESA_CURTIDO, p.useBlockDescriptionPrefix()), p -> p);
-	public static final Item PECERA = registrarCon("pecera", p -> new BlockItem(ModBlocks.PECERA, p.useBlockDescriptionPrefix()), p -> p);
-	public static final Item NASA = registrarCon("nasa", p -> new BlockItem(ModBlocks.NASA, p.useBlockDescriptionPrefix()), p -> p);
-	public static final Item COMEDERO = registrarCon("comedero", p -> new BlockItem(ModBlocks.COMEDERO, p.useBlockDescriptionPrefix()), p -> p);
+	public static final Item MESA_CURTIDO = registrarCon("mesa_curtido", p -> new BlockItem(ModBlocks.MESA_CURTIDO, p), p -> p);
+	public static final Item PECERA = registrarCon("pecera", p -> new BlockItem(ModBlocks.PECERA, p), p -> p);
+	public static final Item NASA = registrarCon("nasa", p -> new BlockItem(ModBlocks.NASA, p), p -> p);
+	public static final Item COMEDERO = registrarCon("comedero", p -> new BlockItem(ModBlocks.COMEDERO, p), p -> p);
 
 	// ---- funciones para cuidar animales ----
 	public static final Item SILBATO = herramienta("silbato", es.animales.item.Silbato::new, p -> p.stacksTo(1));
@@ -331,18 +335,22 @@ public final class ModItems {
 
 	private ModItems() {}
 
-	private static Item registrar(final String name, final UnaryOperator<Item.Properties> props, final boolean esHuevo) {
-		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AnimalesMod.id(name));
-		Item.Properties p = props.apply(new Item.Properties()).setId(key);
-		return Registry.register(BuiltInRegistries.ITEM, key, esHuevo ? new SpawnEggItem(p) : new Item(p));
+	private static int color(final String n, final int base) {
+		int h = n.hashCode() * 0x9E3779B1 ^ base;
+		return 0x303030 + (h & 0x9F9F9F);
+	}
+
+	private static Item registrar(final String name, final UnaryOperator<Item.Properties> props, final EntityType<? extends net.minecraft.world.entity.Mob> huevo) {
+		Item.Properties p = props.apply(new Item.Properties());
+		Item i = huevo != null ? new SpawnEggItem(huevo, color(name, 0x3C1), color(name, 0x7A9), p) : new Item(p);
+		return Registro.objeto(AnimalesMod.id(name), i);
 	}
 
 	private static Item registrarCon(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
-		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AnimalesMod.id(name));
-		return Registry.register(BuiltInRegistries.ITEM, key, fabrica.apply(props.apply(new Item.Properties()).setId(key)));
+		return Registro.objeto(AnimalesMod.id(name), fabrica.apply(props.apply(new Item.Properties())));
 	}
 
-	private static Item herramienta(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
+		private static Item herramienta(final String name, final Function<Item.Properties, Item> fabrica, final UnaryOperator<Item.Properties> props) {
 		Item i = registrarCon(name, fabrica, props);
 		HERRAMIENTAS.add(i);
 		return i;
@@ -355,21 +363,16 @@ public final class ModItems {
 	}
 
 	/** Pieza de armadura con un atributo extra opcional (velocidad, aire bajo el agua...). */
-	private static Item armadura(final String name, final ArmorMaterial mat, final ArmorType tipo, final Holder<Attribute> extra, final double valor) {
-		return arma(name, Item::new, p -> {
-			Item.Properties q = p.humanoidArmor(mat, tipo);
-			if (extra != null) {
-				ItemAttributeModifiers mods = mat.createAttributes(tipo).withModifierAdded(extra,
-					new AttributeModifier(AnimalesMod.id(name), valor, extra == Attributes.MOVEMENT_SPEED
-						? AttributeModifier.Operation.ADD_MULTIPLIED_BASE : AttributeModifier.Operation.ADD_VALUE),
-					EquipmentSlotGroup.bySlot(tipo.getSlot()));
-				q = q.attributes(mods);
-			}
-			return q;
-		});
+	private static Item armadura(final String name, final Holder<ArmorMaterial> mat, final ArmorItem.Type tipo, final Holder<Attribute> extra, final double valor) {
+		Item i = arma(name, p -> new ArmorItem(mat, tipo, p.durability(tipo.getDurability(DURABILIDAD.get(mat)))), p -> p);
+		if (extra != null) {
+			EXTRAS.put(i, new Extra(extra, AnimalesMod.id(name), valor, extra == Attributes.MOVEMENT_SPEED
+				? AttributeModifier.Operation.ADD_MULTIPLIED_BASE : AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.bySlot(tipo.getSlot())));
+		}
+		return i;
 	}
 
-	public static int piezasPuestas(final net.minecraft.world.entity.LivingEntity e, final Item... piezas) {
+		public static int piezasPuestas(final net.minecraft.world.entity.LivingEntity e, final Item... piezas) {
 		int n = 0;
 		for (EquipmentSlot s : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET }) {
 			ItemStack st = e.getItemBySlot(s);
@@ -383,19 +386,19 @@ public final class ModItems {
 	}
 
 	private static Item material(final String name) {
-		Item i = registrar(name, p -> p, false);
+		Item i = registrar(name, p -> p, null);
 		MATERIALES.add(i);
 		return i;
 	}
 
 	private static Item comida(final String name, final int nutricion, final float saturacion) {
-		Item i = registrar(name, p -> p.food(new FoodProperties.Builder().nutrition(nutricion).saturationModifier(saturacion).build()), false);
+		Item i = registrar(name, p -> p.food(new FoodProperties.Builder().nutrition(nutricion).saturationModifier(saturacion).build()), null);
 		COMIDA.add(i);
 		return i;
 	}
 
 	static Item huevo(final String animal, final EntityType<?> type) {
-		Item i = registrar(animal + "_spawn_egg", p -> p.spawnEgg(type), true);
+		Item i = registrar(animal + "_spawn_egg", p -> p, (EntityType<? extends net.minecraft.world.entity.Mob>) type);
 		HUEVOS.add(i);
 		return i;
 	}
@@ -405,24 +408,28 @@ public final class ModItems {
 
 	public static void init() {
 		// pestaña propia en el modo creativo, con todo ordenado por tipo
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PESTANA,
-			net.minecraft.world.item.CreativeModeTab.builder(net.minecraft.world.item.CreativeModeTab.Row.TOP, 0)
-				.title(net.minecraft.network.chat.Component.translatable("itemGroup.animales"))
-				.icon(() -> new ItemStack(CUADERNO))
-				.displayItems((params, out) -> {
-					MATERIALES.forEach(out::accept);
-					COMIDA.forEach(out::accept);
-					HERRAMIENTAS.stream().filter(i -> !CUBOS.containsValue(i)).forEach(out::accept);
-					COMBATE.forEach(out::accept);
-					out.accept(MESA_CURTIDO);
-					out.accept(PECERA);
-					out.accept(NASA);
-					out.accept(COMEDERO);
-					HUEVOS.forEach(out::accept);
-					CUBOS.values().forEach(out::accept);
-				})
-				.build());
-		// los huevos generadores también en la pestaña de huevos de Minecraft
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> HUEVOS.forEach(tab::accept));
+		Registro.PESTANAS.put(PESTANA.location(), net.minecraft.world.item.CreativeModeTab.builder()
+			.title(net.minecraft.network.chat.Component.translatable("itemGroup.animales"))
+			.icon(() -> new ItemStack(CUADERNO))
+			.displayItems((params, out) -> {
+				MATERIALES.forEach(out::accept);
+				COMIDA.forEach(out::accept);
+				HERRAMIENTAS.stream().filter(i -> !CUBOS.containsValue(i)).forEach(out::accept);
+				COMBATE.forEach(out::accept);
+				out.accept(MESA_CURTIDO);
+				out.accept(PECERA);
+				out.accept(NASA);
+				out.accept(COMEDERO);
+				HUEVOS.forEach(out::accept);
+				CUBOS.values().forEach(out::accept);
+			})
+			.build());
+	}
+
+	/** Los huevos generadores también en la pestaña de huevos de Minecraft. */
+	public static void alConstruirPestana(final net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) {
+		if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+			HUEVOS.forEach(e::accept);
+		}
 	}
 }

@@ -47,10 +47,10 @@ public class Cuaderno extends Item {
 	}
 
 	@Override
-	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+	public net.minecraft.world.InteractionResultHolder<ItemStack> use(final Level level, final Player player, final InteractionHand hand) {
 		ItemStack s = player.getItemInHand(hand);
 		if (level.isClientSide()) {
-			return InteractionResult.SUCCESS;
+			return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 		}
 		Set<String> vistos = vistos(s);
 		int antes = vistos.size();
@@ -74,7 +74,7 @@ public class Cuaderno extends Item {
 		if (player instanceof ServerPlayer sp) {
 			sp.openItemGui(s, hand);
 		}
-		return InteractionResult.SUCCESS;
+		return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 	}
 
 	private static final String[] CAMPOS = { "vive", "come", "caracter", "suelta" };

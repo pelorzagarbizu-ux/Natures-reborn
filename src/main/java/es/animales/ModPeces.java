@@ -1,5 +1,9 @@
 package es.animales;
 
+import es.animales.port.BiomeSelectors;
+import es.animales.port.Registro;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
 import es.animales.entity.Pez;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -65,23 +69,23 @@ public final class ModPeces {
 
 	private static EntityType<Pez> pez(final String id, final float ancho, final float alto, final int largo) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, AnimalesMod.id(id));
-		EntityType<Pez> t = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
-			FabricEntityType.Builder.createMob(Pez::new, MobCategory.WATER_AMBIENT,
-					mob -> mob.spawnPlacement(SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-						WaterAnimal::checkSurfaceWaterAnimalSpawnRules).defaultAttributes(() -> Pez.atributos(id, largo)))
-				.sized(ancho, alto).eyeHeight(alto * 0.65F).clientTrackingRange(4).build(key));
+		EntityType<Pez> t = Registro.entidad(key.location(), EntityType.Builder.of(Pez::new, MobCategory.WATER_AMBIENT)
+			.sized(ancho, alto).eyeHeight(alto * 0.65F).clientTrackingRange(4).build(id));
+		Registro.ATRIBUTOS.add(ev -> ev.put(t, Pez.atributos(id, largo).build()));
+		Registro.COLOCACIONES.add(ev -> ev.register(t, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+			WaterAnimal::checkSurfaceWaterAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
 		Pez.ESPECIE.put(t, id);
 		TODOS.put(id, t);
 		return t;
 	}
 
 	@SafeVarargs
-	private static Predicate<BiomeSelectionContext> oceano(final ResourceKey<net.minecraft.world.level.biome.Biome>... biomas) {
+	private static Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> oceano(final ResourceKey<net.minecraft.world.level.biome.Biome>... biomas) {
 		return BiomeSelectors.includeByKey(biomas);
 	}
 
-	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<Pez> tipo, final int peso, final int min, final int max) {
-		BiomeModifications.addSpawn(donde, MobCategory.WATER_AMBIENT, tipo, peso, min, max);
+	private static void aparece(final Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> donde, final EntityType<Pez> tipo, final int peso, final int min, final int max) {
+		es.animales.port.Spawns.add(donde, MobCategory.WATER_AMBIENT, tipo, peso, min, max);
 	}
 
 	public static void init() {

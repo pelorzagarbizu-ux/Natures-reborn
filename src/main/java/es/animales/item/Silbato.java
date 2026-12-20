@@ -22,7 +22,7 @@ public class Silbato extends Item {
 	}
 
 	@Override
-	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+	public net.minecraft.world.InteractionResultHolder<ItemStack> use(final Level level, final Player player, final InteractionHand hand) {
 		level.playSound(null, player.blockPosition(), es.animales.port.S.v(SoundEvents.NOTE_BLOCK_FLUTE), SoundSource.PLAYERS, 1.5F, 1.8F);
 		if (level instanceof ServerLevel) {
 			int n = 0;
@@ -51,6 +51,6 @@ public class Silbato extends Item {
 				: "animales.silbato.llamados", n), true);
 			player.getCooldowns().addCooldown(player.getItemInHand(hand), 40);
 		}
-		return InteractionResult.SUCCESS;
+		return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 	}
 }

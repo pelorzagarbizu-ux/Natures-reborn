@@ -1,5 +1,7 @@
 package es.animales.block;
 
+import net.minecraft.world.ItemInteractionResult;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -45,7 +47,7 @@ public class Comedero extends Block {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
+	protected ItemInteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos,
 			final Player player, final InteractionHand hand, final BlockHitResult hit) {
 		if (stack.has(DataComponents.FOOD) && state.getValue(COMIDA) < 4) {
 			if (!level.isClientSide()) {
@@ -53,9 +55,9 @@ public class Comedero extends Block {
 				level.setBlock(pos, state.setValue(COMIDA, state.getValue(COMIDA) + 1), 3);
 				level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
-			return InteractionResult.SUCCESS;
+			return ItemInteractionResult.SUCCESS;
 		}
-		return InteractionResult.TRY_WITH_EMPTY_HAND;
+		return ItemItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	/** Lo llama cada animal domesticado de vez en cuando: si hay un comedero con comida cerca y está herido, come. */
