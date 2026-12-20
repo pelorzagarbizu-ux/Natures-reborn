@@ -2,6 +2,7 @@ package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
 import es.animales.entity.Nutria;
+import es.animales.entity.Nutria;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -73,6 +74,58 @@ public class NutriaModel extends AnimalModel {
 			this.head.xRot += (0.5F + Mth.sin(t * 1.4F) * 0.15F) * e;
 			this.rf.xRot -= 1.2F * e; this.lf.xRot -= 1.2F * e;
 			this.rf.y -= 2F * e; this.lf.y -= 2F * e;
+		}
+	}
+
+	/** Las posturas propias (generadas por tools/gen/acciones.py). */
+	private void accion(final AnimalRenderState s) {
+		float e = s.pesoAccion, t = s.edadAccion;
+		head.yRot *= 1 - e;
+		switch (s.accion) {
+			case Nutria.ERGUIRSE -> {
+				body.xRot += (-0.5F) * e;
+				body.y += (0.5F) * e;
+				head.y += (-2.5F) * e;
+				head.yRot += (0.5F * Mth.sin(t * 0.8F)) * e;
+				rf.xRot += (-1.2F) * e;
+				lf.xRot += (-1.2F) * e;
+				rf.y += (-2F) * e;
+				lf.y += (-2F) * e;
+			}
+			case Nutria.LIMPIARSE -> {
+				body.xRot += (-0.5F) * e;
+				body.y += (0.5F) * e;
+				head.y += (-2.5F) * e;
+				head.xRot += (0.3F) * e;
+				rf.xRot += (-1.6F + 0.25F * Mth.sin(t * 2.2F)) * e;
+				lf.xRot += (-1.6F + 0.25F * Mth.sin(t * 2.2F + 1.5F)) * e;
+				rf.y += (-2F) * e;
+				lf.y += (-2F) * e;
+			}
+			case Nutria.RASCARSE -> {
+				body.zRot += (0.2F) * e;
+				head.zRot += (0.3F) * e;
+				rh.xRot += (-0.9F + 0.4F * Mth.sin(t * 3F)) * e;
+			}
+			case Nutria.REVOLCARSE -> {
+				body.zRot += (0.6F * Mth.sin(t * 0.7F)) * e;
+				head.zRot += (0.5F * Mth.sin(t * 0.7F)) * e;
+				tail.yRot += (0.5F * Mth.sin(t * 0.7F)) * e;
+			}
+			case Nutria.OLFATEAR -> {
+				head.xRot += (-0.15F + 0.1F * Mth.sin(t * 3F)) * e;
+				head.yRot += (0.4F * Mth.sin(t * 0.9F)) * e;
+			}
+			case Nutria.SALTITOS -> {
+				body.y += (1.2F * Mth.sin(t * 0.9F)) * e;
+				head.y += (1.2F * Mth.sin(t * 0.9F)) * e;
+				tail.xRot += (0.3F * Mth.sin(t * 0.9F)) * e;
+				tailTip.xRot += (0.4F * Mth.sin(t * 0.9F + -1F)) * e;
+			}
+			default -> {}
+		}
+		if (s.accion != 0) {
+			this.accion(s);
 		}
 	}
 }

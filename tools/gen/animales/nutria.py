@@ -7,6 +7,30 @@ from pintura import pelaje, franja_vientre, mezcla
 LOMO = hx('4a3220'); PARDO = hx('664530'); PARDO_CL = hx('83603f'); CREMA = hx('d7bd98'); CREMA_OS = hx('b99c78')
 NARIZ = hx('20160f'); OJO = hx('0c0806'); BRILLO = hx('8a7a6a'); PATA = hx('2e2016'); BIGOTE = hx('efe8da')
 PEZ = hx('8f8a6a'); PEZ_OS = hx('5f5a44'); PEZ_VI = hx('d8d2b8')
+CAB = None
+
+SEMILLA = [0]
+# Aspectos: 0 europea (parda), 1 marina (muy oscura con cabeza clara, grande), 2 gigante de río (chocolate, garganta crema, grande),
+# 3 asiática (gris pardusca, menor)
+BASE = dict(LOMO='4a3220', PARDO='664530', PARDO_CL='83603f', CREMA='d7bd98', CREMA_OS='b99c78', PATA='2e2016', CAB=None)
+TIPOS = [None,
+         dict(LOMO='2e2018', PARDO='42301f', PARDO_CL='5a4430', CREMA='e0d2b4', CREMA_OS='c4b494', PATA='221810', CAB='b8a384'),
+         dict(LOMO='3a261a', PARDO='55382a', PARDO_CL='70503c', CREMA='f0e0bc', CREMA_OS='d0bc94', PATA='28180f'),
+         dict(LOMO='5a4a3a', PARDO='7a6650', PARDO_CL='9a8468', CREMA='e4d8bc', CREMA_OS='c4b498', PATA='3c3026')]
+
+
+def tipo():
+    g = globals()
+    d = dict(BASE)
+    t = TIPOS[SEMILLA[0] // 13]
+    if t:
+        d.update(t)
+    for k, v in d.items():
+        g[k] = hx(v) if isinstance(v, str) else v
+
+
+def restaurar():
+    globals().update({k: (hx(v) if isinstance(v, str) else v) for k, v in BASE.items()})
 
 
 def piel(vientre=0):
@@ -22,7 +46,7 @@ def piel(vientre=0):
 
 def cabeza_pinta(p, cara, r):
     u, v, w, h = r
-    pelaje(p, r, cara, PARDO if cara != 'arriba' else LOMO, PARDO_CL, mechon=0.08)
+    pelaje(p, r, cara, (CAB or PARDO) if cara != 'arriba' else (CAB or LOMO), PARDO_CL if not CAB else CAB, mechon=0.08)
     if cara == 'frente':
         for x0 in (u, u + w - 1):
             p.put(x0, v + 1, OJO)
@@ -73,6 +97,7 @@ OCULTAR = ('fish',)
 
 
 def modelo():
+    tipo()
     cuerpo = P('body', (0, 19.5, 0), cajas=[
         C((-2.7, -2.4, -6.5), (5, 5, 5), piel(2)),          # pecho
         C((-3, -2.6, -1.5), (6, 5, 5), piel(1)),            # vientre

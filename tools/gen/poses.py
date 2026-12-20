@@ -562,11 +562,13 @@ def main():
     hoja_de('foca_posturas', de_datos('foca'), (('LADRAR', 0), ('RASCARSE', 0), ('REVOLCARSE', 0), ('ESTIRARSE', 0), ('MENEAR_COLA', 0)), 'foca')
     hoja_de('morsa_posturas', de_datos('morsa'), (('BRAMAR', 0), ('RASCARSE', 0), ('SACUDIR_CABEZA', 0), ('LIMPIARSE', 0), ('ABANICAR', 0)), 'morsa')
     hoja_de('ornitorrinco_posturas', de_datos('ornitorrinco'), (('HURGAR', 0), ('LIMPIARSE', 0), ('GOLPEAR_COLA', 0), ('ESTIRARSE', 0), ('SACUDIRSE', 0)), 'ornitorrinco')
+    hoja_de('nutria_posturas', de_datos('nutria'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('RASCARSE', 0), ('REVOLCARSE', 0), ('SALTITOS', 0)), 'nutria')
     hoja_de('calamar_gigante_posturas', de_datos('calamar_gigante'), (('ONDULAR_ALETAS', 0), ('ABRIR_BRAZOS', 0), ('CHORRO', 0), ('BARRER_TENTACULOS', 0), ('MIRAR', 0)), 'calamar_gigante')
     hoja_de('manta_raya_posturas', de_datos('manta_raya'), (('PLANEAR', 0), ('ALETEO_RAPIDO', 0), ('VOLTERETA', 0), ('ALIMENTARSE', 0), ('ONDULAR_COLA', 0), ('CURIOSEAR', 0)), 'manta_raya')
     hoja_de('foca_posturas', de_datos('foca'), (('LADRAR', 0), ('RASCARSE', 0), ('OLFATEAR', 0), ('REVOLCARSE', 0), ('MENEAR_COLA', 0), ('ESTIRARSE', 0)), 'foca')
     hoja_de('morsa_posturas', de_datos('morsa'), (('BRAMAR', 0), ('RASCARSE', 0), ('SACUDIR_CABEZA', 0), ('LIMPIARSE', 0), ('BOSTEZAR', 0), ('ABANICAR', 0)), 'morsa')
     hoja_de('ornitorrinco_posturas', de_datos('ornitorrinco'), (('HURGAR', 0), ('LIMPIARSE', 0), ('GOLPEAR_COLA', 0), ('ESTIRARSE', 0), ('OLFATEAR', 0), ('SACUDIRSE', 0)), 'ornitorrinco')
+    hoja_de('nutria_posturas', de_datos('nutria'), (('ERGUIRSE', 0), ('LIMPIARSE', 0), ('RASCARSE', 0), ('REVOLCARSE', 0), ('OLFATEAR', 0), ('SALTITOS', 0)), 'nutria')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -4,7 +4,7 @@ EN = {
  'erizo': ('Forests and meadows', 'Worms, crickets and berries', 'Passive, tameable', 'Naps curled up by day, then sniffs and digs around. Huffs and bristles when bothered.'),
  'jabali': ('Forests and taigas', 'Carrots and potatoes', 'Neutral', 'European, Mediterranean or Siberian boar. It wallows in mud, sniffs the air, rubs against a trunk and sleeps lying down. Charges with its tusks if you bother it.'),
  'tigre': ('Jungles', 'Meat', 'Hostile', 'Bengal, Siberian, white or, very rarely, golden. It drinks, sharpens its claws on a log, licks its paw and sleeps lying down. Stalks crouched and leaps on its prey.'),
- 'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'Floats on its back and eats fish on its belly.'),
+ 'nutria': ('Rivers', 'Raw fish', 'Passive, tameable', 'European (brown), sea (dark with a pale head), giant river (large, cream throat) or Asian (greyish brown, smaller). It stands up to look, washes its face with its paws, scratches, rolls, sniffs and hops about; it floats on its back and eats fish.'),
  'flamenco': ('Swamps and mangroves', 'Shrimp and algae', 'Passive', 'Greater (pale pink), Caribbean (orange-red), Chilean (greyish pink with grey legs) or lesser (crimson, smaller). Rests on one leg, filters food in the water, preens, stretches a wing and a leg, shakes and head-flags in its dance.'),
  'koala': ('Sparse jungle and plateaus', 'Leaves', 'Passive', 'Hugs tree trunks and sleeps most of the day.'),
  'jirafa': ('Savannas', 'Acacia leaves', 'Passive', 'The world\'s tallest animal. Splays its legs to drink, sleeps with its neck curled and has a purple tongue.'),
