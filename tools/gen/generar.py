@@ -118,7 +118,7 @@ ANIMALES = {
     'puma': ('PumaLayer', {'variantes': 4}),
     'caracal': ('CaracalLayer', {'variantes': 4}),
     'fenec': ('FenecLayer', {'variantes': 4}),
-    'pangolin': ('PangolinLayer', {}),
+    'pangolin': ('PangolinLayer', {'variantes': 4}),
     'puercoespin': ('PuercoespinLayer', {}),
     'demonio_tasmania': ('DemonioTasmaniaLayer', {}),
     'wombat': ('WombatLayer', {}),

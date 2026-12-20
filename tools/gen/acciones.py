@@ -872,6 +872,23 @@ def animales():
              tumbar(6, False) + [P_('head', 'rx', 0.3), P_('head', 'ry', 0.0, 0.25, 0.03), P_('body', 'sy', 0.0, 0.04, 0.08),
                                  P_('re', 'rz', 0.0, 0.2, 0.2), P_('tail', 'rx', 0.8)], vista=0),
     ])
+    a['pangolin'] = dict(clase='Pangolin', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('SNIFFER_SNIFFING', 22, 0.25, 1.4), polvo=None, pose=[
+            P_('head', 'rx', 0.7, 0.1, 1.6), P_('head', 'y', 2.0), P_('head', 'z', -0.5), P_('head', 'ry', 0.0, 0.6, 0.12),
+            P_('body', 'rx', 0.06), P_('tail', 'rz', 0.0, 0.2, 0.3)], vista=0),
+        dict(n='CAVAR', peso=20, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('GRAVEL_BREAK', 7, 0.5, 0.9), polvo=('DIRT', 5), pose=[
+            P_('head', 'rx', 0.6), P_('head', 'y', 1.5), P_('body', 'rx', 0.12), P_('rf', 'rx', -0.2, 0.9, 0.9), P_('lf', 'rx', -0.2, 0.9, 0.9, 3.1),
+            P_('tail', 'rz', 0.0, 0.15, 0.5)], vista=0),
+        dict(n='ERGUIRSE', peso=16, dur=130, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('body', 'rx', -0.4), P_('body', 'y', -1.0), P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.5, 0.1),
+            P_('rf', 'rx', -0.9, 0.1, 1.0), P_('lf', 'rx', -0.9, 0.1, 1.0, 1.5), P_('tail', 'rx', 0.3)], vista=0),
+        dict(n='SACUDIRSE', peso=14, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('TURTLE_SHAMBLE', 8, 0.35, 0.8), polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.1, 1.8), P_('head', 'rz', 0.0, 0.15, 1.8, 1.0), P_('tail', 'rz', 0.0, 0.3, 1.8, 2.0)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('lh', 'rx', -1.2, 0.5, 5.0), P_('head', 'rz', 0.2), P_('body', 'rz', 0.05)], vista=2),
+        dict(n='ALERTA', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.8, 0.1), P_('tail', 'rx', 0.15), P_('body', 'rx', -0.06)], vista=0),
+    ])
     return a
 
 

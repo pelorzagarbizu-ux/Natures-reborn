@@ -151,6 +151,65 @@ public class Pangolin extends AnimalBase {
 		return i == 1 && this.enrollado() ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, CAVAR = 2, ERGUIRSE = 3, SACUDIRSE = 4, RASCARSE = 5, ALERTA = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 110);
+		} else if (dado >= 26 && dado < 46 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(CAVAR, 110);
+		} else if (dado >= 46 && dado < 62 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ERGUIRSE, 130);
+		} else if (dado >= 62 && dado < 76 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIRSE, 60);
+		} else if (dado >= 76 && dado < 90 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 90 && dado < 112 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 1.4F);
+			}
+		}
+		if (accion == CAVAR) {
+			if (pasados % 7 == 6) {
+				this.playSound(SoundEvents.GRAVEL_BREAK, 0.5F, 0.9F);
+			}
+			if (pasados % 5 == 0) {
+				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == SACUDIRSE) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.TURTLE_SHAMBLE, 0.35F, 0.8F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 2 ? 1.2 : this.variante() == 1 ? 1.0 : this.variante() == 3 ? 0.95 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(ModItems.GRILLO) || s.is(ModItems.GUSANO);
