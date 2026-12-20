@@ -45,9 +45,10 @@ def cara_c(p, cara, r):
         for x in range(u, u + w):
             for y in range(v, v + h):
                 p.put(x, y, PELO if y - v < 1 else CARA)
-        for x in (u + 1, u + w - 2):
-            p.put(x, v + 2, OJO)
-            p.put(x, v + 1, CARA_OS)
+        for x, fuera in ((u + 1, u), (u + w - 2, u + w - 1)):
+            p.put(x, v + 1, OJO)
+            p.put(fuera, v + 1, hx('e8dccc'))
+            p.put(x, v + 2, CARA_OS)
     elif cara == 'arriba':
         pelaje(p, r, cara, PELO, PELO_CL, mechon=0.14, densidad=0.35)
     else:
@@ -99,10 +100,6 @@ def dedo_c(p, cara, r):
     p.liso(r, cara, oscurecer(MANO, 0.1))
 
 
-def palo_c(p, cara, r):
-    p.liso(r, cara, PALO)
-
-
 def modelo():
     tipo()
     cuerpo = P('body', (0, 17.5, 0), (30, 0, 0), cajas=[
@@ -114,8 +111,8 @@ def modelo():
     ])
     cabeza = P('head', (0, 8.85, -1.5), cajas=[
         C((-2.5, -5, -2.5), (5, 5, 5), cara_c, clave='craneo'),
-        C((-2.5, -4.4, -3.4), (5, 1, 1), ceja_c, clave='ceja'),
-        C((-2, -3.5, -4.5), (4, 3, 2), hocico_c, clave='hocico'),
+        C((-2.5, -5, -3.4), (5, 1, 1), ceja_c, clave='ceja'),
+        C((-2, -3, -4.5), (4, 3, 2), hocico_c, clave='hocico'),
         C((-1.5, -0.8, -4.3), (3, 1, 1), labio_c, clave='labio'),
         C((-1.5, 0, -3.5), (3, 1, 2), barba_c, clave='barbilla'),
         C((-3, -5.6, -2.5), (6, 1, 5), pelo, clave='copete'),
@@ -125,7 +122,6 @@ def modelo():
     ])
 
     def brazo(n, x, lado):
-        hijos = [P('stick', (0, 11, -1), (80, 0, 0), cajas=[C((-0.5, -0.5, -5), (1, 1, 5), palo_c)])] if lado > 0 else []
         return P(n, (x, 10, -1.25), cajas=[
             C((-1.5, -1, -1.5), (3, 6, 3), pelo, clave='brazo'),
             C((-1, 4.5, -1), (2, 5, 2), pelo, clave='antebrazo'),
@@ -133,7 +129,7 @@ def modelo():
             C((-1.5, 11, -1), (1, 2, 1), dedo_c, clave='dedo'),
             C((-0.5, 11, -1), (1, 2, 1), dedo_c, clave='dedo'),
             C((0.5, 11, -1), (1, 2, 1), dedo_c, clave='dedo'),
-        ], hijos=hijos)
+        ])
 
     def pierna(n, x):
         return P(n, (x, 17, 1), cajas=[

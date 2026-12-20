@@ -5,13 +5,10 @@ import es.animales.entity.Chimpance;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Chimpancé: lanza cosas con el brazo, pesca termitas con un palo y tamborilea el suelo. */
+/** Chimpancé: lanza cosas con el brazo, finge pescar termitas y tamborilea el suelo. */
 public class ChimpanceModel extends Primate4Model {
-	private final ModelPart palo;
-
 	public ChimpanceModel(final ModelPart root) {
 		super(root);
-		palo = p("left_arm", "stick");
 	}
 
 	@Override
@@ -22,7 +19,6 @@ public class ChimpanceModel extends Primate4Model {
 			ra.xRot -= 3.0F * Mth.clamp(e, -0.5F, 1F); body.yRot += 0.3F * e;
 		}
 		float p = progreso(s.especial[2], t, 120);
-		palo.visible = p >= 0;
 		if (p >= 0) {   // pesca termitas: sentado, mete y saca el palo
 			float e = entrada(p);
 			body.y += 4F * e; body.xRot -= 0.3F * e; head.y += 4F * e; head.xRot += 0.4F * e;
