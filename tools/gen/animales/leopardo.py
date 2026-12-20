@@ -107,6 +107,28 @@ def oreja_l(p, cara, r):
             p.put(x, y, c)
 
 
+def pelaje_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            if p.rng.random() < 0.3:
+                c = LOMO if p.rng.random() > 0.4 else LOMO2
+                if p.rng.random() < 0.3:
+                    c = aclarar(c, 0.18)
+                if cara == 'abajo' or (y - v) / max(1, h - 1) > 0.7:
+                    c = mezcla(c, VIENTRE, 0.5)
+                p.put(x, y, c)
+            else:
+                p.put(x, y, TRANSP)
+
+
+def punta_oreja_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, MOTA2)
+
+
 def ojo_l(p, cara, r):
     u, v, w, h = r
     for x in range(u, u + w):
@@ -207,6 +229,7 @@ def modelo():
         C((-2, -3, -3.5), (4, 1, 2), ceja_l, clave='ceja'),
         C((-2.5, -1, -3.5), (1, 1, 1), ojo_l, clave='ojo'),
         C((1.5, -1, -3.5), (1, 1, 1), ojo_l, clave='ojo'),
+        C((-2.5, -2.5, -4.5), (5, 5, 5), pelaje_l, clave='furC'),
         C((-3, -0.5, -3), (1, 2, 3), mejilla_l, clave='mejilla'),
         C((2, -0.5, -3), (1, 2, 3), mejilla_l, clave='mejilla'),
         C((-1, 0.5, -5), (1, 1, 1), colmillo_l, clave='colmillo'),
@@ -217,12 +240,16 @@ def modelo():
         C((2, 0, -3.5), (2, 1, 1), bigote_l, clave='bigote'),
         C((-2, -3, -2.5), (1, 1, 1), oreja_l, clave='orejaD'),
         C((1, -3, -2.5), (1, 1, 1), oreja_l, clave='orejaI'),
+        C((-2, -4, -2.5), (1, 1, 1), punta_oreja_l, clave='orejaP'),
+        C((1, -4, -2.5), (1, 1, 1), punta_oreja_l, clave='orejaP'),
     ])
     cola = P('tail', (0, -0.5, 5.5), cajas=[
         C((-1, -1, 0), (2, 2, 8), cola_l, clave='cola'),
-        C((-1, -1, 8), (2, 2, 2), punta_l, clave='punta')])
+        C((-1, -1, 8), (2, 2, 2), punta_l, clave='punta'),
+        C((-1.5, -1.5, -0.5), (3, 3, 11), pelaje_l, clave='furT')])
     body = P('body', (0, 15.5, 0), cajas=[
         C((-2.5, -2.5, -5.5), (5, 5, 11), pelo, clave='torso'),
+        C((-3, -3, -6), (6, 6, 12), pelaje_l, clave='furB'),
         C((-2.5, -3, -5.5), (5, 5, 4), pelo, clave='pecho'),
         C((-2.5, -2.5, 2.5), (5, 5, 3), pelo, clave='grupa'),
         C((-1.5, -2.5, -7), (3, 4, 2), pelo, clave='cuello'),
@@ -238,6 +265,9 @@ def modelo():
             C((-1.5, 0, -1.5), (3, 3, 3), muslo_l, clave='muslo'),
             C((-1, 3, -1), (2, 3, 2), pata_l, clave='canilla'),
             C((-1.5, 5.5, -2.5), (3, 1, 4), pata_l, clave='zarpa'),
+            C((-1.5, 5.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
+            C((-0.5, 5.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
+            C((0.5, 5.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
         ])
     return P('root', hijos=[body, cabeza, pata('right_front_leg', -1.5, -4), pata('left_front_leg', 1.5, -4),
                             pata('right_hind_leg', -1.5, 4), pata('left_hind_leg', 1.5, 4)])

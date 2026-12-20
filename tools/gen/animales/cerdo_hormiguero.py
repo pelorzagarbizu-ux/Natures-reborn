@@ -106,6 +106,28 @@ def oreja_l(p, cara, r):
             p.put(x, y, c)
 
 
+def pelaje_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            if p.rng.random() < 0.15:
+                c = LOMO if p.rng.random() > 0.4 else LOMO2
+                if p.rng.random() < 0.3:
+                    c = aclarar(c, 0.18)
+                if cara == 'abajo' or (y - v) / max(1, h - 1) > 0.7:
+                    c = mezcla(c, VIENTRE, 0.5)
+                p.put(x, y, c)
+            else:
+                p.put(x, y, TRANSP)
+
+
+def punta_oreja_l(p, cara, r):
+    u, v, w, h = r
+    for x in range(u, u + w):
+        for y in range(v, v + h):
+            p.put(x, y, MOTA2)
+
+
 def ojo_l(p, cara, r):
     u, v, w, h = r
     for x in range(u, u + w):
@@ -206,6 +228,7 @@ def modelo():
         C((-1.5, -3, -3.5), (3, 1, 2), ceja_l, clave='ceja'),
         C((-2, -1, -3.5), (1, 1, 1), ojo_l, clave='ojo'),
         C((1, -1, -3.5), (1, 1, 1), ojo_l, clave='ojo'),
+        C((-2, -2.5, -4.5), (4, 5, 5), pelaje_l, clave='furC'),
         C((-2.5, -0.5, -3), (1, 2, 3), mejilla_l, clave='mejilla'),
         C((1.5, -0.5, -3), (1, 2, 3), mejilla_l, clave='mejilla'),
         C((-1.5, -5, -2.5), (1, 3, 1), oreja_l, clave='orejaD'),
@@ -213,9 +236,11 @@ def modelo():
     ])
     cola = P('tail', (0, -0.6, 4.5), cajas=[
         C((-1.5, -1.5, 0), (3, 3, 6), cola_l, clave='cola'),
-        C((-1.5, -1.5, 6), (3, 3, 2), punta_l, clave='punta')])
+        C((-1.5, -1.5, 6), (3, 3, 2), punta_l, clave='punta'),
+        C((-2, -2, -0.5), (4, 4, 9), pelaje_l, clave='furT')])
     body = P('body', (0, 16, 0), cajas=[
         C((-3, -3, -4.5), (6, 6, 9), pelo, clave='torso'),
+        C((-3.5, -3.5, -5), (7, 7, 10), pelaje_l, clave='furB'),
         C((-3, -3.5, -4.5), (6, 6, 3), pelo, clave='pecho'),
         C((-3, -3, 1.5), (6, 6, 3), pelo, clave='grupa'),
         C((-2, -3, -6), (4, 5, 2), pelo, clave='cuello'),
@@ -231,6 +256,9 @@ def modelo():
             C((-1.5, 0, -1.5), (3, 2, 3), muslo_l, clave='muslo'),
             C((-1, 2, -1), (2, 3, 2), pata_l, clave='canilla'),
             C((-1.5, 4.5, -2.5), (3, 1, 4), pata_l, clave='zarpa'),
+            C((-1.5, 4.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
+            C((-0.5, 4.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
+            C((0.5, 4.5, -3.5), (1, 1, 1), garra_l, clave='dedo'),
             C((-1, 4.5, -2.5), (1, 1, 1), garra_l, clave='garra'),
             C((0, 4.5, -2.5), (1, 1, 1), garra_l, clave='garra'),
         ])
