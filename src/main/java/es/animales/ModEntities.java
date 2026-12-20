@@ -94,6 +94,7 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.RataTopoDesnuda;
 import es.animales.entity.TopoNarizEstrellada;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -313,6 +314,8 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<RataTopoDesnuda> RATA_TOPO_DESNUDA = animal("rata_topo_desnuda", RataTopoDesnuda::new, MobCategory.AMBIENT, 0.4F, 0.3F, RataTopoDesnuda::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<TopoNarizEstrellada> TOPO_NARIZ_ESTRELLADA = animal("topo_nariz_estrellada", TopoNarizEstrellada::new, MobCategory.AMBIENT, 0.5F, 0.4F, TopoNarizEstrellada::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 
@@ -459,6 +462,7 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), RATA_TOPO_DESNUDA, 6, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), TOPO_NARIZ_ESTRELLADA, 6, 1, 2);
 		ModPeces.init();
 	}

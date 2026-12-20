@@ -1197,6 +1197,14 @@ def animales():
         dict(n='ESCUCHAR', peso=14, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('head', 'ry', 0.0, 0.5, 0.35), P_('head', 'rx', -0.2), P_('star', 'rz', 0.0, 0.2, 1.0)], vista=1),
     ])
+    a['rata_topo_desnuda'] = dict(clase='RataTopoDesnuda', cuello=False, partes={}, acciones=[
+        dict(n='ROER', peso=22, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.25, 0.12, 2.6), P_('rf', 'rx', -0.9), P_('lf', 'rx', -0.9)], vista=2),
+        dict(n='CAVAR', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=('DIRT', 6), pose=[P_('rf', 'rx', 0.0, 0.9, 1.8), P_('lf', 'rx', 0.0, 0.9, 1.8, 3.1), P_('body', 'rx', 0.15), P_('head', 'rx', 0.35)], vista=2),
+        dict(n='LIMPIAR_CARA', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -1.4, 0.2, 1.6), P_('lf', 'rx', -1.4, 0.2, 1.6, 2.0), P_('head', 'rx', 0.3), P_('body', 'rx', -0.2)], vista=2),
+        dict(n='ESTIRARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rx', -0.2), P_('rf', 'rx', -0.7), P_('lf', 'rx', -0.7), P_('head', 'rx', -0.3), P_('tail', 'rx', -0.3)], vista=1),
+        dict(n='HUSMEAR', peso=16, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'ry', 0.0, 0.45, 0.4), P_('head', 'rx', -0.2, 0.1, 2.0)], vista=1),
+        dict(n='AMONTONARSE', peso=14, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 1.0), P_('head', 'rx', 0.3), P_('rh', 'rx', -0.3), P_('lh', 'rx', -0.3), P_('tail', 'rz', 0.0, 0.2, 0.8)], vista=2),
+    ])
     return a
 
 

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/rata_topo_desnuda_spawn_egg"
+  }
+}

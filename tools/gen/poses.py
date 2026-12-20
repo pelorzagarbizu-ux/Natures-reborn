@@ -612,6 +612,7 @@ def main():
     hoja_de('medusa_posturas', de_datos('medusa'), (('PULSAR_FUERTE', 0), ('ONDULAR_TENTACULOS', 0), ('ABRIR_BRAZOS', 0), ('GIRAR', 0), ('ENCOGERSE', 0), ('INCLINARSE', 0)), 'medusa')
     hoja_de('cangrejo_posturas', de_datos('cangrejo'), (('ALZAR_PINZAS', 0), ('MIRAR_OJOS', 0), ('LIMPIAR_PINZA', 0), ('PATALEAR', 0), ('ENCOGERSE', 0), ('SALUDAR', 0)), 'cangrejo')
     hoja_de('topo_nariz_estrellada_posturas', de_datos('topo_nariz_estrellada'), (('CAVAR', 0), ('OLER', 0), ('TOCAR_SUELO', 0), ('LIMPIAR_MANOS', 0), ('ESTIRARSE', 0), ('ESCUCHAR', 0)), 'topo_nariz_estrellada')
+    hoja_de('rata_topo_desnuda_posturas', de_datos('rata_topo_desnuda'), (('ROER', 0), ('CAVAR', 0), ('LIMPIAR_CARA', 0), ('ESTIRARSE', 0), ('HUSMEAR', 0), ('AMONTONARSE', 0)), 'rata_topo_desnuda')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
