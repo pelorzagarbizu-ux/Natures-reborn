@@ -20,6 +20,7 @@ ANIMALES = {
     'salamandra_cueva': ('Salamandra de cueva', 'Cave Salamander', 'e8782a', '1a1210', []),
     'salamandra_china': ('Salamandra gigante china', 'Chinese Giant Salamander', '6a5a44', '2e2418', []),
     'cecilia': ('Cecilia', 'Caecilian', '5a5a7a', '7a7a9a', []),
+    'murcielago_herradura': ('Murciélago de herradura', 'Greater Horseshoe Bat', '6a5a4c', 'b88a86', []),
     # --ANIMALES--
 }
 
@@ -47,6 +48,7 @@ CUADERNO = {
     'salamandra_cueva': ('Grutas y arroyos subterráneos', 'Gusanos, babosas e insectos', 'Pacífico', 'Naranja con manchas, amarilla, roja o negra con manchas naranjas (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
     'salamandra_china': ('Ríos fríos y cuevas inundadas', 'Peces, cangrejos y ranas', 'Pacífico', 'Pardo oscuro con manchas, pardo claro, gris oscuro o anaranjado (raro, más grande). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
     'cecilia': ('Suelo húmedo y tierra blanda', 'Lombrices, termitas y larvas', 'Pacífico', 'Azul grisácea con anillos, rosada, negra o verdosa (rara). Agita la cola, cabecea, otea, se limpia, se estira y descansa.'),
+    'murcielago_herradura': ('Cuevas oscuras y minas', 'Polillas, escarabajos y mosquitos', 'Pacífico, domesticable', 'Pardo, rojizo, ceniza o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla; se domestica con grillos.'),
     # --CUADERNO--
 }
 
@@ -69,5 +71,6 @@ CUADERNO_EN = {
     'salamandra_cueva': ('Grottoes and underground streams', 'Worms, slugs and insects', 'Passive', 'Orange spotted, yellow, red or black with orange spots (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
     'salamandra_china': ('Cold rivers and flooded caves', 'Fish, crabs and frogs', 'Passive', 'Dark mottled brown, light brown, dark grey or orange (rare, larger). It waves its tail, bobs, scans, cleans, stretches and rests.'),
     'cecilia': ('Damp soil and soft earth', 'Earthworms, termites and larvae', 'Passive', 'Blue-grey ringed, pink, black or greenish (rare). It waves its tail, bobs, scans, cleans, stretches and rests.'),
+    'murcielago_herradura': ('Dark caves and mines', 'Moths, beetles and mosquitoes', 'Passive, tameable', 'Brown, reddish, ash grey or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks; tame it with crickets.'),
     # --CUADERNO_EN--
 }

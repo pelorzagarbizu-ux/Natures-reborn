@@ -278,6 +278,7 @@ public final class ModItems {
 	public static final Item NARVAL_SPAWN_EGG = huevo("narval", ModEntities.NARVAL);
 	public static final Item MEDUSA_SPAWN_EGG = huevo("medusa", ModEntities.MEDUSA);
 	public static final Item CANGREJO_SPAWN_EGG = huevo("cangrejo", ModEntities.CANGREJO);
+	public static final Item MURCIELAGO_HERRADURA_SPAWN_EGG = huevo("murcielago_herradura", ModEntities.MURCIELAGO_HERRADURA);
 	public static final Item CECILIA_SPAWN_EGG = huevo("cecilia", ModEntities.CECILIA);
 	public static final Item SALAMANDRA_CHINA_SPAWN_EGG = huevo("salamandra_china", ModEntities.SALAMANDRA_CHINA);
 	public static final Item SALAMANDRA_CUEVA_SPAWN_EGG = huevo("salamandra_cueva", ModEntities.SALAMANDRA_CUEVA);

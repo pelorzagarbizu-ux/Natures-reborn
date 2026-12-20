@@ -94,6 +94,7 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.MurcielagoHerradura;
 import es.animales.entity.Cecilia;
 import es.animales.entity.SalamandraChina;
 import es.animales.entity.SalamandraCueva;
@@ -330,6 +331,8 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<MurcielagoHerradura> MURCIELAGO_HERRADURA = animal("murcielago_herradura", MurcielagoHerradura::new, MobCategory.AMBIENT, 0.5F, 0.5F, MurcielagoHerradura::createAttributes,
+		SpawnPlacementTypes.NO_RESTRICTIONS, ModEntities::reglasCueva);
 	public static final EntityType<Cecilia> CECILIA = animal("cecilia", Cecilia::new, MobCategory.AMBIENT, 0.4F, 0.2F, Cecilia::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<SalamandraChina> SALAMANDRA_CHINA = animal("salamandra_china", SalamandraChina::new, MobCategory.AMBIENT, 0.9F, 0.4F, SalamandraChina::createAttributes,
@@ -510,6 +513,7 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), MURCIELAGO_HERRADURA, 6, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), CECILIA, 5, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), SALAMANDRA_CHINA, 3, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), SALAMANDRA_CUEVA, 6, 1, 2);
