@@ -127,6 +127,46 @@ public class Cisne extends AnimalBase {
 		this.playSound(SoundEvents.LLAMA_SPIT, 1.0F, 0.6F);   // bufido
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int ZAMBULLIR_CABEZA = 1, ALISARSE = 2, SACUDIR_PLUMAS = 3, ALETEAR_DE_PIE = 4, ARQUEAR_CUELLO = 5, MIRAR_AL_LADO = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 22 && this.isInWater() && this.getTarget() == null) {
+			this.empezarAccion(ZAMBULLIR_CABEZA, 140);
+		} else if (dado >= 22 && dado < 44 && this.getTarget() == null) {
+			this.empezarAccion(ALISARSE, 120);
+		} else if (dado >= 44 && dado < 58 && this.getTarget() == null) {
+			this.empezarAccion(SACUDIR_PLUMAS, 70);
+		} else if (dado >= 58 && dado < 70 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALETEAR_DE_PIE, 90);
+		} else if (dado >= 70 && dado < 88 && this.getTarget() == null) {
+			this.empezarAccion(ARQUEAR_CUELLO, 140);
+		} else if (dado >= 88 && dado < 106 && this.getTarget() == null) {
+			this.empezarAccion(MIRAR_AL_LADO, 120);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 44 ? 0 : dado < 68 ? 1 : dado < 90 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 1.0 : this.variante() == 2 ? 1.05 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.WHEAT_SEEDS) || s.is(Items.BREAD);

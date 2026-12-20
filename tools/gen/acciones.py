@@ -1098,6 +1098,20 @@ def animales():
         dict(n='RASCARSE', peso=10, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('rl', 'rx', -1.2, 0.5, 6.0), P_('head', 'rz', 0.25)], vista=2),
     ])
+    a['cisne'] = dict(clase='Cisne', cuello=False, partes={}, acciones=[
+        dict(n='ZAMBULLIR_CABEZA', peso=22, dur=140, cond='this.isInWater() && this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', 1.1), P_('head', 'rx', 0.7), P_('body', 'rx', 0.15), P_('tail', 'rx', -0.2)], vista=2),
+        dict(n='ALISARSE', peso=22, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', 0.5), P_('neck', 'ry', 1.0), P_('head', 'rx', 0.6, 0.15, 3.0), P_('rw', 'rz', 0.15, 0.08, 3.0)], vista=0),
+        dict(n='SACUDIR_PLUMAS', peso=14, dur=70, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('body', 'rz', 0.0, 0.08, 6.0), P_('rw', 'rz', 0.2, 0.15, 6.0), P_('lw', 'rz', -0.2, -0.15, 6.0), P_('tail', 'rx', 0.0, 0.2, 5.0)], vista=0),
+        dict(n='ALETEAR_DE_PIE', peso=12, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('rw', 'rz', 0.7, 0.8, 7.0), P_('lw', 'rz', -0.7, -0.8, 7.0), P_('neck', 'rx', -0.3), P_('body', 'rx', -0.15)], vista=0),
+        dict(n='ARQUEAR_CUELLO', peso=18, dur=140, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('neck', 'rx', -0.35), P_('head', 'rx', 0.4), P_('rw', 'rz', 0.35), P_('lw', 'rz', -0.35)], vista=2),
+        dict(n='MIRAR_AL_LADO', peso=18, dur=120, cond='this.getTarget() == null', sonido=None, polvo=None, pose=[
+            P_('head', 'ry', 0.0, 0.9, 0.7), P_('neck', 'rz', 0.0, 0.12, 0.7)], vista=2),
+    ])
     return a
 
 
