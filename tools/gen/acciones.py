@@ -1373,6 +1373,14 @@ def animales():
         dict(n='SACUDIRSE', peso=10, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.12, 12.0), P_('rw', 'rz', 0.3, 0.1, 12.0), P_('lw', 'rz', -0.3, -0.1, 12.0), P_('head', 'rz', 0.0, 0.1, 12.0)], vista=2),
         dict(n='ENCOGERSE', peso=12, dur=160, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', -0.3), P_('lw', 'rz', 0.3), P_('head', 'rx', 0.4), P_('body', 'y', 0.8)], vista=0),
     ])
+    a['salangana'] = dict(clase='Salangana', cuello=False, partes={}, acciones=[
+        dict(n='CHASQUEAR', peso=20, dur=90, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'ry', 0.0, 0.6, 2.0), P_('head', 'rx', -0.15, 0.08, 10.0)], vista=2),
+        dict(n='TRINAR', peso=16, dur=70, cond='this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.45, 0.1, 9.0), P_('beak', 'rx', 0.5, 0.3, 9.0)], vista=2),
+        dict(n='ESTIRAR_ALAS', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', 1.2, 0.08, 1.0), P_('lw', 'rz', -1.2, -0.08, 1.0), P_('tail', 'rx', -0.4)], vista=0),
+        dict(n='ASEARSE', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.9, 0.1, 1.3), P_('head', 'ry', 0.0, 0.6, 0.35)], vista=2),
+        dict(n='SACUDIRSE', peso=10, dur=60, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'rz', 0.0, 0.14, 13.0), P_('rw', 'rz', 0.3, 0.1, 13.0), P_('lw', 'rz', -0.3, -0.1, 13.0)], vista=2),
+        dict(n='ENCOGERSE', peso=12, dur=160, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rw', 'rz', -0.3), P_('lw', 'rz', 0.3), P_('head', 'rx', 0.4), P_('body', 'y', 0.6)], vista=0),
+    ])
     return a
 
 

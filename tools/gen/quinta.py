@@ -25,6 +25,7 @@ ANIMALES = {
     'murcielago_pescador': ('Murciélago pescador', 'Greater Bulldog Bat', 'd8984e', 'f0dcb8', []),
     'murcielago_orejudo': ('Murciélago orejudo', 'Brown Long-eared Bat', '8a7c6c', 'c89a94', []),
     'guacharo': ('Guácharo', 'Oilbird', '8c5a38', 'f0e6d2', []),
+    'salangana': ('Salangana', 'Edible-nest Swiftlet', '4a3e38', '9a8e84', []),
     # --ANIMALES--
 }
 
@@ -57,6 +58,7 @@ CUADERNO = {
     'murcielago_pescador': ('Cuevas cerca del agua', 'Peces pequeños e insectos', 'Pacífico', 'Anaranjado, gris, rojizo o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
     'murcielago_orejudo': ('Cuevas, minas y bosques', 'Polillas y escarabajos', 'Pacífico', 'Pardo gris, ceniza, canela o crema (raro). Orienta las orejas, husmea, se envuelve en las alas, estira un ala, se rasca y chilla.'),
     'guacharo': ('Cuevas con frutales cerca', 'Frutos de palmera y laurel', 'Pacífico', 'Canela, chocolate, gris o claro (raro). Chilla, hace chasquidos para orientarse, estira las alas, se asea, se sacude y se encoge.'),
+    'salangana': ('Cuevas y acantilados', 'Insectos voladores', 'Pacífico', 'Pardo, oscura, negruzca o clara (rara). Chasquea, trina, estira las alas, se asea, se sacude y se encoge.'),
     # --CUADERNO--
 }
 
@@ -84,5 +86,6 @@ CUADERNO_EN = {
     'murcielago_pescador': ('Caves near water', 'Small fish and insects', 'Passive', 'Orange, grey, russet or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
     'murcielago_orejudo': ('Caves, mines and woods', 'Moths and beetles', 'Passive', 'Grey-brown, ash, russet or cream (rare). It swivels its ears, sniffs, wraps itself in its wings, stretches a wing, scratches and squeaks.'),
     'guacharo': ('Caves near fruit trees', 'Palm and laurel fruits', 'Passive', 'Cinnamon, chocolate, grey or pale (rare). It screeches, clicks to find its way, stretches its wings, preens, shakes and hunkers down.'),
+    'salangana': ('Caves and sea cliffs', 'Flying insects', 'Passive', 'Brown, pale-rumped, blackish or pale (rare). It clicks, twitters, stretches its wings, preens, shakes and hunkers down.'),
     # --CUADERNO_EN--
 }

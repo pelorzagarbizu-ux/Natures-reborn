@@ -208,6 +208,7 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.NARVAL, "narval", es.animales.client.model.capas.NarvalLayer::create, es.animales.client.model.NarvalModel::new, 0.7F, 1.0F, false);
 		animal(ModEntities.MEDUSA, "medusa", es.animales.client.model.capas.MedusaLayer::create, es.animales.client.model.MedusaModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.CANGREJO, "cangrejo", es.animales.client.model.capas.CangrejoLayer::create, es.animales.client.model.CangrejoModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.SALANGANA, "salangana", es.animales.client.model.capas.SalanganaLayer::create, es.animales.client.model.SalanganaModel::new, 0.2F, 1.0F, false);
 		animal(ModEntities.GUACHARO, "guacharo", es.animales.client.model.capas.GuacharoLayer::create, es.animales.client.model.GuacharoModel::new, 0.3F, 1.0F, false);
 		animal(ModEntities.MURCIELAGO_OREJUDO, "murcielago_orejudo", es.animales.client.model.capas.MurcielagoOrejudoLayer::create, es.animales.client.model.MurcielagoOrejudoModel::new, 0.25F, 1.0F, false);
 		animal(ModEntities.MURCIELAGO_PESCADOR, "murcielago_pescador", es.animales.client.model.capas.MurcielagoPescadorLayer::create, es.animales.client.model.MurcielagoPescadorModel::new, 0.25F, 1.0F, false);
