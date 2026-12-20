@@ -20,6 +20,8 @@ jobs:
           find ~/.gradle -name '*.jar' | grep -E 'neoforge-21|client-extra|minecraft-merged|neoform' | head
           VF=$(curl -s https://repo1.maven.org/maven2/org/vineflower/vineflower/maven-metadata.xml | grep -oP '(?<=<release>)[^<]+')
           curl -sLo vf.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/$VF/vineflower-$VF.jar
+          unzip -Z1 $(cat jars.txt) | grep '\.class$' | grep -v '\$' | sed 's/\.class$//' > todas.txt
+          if [ -f tools/imports.txt ]; then echo "=== IMPORTS FALTAN"; while read -r c; do p=$(echo $c | tr . /); if ! grep -qx "$p" todas.txt; then n=${c##*.}; echo "$c -> $(grep -E "/$n$" todas.txt | tr '\n' ' ')"; fi; done < tools/imports.txt; fi
           grep -v '^#' tools/api.txt | while read -r cmd arg; do
             case "$cmd" in
               firmas) echo "=== FIRMAS $arg"; javap -public -cp "$CP" "$(echo $arg | tr / .)";;
