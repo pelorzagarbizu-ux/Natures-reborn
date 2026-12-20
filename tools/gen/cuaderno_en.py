@@ -72,7 +72,7 @@ EN = {
  'caracal': ('Desert and savanna', 'Chickens and rabbits', 'Neutral', 'Reddish sand, pale gold, dark red or black (rare). It listens with its tufted ears, sniffs, licks a paw, stretches, yawns and lies down; it leaps straight up to catch birds in flight.'),
  'fenec': ('Deserts', 'Crickets and worms', 'Passive, tameable', 'Light sand, reddish gold, pale white or dark tan (rare). It swivels its ears like radars, sniffs, scratches, shakes off sand, stretches and lies down; it digs with its front paws.'),
  'pangolin': ('Savanna and jungle', 'Crickets and worms', 'Passive', 'Olive brown, reddish, lead grey (the giant) or pink albino (rare). It sniffs, digs with its claws, rises on its hind legs, shakes its scales, scratches and keeps watch; it curls into an armoured ball.'),
- 'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Raises its quills: whoever touches it gets pricked.'),
+ 'puercoespin': ('Savannas and forests', 'Apples and carrots', 'Neutral', 'Black crested, brown Indian, Cape (very white) or albino (rare). It sniffs, gnaws, rattles its quills, scratches, keeps watch and lies down; when angry it raises its quills.'),
  'demonio_tasmania': ('Dark forests', 'Bones and meat', 'Neutral', 'Screeches loudly and eats even the bones.'),
  'wombat': ('Plateaus', 'Wheat and carrots', 'Passive', 'Digs burrows and makes cube-shaped droppings.'),
  'equidna': ('Plateaus and jungle', 'Crickets and worms', 'Passive', 'Lays eggs. Buries itself when scared.'),

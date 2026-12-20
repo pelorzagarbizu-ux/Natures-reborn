@@ -889,6 +889,21 @@ def animales():
         dict(n='ALERTA', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
             P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.8, 0.1), P_('tail', 'rx', 0.15), P_('body', 'rx', -0.06)], vista=0),
     ])
+    a['puercoespin'] = dict(clase='Puercoespin', cuello=False, partes={}, acciones=[
+        dict(n='OLFATEAR', peso=26, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('SNIFFER_SNIFFING', 22, 0.25, 1.3), polvo=None, pose=[
+            P_('head', 'rx', 0.6, 0.1, 1.6), P_('head', 'y', 1.5), P_('head', 'ry', 0.0, 0.6, 0.12), P_('body', 'rx', 0.05)], vista=0),
+        dict(n='ROER', peso=18, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('GENERIC_EAT', 8, 0.35, 1.2), polvo=None, pose=[
+            P_('body', 'rx', -0.3), P_('body', 'y', -1.0), P_('head', 'rx', 0.3, 0.12, 6.0), P_('rf', 'rx', -1.2), P_('lf', 'rx', -1.2),
+            P_('puas', 'rx', 0.15)], vista=0),
+        dict(n='SACUDIR_PUAS', peso=16, dur=70, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=('BAMBOO_HIT', 5, 0.35, 1.4), polvo=None, pose=[
+            P_('puas', 'rx', 0.35, 0.12, 3.0), P_('puasD', 'rz', -0.35, -0.12, 3.0), P_('puasI', 'rz', 0.35, 0.12, 3.0), P_('body', 'rz', 0.0, 0.05, 2.0)], vista=2),
+        dict(n='RASCARSE', peso=14, dur=90, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('lh', 'rx', -1.2, 0.5, 5.0), P_('head', 'rz', 0.2), P_('body', 'rz', 0.05)], vista=2),
+        dict(n='ALERTA', peso=22, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[
+            P_('head', 'rx', -0.2), P_('head', 'ry', 0.0, 0.8, 0.1), P_('puas', 'rx', 0.3), P_('puasD', 'rz', -0.2), P_('puasI', 'rz', 0.2)], vista=0),
+        dict(n='TUMBARSE', peso=24, dur=260, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=
+             tumbar(6, False) + [P_('head', 'rx', 0.3), P_('body', 'sy', 0.0, 0.04, 0.08), P_('puas', 'rx', 0.0, 0.05, 0.08)], vista=0),
+    ])
     return a
 
 
@@ -977,7 +992,7 @@ def pose_vista(raiz, d, accion, partes_nombres):
     ac = next(x for x in d['acciones'] if x['n'] == accion)
     t = ac['vista']
     cab = 'neck' if d['cuello'] else 'head'
-    nombres = dict(rc='right_crest', lc='left_crest', body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
+    nombres = dict(puas='quills', puasD='right_quills', puasI='left_quills', rc='right_crest', lc='left_crest', body='body', neck='neck', head='head', tail='tail', re='right_ear', le='left_ear', tongue='tongue', trunk='trunk', jaw='jaw', tailMid='tail_mid', tailTip='tail_tip', tip='tail_tip', rt='right_tuft', tail2='tail2', neckUp='neck_upper', s0='seg0', s1='seg1', s2='seg2', hood='hood', rfin='right_fin', lfin='left_fin', shell='shell', mid='seg3', rear='seg6', rattle='rattle', beak='beak', train='train', crest='crest', lt='left_tuft', rw='right_wing', lw='left_wing', rl='right_leg', ll='left_leg', rWing='right_wing', lWing='left_wing', rTip='right_wing_tip', lTip='left_wing_tip', rLeg='right_leg', lLeg='left_leg',
                    rf='right_front_leg', lf='left_front_leg', rh='right_hind_leg', lh='left_hind_leg')
     nombres.update({**{'a%d' % k: 'arm%d' % k for k in range(8)}, **{'t%d' % k: 'arm%d_tip' % k for k in range(8)}})
     nombres.update(dict(fins='fins', tenR='tentacle_r', tenL='tentacle_l', clubR='club_r', clubL='club_l'))

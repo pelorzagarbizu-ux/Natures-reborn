@@ -144,6 +144,61 @@ public class Puercoespin extends AnimalBase {
 		return i == 1 && this.erizado > 0 ? 1.0F : 0.0F;
 	}
 
+	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
+	public static final int OLFATEAR = 1, ROER = 2, SACUDIR_PUAS = 3, RASCARSE = 4, ALERTA = 5, TUMBARSE = 6;
+
+	@Override protected boolean tieneAcciones() { return true; }
+
+	@Override
+	protected void buscarAccion(final ServerLevel level) {
+		int dado = this.random.nextInt(100);
+		if (dado < 26 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(OLFATEAR, 100);
+		} else if (dado >= 26 && dado < 44 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ROER, 110);
+		} else if (dado >= 44 && dado < 60 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(SACUDIR_PUAS, 70);
+		} else if (dado >= 60 && dado < 74 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 74 && dado < 96 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(ALERTA, 120);
+		} else if (dado >= 96 && dado < 120 && this.onGround() && this.getTarget() == null && !this.isInWater()) {
+			this.empezarAccion(TUMBARSE, 260);
+		}
+	}
+
+	@Override
+	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		if (accion == OLFATEAR) {
+			if (pasados % 22 == 6) {
+				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.25F, 1.3F);
+			}
+		}
+		if (accion == ROER) {
+			if (pasados % 8 == 6) {
+				this.playSound(SoundEvents.GENERIC_EAT, 0.35F, 1.2F);
+			}
+		}
+		if (accion == SACUDIR_PUAS) {
+			if (pasados % 5 == 4) {
+				this.playSound(SoundEvents.BAMBOO_HIT, 0.35F, 1.4F);
+			}
+		}
+	}
+
+	@Override public int variantes() { return 4; }
+	@Override protected int elegirVariante() { int dado = this.random.nextInt(100); return dado < 45 ? 0 : dado < 72 ? 1 : dado < 94 ? 2 : 3; }
+
+	@Override
+	protected void customServerAiStep(final ServerLevel level) {
+		super.customServerAiStep(level);
+		double talla = this.variante() == 1 ? 0.95 : this.variante() == 2 ? 1.1 : this.variante() == 3 ? 1.0 : 1.0;
+		net.minecraft.world.entity.ai.attributes.AttributeInstance escala = this.getAttribute(Attributes.SCALE);
+		if (escala != null && escala.getBaseValue() != talla) {
+			escala.setBaseValue(talla);
+		}
+	}
+
 	@Override
 	public boolean isFood(final ItemStack s) {
 		return s.is(Items.APPLE) || s.is(Items.CARROT) || s.is(Items.POTATO);

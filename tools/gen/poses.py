@@ -590,6 +590,7 @@ def main():
     hoja_de('caracal_posturas', de_datos('caracal'), (('ESCUCHAR', 0), ('OLFATEAR', 0), ('LAMERSE_PATA', 0), ('ESTIRARSE', 0), ('BOSTEZAR', 0), ('TUMBARSE', 0)), 'caracal')
     hoja_de('fenec_posturas', de_datos('fenec'), (('ESCUCHAR', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('TUMBARSE', 0)), 'fenec')
     hoja_de('pangolin_posturas', de_datos('pangolin'), (('OLFATEAR', 0), ('CAVAR', 0), ('ERGUIRSE', 0), ('SACUDIRSE', 0), ('RASCARSE', 0), ('ALERTA', 0)), 'pangolin')
+    hoja_de('puercoespin_posturas', de_datos('puercoespin'), (('OLFATEAR', 0), ('ROER', 0), ('SACUDIR_PUAS', 0), ('RASCARSE', 0), ('ALERTA', 0), ('TUMBARSE', 0)), 'puercoespin')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
