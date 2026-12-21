@@ -1,0 +1,3 @@
+protegidas net/minecraft/world/entity/ai/control/MoveControl
+fuente net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl
+fuente net/minecraft/world/entity/animal/axolotl/Axolotl
