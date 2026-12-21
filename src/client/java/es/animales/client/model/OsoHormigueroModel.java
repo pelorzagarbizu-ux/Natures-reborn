@@ -61,7 +61,7 @@ public class OsoHormigueroModel extends AnimalModel {
 				lf.xRot += (-0.6F + 0.9F * Mth.sin(t * 1.3F + 3.14F)) * e;
 				rf.y += (-0.8F) * e;
 				lf.y += (-0.8F) * e;
-				lengua.visible = true; lengua.zScale += (-0.4F + 0.4F * Mth.sin(t * 2.2F)) * e;
+				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 2.2F)) * e;
 				tail.zRot += (0.2F * Mth.sin(t * 0.5F)) * e;
 			}
 			case OsoHormiguero.DORMIR -> {
@@ -102,7 +102,7 @@ public class OsoHormigueroModel extends AnimalModel {
 				rf.zRot += (0.3F) * e;
 				lf.zRot += (-0.3F) * e;
 				tail.xRot += (0.4F) * e;
-				lengua.visible = true; lengua.zScale += (-0.4F + 0.4F * Mth.sin(t * 1.6F)) * e;
+				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 1.6F)) * e;
 			}
 			case OsoHormiguero.RASCARSE -> {
 				rf.xRot += (-1.5F + 0.35F * Mth.sin(t * 1.4F)) * e;
