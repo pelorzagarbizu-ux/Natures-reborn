@@ -16,7 +16,7 @@ public class SalanganaModel extends Ave4Model {
 	@Override
 	protected void extra(final AnimalRenderState s, final float t) {
 		if (s.valor[1] <= 0) {
-			rw.yScale = 0.55F; lw.yScale = 0.55F;   // posada, el ala va recogida y no cuelga hasta el suelo
+			rw.yScale = 0.36F; lw.yScale = 0.36F;   // posada, el ala va recogida y no cuelga hasta el suelo
 		}
 		if (s.accion != 0) {
 			this.accion(s);
