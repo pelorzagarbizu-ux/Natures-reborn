@@ -37,8 +37,8 @@ public final class BuhoLayer {
 			PartPose.offsetAndRotation(0.0F, 3.5F, 2.5F, 0.6109F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(12, 0).addBox(-3.5F, -5.0F, -2.5F, 7.0F, 5.0F, 5.0F)
-				.texOffs(28, 12).addBox(-3.5F, -4.5F, -3.0F, 7.0F, 4.0F, 1.0F)
-				.texOffs(34, 19).addBox(-3.5F, -5.3F, -3.0F, 7.0F, 1.0F, 1.0F)
+				.texOffs(28, 12).addBox(-3.5F, -4.5F, -3.0F, 7.0F, 4.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(34, 19).addBox(-3.5F, -5.3F, -3.0F, 7.0F, 1.0F, 1.0F, new CubeDeformation(0.06F))
 				.texOffs(0, 23).addBox(-2.5F, -0.5F, -3.0F, 5.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 14.0F, -0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
@@ -61,10 +61,10 @@ public final class BuhoLayer {
 			PartPose.offsetAndRotation(-1.5F, 21.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(14, 19).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 2.0F, 2.0F)
-				.texOffs(22, 19).addBox(-1.7F, 2.0F, -2.2F, 1.0F, 1.0F, 3.0F)
+				.texOffs(22, 19).addBox(-1.7F, 2.0F, -2.2F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(22, 19).addBox(-0.5F, 2.0F, -2.2F, 1.0F, 1.0F, 3.0F)
 				.texOffs(22, 19).addBox(0.7F, 2.0F, -2.2F, 1.0F, 1.0F, 3.0F)
-				.texOffs(12, 23).addBox(-1.7F, 2.0F, -3.2F, 1.0F, 1.0F, 1.0F)
+				.texOffs(12, 23).addBox(-1.7F, 2.0F, -3.2F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 23).addBox(-0.5F, 2.0F, -3.2F, 1.0F, 1.0F, 1.0F)
 				.texOffs(12, 23).addBox(0.7F, 2.0F, -3.2F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(1.5F, 21.0F, 0.0F, 0.0F, 0.0F, 0.0F));

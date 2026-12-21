@@ -18,11 +18,11 @@ public final class EscorpionLayer {
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(36, 0).addBox(-2.5F, -1.5F, -4.0F, 5.0F, 2.0F, 4.0F)
 				.texOffs(0, 0).addBox(-2.0F, -1.5F, 0.0F, 4.0F, 2.0F, 5.0F)
-				.texOffs(22, 12).addBox(-2.5F, -1.0F, -4.4F, 5.0F, 1.0F, 1.0F)
+				.texOffs(22, 12).addBox(-2.5F, -1.0F, -4.4F, 5.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 12).addBox(-1.5F, 0.5F, -4.8F, 1.0F, 1.0F, 1.0F)
 				.texOffs(44, 12).addBox(0.5F, 0.5F, -4.8F, 1.0F, 1.0F, 1.0F)
 				.texOffs(18, 0).addBox(-1.5F, 0.4F, -1.0F, 3.0F, 1.0F, 6.0F),
-			PartPose.offsetAndRotation(0.0F, 21.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, 22.9812F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(12, 7).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -1.0F, 5.0F, 0.7854F, 0.0F, 0.0F));

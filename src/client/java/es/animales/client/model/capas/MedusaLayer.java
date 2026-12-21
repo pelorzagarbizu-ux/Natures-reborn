@@ -28,12 +28,12 @@ public final class MedusaLayer {
 				.texOffs(48, 17).addBox(-6.0F, 1.0F, -6.0F, 12.0F, 2.0F, 12.0F),
 			PartPose.offsetAndRotation(0.0F, -2.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("tentacles_0", CubeListBuilder.create()
-				.texOffs(96, 17).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 12.0F, 0.0F)
-				.texOffs(96, 17).addBox(-6.0F, 0.0F, 6.0F, 12.0F, 12.0F, 0.0F),
+				.texOffs(96, 17).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 12.0F, 0.0F, new CubeDeformation(0.03F))
+				.texOffs(96, 17).addBox(-6.0F, 0.0F, 6.0F, 12.0F, 12.0F, 0.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p2.addOrReplaceChild("tentacles_1", CubeListBuilder.create()
-				.texOffs(40, 31).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 10.0F, 0.0F)
-				.texOffs(40, 31).addBox(-6.0F, 0.0F, 6.0F, 12.0F, 10.0F, 0.0F),
+				.texOffs(40, 31).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 10.0F, 0.0F, new CubeDeformation(0.03F))
+				.texOffs(40, 31).addBox(-6.0F, 0.0F, 6.0F, 12.0F, 10.0F, 0.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 1.5708F, 0.0F));
 		PartDefinition p5 = p2.addOrReplaceChild("tentacles_2", CubeListBuilder.create()
 				.texOffs(104, 31).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 8.0F, 0.0F)

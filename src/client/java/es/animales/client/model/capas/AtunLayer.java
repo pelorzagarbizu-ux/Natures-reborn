@@ -23,7 +23,7 @@ public final class AtunLayer {
 				.texOffs(0, 14).addBox(0.0F, 3.0F, 2.0F, 0.0F, 2.0F, 3.0F)
 				.texOffs(6, 14).addBox(2.0F, 1.5F, -3.0F, 2.0F, 0.0F, 2.0F)
 				.texOffs(14, 14).addBox(-4.0F, 1.5F, -3.0F, 2.0F, 0.0F, 2.0F)
-				.texOffs(22, 14).addBox(0.0F, -4.0F, 3.0F, 0.0F, 1.0F, 1.0F)
+				.texOffs(22, 14).addBox(0.0F, -4.0F, 3.0F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(22, 14).addBox(0.0F, -4.0F, 4.5F, 0.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 20.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail_fin", CubeListBuilder.create()

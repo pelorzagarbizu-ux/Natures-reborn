@@ -37,18 +37,18 @@ public final class ArdillaLayer {
 				.texOffs(50, 16).addBox(-1.0F, -0.3F, -5.0F, 2.0F, 2.0F, 2.0F)
 				.texOffs(58, 16).addBox(-2.7F, -0.4F, -3.2F, 1.0F, 2.0F, 2.0F)
 				.texOffs(0, 22).addBox(1.7F, -0.4F, -3.2F, 1.0F, 2.0F, 2.0F)
-				.texOffs(44, 22).addBox(-0.5F, 1.5F, -5.0F, 1.0F, 1.0F, 1.0F)
+				.texOffs(44, 22).addBox(-0.5F, 1.5F, -5.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(48, 22).addBox(-2.3F, -1.4F, -2.4F, 1.0F, 1.0F, 1.0F)
 				.texOffs(52, 22).addBox(1.3F, -1.4F, -2.4F, 1.0F, 1.0F, 1.0F)
 				.texOffs(16, 22).addBox(-1.5F, -2.4F, -2.5F, 3.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 18.3F, -3.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p4.addOrReplaceChild("right_ear", CubeListBuilder.create()
 				.texOffs(34, 22).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F)
-				.texOffs(56, 22).addBox(-0.5F, -3.2F, -0.5F, 1.0F, 1.0F, 1.0F),
+				.texOffs(56, 22).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(-1.3F, -2.0F, -1.2F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p4.addOrReplaceChild("left_ear", CubeListBuilder.create()
 				.texOffs(34, 22).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F)
-				.texOffs(56, 22).addBox(-0.5F, -3.2F, -0.5F, 1.0F, 1.0F, 1.0F),
+				.texOffs(56, 22).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(1.3F, -2.0F, -1.2F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(40, 22).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F)

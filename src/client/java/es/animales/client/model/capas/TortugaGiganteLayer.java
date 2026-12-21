@@ -29,25 +29,25 @@ public final class TortugaGiganteLayer {
 		PartDefinition p3 = p2.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(28, 33).addBox(-2.0F, -2.5F, -4.0F, 4.0F, 3.0F, 4.0F)
 				.texOffs(108, 33).addBox(-1.0F, -1.5F, -5.0F, 2.0F, 2.0F, 1.0F)
-				.texOffs(96, 33).addBox(-2.0F, -3.0F, -3.0F, 4.0F, 1.0F, 2.0F),
+				.texOffs(96, 33).addBox(-2.0F, -3.0F, -3.0F, 4.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, -5.0F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(74, 33).addBox(-1.5F, 0.0F, -3.0F, 3.0F, 1.0F, 3.0F),
+				.texOffs(74, 33).addBox(-1.5F, 0.0F, -2.634F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, -1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 33).addBox(-2.0F, 3.5F, -2.0F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(-4.0F, 18.5F, -4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 33).addBox(-2.0F, 3.5F, -2.0F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(4.0F, 18.5F, -4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
-				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 33).addBox(-2.0F, 3.5F, -2.0F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(-4.0F, 18.5F, 4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
-				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(16, 33).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 33).addBox(-2.0F, 3.5F, -2.0F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(4.0F, 18.5F, 4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("tail", CubeListBuilder.create()

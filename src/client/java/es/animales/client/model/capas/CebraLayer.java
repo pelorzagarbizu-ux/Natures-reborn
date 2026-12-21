@@ -21,12 +21,12 @@ public final class CebraLayer {
 				.texOffs(38, 0).addBox(-5.0F, -5.5F, 3.5F, 10.0F, 10.0F, 6.0F, new CubeDeformation(0.05F))
 				.texOffs(0, 46).addBox(-4.0F, -6.3F, 4.5F, 8.0F, 1.0F, 4.0F)
 				.texOffs(84, 39).addBox(-2.0F, -6.0F, -8.0F, 4.0F, 1.0F, 5.0F)
-				.texOffs(72, 19).addBox(-3.5F, 3.9F, -5.0F, 7.0F, 1.0F, 9.0F)
+				.texOffs(72, 19).addBox(-3.5F, 3.9F, -5.0F, 7.0F, 1.0F, 9.0F, new CubeDeformation(0.03F))
 				.texOffs(48, 31).addBox(-3.5F, -4.5F, 9.3F, 7.0F, 7.0F, 1.0F)
 				.texOffs(64, 31).addBox(-3.5F, -3.5F, -10.0F, 7.0F, 7.0F, 1.0F)
 				.texOffs(0, 31).addBox(-3.5F, -5.1F, -3.5F, 7.0F, 1.0F, 7.0F)
 				.texOffs(106, 31).addBox(-4.0F, -3.5F, -5.6F, 8.0F, 6.0F, 1.0F)
-				.texOffs(80, 31).addBox(-3.5F, 4.1F, -3.0F, 7.0F, 1.0F, 6.0F),
+				.texOffs(80, 31).addBox(-3.5F, 4.1F, -3.0F, 7.0F, 1.0F, 6.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 9.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(60, 39).addBox(-0.5F, -0.5F, -0.5F, 1.0F, 6.0F, 1.0F, new CubeDeformation(0.15F)),

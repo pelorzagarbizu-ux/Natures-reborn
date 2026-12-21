@@ -22,7 +22,7 @@ public final class RataTopoDesnudaLayer {
 				.texOffs(0, 13).addBox(-0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 0.5F, 4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(28, 0).addBox(-1.5F, -2.0F, -3.0F, 3.0F, 3.0F, 4.0F)
+				.texOffs(28, 0).addBox(-1.5F, -2.0F, -3.0F, 3.0F, 3.0F, 4.0F, new CubeDeformation(0.03F))
 				.texOffs(54, 0).addBox(-1.5F, -0.5F, -5.0F, 3.0F, 2.0F, 2.0F)
 				.texOffs(14, 13).addBox(-1.0F, 1.0F, -5.5F, 1.0F, 2.0F, 1.0F)
 				.texOffs(18, 13).addBox(0.0F, 1.0F, -5.5F, 1.0F, 2.0F, 1.0F)

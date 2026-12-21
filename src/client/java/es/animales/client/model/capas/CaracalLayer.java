@@ -32,8 +32,8 @@ public final class CaracalLayer {
 			PartPose.offsetAndRotation(0.0F, 4.5F, 0.0F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p4 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(12, 12).addBox(-2.5F, -2.5F, -4.0F, 5.0F, 4.0F, 4.0F)
-				.texOffs(54, 22).addBox(-3.0F, -1.0F, -3.0F, 1.0F, 3.0F, 3.0F)
-				.texOffs(54, 22).addBox(2.0F, -1.0F, -3.0F, 1.0F, 3.0F, 3.0F)
+				.texOffs(54, 22).addBox(-3.0F, -1.0F, -3.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
+				.texOffs(54, 22).addBox(2.0F, -1.0F, -3.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(38, 30).addBox(-1.5F, -0.5F, -6.0F, 3.0F, 2.0F, 2.0F)
 				.texOffs(52, 30).addBox(-1.0F, -0.8F, -6.3F, 2.0F, 1.0F, 1.0F)
 				.texOffs(12, 22).addBox(-1.5F, -2.0F, -0.5F, 3.0F, 4.0F, 3.0F),
@@ -50,22 +50,22 @@ public final class CaracalLayer {
 				.texOffs(48, 30).addBox(-0.5F, -8.0F, -0.5F, 1.0F, 3.0F, 1.0F),
 			PartPose.offsetAndRotation(2.0F, -2.5F, -1.5F, 0.0F, 0.0F, 0.1745F));
 		PartDefinition p8 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-				.texOffs(44, 12).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(44, 12).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 22).addBox(-1.0F, 3.0F, -1.0F, 2.0F, 5.0F, 2.0F)
 				.texOffs(26, 30).addBox(-1.5F, 8.0F, -2.0F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-1.9F, 15.0F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-				.texOffs(44, 12).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(44, 12).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 22).addBox(-1.0F, 3.0F, -1.0F, 2.0F, 5.0F, 2.0F)
 				.texOffs(26, 30).addBox(-1.5F, 8.0F, -2.0F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.9F, 15.0F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
-				.texOffs(0, 22).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(0, 22).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 22).addBox(-1.0F, 3.0F, -1.0F, 2.0F, 5.0F, 2.0F)
 				.texOffs(26, 30).addBox(-1.5F, 8.0F, -2.0F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-2.0F, 15.0F, 5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p11 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
-				.texOffs(0, 22).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F)
+				.texOffs(0, 22).addBox(-1.5F, -1.5F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 22).addBox(-1.0F, 3.0F, -1.0F, 2.0F, 5.0F, 2.0F)
 				.texOffs(26, 30).addBox(-1.5F, 8.0F, -2.0F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(2.0F, 15.0F, 5.5F, 0.0F, 0.0F, 0.0F));

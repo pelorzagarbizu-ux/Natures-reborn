@@ -69,12 +69,12 @@ public final class CabraMontesLayer {
 		PartDefinition p15 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(22, 16).addBox(-2.0F, -2.0F, -2.5F, 4.0F, 6.0F, 5.0F, new CubeDeformation(0.05F))
 				.texOffs(48, 27).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 4.0F, 3.0F)
-				.texOffs(8, 37).addBox(-1.8F, 7.0F, -2.1F, 4.0F, 2.0F, 4.0F),
+				.texOffs(8, 37).addBox(-1.8F, 7.0F, -2.1F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-2.6F, 15.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p16 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(22, 16).addBox(-2.0F, -2.0F, -2.5F, 4.0F, 6.0F, 5.0F, new CubeDeformation(0.05F))
 				.texOffs(48, 27).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 4.0F, 3.0F)
-				.texOffs(8, 37).addBox(-1.8F, 7.0F, -2.1F, 4.0F, 2.0F, 4.0F),
+				.texOffs(8, 37).addBox(-1.8F, 7.0F, -2.1F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(2.6F, 15.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 64);
 	}

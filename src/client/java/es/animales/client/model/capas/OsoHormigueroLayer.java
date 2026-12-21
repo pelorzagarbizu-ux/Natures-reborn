@@ -48,24 +48,24 @@ public final class OsoHormigueroLayer {
 		PartDefinition p8 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(26, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 9.0F, 3.0F)
 				.texOffs(86, 29).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 1.0F, 3.0F)
-				.texOffs(104, 29).addBox(-1.5F, 8.5F, 1.5F, 3.0F, 1.0F, 1.0F)
+				.texOffs(104, 29).addBox(-1.5F, 8.5F, 1.5F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(48, 29).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.35F)),
 			PartPose.offsetAndRotation(-2.2F, 14.0F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
 				.texOffs(26, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 9.0F, 3.0F)
 				.texOffs(86, 29).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 1.0F, 3.0F)
-				.texOffs(104, 29).addBox(-1.5F, 8.5F, 1.5F, 3.0F, 1.0F, 1.0F)
+				.texOffs(104, 29).addBox(-1.5F, 8.5F, 1.5F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(48, 29).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.35F)),
 			PartPose.offsetAndRotation(2.2F, 14.0F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(38, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 9.0F, 3.0F)
 				.texOffs(60, 29).addBox(-1.5F, 9.0F, -2.5F, 3.0F, 1.0F, 4.0F)
-				.texOffs(84, 17).addBox(-2.0F, -0.8F, -2.0F, 4.0F, 4.0F, 4.0F),
+				.texOffs(84, 17).addBox(-2.0F, -0.8F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-2.2F, 14.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p11 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(38, 17).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 9.0F, 3.0F)
 				.texOffs(60, 29).addBox(-1.5F, 9.0F, -2.5F, 3.0F, 1.0F, 4.0F)
-				.texOffs(84, 17).addBox(-2.0F, -0.8F, -2.0F, 4.0F, 4.0F, 4.0F),
+				.texOffs(84, 17).addBox(-2.0F, -0.8F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(2.2F, 14.0F, 5.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 128, 64);
 	}

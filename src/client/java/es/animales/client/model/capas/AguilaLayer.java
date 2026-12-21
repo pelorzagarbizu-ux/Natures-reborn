@@ -68,7 +68,7 @@ public final class AguilaLayer {
 				.texOffs(106, 11).addBox(-1.5F, -2.2F, -1.5F, 3.0F, 4.0F, 3.0F)
 				.texOffs(60, 26).addBox(-0.5F, 1.5F, -0.5F, 1.0F, 3.0F, 1.0F)
 				.texOffs(52, 26).addBox(-2.1F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
-				.texOffs(52, 26).addBox(-0.5F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
+				.texOffs(52, 26).addBox(-0.5F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(52, 26).addBox(1.1F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
 				.texOffs(52, 26).addBox(-0.5F, 4.0F, 0.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(46, 33).addBox(-2.1F, 4.0F, -3.5F, 1.0F, 1.0F, 1.0F)
@@ -77,13 +77,13 @@ public final class AguilaLayer {
 				.texOffs(46, 33).addBox(-0.5F, 4.0F, 2.5F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(-1.4F, 19.0F, 1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-				.texOffs(106, 11).addBox(-1.5F, -2.2F, -1.5F, 3.0F, 4.0F, 3.0F)
+				.texOffs(106, 11).addBox(-1.5F, -2.2F, -1.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(60, 26).addBox(-0.5F, 1.5F, -0.5F, 1.0F, 3.0F, 1.0F)
-				.texOffs(52, 26).addBox(-2.1F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
-				.texOffs(52, 26).addBox(-0.5F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
+				.texOffs(52, 26).addBox(-2.1F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
+				.texOffs(52, 26).addBox(-0.5F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(52, 26).addBox(1.1F, 4.0F, -2.5F, 1.0F, 1.0F, 3.0F)
 				.texOffs(52, 26).addBox(-0.5F, 4.0F, 0.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(46, 33).addBox(-2.1F, 4.0F, -3.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(46, 33).addBox(-2.1F, 4.0F, -3.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(46, 33).addBox(-0.5F, 4.0F, -3.5F, 1.0F, 1.0F, 1.0F)
 				.texOffs(46, 33).addBox(1.1F, 4.0F, -3.5F, 1.0F, 1.0F, 1.0F)
 				.texOffs(46, 33).addBox(-0.5F, 4.0F, 2.5F, 1.0F, 1.0F, 1.0F),

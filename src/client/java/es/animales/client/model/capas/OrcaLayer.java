@@ -30,7 +30,7 @@ public final class OrcaLayer {
 				.texOffs(60, 30).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 8.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, -9.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(54, 43).addBox(-4.0F, 0.0F, -7.0F, 8.0F, 1.0F, 7.0F),
+				.texOffs(54, 43).addBox(-4.0F, 0.0F, -7.0F, 8.0F, 1.0F, 7.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 3.0F, -1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(96, 0).addBox(-4.0F, -4.0F, 0.0F, 8.0F, 8.0F, 8.0F)

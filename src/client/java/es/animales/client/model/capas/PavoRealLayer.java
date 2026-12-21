@@ -69,7 +69,7 @@ public final class PavoRealLayer {
 				.texOffs(12, 26).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 2.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, -7.0F, 0.0F, -0.2094F, 0.0F, 0.0F));
 		PartDefinition p17 = p16.addOrReplaceChild("beak", CubeListBuilder.create()
-				.texOffs(0, 31).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F),
+				.texOffs(0, 31).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, -0.5F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p18 = p16.addOrReplaceChild("crest", CubeListBuilder.create()
 				.texOffs(50, 26).addBox(-2.5F, -3.0F, 0.0F, 5.0F, 3.0F, 0.0F),
@@ -84,7 +84,7 @@ public final class PavoRealLayer {
 		PartDefinition p20 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(34, 26).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 2.0F)
 				.texOffs(42, 17).addBox(-0.5F, 1.0F, -0.5F, 1.0F, 5.0F, 1.0F)
-				.texOffs(42, 26).addBox(-1.5F, 6.0F, -2.5F, 1.0F, 1.0F, 3.0F)
+				.texOffs(42, 26).addBox(-1.5F, 6.0F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(42, 26).addBox(-0.5F, 6.0F, -2.5F, 1.0F, 1.0F, 3.0F)
 				.texOffs(42, 26).addBox(0.5F, 6.0F, -2.5F, 1.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.2F, 17.0F, 0.5F, 0.0F, 0.0F, 0.0F));

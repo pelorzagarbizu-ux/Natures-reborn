@@ -17,8 +17,8 @@ public final class CeciliaLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-1.5F, -1.0F, -7.0F, 3.0F, 2.0F, 14.0F)
-				.texOffs(0, 16).addBox(-1.0F, -0.7F, -8.5F, 2.0F, 1.0F, 2.0F)
-				.texOffs(54, 0).addBox(-1.5F, -1.5F, 5.0F, 3.0F, 1.0F, 2.0F),
+				.texOffs(0, 16).addBox(-1.0F, -0.7F, -8.5F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(54, 0).addBox(-1.5F, -1.5F, 5.0F, 3.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(48, 16).addBox(-0.5F, -0.2F, 0.0F, 1.0F, 1.0F, 1.0F),

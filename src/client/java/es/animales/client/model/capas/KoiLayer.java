@@ -23,8 +23,8 @@ public final class KoiLayer {
 				.texOffs(34, 0).addBox(0.0F, 2.0F, 1.5F, 0.0F, 2.0F, 2.0F)
 				.texOffs(48, 0).addBox(1.0F, 1.0F, -1.5F, 2.0F, 0.0F, 2.0F)
 				.texOffs(56, 0).addBox(-3.0F, 1.0F, -1.5F, 2.0F, 0.0F, 2.0F)
-				.texOffs(38, 0).addBox(1.0F, 1.0F, -4.5F, 0.0F, 2.0F, 2.0F)
-				.texOffs(38, 0).addBox(-1.0F, 1.0F, -4.5F, 0.0F, 2.0F, 2.0F),
+				.texOffs(38, 0).addBox(1.0F, 1.0F, -4.5F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(38, 0).addBox(-1.0F, 1.0F, -4.5F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 21.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail_fin", CubeListBuilder.create()
 				.texOffs(24, 0).addBox(0.0F, -2.0F, 0.0F, 0.0F, 4.0F, 2.0F),

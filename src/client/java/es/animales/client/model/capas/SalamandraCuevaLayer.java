@@ -17,8 +17,8 @@ public final class SalamandraCuevaLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-2.0F, -1.5F, -4.5F, 4.0F, 3.0F, 9.0F)
-				.texOffs(28, 12).addBox(-1.5F, -1.2F, -6.0F, 3.0F, 2.0F, 2.0F)
-				.texOffs(46, 12).addBox(-2.0F, -2.0F, 2.5F, 4.0F, 1.0F, 2.0F),
+				.texOffs(28, 12).addBox(-1.5F, -1.2F, -6.0F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.06F))
+				.texOffs(46, 12).addBox(-2.0F, -2.0F, 2.5F, 4.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 20.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(26, 0).addBox(-1.5F, -1.2F, 0.0F, 3.0F, 3.0F, 5.0F),
@@ -30,13 +30,13 @@ public final class SalamandraCuevaLayer {
 				.texOffs(38, 12).addBox(-0.5F, -0.2F, 0.0F, 1.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(42, 0).addBox(-2.0F, -1.0F, -4.0F, 4.0F, 2.0F, 4.0F)
+				.texOffs(42, 0).addBox(-2.0F, -1.0F, -4.0F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 18).addBox(-1.5F, -0.5F, -6.0F, 3.0F, 1.0F, 2.0F)
 				.texOffs(0, 18).addBox(-2.0F, -2.0F, -3.5F, 4.0F, 1.0F, 2.0F)
 				.texOffs(0, 12).addBox(-1.5F, 1.0F, -5.5F, 3.0F, 1.0F, 5.0F)
 				.texOffs(30, 18).addBox(-3.0F, -1.5F, -3.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(36, 18).addBox(2.0F, -1.5F, -3.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(46, 18).addBox(-2.0F, -0.5F, 0.0F, 4.0F, 1.0F, 1.0F),
+				.texOffs(46, 18).addBox(-2.0F, -0.5F, 0.0F, 4.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 20.2F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(42, 18).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F)

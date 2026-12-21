@@ -26,10 +26,10 @@ public final class BallenaLayer {
 				.texOffs(104, 0).addBox(-9.0F, -7.0F, -16.0F, 18.0F, 14.0F, 16.0F)
 				.texOffs(92, 74).addBox(-8.0F, -6.0F, -17.0F, 16.0F, 11.0F, 1.0F)
 				.texOffs(44, 74).addBox(-6.0F, -8.0F, -15.0F, 12.0F, 1.0F, 12.0F)
-				.texOffs(0, 74).addBox(-9.0F, -6.0F, -2.0F, 18.0F, 12.0F, 4.0F),
+				.texOffs(0, 74).addBox(-9.0F, -6.0F, -2.0F, 18.0F, 12.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, -16.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(168, 50).addBox(-8.0F, 0.0F, -15.0F, 16.0F, 2.0F, 15.0F)
+				.texOffs(168, 50).addBox(-8.0F, 0.0F, -15.0F, 16.0F, 2.0F, 15.0F, new CubeDeformation(0.03F))
 				.texOffs(28, 90).addBox(-2.0F, 2.0F, -16.0F, 4.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 5.0F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("tail", CubeListBuilder.create()

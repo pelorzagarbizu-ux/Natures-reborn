@@ -43,11 +43,11 @@ public final class CocodriloLayer {
 				.texOffs(90, 46).addBox(1.6F, -3.5F, -4.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(80, 46).addBox(-1.5F, -2.2F, -13.6F, 3.0F, 1.0F, 2.0F)
 				.texOffs(38, 46).addBox(-3.0F, -3.9F, -5.0F, 6.0F, 1.0F, 3.0F)
-				.texOffs(114, 35).addBox(-3.4F, -2.0F, -6.0F, 1.0F, 3.0F, 5.0F)
-				.texOffs(114, 35).addBox(2.4F, -2.0F, -6.0F, 1.0F, 3.0F, 5.0F)
+				.texOffs(114, 35).addBox(-3.4F, -2.0F, -6.0F, 1.0F, 3.0F, 5.0F, new CubeDeformation(0.03F))
+				.texOffs(114, 35).addBox(2.4F, -2.0F, -6.0F, 1.0F, 3.0F, 5.0F, new CubeDeformation(0.03F))
 				.texOffs(0, 46).addBox(-2.5F, -3.0F, -5.5F, 5.0F, 1.0F, 5.0F)
-				.texOffs(20, 46).addBox(-3.4F, -1.0F, -5.0F, 1.0F, 2.0F, 4.0F)
-				.texOffs(20, 46).addBox(2.4F, -1.0F, -5.0F, 1.0F, 2.0F, 4.0F),
+				.texOffs(20, 46).addBox(-3.4F, -1.0F, -5.0F, 1.0F, 2.0F, 4.0F, new CubeDeformation(0.06F))
+				.texOffs(20, 46).addBox(2.4F, -1.0F, -5.0F, 1.0F, 2.0F, 4.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 20.0F, -8.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("jaw", CubeListBuilder.create()
 				.texOffs(24, 35).addBox(-2.5F, 0.0F, -9.0F, 5.0F, 1.0F, 9.0F),

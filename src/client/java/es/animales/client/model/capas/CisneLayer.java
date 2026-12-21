@@ -39,7 +39,7 @@ public final class CisneLayer {
 			PartPose.offsetAndRotation(0.0F, 13.0F, -6.5F, -0.4363F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 29).addBox(-1.5F, -3.0F, -2.0F, 3.0F, 3.0F, 4.0F)
-				.texOffs(34, 36).addBox(-1.0F, -2.0F, 1.5F, 2.0F, 2.0F, 1.0F),
+				.texOffs(34, 36).addBox(-1.0F, -2.0F, 1.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, -8.5F, 0.0F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("beak", CubeListBuilder.create()
 				.texOffs(14, 36).addBox(-1.0F, -0.5F, -4.0F, 2.0F, 1.0F, 4.0F)

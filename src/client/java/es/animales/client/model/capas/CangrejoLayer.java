@@ -30,7 +30,7 @@ public final class CangrejoLayer {
 				.texOffs(42, 20).addBox(1.0F, -4.0F, -1.0F, 2.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -2.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p1.addOrReplaceChild("mouth", CubeListBuilder.create()
-				.texOffs(54, 20).addBox(-2.0F, 0.0F, -1.0F, 4.0F, 1.0F, 1.0F),
+				.texOffs(54, 20).addBox(-2.0F, 0.0F, -1.0F, 4.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 1.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("right_claw", CubeListBuilder.create()
 				.texOffs(16, 20).addBox(-1.0F, -1.0F, -3.0F, 2.0F, 2.0F, 3.0F),

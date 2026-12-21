@@ -21,10 +21,10 @@ public final class PumaLayer {
 				.texOffs(0, 14).addBox(-3.0F, -3.0F, 4.0F, 6.0F, 7.0F, 5.0F)
 				.texOffs(32, 36).addBox(-2.0F, 3.0F, -9.5F, 4.0F, 2.0F, 4.0F)
 				.texOffs(12, 26).addBox(-2.5F, -3.6F, -11.0F, 5.0F, 6.0F, 3.0F)
-				.texOffs(22, 14).addBox(-3.6F, -1.0F, 4.0F, 1.0F, 6.0F, 5.0F)
-				.texOffs(22, 14).addBox(2.6F, -1.0F, 4.0F, 1.0F, 6.0F, 5.0F)
-				.texOffs(12, 36).addBox(-3.6F, -2.0F, -8.0F, 1.0F, 5.0F, 3.0F)
-				.texOffs(12, 36).addBox(2.6F, -2.0F, -8.0F, 1.0F, 5.0F, 3.0F),
+				.texOffs(22, 14).addBox(-3.6F, -1.0F, 4.0F, 1.0F, 6.0F, 5.0F, new CubeDeformation(0.03F))
+				.texOffs(22, 14).addBox(2.6F, -1.0F, 4.0F, 1.0F, 6.0F, 5.0F, new CubeDeformation(0.03F))
+				.texOffs(12, 36).addBox(-3.6F, -2.0F, -8.0F, 1.0F, 5.0F, 3.0F, new CubeDeformation(0.03F))
+				.texOffs(12, 36).addBox(2.6F, -2.0F, -8.0F, 1.0F, 5.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 13.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(44, 26).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 6.0F, 3.0F),
@@ -37,8 +37,8 @@ public final class PumaLayer {
 			PartPose.offsetAndRotation(0.0F, 6.5F, 0.0F, 0.7854F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(34, 14).addBox(-3.0F, -3.0F, -5.0F, 6.0F, 5.0F, 5.0F)
-				.texOffs(48, 36).addBox(-3.5F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F)
-				.texOffs(48, 36).addBox(2.5F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F)
+				.texOffs(48, 36).addBox(-3.5F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
+				.texOffs(48, 36).addBox(2.5F, -1.0F, -4.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(28, 44).addBox(-1.5F, -0.5F, -7.5F, 3.0F, 2.0F, 3.0F)
 				.texOffs(46, 44).addBox(-1.0F, -0.8F, -7.8F, 2.0F, 1.0F, 1.0F)
 				.texOffs(28, 26).addBox(-2.0F, -2.5F, -0.5F, 4.0F, 5.0F, 4.0F),

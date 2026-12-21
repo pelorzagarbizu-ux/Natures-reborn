@@ -43,12 +43,12 @@ public final class OsoPardoLayer {
 				.texOffs(86, 53).addBox(-1.5F, -3.0F, -0.5F, 3.0F, 3.0F, 1.0F),
 			PartPose.offsetAndRotation(3.5F, -3.5F, -3.0F, 0.0F, 0.0F, 0.1745F));
 		PartDefinition p7 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-				.texOffs(84, 42).addBox(-2.8F, -1.5F, -2.8F, 5.0F, 3.0F, 5.0F, new CubeDeformation(0.3F))
+				.texOffs(84, 42).addBox(-2.8F, -1.5F, -2.8F, 5.0F, 3.0F, 5.0F, new CubeDeformation(0.2F))
 				.texOffs(46, 28).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 9.0F, 5.0F)
 				.texOffs(104, 42).addBox(-2.5F, 9.0F, -3.0F, 5.0F, 1.0F, 6.0F),
 			PartPose.offsetAndRotation(-3.5F, 14.0F, -5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-				.texOffs(84, 42).addBox(-2.8F, -1.5F, -2.8F, 5.0F, 3.0F, 5.0F, new CubeDeformation(0.3F))
+				.texOffs(84, 42).addBox(-2.8F, -1.5F, -2.8F, 5.0F, 3.0F, 5.0F, new CubeDeformation(0.2F))
 				.texOffs(46, 28).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 9.0F, 5.0F)
 				.texOffs(104, 42).addBox(-2.5F, 9.0F, -3.0F, 5.0F, 1.0F, 6.0F),
 			PartPose.offsetAndRotation(3.5F, 14.0F, -5.0F, 0.0F, 0.0F, 0.0F));

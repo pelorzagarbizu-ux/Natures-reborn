@@ -46,7 +46,7 @@ public final class AvestruzLayer {
 				.texOffs(74, 18).addBox(-1.5F, -2.5F, -2.5F, 3.0F, 3.0F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, -15.0F, 0.0F, -0.2443F, 0.0F, 0.0F));
 		PartDefinition p8 = p7.addOrReplaceChild("beak", CubeListBuilder.create()
-				.texOffs(26, 28).addBox(-1.5F, -0.5F, -2.5F, 3.0F, 1.0F, 3.0F),
+				.texOffs(26, 28).addBox(-1.5F, -0.5F, -2.5F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, -0.5F, -2.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
 				.texOffs(0, 18).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 6.0F, 4.0F)

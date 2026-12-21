@@ -38,7 +38,7 @@ public final class PelicanoLayer {
 		PartDefinition p6 = p5.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(80, 18).addBox(-1.5F, -3.0F, -2.0F, 3.0F, 3.0F, 4.0F)
 				.texOffs(22, 28).addBox(-1.0F, -4.5F, 1.0F, 2.0F, 2.0F, 2.0F)
-				.texOffs(36, 28).addBox(-1.0F, -3.5F, 1.5F, 2.0F, 3.0F, 1.0F),
+				.texOffs(36, 28).addBox(-1.0F, -3.5F, 1.5F, 2.0F, 3.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, -5.5F, 0.0F, 0.3491F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("beak", CubeListBuilder.create()
 				.texOffs(0, 18).addBox(-1.0F, -0.5F, -9.0F, 2.0F, 1.0F, 9.0F)

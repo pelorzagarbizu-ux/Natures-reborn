@@ -19,27 +19,27 @@ public final class SerpienteLayer {
 			PartPose.offsetAndRotation(0.0F, 23.0F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("seg0", CubeListBuilder.create()
 				.texOffs(0, 6).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 3.0F)
-				.texOffs(0, 12).addBox(-1.0F, -2.0F, 0.0F, 2.0F, 1.0F, 3.0F),
+				.texOffs(0, 12).addBox(-1.0F, -2.0F, 0.0F, 2.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("seg1", CubeListBuilder.create()
 				.texOffs(34, 0).addBox(-2.0F, -1.5F, 0.0F, 4.0F, 3.0F, 3.0F)
-				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F),
+				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("seg2", CubeListBuilder.create()
 				.texOffs(34, 0).addBox(-2.0F, -1.5F, 0.0F, 4.0F, 3.0F, 3.0F)
-				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F),
+				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p4.addOrReplaceChild("seg3", CubeListBuilder.create()
 				.texOffs(34, 0).addBox(-2.0F, -1.5F, 0.0F, 4.0F, 3.0F, 3.0F)
-				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F),
+				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("seg4", CubeListBuilder.create()
 				.texOffs(34, 0).addBox(-2.0F, -1.5F, 0.0F, 4.0F, 3.0F, 3.0F)
-				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F),
+				.texOffs(44, 6).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("seg5", CubeListBuilder.create()
 				.texOffs(0, 6).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 3.0F)
-				.texOffs(0, 12).addBox(-1.0F, -2.0F, 0.0F, 2.0F, 1.0F, 3.0F),
+				.texOffs(0, 12).addBox(-1.0F, -2.0F, 0.0F, 2.0F, 1.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = p7.addOrReplaceChild("seg6", CubeListBuilder.create()
 				.texOffs(12, 6).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 3.0F)

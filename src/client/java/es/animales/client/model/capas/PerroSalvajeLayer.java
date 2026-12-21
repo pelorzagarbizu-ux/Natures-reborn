@@ -29,7 +29,7 @@ public final class PerroSalvajeLayer {
 				.texOffs(24, 14).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, -0.1047F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(46, 0).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 4.0F, 3.0F)
+				.texOffs(46, 0).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(28, 21).addBox(-3.0F, -1.0F, -2.5F, 1.0F, 3.0F, 2.0F)
 				.texOffs(28, 21).addBox(2.0F, -1.0F, -2.5F, 1.0F, 3.0F, 2.0F)
 				.texOffs(0, 21).addBox(-1.0F, -0.5F, -5.0F, 2.0F, 2.0F, 3.0F)
@@ -43,15 +43,15 @@ public final class PerroSalvajeLayer {
 				.texOffs(10, 21).addBox(-2.0F, -4.0F, -0.5F, 4.0F, 4.0F, 1.0F),
 			PartPose.offsetAndRotation(1.2F, -2.0F, -1.0F, 0.0F, 0.0F, 0.1396F));
 		PartDefinition p8 = p5.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(52, 14).addBox(-1.0F, 0.0F, -3.0F, 2.0F, 1.0F, 4.0F),
+				.texOffs(52, 14).addBox(-1.0F, 0.0F, -3.0F, 2.0F, 1.0F, 4.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 1.0F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-				.texOffs(36, 14).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F)
+				.texOffs(36, 14).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 14).addBox(-1.0F, 4.0F, -1.0F, 2.0F, 4.0F, 2.0F)
 				.texOffs(34, 21).addBox(-1.0F, 8.0F, -1.5F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-1.3F, 15.0F, -3.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-				.texOffs(36, 14).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F)
+				.texOffs(36, 14).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 14).addBox(-1.0F, 4.0F, -1.0F, 2.0F, 4.0F, 2.0F)
 				.texOffs(34, 21).addBox(-1.0F, 8.0F, -1.5F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.3F, 15.0F, -3.5F, 0.0F, 0.0F, 0.0F));

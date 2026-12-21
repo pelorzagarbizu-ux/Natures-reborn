@@ -29,13 +29,13 @@ public final class LoboArticoLayer {
 			PartPose.offsetAndRotation(0.0F, -2.5F, 9.0F, 0.6109F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(86, 0).addBox(-3.5F, -3.0F, -5.0F, 7.0F, 6.0F, 5.0F)
-				.texOffs(76, 15).addBox(-4.0F, -1.0F, -4.0F, 1.0F, 4.0F, 3.0F)
-				.texOffs(84, 15).addBox(3.0F, -1.0F, -4.0F, 1.0F, 4.0F, 3.0F)
+				.texOffs(76, 15).addBox(-4.0F, -1.0F, -4.0F, 1.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
+				.texOffs(84, 15).addBox(3.0F, -1.0F, -4.0F, 1.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(50, 15).addBox(-1.5F, 0.0F, -9.0F, 3.0F, 3.0F, 4.0F)
 				.texOffs(72, 25).addBox(-1.0F, -0.5F, -9.2F, 2.0F, 1.0F, 1.0F)
 				.texOffs(8, 25).addBox(-3.0F, -3.5F, -4.5F, 6.0F, 1.0F, 4.0F)
-				.texOffs(0, 25).addBox(-3.9F, -0.5F, -4.0F, 1.0F, 3.0F, 3.0F)
-				.texOffs(0, 25).addBox(2.9F, -0.5F, -4.0F, 1.0F, 3.0F, 3.0F),
+				.texOffs(0, 25).addBox(-3.9F, -0.5F, -4.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.06F))
+				.texOffs(0, 25).addBox(2.9F, -0.5F, -4.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 10.0F, -9.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("jaw", CubeListBuilder.create()
 				.texOffs(28, 25).addBox(-1.5F, 0.0F, -4.0F, 3.0F, 1.0F, 4.0F),

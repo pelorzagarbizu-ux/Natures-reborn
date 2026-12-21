@@ -37,11 +37,11 @@ public final class MartinPescadorLayer {
 				.texOffs(30, 10).addBox(-0.5F, -0.5F, -6.0F, 1.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, -1.5F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-				.texOffs(48, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(48, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(20, 10).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-1.25F, 23.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-				.texOffs(48, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(48, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(20, 10).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.25F, 23.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);

@@ -54,18 +54,18 @@ public final class CasuarioLayer {
 				.texOffs(56, 22).addBox(-2.0F, -3.0F, -2.5F, 4.0F, 4.0F, 5.0F)
 				.texOffs(106, 0).addBox(-1.5F, 1.0F, -1.5F, 3.0F, 10.0F, 3.0F)
 				.texOffs(0, 34).addBox(-2.5F, 10.5F, -4.0F, 5.0F, 1.0F, 6.0F)
-				.texOffs(114, 34).addBox(-2.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(114, 34).addBox(-0.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(114, 34).addBox(1.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
+				.texOffs(114, 34).addBox(-2.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(114, 34).addBox(-0.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(114, 34).addBox(1.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(120, 34).addBox(-0.5F, 9.5F, -6.2F, 1.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(-3.0F, 13.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(56, 22).addBox(-2.0F, -3.0F, -2.5F, 4.0F, 4.0F, 5.0F)
 				.texOffs(106, 0).addBox(-1.5F, 1.0F, -1.5F, 3.0F, 10.0F, 3.0F)
 				.texOffs(0, 34).addBox(-2.5F, 10.5F, -4.0F, 5.0F, 1.0F, 6.0F)
-				.texOffs(114, 34).addBox(-2.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(114, 34).addBox(-0.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(114, 34).addBox(1.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F)
+				.texOffs(114, 34).addBox(-2.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(114, 34).addBox(-0.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(114, 34).addBox(1.5F, 10.5F, -5.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(120, 34).addBox(-0.5F, 9.5F, -6.2F, 1.0F, 1.0F, 2.0F),
 			PartPose.offsetAndRotation(3.0F, 13.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 128, 64);

@@ -341,7 +341,8 @@ def generar(id_animal, clase, raiz, semilla=1, preview=True, ocultar_preview=(),
     ruta_java = os.path.join(RAIZ, 'src/client/java/es/animales/client/model/capas/%s.java' % clase)
     os.makedirs(os.path.dirname(ruta_java), exist_ok=True)
     with open(ruta_java, 'w') as fh:
-        fh.write(java_layer(clase, raiz, tam))
+        from arreglos import arreglar
+        fh.write(arreglar(java_layer(clase, raiz, tam), clase))
     if preview:
         out = os.path.join(RAIZ, 'build/preview')
         os.makedirs(out, exist_ok=True)

@@ -49,11 +49,11 @@ public final class LeonMarinoLayer {
 			PartPose.offsetAndRotation(5.2F, 19.0F, -5.0F, 0.0F, 0.0F, -0.2094F));
 		PartDefinition p9 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(50, 17).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 3.0F, 4.0F)
-				.texOffs(78, 17).addBox(-1.5F, 2.0F, -3.0F, 3.0F, 1.0F, 6.0F),
+				.texOffs(78, 17).addBox(-1.5F, 2.0F, -3.0F, 3.0F, 1.0F, 6.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-2.5F, 19.0F, 9.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(50, 17).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 3.0F, 4.0F)
-				.texOffs(78, 17).addBox(-1.5F, 2.0F, -3.0F, 3.0F, 1.0F, 6.0F),
+				.texOffs(78, 17).addBox(-1.5F, 2.0F, -3.0F, 3.0F, 1.0F, 6.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(2.5F, 19.0F, 9.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 128, 64);
 	}

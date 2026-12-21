@@ -42,18 +42,18 @@ public final class PinguinoLayer {
 				.texOffs(22, 23).addBox(-1.5F, 1.0F, -2.5F, 1.0F, 1.0F, 4.0F)
 				.texOffs(22, 23).addBox(-0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 4.0F)
 				.texOffs(22, 23).addBox(0.5F, 1.0F, -2.5F, 1.0F, 1.0F, 4.0F)
-				.texOffs(6, 30).addBox(-1.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F)
-				.texOffs(6, 30).addBox(-0.5F, 1.0F, -3.5F, 1.0F, 1.0F, 1.0F)
-				.texOffs(6, 30).addBox(0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F),
+				.texOffs(6, 30).addBox(-1.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(6, 30).addBox(-0.5F, 1.0F, -3.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(6, 30).addBox(0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-1.5F, 22.0F, -1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(52, 23).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 1.0F, 2.0F)
 				.texOffs(22, 23).addBox(-1.5F, 1.0F, -2.5F, 1.0F, 1.0F, 4.0F)
 				.texOffs(22, 23).addBox(-0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 4.0F)
 				.texOffs(22, 23).addBox(0.5F, 1.0F, -2.5F, 1.0F, 1.0F, 4.0F)
-				.texOffs(6, 30).addBox(-1.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F)
-				.texOffs(6, 30).addBox(-0.5F, 1.0F, -3.5F, 1.0F, 1.0F, 1.0F)
-				.texOffs(6, 30).addBox(0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F),
+				.texOffs(6, 30).addBox(-1.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(6, 30).addBox(-0.5F, 1.0F, -3.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(6, 30).addBox(0.5F, 1.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(1.5F, 22.0F, -1.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 64);
 	}

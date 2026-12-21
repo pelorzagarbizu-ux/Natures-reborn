@@ -17,8 +17,8 @@ public final class CulebraCuevasLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-1.5F, -1.5F, -6.0F, 3.0F, 3.0F, 12.0F)
-				.texOffs(0, 25).addBox(-1.0F, -1.2F, -7.5F, 2.0F, 2.0F, 2.0F)
-				.texOffs(8, 25).addBox(-1.5F, -2.0F, 4.0F, 3.0F, 1.0F, 2.0F),
+				.texOffs(0, 25).addBox(-1.0F, -1.2F, -7.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.06F))
+				.texOffs(8, 25).addBox(-1.5F, -2.0F, 4.0F, 3.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 21.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(30, 0).addBox(-1.5F, -1.2F, 0.0F, 3.0F, 3.0F, 8.0F),
@@ -30,13 +30,13 @@ public final class CulebraCuevasLayer {
 				.texOffs(20, 15).addBox(-0.5F, -0.2F, 0.0F, 1.0F, 1.0F, 6.0F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 8.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(34, 15).addBox(-1.5F, -1.0F, -4.0F, 3.0F, 2.0F, 4.0F)
+				.texOffs(34, 15).addBox(-1.5F, -1.0F, -4.0F, 3.0F, 2.0F, 4.0F, new CubeDeformation(0.03F))
 				.texOffs(28, 25).addBox(-1.0F, -0.5F, -6.0F, 2.0F, 1.0F, 2.0F)
 				.texOffs(18, 25).addBox(-1.5F, -2.0F, -3.5F, 3.0F, 1.0F, 2.0F)
 				.texOffs(48, 15).addBox(-1.0F, 1.0F, -5.5F, 2.0F, 1.0F, 5.0F)
 				.texOffs(44, 25).addBox(-2.5F, -1.5F, -3.5F, 1.0F, 1.0F, 2.0F)
 				.texOffs(50, 25).addBox(1.5F, -1.5F, -3.5F, 1.0F, 1.0F, 2.0F)
-				.texOffs(56, 25).addBox(-1.5F, -0.5F, 0.0F, 3.0F, 1.0F, 1.0F),
+				.texOffs(56, 25).addBox(-1.5F, -0.5F, 0.0F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 21.2F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(0, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)

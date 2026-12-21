@@ -32,9 +32,9 @@ public final class KiwiLayer {
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(22, 12).addBox(-1.5F, -2.0F, -3.0F, 3.0F, 3.0F, 3.0F)
-				.texOffs(0, 19).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 2.0F)
-				.texOffs(48, 19).addBox(-2.0F, 0.0F, -3.0F, 1.0F, 1.0F, 1.0F)
-				.texOffs(48, 19).addBox(1.0F, 0.0F, -3.0F, 1.0F, 1.0F, 1.0F),
+				.texOffs(0, 19).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(48, 19).addBox(-2.0F, 0.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(48, 19).addBox(1.0F, 0.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 19.0F, -5.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
 				.texOffs(10, 19).addBox(-0.5F, -0.5F, -4.0F, 1.0F, 1.0F, 4.0F),
@@ -44,7 +44,7 @@ public final class KiwiLayer {
 			PartPose.offsetAndRotation(0.0F, 0.0F, -4.0F, 0.2094F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
 				.texOffs(48, 12).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.0F)
-				.texOffs(34, 19).addBox(-1.0F, 1.0F, -1.0F, 2.0F, 2.0F, 2.0F)
+				.texOffs(34, 19).addBox(-1.0F, 1.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(34, 12).addBox(-1.5F, 2.5F, -3.0F, 3.0F, 1.0F, 4.0F)
 				.texOffs(52, 19).addBox(-1.5F, 2.7F, -4.0F, 1.0F, 1.0F, 1.0F)
 				.texOffs(52, 19).addBox(-0.5F, 2.7F, -4.0F, 1.0F, 1.0F, 1.0F)
@@ -52,7 +52,7 @@ public final class KiwiLayer {
 			PartPose.offsetAndRotation(-1.9F, 21.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(48, 12).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.0F)
-				.texOffs(34, 19).addBox(-1.0F, 1.0F, -1.0F, 2.0F, 2.0F, 2.0F)
+				.texOffs(34, 19).addBox(-1.0F, 1.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(34, 12).addBox(-1.5F, 2.5F, -3.0F, 3.0F, 1.0F, 4.0F)
 				.texOffs(52, 19).addBox(-1.5F, 2.7F, -4.0F, 1.0F, 1.0F, 1.0F)
 				.texOffs(52, 19).addBox(-0.5F, 2.7F, -4.0F, 1.0F, 1.0F, 1.0F)

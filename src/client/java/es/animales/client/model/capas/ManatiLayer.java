@@ -26,7 +26,7 @@ public final class ManatiLayer {
 				.texOffs(32, 38).addBox(-2.5F, 3.0F, -6.0F, 5.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, 0.5F, -8.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(80, 38).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 1.0F, 2.0F),
+				.texOffs(80, 38).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 3.0F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(40, 25).addBox(-4.0F, -3.5F, 0.0F, 8.0F, 7.0F, 5.0F)

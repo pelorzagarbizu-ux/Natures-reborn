@@ -40,7 +40,7 @@ public final class IguanaMarinaLayer {
 				.texOffs(0, 25).addBox(-2.0F, -2.5F, -3.0F, 4.0F, 3.0F, 3.0F)
 				.texOffs(28, 25).addBox(-1.5F, -2.0F, -5.0F, 3.0F, 2.0F, 2.0F)
 				.texOffs(0, 31).addBox(-1.5F, -3.5F, -3.0F, 3.0F, 1.0F, 2.0F)
-				.texOffs(14, 31).addBox(-0.5F, -3.5F, -2.0F, 1.0F, 2.0F, 1.0F)
+				.texOffs(14, 31).addBox(-0.5F, -3.5F, -2.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(10, 31).addBox(-0.5F, -3.3F, -0.5F, 1.0F, 2.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 20.2F, -6.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p4.addOrReplaceChild("jaw", CubeListBuilder.create()

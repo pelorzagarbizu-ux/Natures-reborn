@@ -23,8 +23,8 @@ public final class SalmoneteLayer {
 				.texOffs(30, 0).addBox(0.0F, 1.5F, 1.0F, 0.0F, 1.0F, 2.0F)
 				.texOffs(34, 0).addBox(1.0F, 0.75F, -1.0F, 2.0F, 0.0F, 2.0F)
 				.texOffs(42, 0).addBox(-3.0F, 0.75F, -1.0F, 2.0F, 0.0F, 2.0F)
-				.texOffs(22, 0).addBox(1.0F, 0.5F, -3.0F, 0.0F, 2.0F, 2.0F)
-				.texOffs(22, 0).addBox(-1.0F, 0.5F, -3.0F, 0.0F, 2.0F, 2.0F),
+				.texOffs(22, 0).addBox(1.0F, 0.5F, -3.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(22, 0).addBox(-1.0F, 0.5F, -3.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 21.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail_fin", CubeListBuilder.create()
 				.texOffs(18, 0).addBox(0.0F, -1.5F, 0.0F, 0.0F, 3.0F, 2.0F),

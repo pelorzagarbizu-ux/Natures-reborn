@@ -16,4 +16,4 @@ def modelo():
     pal = dict(BASE); pal.update(TIPOS[k])
     pin = pintores(pal, rayas='f2ead8', ojo_pupila='r', patas_oscuras=False, cejas=False, orejas_oscuras=False)
     return armar(pin, alto_pata=(2, 2, 1), grosor=1, cuerpo=(3, 4, 7), grupa=None, cabeza=(3, 3, 3), hocico=(1, 1, 3), oreja=(2, 2, 1, 5, 0),
-                 cola=((3, 4, 3), (3, 4, 3), (3, 3, 3)), cola_rot=30, z_patas=(-2.5, 3), cabeza_dy=0.0, hocico_dy=0.5)
+                 cola=((3, 4, 3), (3, 4, 3), (3, 3, 3)), cola_rot=75, z_patas=(-2.5, 3), cabeza_dy=0.0, hocico_dy=0.5)

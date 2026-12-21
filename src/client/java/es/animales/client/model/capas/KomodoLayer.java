@@ -17,8 +17,8 @@ public final class KomodoLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-3.0F, -2.0F, -8.0F, 6.0F, 4.0F, 16.0F)
-				.texOffs(86, 20).addBox(-3.5F, -2.5F, -8.0F, 7.0F, 5.0F, 7.0F)
-				.texOffs(0, 33).addBox(-3.5F, -2.5F, 1.0F, 7.0F, 5.0F, 7.0F)
+				.texOffs(86, 20).addBox(-3.5F, -2.5F, -8.0F, 7.0F, 5.0F, 7.0F, new CubeDeformation(0.03F))
+				.texOffs(0, 33).addBox(-3.5F, -2.5F, 1.0F, 7.0F, 5.0F, 7.0F, new CubeDeformation(0.03F))
 				.texOffs(44, 0).addBox(-1.5F, -2.9F, -7.0F, 3.0F, 1.0F, 14.0F)
 				.texOffs(86, 33).addBox(-4.1F, -1.5F, -7.0F, 1.0F, 3.0F, 4.0F)
 				.texOffs(86, 33).addBox(3.1F, -1.5F, -7.0F, 1.0F, 3.0F, 4.0F)
@@ -36,13 +36,13 @@ public final class KomodoLayer {
 			PartPose.offsetAndRotation(0.0F, 0.5F, 9.0F, 0.0873F, 0.0F, 0.0F));
 		PartDefinition p4 = root.addOrReplaceChild("neck", CubeListBuilder.create()
 				.texOffs(70, 33).addBox(-2.0F, -2.0F, -4.0F, 4.0F, 4.0F, 4.0F)
-				.texOffs(12, 45).addBox(-2.0F, 1.5F, -3.5F, 4.0F, 2.0F, 3.0F),
+				.texOffs(12, 45).addBox(-2.0F, 1.5F, -3.5F, 4.0F, 2.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 19.0F, -8.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p4.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(50, 33).addBox(-2.5F, -2.0F, -5.0F, 5.0F, 3.0F, 5.0F)
 				.texOffs(106, 33).addBox(-1.5F, -1.5F, -9.0F, 3.0F, 2.0F, 4.0F)
-				.texOffs(62, 45).addBox(-2.5F, -2.8F, -4.0F, 1.0F, 1.0F, 2.0F)
-				.texOffs(62, 45).addBox(1.5F, -2.8F, -4.0F, 1.0F, 1.0F, 2.0F)
+				.texOffs(62, 45).addBox(-2.5F, -2.8F, -4.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(62, 45).addBox(1.5F, -2.8F, -4.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(68, 45).addBox(-1.0F, -2.1F, -8.6F, 2.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("jaw", CubeListBuilder.create()

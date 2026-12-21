@@ -59,12 +59,12 @@ public final class OkapiLayer {
 		PartDefinition p11 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(104, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 8.0F, 4.0F, new CubeDeformation(0.05F))
 				.texOffs(100, 17).addBox(-1.0F, 6.0F, -0.6F, 2.0F, 5.0F, 2.0F)
-				.texOffs(112, 17).addBox(-1.3F, 10.0F, -1.6F, 3.0F, 2.0F, 3.0F),
+				.texOffs(112, 17).addBox(-1.3F, 10.0F, -1.6F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-2.4F, 12.0F, 6.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p12 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(104, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 8.0F, 4.0F, new CubeDeformation(0.05F))
 				.texOffs(100, 17).addBox(-1.0F, 6.0F, -0.6F, 2.0F, 5.0F, 2.0F)
-				.texOffs(112, 17).addBox(-1.3F, 10.0F, -1.6F, 3.0F, 2.0F, 3.0F),
+				.texOffs(112, 17).addBox(-1.3F, 10.0F, -1.6F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(2.4F, 12.0F, 6.0F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 128, 64);
 	}

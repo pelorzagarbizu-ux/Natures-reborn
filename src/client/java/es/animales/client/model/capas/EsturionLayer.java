@@ -24,8 +24,8 @@ public final class EsturionLayer {
 				.texOffs(22, 12).addBox(1.5F, 0.75F, -4.0F, 2.0F, 0.0F, 2.0F)
 				.texOffs(30, 12).addBox(-3.5F, 0.75F, -4.0F, 2.0F, 0.0F, 2.0F)
 				.texOffs(14, 12).addBox(-1.0F, -0.5F, -10.0F, 2.0F, 1.0F, 2.0F)
-				.texOffs(10, 12).addBox(1.5F, 0.5F, -8.0F, 0.0F, 2.0F, 2.0F)
-				.texOffs(10, 12).addBox(-1.5F, 0.5F, -8.0F, 0.0F, 2.0F, 2.0F),
+				.texOffs(10, 12).addBox(1.0F, 0.5F, -8.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(10, 12).addBox(-1.0F, 0.5F, -8.0F, 0.0F, 2.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 21.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail_fin", CubeListBuilder.create()
 				.texOffs(48, 0).addBox(0.0F, -1.5F, 0.0F, 0.0F, 3.0F, 4.0F),

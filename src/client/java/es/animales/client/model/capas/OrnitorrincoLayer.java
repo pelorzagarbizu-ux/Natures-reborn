@@ -18,8 +18,8 @@ public final class OrnitorrincoLayer {
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-3.0F, -2.0F, -4.5F, 6.0F, 4.0F, 9.0F)
 				.texOffs(0, 13).addBox(-2.5F, -2.5F, -3.0F, 5.0F, 1.0F, 6.0F)
-				.texOffs(22, 13).addBox(-2.0F, -2.6F, -3.0F, 4.0F, 1.0F, 6.0F)
-				.texOffs(28, 26).addBox(-2.5F, -1.0F, -5.1F, 5.0F, 2.0F, 1.0F)
+				.texOffs(22, 13).addBox(-2.0F, -2.6F, -3.0F, 4.0F, 1.0F, 6.0F, new CubeDeformation(0.03F))
+				.texOffs(28, 26).addBox(-2.5F, -1.0F, -5.1F, 5.0F, 2.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(20, 20).addBox(-2.0F, 1.6F, -2.5F, 4.0F, 1.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 21.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()

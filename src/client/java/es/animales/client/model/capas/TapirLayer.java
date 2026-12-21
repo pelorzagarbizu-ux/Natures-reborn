@@ -49,12 +49,12 @@ public final class TapirLayer {
 			PartPose.offsetAndRotation(3.3F, 16.0F, -6.2F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(34, 20).addBox(-2.0F, -2.0F, -2.5F, 4.0F, 6.0F, 5.0F, new CubeDeformation(0.05F))
-				.texOffs(12, 31).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 3.0F, 3.0F)
+				.texOffs(12, 31).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(98, 20).addBox(-1.8F, 6.0F, -2.1F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(-3.3F, 16.0F, 6.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(34, 20).addBox(-2.0F, -2.0F, -2.5F, 4.0F, 6.0F, 5.0F, new CubeDeformation(0.05F))
-				.texOffs(12, 31).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 3.0F, 3.0F)
+				.texOffs(12, 31).addBox(-1.5F, 4.0F, -1.1F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(98, 20).addBox(-1.8F, 6.0F, -2.1F, 4.0F, 2.0F, 4.0F),
 			PartPose.offsetAndRotation(3.3F, 16.0F, 6.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 128, 64);

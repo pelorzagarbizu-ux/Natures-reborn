@@ -19,7 +19,7 @@ public final class MorsaLayer {
 				.texOffs(0, 0).addBox(-6.0F, -6.0F, -8.0F, 12.0F, 12.0F, 13.0F)
 				.texOffs(0, 38).addBox(-5.0F, -7.0F, -6.0F, 10.0F, 1.0F, 9.0F)
 				.texOffs(0, 25).addBox(-6.5F, -2.0F, -7.0F, 13.0F, 2.0F, 11.0F)
-				.texOffs(48, 25).addBox(-5.0F, -6.0F, -9.5F, 10.0F, 11.0F, 2.0F),
+				.texOffs(48, 25).addBox(-5.0F, -6.0F, -9.5F, 10.0F, 11.0F, 2.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 15.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("rear", CubeListBuilder.create()
 				.texOffs(82, 0).addBox(-4.5F, -4.0F, 0.0F, 9.0F, 8.0F, 6.0F),
@@ -33,8 +33,8 @@ public final class MorsaLayer {
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(50, 0).addBox(-4.5F, -4.0F, -6.0F, 9.0F, 8.0F, 7.0F)
 				.texOffs(42, 38).addBox(-4.0F, 0.0F, -9.0F, 8.0F, 5.0F, 3.0F)
-				.texOffs(80, 38).addBox(-2.0F, -1.5F, -9.6F, 4.0F, 1.0F, 1.0F)
-				.texOffs(88, 25).addBox(-5.0F, -2.0F, -3.0F, 10.0F, 7.0F, 4.0F),
+				.texOffs(80, 38).addBox(-2.0F, -1.0F, -9.6F, 4.0F, 1.0F, 1.0F)
+				.texOffs(88, 25).addBox(-5.0F, -2.0F, -3.0F, 10.0F, 7.0F, 4.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 11.0F, -9.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("right_tusk", CubeListBuilder.create()
 				.texOffs(38, 38).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 8.0F, 1.0F),

@@ -31,10 +31,10 @@ public final class FrailecilloLayer {
 			PartPose.offsetAndRotation(0.0F, -2.0F, 2.0F, -0.2618F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(36, 0).addBox(-2.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F)
-				.texOffs(0, 12).addBox(-2.5F, -1.0F, -2.5F, 5.0F, 1.0F, 5.0F)
+				.texOffs(0, 12).addBox(-2.5F, -1.0F, -2.5F, 5.0F, 1.0F, 5.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 18).addBox(-2.5F, -3.5F, -0.5F, 1.0F, 1.0F, 3.0F)
 				.texOffs(20, 18).addBox(1.5F, -3.5F, -0.5F, 1.0F, 1.0F, 3.0F)
-				.texOffs(38, 18).addBox(-1.5F, -3.0F, 1.0F, 3.0F, 2.0F, 1.0F),
+				.texOffs(38, 18).addBox(-1.5F, -3.0F, 1.0F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 17.0F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
 				.texOffs(20, 12).addBox(-1.0F, -1.5F, -3.0F, 2.0F, 3.0F, 3.0F),

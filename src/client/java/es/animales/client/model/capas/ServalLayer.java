@@ -26,7 +26,7 @@ public final class ServalLayer {
 				.texOffs(16, 13).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, -0.1047F, 0.0F, 0.0F));
 		PartDefinition p4 = root.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(42, 0).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 4.0F, 3.0F)
+				.texOffs(42, 0).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(40, 13).addBox(-3.0F, -1.0F, -2.5F, 1.0F, 3.0F, 2.0F)
 				.texOffs(40, 13).addBox(2.0F, -1.0F, -2.5F, 1.0F, 3.0F, 2.0F)
 				.texOffs(10, 19).addBox(-1.0F, -0.5F, -4.0F, 2.0F, 2.0F, 2.0F)
@@ -40,15 +40,15 @@ public final class ServalLayer {
 				.texOffs(32, 13).addBox(-1.5F, -4.0F, -0.5F, 3.0F, 4.0F, 1.0F),
 			PartPose.offsetAndRotation(1.2F, -2.0F, -1.0F, 0.0F, 0.0F, 0.1396F));
 		PartDefinition p7 = p4.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(46, 13).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F),
+				.texOffs(46, 13).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, 1.0F, -2.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
-				.texOffs(56, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F)
+				.texOffs(56, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(8, 13).addBox(-1.0F, 5.0F, -1.0F, 2.0F, 4.0F, 2.0F)
 				.texOffs(0, 19).addBox(-1.0F, 9.0F, -1.5F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-1.3F, 14.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
-				.texOffs(56, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F)
+				.texOffs(56, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(8, 13).addBox(-1.0F, 5.0F, -1.0F, 2.0F, 4.0F, 2.0F)
 				.texOffs(0, 19).addBox(-1.0F, 9.0F, -1.5F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.3F, 14.0F, -3.0F, 0.0F, 0.0F, 0.0F));

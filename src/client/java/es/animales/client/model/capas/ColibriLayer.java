@@ -32,17 +32,17 @@ public final class ColibriLayer {
 			PartPose.offsetAndRotation(0.0F, -0.5F, 1.5F, -0.2618F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(30, 0).addBox(-1.5F, -3.0F, -1.5F, 3.0F, 3.0F, 3.0F)
-				.texOffs(32, 8).addBox(-1.5F, -1.5F, -2.1F, 3.0F, 2.0F, 1.0F),
+				.texOffs(32, 8).addBox(-1.5F, -1.5F, -2.1F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 22.0F, -1.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
-				.texOffs(42, 0).addBox(-0.5F, -0.5F, -5.0F, 1.0F, 1.0F, 5.0F),
+				.texOffs(42, 0).addBox(-0.5F, -0.5F, -5.0F, 1.0F, 1.0F, 5.0F, new CubeDeformation(0.06F)),
 			PartPose.offsetAndRotation(0.0F, -1.0F, -1.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-				.texOffs(44, 8).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(44, 8).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 8).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(-1.25F, 23.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-				.texOffs(44, 8).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(44, 8).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 8).addBox(-1.0F, 0.0F, -2.0F, 2.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(1.25F, 23.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);

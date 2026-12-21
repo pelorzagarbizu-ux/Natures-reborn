@@ -29,9 +29,9 @@ public final class MandrilLayer {
 				.texOffs(26, 0).addBox(-2.5F, -5.0F, -2.5F, 5.0F, 5.0F, 5.0F)
 				.texOffs(36, 33).addBox(-2.5F, -5.0F, -3.4F, 5.0F, 1.0F, 1.0F)
 				.texOffs(36, 22).addBox(-2.0F, -3.0F, -5.5F, 4.0F, 3.0F, 3.0F)
-				.texOffs(48, 33).addBox(-1.5F, -0.8F, -5.3F, 3.0F, 1.0F, 1.0F)
+				.texOffs(48, 33).addBox(-1.5F, -0.8F, -5.3F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(52, 28).addBox(-1.5F, 0.0F, -4.5F, 3.0F, 2.0F, 3.0F)
-				.texOffs(0, 22).addBox(-3.0F, -5.6F, -2.5F, 6.0F, 1.0F, 5.0F)
+				.texOffs(0, 22).addBox(-3.0F, -5.6F, -2.5F, 6.0F, 1.0F, 5.0F, new CubeDeformation(0.03F))
 				.texOffs(28, 14).addBox(-3.0F, -3.0F, -2.0F, 1.0F, 4.0F, 4.0F)
 				.texOffs(28, 14).addBox(2.0F, -3.0F, -2.0F, 1.0F, 4.0F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, 8.85F, -1.5F, 0.0F, 0.0F, 0.0F));
@@ -44,7 +44,7 @@ public final class MandrilLayer {
 		PartDefinition p6 = root.addOrReplaceChild("right_arm", CubeListBuilder.create()
 				.texOffs(46, 0).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 6.0F, 3.0F)
 				.texOffs(50, 14).addBox(-1.0F, 4.5F, -1.0F, 2.0F, 5.0F, 2.0F)
-				.texOffs(8, 33).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 2.0F, 2.0F)
+				.texOffs(8, 33).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 33).addBox(-1.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F)
 				.texOffs(32, 33).addBox(-0.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F)
 				.texOffs(32, 33).addBox(0.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F),
@@ -52,7 +52,7 @@ public final class MandrilLayer {
 		PartDefinition p7 = root.addOrReplaceChild("left_arm", CubeListBuilder.create()
 				.texOffs(46, 0).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 6.0F, 3.0F)
 				.texOffs(50, 14).addBox(-1.0F, 4.5F, -1.0F, 2.0F, 5.0F, 2.0F)
-				.texOffs(8, 33).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 2.0F, 2.0F)
+				.texOffs(8, 33).addBox(-1.5F, 9.0F, -1.0F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.03F))
 				.texOffs(32, 33).addBox(-1.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F)
 				.texOffs(32, 33).addBox(-0.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F)
 				.texOffs(32, 33).addBox(0.5F, 11.0F, -1.0F, 1.0F, 2.0F, 1.0F),

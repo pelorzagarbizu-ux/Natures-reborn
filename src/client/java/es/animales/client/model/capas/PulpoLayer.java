@@ -22,7 +22,7 @@ public final class PulpoLayer {
 				.texOffs(22, 14).addBox(-4.5F, -0.5F, -1.5F, 2.0F, 3.0F, 3.0F)
 				.texOffs(22, 14).addBox(2.5F, -0.5F, -1.5F, 2.0F, 3.0F, 3.0F)
 				.texOffs(6, 21).addBox(-0.5F, 0.8F, -3.8F, 1.0F, 1.0F, 1.0F)
-				.texOffs(0, 21).addBox(-1.0F, 3.0F, -3.5F, 2.0F, 1.0F, 1.0F),
+				.texOffs(0, 21).addBox(-1.0F, 3.0F, -3.5F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 14.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("arm0", CubeListBuilder.create()
 				.texOffs(32, 14).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 2.0F, 3.0F)

@@ -61,12 +61,12 @@ public final class GacelaLayer {
 		PartDefinition p13 = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
 				.texOffs(48, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.05F))
 				.texOffs(8, 24).addBox(-1.0F, 5.0F, -0.6F, 2.0F, 5.0F, 2.0F)
-				.texOffs(32, 24).addBox(-1.3F, 9.0F, -1.6F, 3.0F, 2.0F, 3.0F),
+				.texOffs(32, 24).addBox(-1.3F, 9.0F, -1.6F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-1.8F, 13.0F, 4.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p14 = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
 				.texOffs(48, 0).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.05F))
 				.texOffs(8, 24).addBox(-1.0F, 5.0F, -0.6F, 2.0F, 5.0F, 2.0F)
-				.texOffs(32, 24).addBox(-1.3F, 9.0F, -1.6F, 3.0F, 2.0F, 3.0F),
+				.texOffs(32, 24).addBox(-1.3F, 9.0F, -1.6F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(1.8F, 13.0F, 4.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);
 	}

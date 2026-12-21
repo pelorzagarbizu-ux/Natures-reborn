@@ -26,10 +26,10 @@ public final class FocaLayer {
 		PartDefinition p3 = p2.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(20, 23).addBox(-3.5F, 0.0F, 0.0F, 3.0F, 1.0F, 4.0F)
 				.texOffs(34, 23).addBox(0.5F, 0.0F, 0.0F, 3.0F, 1.0F, 4.0F)
-				.texOffs(48, 23).addBox(-1.5F, -0.5F, -0.5F, 3.0F, 2.0F, 2.0F),
+				.texOffs(48, 23).addBox(-1.5F, -0.5F, -0.5F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 0.8F, 5.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("right_flipper", CubeListBuilder.create()
-				.texOffs(0, 23).addBox(-1.0F, 0.0F, -1.5F, 1.0F, 4.0F, 3.0F),
+				.texOffs(0, 23).addBox(-1.0F, 0.0F, -1.5F, 1.0F, 4.0F, 3.0F, new CubeDeformation(0.33F)),
 			PartPose.offsetAndRotation(-3.5F, 1.5F, -3.5F, 0.0F, 0.0F, 0.5236F));
 		PartDefinition p5 = p1.addOrReplaceChild("left_flipper", CubeListBuilder.create()
 				.texOffs(0, 23).addBox(0.0F, 0.0F, -1.5F, 1.0F, 4.0F, 3.0F),

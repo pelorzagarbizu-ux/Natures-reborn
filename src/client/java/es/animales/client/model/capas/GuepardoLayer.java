@@ -19,7 +19,7 @@ public final class GuepardoLayer {
 				.texOffs(0, 0).addBox(-3.0F, -3.5F, -8.0F, 6.0F, 7.0F, 7.0F)
 				.texOffs(26, 0).addBox(-2.5F, -3.2F, -1.0F, 5.0F, 6.0F, 7.0F)
 				.texOffs(0, 14).addBox(-3.0F, -3.6F, 6.0F, 6.0F, 6.0F, 4.0F)
-				.texOffs(28, 14).addBox(-2.5F, 0.5F, -8.0F, 5.0F, 4.0F, 5.0F),
+				.texOffs(28, 14).addBox(-2.5F, 0.5F, -8.0F, 5.0F, 4.0F, 5.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(0, 24).addBox(-0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 8.0F),
@@ -38,10 +38,10 @@ public final class GuepardoLayer {
 				.texOffs(22, 33).addBox(-1.5F, 0.0F, -2.5F, 3.0F, 1.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 2.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p4.addOrReplaceChild("right_ear", CubeListBuilder.create()
-				.texOffs(8, 39).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 1.0F, 1.0F),
+				.texOffs(8, 39).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-1.8F, -2.4F, -1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = p4.addOrReplaceChild("left_ear", CubeListBuilder.create()
-				.texOffs(8, 39).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 1.0F, 1.0F),
+				.texOffs(8, 39).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(1.8F, -2.4F, -1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(20, 14).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F)

@@ -17,18 +17,18 @@ public final class RanaCuevaLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-2.5F, -2.0F, -3.0F, 5.0F, 4.0F, 7.0F)
-				.texOffs(10, 11).addBox(-2.0F, -2.5F, 1.0F, 4.0F, 1.0F, 3.0F)
+				.texOffs(10, 11).addBox(-2.0F, -2.5F, 1.0F, 4.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(12, 17).addBox(-2.0F, -1.5F, -3.5F, 4.0F, 3.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 21.4F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(24, 0).addBox(-2.5F, -1.5F, -4.0F, 5.0F, 3.0F, 4.0F)
 				.texOffs(38, 11).addBox(-2.0F, -0.5F, -6.0F, 4.0F, 2.0F, 2.0F)
 				.texOffs(42, 0).addBox(-2.0F, 1.5F, -5.5F, 4.0F, 1.0F, 5.0F)
-				.texOffs(24, 11).addBox(-2.0F, 1.0F, -2.5F, 4.0F, 1.0F, 3.0F)
+				.texOffs(24, 11).addBox(-2.0F, 1.0F, -2.5F, 4.0F, 1.0F, 3.0F, new CubeDeformation(0.03F))
 				.texOffs(22, 17).addBox(-3.5F, -3.0F, -3.5F, 2.0F, 2.0F, 2.0F)
 				.texOffs(30, 17).addBox(1.5F, -3.0F, -3.5F, 2.0F, 2.0F, 2.0F)
-				.texOffs(46, 17).addBox(-3.5F, -3.5F, -3.5F, 2.0F, 1.0F, 2.0F)
-				.texOffs(54, 17).addBox(1.5F, -3.5F, -3.5F, 2.0F, 1.0F, 2.0F),
+				.texOffs(46, 17).addBox(-3.5F, -3.5F, -3.5F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.03F))
+				.texOffs(54, 17).addBox(1.5F, -3.5F, -3.5F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(0.0F, 20.4F, -3.2F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
 				.texOffs(0, 21).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F)

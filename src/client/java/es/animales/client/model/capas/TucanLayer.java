@@ -48,16 +48,16 @@ public final class TucanLayer {
 				.texOffs(30, 17).addBox(-1.0F, 2.5F, -1.8F, 1.0F, 1.0F, 2.0F)
 				.texOffs(30, 17).addBox(0.0F, 2.5F, -1.8F, 1.0F, 1.0F, 2.0F)
 				.texOffs(30, 17).addBox(-0.5F, 2.5F, 0.5F, 1.0F, 1.0F, 1.0F)
-				.texOffs(36, 17).addBox(-1.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F)
-				.texOffs(36, 17).addBox(0.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F),
+				.texOffs(36, 17).addBox(-1.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(36, 17).addBox(0.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(-1.0F, 21.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p9 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(18, 17).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
 				.texOffs(30, 17).addBox(-1.0F, 2.5F, -1.8F, 1.0F, 1.0F, 2.0F)
 				.texOffs(30, 17).addBox(0.0F, 2.5F, -1.8F, 1.0F, 1.0F, 2.0F)
 				.texOffs(30, 17).addBox(-0.5F, 2.5F, 0.5F, 1.0F, 1.0F, 1.0F)
-				.texOffs(36, 17).addBox(-1.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F)
-				.texOffs(36, 17).addBox(0.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F),
+				.texOffs(36, 17).addBox(-1.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
+				.texOffs(36, 17).addBox(0.0F, 2.9F, -2.6F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F)),
 			PartPose.offsetAndRotation(1.0F, 21.0F, 0.5F, 0.0F, 0.0F, 0.0F));
 		return LayerDefinition.create(mesh, 64, 32);
 	}

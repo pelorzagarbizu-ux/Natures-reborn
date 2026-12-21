@@ -56,8 +56,8 @@ public final class PinguinoMacaroniLayer {
 			PartPose.offsetAndRotation(-1.5F, 22.0F, -0.8F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p10 = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
 				.texOffs(36, 23).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 1.0F, 2.0F)
-				.texOffs(28, 15).addBox(-2.0F, 1.0F, -2.5F, 4.0F, 1.0F, 4.0F)
-				.texOffs(44, 23).addBox(-2.0F, 1.2F, -3.4F, 1.0F, 1.0F, 1.0F)
+				.texOffs(28, 15).addBox(-2.0F, 1.0F, -2.5F, 4.0F, 1.0F, 4.0F, new CubeDeformation(0.03F))
+				.texOffs(44, 23).addBox(-2.0F, 1.2F, -3.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.06F))
 				.texOffs(44, 23).addBox(-0.5F, 1.2F, -3.4F, 1.0F, 1.0F, 1.0F)
 				.texOffs(44, 23).addBox(1.0F, 1.2F, -3.4F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(1.5F, 22.0F, -0.8F, 0.0F, 0.0F, 0.0F));
