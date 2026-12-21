@@ -142,7 +142,16 @@ public abstract class AnimalBase extends TamableAnimal {
 	@Override
 	protected void travelInWater(final Vec3 input, final double baseGravity, final boolean isFalling, final double oldY) {
 		if (this.anfibio() || this.acuatico()) {
-			this.moveRelative(this.getSpeed(), input);
+			double len = input.length();
+			if (len > 1.0E-4) {
+				// la velocidad máxima es lineal con el atributo (antes se elevaba al cuadrado: los grandes volaban y los pequeños no avanzaban)
+				double base = this.getSpeed() / 0.1;
+				double maxima = this.acuatico() ? base * 0.115 : 0.05 + base * 0.25;
+				this.moveRelative((float) (maxima / 9.0), input.scale(1.0 / len));
+			}
+			if (this.anfibio() && this.horizontalCollision && !this.getNavigation().isDone()) {
+				this.setDeltaMovement(this.getDeltaMovement().add(0.0, 0.04, 0.0));   // para salir a la orilla sin dar saltos
+			}
 			this.move(MoverType.SELF, this.getDeltaMovement());
 			this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
 		} else {
