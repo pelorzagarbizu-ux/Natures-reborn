@@ -49,6 +49,9 @@ public class MofetaModel extends AnimalModel {
 			this.tail.xRot += 0.6F * e;
 			this.head.y += 0.5F * e;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -105,9 +108,6 @@ public class MofetaModel extends AnimalModel {
 				lh.xRot += (0.2F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

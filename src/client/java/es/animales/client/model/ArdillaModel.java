@@ -56,6 +56,9 @@ public class ArdillaModel extends AnimalModel {
 			this.rf.z += 0.5F * e; this.lf.z += 0.5F * e;
 			this.tail.xRot -= 0.3F * e;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -109,9 +112,6 @@ public class ArdillaModel extends AnimalModel {
 				head.xRot += (0.15F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

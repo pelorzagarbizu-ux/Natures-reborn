@@ -71,6 +71,9 @@ public class FocaModel extends AnimalModel {
 			this.rFlip.zRot -= (0.2F + palma * 0.9F) * e;
 			this.lFlip.zRot += (0.2F + palma * 0.9F) * e;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -116,9 +119,6 @@ public class FocaModel extends AnimalModel {
 				tail.xRot += (0.1F * Mth.sin(t * 1F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

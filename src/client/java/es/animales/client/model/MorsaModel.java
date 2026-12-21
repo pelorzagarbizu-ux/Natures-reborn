@@ -44,6 +44,9 @@ public class MorsaModel extends AnimalModel {
 			float c = campana(a);
 			head.xRot += 0.8F * c; head.y -= 1F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

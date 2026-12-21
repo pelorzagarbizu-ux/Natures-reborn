@@ -33,6 +33,9 @@ public class PerezosoModel extends AnimalModel {
 			body.zRot += Mth.sin(t * 0.04F) * 0.06F;
 			head.xRot -= 0.6F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

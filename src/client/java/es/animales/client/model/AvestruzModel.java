@@ -42,6 +42,9 @@ public class AvestruzModel extends AnimalModel {
 		if (s.sentado) {   // echada en el suelo
 			body.y += 7F; neck.y += 7F; rl.y += 7F; ll.y += 7F; rl.xRot += 1.5F; ll.xRot += 1.5F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -82,9 +85,6 @@ public class AvestruzModel extends AnimalModel {
 				neck.zRot += (0.12F * Mth.sin(t * 2.6F + 1F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -40,6 +40,9 @@ public class PinguinoMacaroniModel extends AnimalModel {
 		if (s.sentado) {
 			body.y += 1F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -78,9 +81,6 @@ public class PinguinoMacaroniModel extends AnimalModel {
 				head.zRot += (0.2F * Mth.sin(t * 2.5F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -53,6 +53,9 @@ public class CastorModel extends AnimalModel {
 		if (a >= 0) {
 			head.z -= 1.5F * campana(a); head.xRot += 0.3F * campana(a);
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -126,9 +129,6 @@ public class CastorModel extends AnimalModel {
 				tail.yRot += (0.35F * Mth.sin(t * 7F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

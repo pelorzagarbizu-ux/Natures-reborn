@@ -34,6 +34,9 @@ public class CamaleonModel extends AnimalModel {
 			tongue.zScale = 1F + 7F * campana(l);
 			re.yRot = 0; le.yRot = 0;   // los dos ojos miran al frente para apuntar
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -77,9 +80,6 @@ public class CamaleonModel extends AnimalModel {
 				head.yRot += (0.25F * Mth.sin(t * 0.45F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -49,6 +49,9 @@ public class EscorpionModel extends AnimalModel {
 			tail.xRot += 0.4F * c; tail2.xRot += 0.4F * c; tail3.xRot += 0.4F * c; stinger.xRot += 0.6F * c;
 			rp.yRot += 0.4F * c; lp.yRot -= 0.4F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -91,9 +94,6 @@ public class EscorpionModel extends AnimalModel {
 				body.xRot += (-0.05F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -29,6 +29,9 @@ public class TucanModel extends AnimalModel {
 		if (s.subido || s.sentado) {   // posado: patas recogidas
 			rl.y += 1.5F; ll.y += 1.5F; body.y += 1.0F; head.y += 1.0F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

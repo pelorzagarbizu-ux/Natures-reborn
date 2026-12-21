@@ -74,6 +74,9 @@ public class AguilaModel extends AnimalModel {
 			this.head.xRot += 0.8F * c;
 			this.rWing.zRot -= 0.6F * c; this.lWing.zRot += 0.6F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

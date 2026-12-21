@@ -41,6 +41,9 @@ public class PulpoModel extends AnimalModel {
 				brazos[k].xRot -= 0.9F * c;
 			}
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -124,9 +127,6 @@ public class PulpoModel extends AnimalModel {
 				a7.zRot += (0.08F * Mth.sin(t * 0.8F + 7F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

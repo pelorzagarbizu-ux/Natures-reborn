@@ -59,6 +59,9 @@ public class CalamarGiganteModel extends AnimalModel {
 				m.zScale = 1.0F + 0.2F * c;
 			}
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

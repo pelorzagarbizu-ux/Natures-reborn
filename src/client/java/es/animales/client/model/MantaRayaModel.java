@@ -36,6 +36,9 @@ public class MantaRayaModel extends AnimalModel {
 			rw.zRot = -0.2F * salto; lw.zRot = 0.2F * salto;
 			rTip.zRot *= 1 - salto; lTip.zRot *= 1 - salto; rTip2.zRot *= 1 - salto; lTip2.zRot *= 1 - salto;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -93,9 +96,6 @@ public class MantaRayaModel extends AnimalModel {
 				body.yRot += (0.15F * Mth.sin(t * 0.8F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

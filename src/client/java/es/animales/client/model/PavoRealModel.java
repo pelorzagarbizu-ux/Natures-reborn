@@ -39,6 +39,9 @@ public class PavoRealModel extends AnimalModel {
 			rw.zRot += 0.3F * abierto; lw.zRot -= 0.3F * abierto; rw.xRot += 0.3F * abierto; lw.xRot += 0.3F * abierto;
 			neck.xRot -= 0.15F * abierto;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -80,9 +83,6 @@ public class PavoRealModel extends AnimalModel {
 				crest.xRot += (-0.3F + 0.2F * Mth.sin(t * 2.4F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

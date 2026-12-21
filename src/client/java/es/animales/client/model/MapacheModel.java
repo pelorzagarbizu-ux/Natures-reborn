@@ -38,6 +38,9 @@ public class MapacheModel extends AnimalModel {
 			rf.yRot += Mth.sin(t * 1.5F) * 0.4F; lf.yRot -= Mth.sin(t * 1.5F) * 0.4F;
 			head.xRot += 0.4F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -103,9 +106,6 @@ public class MapacheModel extends AnimalModel {
 				lh.xRot += (0.2F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -53,6 +53,9 @@ public class TortugaGiganteModel extends AnimalModel {
 			this.neck.visible = true;
 			this.tail.visible = true;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -91,9 +94,6 @@ public class TortugaGiganteModel extends AnimalModel {
 				head.yRot += (0.5F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

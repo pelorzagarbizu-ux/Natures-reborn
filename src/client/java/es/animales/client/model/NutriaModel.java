@@ -75,6 +75,9 @@ public class NutriaModel extends AnimalModel {
 			this.rf.xRot -= 1.2F * e; this.lf.xRot -= 1.2F * e;
 			this.rf.y -= 2F * e; this.lf.y -= 2F * e;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -123,9 +126,6 @@ public class NutriaModel extends AnimalModel {
 				tailTip.xRot += (0.4F * Mth.sin(t * 0.9F + -1F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

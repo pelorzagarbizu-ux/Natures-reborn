@@ -32,6 +32,9 @@ public class TiburonModel extends AnimalModel {
 			float c = campana(a);
 			jaw.xRot += 0.4F * (1 - c); head.xRot -= 0.3F * c; head.yRot += Mth.sin(a * 15) * 0.25F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -66,9 +69,6 @@ public class TiburonModel extends AnimalModel {
 				lfin.zRot += (-0.2F * Mth.sin(t * 1F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

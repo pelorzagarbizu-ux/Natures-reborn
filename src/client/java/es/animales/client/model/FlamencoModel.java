@@ -61,6 +61,9 @@ public class FlamencoModel extends AnimalModel {
 			this.head.yRot += Mth.sin(t * 0.5F) * 0.4F * e;
 			this.body.xRot += 0.15F * e;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -100,9 +103,6 @@ public class FlamencoModel extends AnimalModel {
 				body.xRot += (-0.1F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

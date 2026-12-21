@@ -33,6 +33,9 @@ public class PinguinoModel extends AnimalModel {
 			rw.xRot += (0.6F + nado * Mth.sin(t * 0.8F) * 0.6F) * tumbado; lw.xRot += (0.6F + nado * Mth.sin(t * 0.8F) * 0.6F) * tumbado;
 			rl.xRot += 1.4F * tumbado; ll.xRot += 1.4F * tumbado; rl.z += 3F * tumbado; ll.z += 3F * tumbado;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -71,9 +74,6 @@ public class PinguinoModel extends AnimalModel {
 				lw.zRot += (-0.3F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

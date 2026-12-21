@@ -32,6 +32,9 @@ public class SuricataModel extends AnimalModel {
 			rf.xRot += 1.3F * alto; lf.xRot += 1.3F * alto;
 			tail.xRot += 1.5F * alto;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

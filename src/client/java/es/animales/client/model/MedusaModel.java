@@ -32,6 +32,9 @@ public class MedusaModel extends AnimalModel {
 		a2.xRot += Mth.sin(t * 0.1F + 2) * 0.2F; a3.zRot += Mth.sin(t * 0.1F + 3) * 0.2F;
 		a0.xRot += Mth.sin(t * 0.1F) * 0.2F; a1.zRot += Mth.sin(t * 0.1F + 1) * 0.2F;
 		body.yRot += t * 0.005F;
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -73,9 +76,6 @@ public class MedusaModel extends AnimalModel {
 				t0.zRot += (0.2F * Mth.sin(t * 0.3F + 0.5F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -44,6 +44,9 @@ public class CangrejoModel extends AnimalModel {
 		}
 		float a = progreso(s.ataque, t, 8);
 		if (a >= 0) { rc.yRot -= 0.8F * campana(a); rp.xRot += 0.7F * campana(a); }
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -92,9 +95,6 @@ public class CangrejoModel extends AnimalModel {
 				tipL.xRot += (0.2F + 0.2F * Mth.sin(t * 1.4F)) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

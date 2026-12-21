@@ -35,6 +35,9 @@ public class BuhoModel extends AnimalModel {
 			body.xScale = 1.0F + 0.1F * dormido; body.zScale = 1.0F + 0.1F * dormido;
 			rt.zRot += 0.4F * dormido; lt.zRot -= 0.4F * dormido;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -78,9 +81,6 @@ public class BuhoModel extends AnimalModel {
 				lt.zRot += (-0.3F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

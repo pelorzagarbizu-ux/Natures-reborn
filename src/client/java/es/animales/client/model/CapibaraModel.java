@@ -29,6 +29,9 @@ public class CapibaraModel extends AnimalModel {
 			body.xRot -= 0.35F; body.y += 2.5F; head.y += 0.5F;
 			rh.xRot -= 1.4F; lh.xRot -= 1.4F; rh.y += 3F; lh.y += 3F; rh.z -= 2F; lh.z -= 2F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -69,9 +72,6 @@ public class CapibaraModel extends AnimalModel {
 				lh.xRot += (0.2F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

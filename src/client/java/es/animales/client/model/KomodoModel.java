@@ -47,6 +47,9 @@ public class KomodoModel extends AnimalModel {
 			this.jaw.xRot += 0.8F * c;
 			this.head.xRot -= 0.25F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

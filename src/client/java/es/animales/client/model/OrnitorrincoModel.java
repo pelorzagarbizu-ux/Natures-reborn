@@ -31,6 +31,9 @@ public class OrnitorrincoModel extends AnimalModel {
 			rh.xRot += 1.2F * nado; lh.xRot += 1.2F * nado;
 			tail.xRot += Mth.sin(t * 0.35F) * 0.3F * nado;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

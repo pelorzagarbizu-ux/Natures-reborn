@@ -43,6 +43,9 @@ public class CocodriloModel extends AnimalModel {
 			float c = campana(a);
 			jaw.xRot += 1.0F * (1 - c); head.z -= 2F * c; head.yRot += Mth.sin(a * 12) * 0.2F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

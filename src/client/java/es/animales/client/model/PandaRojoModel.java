@@ -62,6 +62,9 @@ public class PandaRojoModel extends AnimalModel {
 		if (co >= 0) {
 			head.xRot += 0.3F + Mth.sin(t * 1.2F) * 0.1F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -125,9 +128,6 @@ public class PandaRojoModel extends AnimalModel {
 				lh.xRot += (0.2F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

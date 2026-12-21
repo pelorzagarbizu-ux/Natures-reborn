@@ -70,6 +70,9 @@ public class KoalaModel extends AnimalModel {
 				this.rh.xRot += 1.3F * duerme; this.lh.xRot += 1.3F * duerme;
 			}
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -108,9 +111,6 @@ public class KoalaModel extends AnimalModel {
 				lh.xRot += (0.2F) * e;
 			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }
