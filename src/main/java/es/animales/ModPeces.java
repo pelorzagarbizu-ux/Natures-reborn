@@ -87,7 +87,7 @@ public final class ModPeces {
 	}
 
 	private static void aparece(final Predicate<BiomeSelectionContext> donde, final EntityType<Pez> tipo, final int peso, final int min, final int max) {
-		BiomeModifications.addSpawn(donde, MobCategory.WATER_AMBIENT, tipo, peso * 5, Math.max(1, min * 2), Math.max(1, max * 2));
+		BiomeModifications.addSpawn(donde, MobCategory.WATER_AMBIENT, tipo, peso * 20, Math.max(1, min * 3), Math.max(2, max * 3));
 	}
 
 	public static void init() {
