@@ -111,6 +111,8 @@ def recetas(R, coccion, receta_libre, receta_forma):
     R['tridente_narval'] = receta_forma([' NN', ' SN', 'S  '], {'N': 'animales:colmillo_narval', 'S': 'minecraft:prismarine_shard'},
                                         'minecraft:trident')
     R['gelatina_a_slime'] = receta_libre(['animales:gelatina_medusa', 'animales:gelatina_medusa'], 'minecraft:slime_ball')
+    R['abono_guano'] = receta_libre(['animales:guano'], 'minecraft:bone_meal', 2)
+    R['hilo_de_cueva'] = receta_libre(['animales:seda_cueva', 'animales:seda_cueva'], 'minecraft:string', 3)
     R['abono_wombat'] = receta_libre(['animales:caca_wombat'], 'minecraft:bone_meal', 4)
     R['asta_ciervo_a_hueso'] = receta_libre(['animales:asta_ciervo'], 'minecraft:bone_meal', 6)
     R['pinza_a_harina'] = receta_libre(['animales:pinza_cangrejo'], 'minecraft:bone_meal', 3)

@@ -20,21 +20,25 @@ ANIMALES = {
     'salamandra_cueva': ('Salamandra de cueva', 'Cave Salamander', 'e8782a', '1a1210', []),
     'salamandra_china': ('Salamandra gigante china', 'Chinese Giant Salamander', '6a5a44', '2e2418', []),
     'cecilia': ('Cecilia', 'Caecilian', '5a5a7a', '7a7a9a', []),
-    'murcielago_herradura': ('Murciélago de herradura', 'Greater Horseshoe Bat', '6a5a4c', 'b88a86', []),
-    'murcielago_vampiro': ('Murciélago vampiro', 'Common Vampire Bat', '5a5052', 'a06a68', []),
-    'murcielago_pescador': ('Murciélago pescador', 'Greater Bulldog Bat', 'd8984e', 'f0dcb8', []),
-    'murcielago_orejudo': ('Murciélago orejudo', 'Brown Long-eared Bat', '8a7c6c', 'c89a94', []),
-    'guacharo': ('Guácharo', 'Oilbird', '8c5a38', 'f0e6d2', []),
-    'salangana': ('Salangana', 'Edible-nest Swiftlet', '4a3e38', '9a8e84', []),
+    'murcielago_herradura': ('Murciélago de herradura', 'Greater Horseshoe Bat', '6a5a4c', 'b88a86', [('guano', 0, 2, 1)]),
+    'murcielago_vampiro': ('Murciélago vampiro', 'Common Vampire Bat', '5a5052', 'a06a68', [('guano', 0, 2, 1)]),
+    'murcielago_pescador': ('Murciélago pescador', 'Greater Bulldog Bat', 'd8984e', 'f0dcb8', [('guano', 0, 2, 1)]),
+    'murcielago_orejudo': ('Murciélago orejudo', 'Brown Long-eared Bat', '8a7c6c', 'c89a94', [('guano', 0, 2, 1)]),
+    'guacharo': ('Guácharo', 'Oilbird', '8c5a38', 'f0e6d2', [('guano', 0, 2, 1)]),
+    'salangana': ('Salangana', 'Edible-nest Swiftlet', '4a3e38', '9a8e84', [('nido_salangana', 0, 1, 1), ('guano', 0, 1, 0)]),
     'rana_cueva': ('Rana de cueva', 'Cave Frog', 'd8c4b8', 'a8808a', []),
     'sapo_partero': ('Sapo partero', 'Midwife Toad', '8a7458', 'ece0b0', []),
-    'arana_ciega': ('Araña ciega de cueva', 'Blind Cave Spider', 'd8cdb4', '8a7a5c', []),
-    'grillo_cueva': ('Grillo de cueva', 'Cave Cricket', 'a8845a', '5e4630', []),
-    'ciempies_gigante': ('Ciempiés gigante', 'Giant Centipede', 'a8442c', 'e0b45c', []),
+    'arana_ciega': ('Araña ciega de cueva', 'Blind Cave Spider', 'd8cdb4', '8a7a5c', [('seda_cueva', 0, 2, 1)]),
+    'grillo_cueva': ('Grillo de cueva', 'Cave Cricket', 'a8845a', '5e4630', [('quitina', 0, 1, 0)]),
+    'ciempies_gigante': ('Ciempiés gigante', 'Giant Centipede', 'a8442c', 'e0b45c', [('quitina', 1, 2, 1)]),
     # --ANIMALES--
 }
 
 OBJETOS = {
+    'guano': ('Guano', 'Guano', 'piel', ('5a4a3a', '3a2e24'), None),
+    'seda_cueva': ('Seda de cueva', 'Cave Silk', 'piel', ('f0ece0', 'd8d0bc'), None),
+    'quitina': ('Quitina', 'Chitin', 'caparazon', ('6a3a22', 'a8704a'), None),
+    'nido_salangana': ('Nido de salangana', 'Swiftlet Nest', 'tortilla', ('e8dcc0', 'b8a888'), None),
     # --OBJETOS--
 }
 

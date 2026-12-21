@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animales:seda_cueva",
+    "animales:seda_cueva"
+  ],
+  "result": {
+    "id": "minecraft:string",
+    "count": 3
+  }
+}

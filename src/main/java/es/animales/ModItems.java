@@ -238,6 +238,10 @@ public final class ModItems {
 	public static final Item CARNE_CANGREJO = comida("carne_cangrejo", 2, 0.2F);
 	public static final Item CARNE_CANGREJO_COCINADA = comida("carne_cangrejo_cocinada", 6, 0.7F);
 	public static final Item CACA_WOMBAT = material("caca_wombat");
+	public static final Item GUANO = material("guano");
+	public static final Item SEDA_CUEVA = material("seda_cueva");
+	public static final Item QUITINA = material("quitina");
+	public static final Item NIDO_SALANGANA = material("nido_salangana");
 	public static final Item ORANGUTAN_SPAWN_EGG = huevo("orangutan", ModEntities.ORANGUTAN);
 	public static final Item CHIMPANCE_SPAWN_EGG = huevo("chimpance", ModEntities.CHIMPANCE);
 	public static final Item LEMUR_SPAWN_EGG = huevo("lemur", ModEntities.LEMUR);

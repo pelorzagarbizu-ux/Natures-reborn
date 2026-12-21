@@ -1243,6 +1243,7 @@ PLANTILLA_NOMBRE = {
     'lana_yak': LANA, 'pua_puercoespin': PUA, 'carne_cangrejo': PINZA_CARNE, 'carne_cangrejo_cocinada': PINZA_CARNE,
     'tinta_pulpo': TINTA, 'huevo_avestruz': HUEVO_GRANDE, 'tortilla_avestruz': TORTILLA, 'bigote_nutria': BIGOTE,
     'grillo': GRILLO, 'gusano': GUSANO, 'bellota': BELLOTA, 'trozo_caparazon': CAPARAZON, 'puas_erizo': PUAS,
+    'guano': CUBITO, 'seda_cueva': LANA, 'quitina': CAPARAZON, 'nido_salangana': TORTILLA,
 }
 PLANTILLA_TIPO = {
     'piel': PIEL, 'curtida': CURTIDA, 'pluma': PLUMA, 'colmillo': COLMILLO, 'diente': DIENTE, 'asta': ASTA,
@@ -1261,6 +1262,7 @@ COLORES = {
     'pinza_cangrejo': ['c84a2a'], 'aguijon_escorpion': ['2a1c10', 'd38a2c', 'c99b4c'], 'caca_wombat': ['6a5236'],
     'lana_yak': ['4a3a30'], 'carne_cangrejo': ['f0d8d0', 'd04a2a', 'c84a2a'], 'carne_cangrejo_cocinada': ['f4e8e0', 'e86a3a', 'e05a2a'],
     'grillo': ['4a3a1e', '2a2010'], 'gusano': ['d98a8a'], 'bellota': ['b07a3a', '6a4a24'], 'trozo_caparazon': ['6d5b3e', '9a8458'],
+    'guano': ['5a4a3a'], 'seda_cueva': ['f0ece0'], 'quitina': ['6a3a22', 'a8704a'], 'nido_salangana': ['e8dcc0', 'b8a888'],
     'puas_erizo': ['eadbbd', '4b3424'], 'bigote_nutria': ['efe6d4', '8a6a4a'], 'pua_puercoespin': ['f0ece4', '1e1a18'],
 }
 
