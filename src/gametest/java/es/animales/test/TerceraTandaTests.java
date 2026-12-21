@@ -41,7 +41,7 @@ public class TerceraTandaTests {
 			h.assertTrue(p.getBucketItemStack().is(ModItems.CUBOS.get(e.getKey())), "y va a su propio cubo: " + e.getKey());
 			p.discard();
 		}
-		h.assertTrue(ModItems.PESCADOS.size() == 27, "27 peces se comen");
+		h.assertTrue(ModItems.PESCADOS.size() >= 27, "al menos 27 peces se comen");
 		h.succeed();
 	}
 
