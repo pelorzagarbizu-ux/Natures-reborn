@@ -70,7 +70,7 @@ public class RevisionTest implements FabricClientGameTest {
 
 	private static void camara(final TestServerContext server, final double w, final double h, final double ang, final double dist, final double alto) {
 		double ca = Math.cos(Math.toRadians(ang)), sa = Math.sin(Math.toRadians(ang));
-		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f facing 0.5 %.2f 0.5", 0.5 + sa * dist, ALTO_SUELO + alto, 0.5 - ca * dist, ALTO_SUELO + h * 0.5 - 0.1));
+		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f facing 0.5 %.2f 0.5", 0.5 + sa * dist, ALTO_SUELO + alto - 1.62, 0.5 - ca * dist, ALTO_SUELO + h * 0.5));
 	}
 
 	private void revisar(final ClientGameTestContext ctx, final TestSingleplayerContext sp, final TestServerContext server, final String id) {
@@ -79,7 +79,9 @@ public class RevisionTest implements FabricClientGameTest {
 		boolean agua = tipo.getCategory() == MobCategory.WATER_CREATURE || tipo.getCategory() == MobCategory.WATER_AMBIENT || tipo.getCategory() == MobCategory.UNDERGROUND_WATER_CREATURE;
 		double tam = Math.max(w, h);
 		server.runCommand("kill @e[type=!player]");
-		server.runCommand("fill -12 150 -12 12 170 12 minecraft:air");
+		for (int by = 150; by < 176; by += 7) {
+			server.runCommand("fill -30 " + by + " -30 30 " + (by + 6) + " 30 minecraft:air");
+		}
 		double y = ALTO_SUELO;
 		if (agua) {
 			int r = (int) Math.ceil(tam * 3) + 4;
@@ -87,7 +89,7 @@ public class RevisionTest implements FabricClientGameTest {
 			y = ALTO_SUELO + Math.min(8, tam + 1);
 		}
 		server.runCommand(String.format(Locale.ROOT, "summon animales:%s 0.5 %.2f 0.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}", id, y));
-		ctx.waitTicks(25);
+		ctx.waitTicks(50);
 		Mob[] caja = new Mob[1];
 		Mob m = buscar(server, caja);
 		if (m == null) {
