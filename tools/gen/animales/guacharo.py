@@ -160,8 +160,9 @@ def modelo():
             C((0, 7, 0), (1, 7, 4), remera_p, clave='rem'),
         ]),
         P('tail', (0, 7, 0.5), (-15, 0, 0), cajas=[
-            C((-2.5, 0, -0.5), (5, 5, 1), cola_p, clave='cola'),
-            C((-3, 4, -0.5), (6, 3, 1), cola_p, clave='cola'),
+            C((-3, 0, -0.5), (6, 5, 1), cola_p, clave='cola'),
+            C((-3.5, 4, -0.5), (7, 4, 1), cola_p, clave='cola'),
+            C((-3, 7.5, -0.5), (6, 3, 1), cola_p, clave='cola'),
         ]),
     ])
     cabeza = P('head', (0, 14.5, -3.5), cajas=[

@@ -113,17 +113,19 @@ def modelo():
         C((-2, 5.5, -1.5), (4, 1, 3), rabadilla_p),                         # rabadilla clara
     ], hijos=[
         P('right_wing', (-2.5, -2.5, -1), cajas=[
-            C((-1, 0, -1), (1, 6, 4), ala_p, clave='ala'),
-            C((-1, 6, -0.5), (1, 8, 3), remera_p, clave='rem'),             # remeras largas y estrechas
-        ]),
+            C((-1, 0, -1), (1, 5, 4), ala_p, clave='ala'),
+        ], hijos=[P('right_wing_tip', (0, 5, -0.5), (-14, 0, 10), cajas=[
+            C((-1, 0, 0), (1, 9, 3), remera_p, clave='rem'),                # punta del ala barrida hacia atrás
+        ])]),
         P('left_wing', (2.5, -2.5, -1), cajas=[
-            C((0, 0, -1), (1, 6, 4), ala_p, clave='ala'),
-            C((0, 6, -0.5), (1, 8, 3), remera_p, clave='rem'),
-        ]),
+            C((0, 0, -1), (1, 5, 4), ala_p, clave='ala'),
+        ], hijos=[P('left_wing_tip', (0, 5, -0.5), (-14, 0, -10), cajas=[
+            C((0, 0, 0), (1, 9, 3), remera_p, clave='rem'),
+        ])]),
         P('tail', (0, 6, 0.5), (-10, 0, 0), cajas=[
-            C((-2, 0, -0.5), (1, 3, 1), remera_p, clave='cola'),            # cola con muesca
-            C((1, 0, -0.5), (1, 3, 1), remera_p, clave='cola'),
-            C((-1, 0, -0.5), (2, 2, 1), remera_p, clave='cola'),
+            C((-2.5, 0, -0.5), (1, 4, 1), remera_p, clave='cola'),          # cola con muesca, más abierta
+            C((1.5, 0, -0.5), (1, 4, 1), remera_p, clave='cola'),
+            C((-1.5, 0, -0.5), (3, 2, 1), remera_p, clave='cola'),
         ]),
     ])
     cabeza = P('head', (0, 14.8, -1.8), cajas=[
