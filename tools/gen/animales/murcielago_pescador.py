@@ -159,15 +159,21 @@ def modelo():
         C((-1, 0.5, -3 - 0.5), (2, 2, 1), pelo, clave='pecho'),
     ], hijos=[
         P('right_wing', (-2, -2, -3 + 0.5), cajas=[
-            C((-1, 0, 0), (1, 11, 7), ala_l, clave='ala'),
-            C((-1.5, 0, 0), (1, 11, 1), hueso_l, clave='brazo'),
+            C((-1, 0, 0), (1, 4, 7), ala_l, clave='ala'),
+            C((-1.5, 0, 0), (1, 4, 1), hueso_l, clave='brazo'),
             C((-1.5, -1, -0.5), (1, 1, 1), garra_l, clave='pulgar'),
-            C((-1.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')]),
+            C((-1.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')],
+          hijos=[P('right_wing_tip', (0, 4, 0), (6, 0, 16), cajas=[
+            C((-1, 0, 0), (1, 7, 5), ala_l, clave='ala'),
+            C((-1.5, 0, 0), (1, 7, 1), hueso_l, clave='brazo')])]),
         P('left_wing', (2, -2, -3 + 0.5), cajas=[
-            C((0, 0, 0), (1, 11, 7), ala_l, clave='ala'),
-            C((0.5, 0, 0), (1, 11, 1), hueso_l, clave='brazo'),
+            C((0, 0, 0), (1, 4, 7), ala_l, clave='ala'),
+            C((0.5, 0, 0), (1, 4, 1), hueso_l, clave='brazo'),
             C((0.5, -1, -0.5), (1, 1, 1), garra_l, clave='pulgar'),
-            C((0.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')]),
+            C((0.5, -2, 0.5), (1, 2, 1), hueso_l, clave='muneca')],
+          hijos=[P('left_wing_tip', (0, 4, 0), (6, 0, -16), cajas=[
+            C((0, 0, 0), (1, 7, 5), ala_l, clave='ala'),
+            C((0.5, 0, 0), (1, 7, 1), hueso_l, clave='brazo')])]),
         cola,
     ])
     pata = lambda n, x: P(n, (x, 22, 2), cajas=[
