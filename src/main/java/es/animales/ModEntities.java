@@ -94,6 +94,7 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.CiempiesGigante;
 import es.animales.entity.GrilloCueva;
 import es.animales.entity.AranaCiega;
 import es.animales.entity.SapoPartero;
@@ -340,6 +341,8 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<CiempiesGigante> CIEMPIES_GIGANTE = animal("ciempies_gigante", CiempiesGigante::new, MobCategory.AMBIENT, 0.6F, 0.35F, CiempiesGigante::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<GrilloCueva> GRILLO_CUEVA = animal("grillo_cueva", GrilloCueva::new, MobCategory.AMBIENT, 0.4F, 0.35F, GrilloCueva::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<AranaCiega> ARANA_CIEGA = animal("arana_ciega", AranaCiega::new, MobCategory.AMBIENT, 0.8F, 0.5F, AranaCiega::createAttributes,
@@ -540,6 +543,7 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.foundInOverworld(), CIEMPIES_GIGANTE, 4, 1, 1);
 		aparece(BiomeSelectors.foundInOverworld(), GRILLO_CUEVA, 8, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), ARANA_CIEGA, 6, 1, 2);
 		aparece(BiomeSelectors.foundInOverworld(), SAPO_PARTERO, 6, 1, 2);

@@ -143,6 +143,7 @@ ANIMALES = {
     'narval': ('NarvalLayer', {'variantes': 4}),
     'medusa': ('MedusaLayer', {'variantes': 4}),
     'cangrejo': ('CangrejoLayer', {'variantes': 4}),
+    'ciempies_gigante': ('CiempiesGiganteLayer', {'variantes': 4}),
     'grillo_cueva': ('GrilloCuevaLayer', {'variantes': 4}),
     'arana_ciega': ('AranaCiegaLayer', {'variantes': 4}),
     'sapo_partero': ('SapoParteroLayer', {'variantes': 4}),

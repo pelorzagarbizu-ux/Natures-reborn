@@ -173,6 +173,7 @@ public final class CuadernoDatos {
 		ORDEN.add("sapo_partero");
 		ORDEN.add("arana_ciega");
 		ORDEN.add("grillo_cueva");
+		ORDEN.add("ciempies_gigante");
 		TOTAL = ORDEN.size();
 	}
 }

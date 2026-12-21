@@ -1413,6 +1413,14 @@ def animales():
         dict(n='ASEARSE', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.4), P_('rf', 'rx', -1.0, 0.2, 2.2), P_('lf', 'rx', -1.0, 0.2, 2.2, 1.0)], vista=2),
         dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2)], vista=2),
     ])
+    a['ciempies_gigante'] = dict(clase='CiempiesGigante', cuello=False, partes={}, acciones=[
+        dict(n='MOVER_ANTENAS', peso=20, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', 0.1, 0.1, 1.8), P_('head', 'ry', 0.0, 0.2, 1.0)], vista=2),
+        dict(n='ONDULAR', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'ry', 0.0, 0.25, 1.6), P_('tail', 'ry', 0.0, 0.5, 1.6)], vista=2),
+        dict(n='ENROSCARSE', peso=12, dur=120, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'ry', 0.5), P_('tail', 'ry', 0.9), P_('head', 'ry', 0.3)], vista=1),
+        dict(n='LIMPIAR_PATAS', peso=12, dur=100, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('rf', 'rx', -0.9, 0.3, 2.0), P_('lf', 'rx', -0.9, 0.3, 2.0, 1.5), P_('head', 'rx', 0.2)], vista=2),
+        dict(n='OTEAR', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.5, 0.4)], vista=2),
+        dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2)], vista=2),
+    ])
     return a
 
 
