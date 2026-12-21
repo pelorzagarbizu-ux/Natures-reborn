@@ -68,9 +68,9 @@ public class RevisionTest implements FabricClientGameTest {
 		return caja[0];
 	}
 
-	private static void camara(final TestServerContext server, final double w, final double h, final double ang, final double dist, final double alto) {
+	private static void camara(final TestServerContext server, final double w, final double h, final double ang, final double dist, final double alto, final double objetivo) {
 		double ca = Math.cos(Math.toRadians(ang)), sa = Math.sin(Math.toRadians(ang));
-		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f facing 0.5 %.2f 0.5", 0.5 + sa * dist, ALTO_SUELO + alto - 1.62, 0.5 - ca * dist, ALTO_SUELO + h * 0.5));
+		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f facing 0.5 %.2f 0.5", 0.5 + sa * dist, ALTO_SUELO + alto - 1.62, 0.5 - ca * dist, ALTO_SUELO + objetivo - 1.62));
 	}
 
 	private void revisar(final ClientGameTestContext ctx, final TestSingleplayerContext sp, final TestServerContext server, final String id) {
@@ -101,19 +101,20 @@ public class RevisionTest implements FabricClientGameTest {
 		System.out.printf(Locale.ROOT, "REVISION medida %s ancho=%.2f alto=%.2f y=%.3f agua=%s%n", id, w, h, yy[0], agua);
 		double d = tam * 1.9 + 0.9;
 		double al = agua ? Math.min(8, tam + 1) + h * 0.5 : h * 0.55 + 0.2;
+		final double objetivo = agua ? (y - ALTO_SUELO) + h * 0.5 : h * 0.5;
 		if (agua) {
-			al = (y - ALTO_SUELO) + h * 0.5;
+			al = objetivo;
 		}
-		camara(server, w, h, 35, d, al);
+		camara(server, w, h, 35, d, al, objetivo);
 		ctx.waitTicks(8);
 		ctx.takeScreenshot(id + "-0a-frente");
-		camara(server, w, h, 100, d, al);
+		camara(server, w, h, 100, d, al, objetivo);
 		ctx.waitTicks(6);
 		ctx.takeScreenshot(id + "-0b-lado");
-		camara(server, w, h, 215, d, al + 0.3);
+		camara(server, w, h, 215, d, al + 0.3, objetivo);
 		ctx.waitTicks(6);
 		ctx.takeScreenshot(id + "-0c-atras");
-		camara(server, w, h, 35, d, al);
+		camara(server, w, h, 35, d, al, objetivo);
 		int maxAcc = 0;
 		for (java.lang.reflect.Field f : m.getClass().getDeclaredFields()) {
 			if (f.getType() == int.class && java.lang.reflect.Modifier.isStatic(f.getModifiers()) && java.lang.reflect.Modifier.isFinal(f.getModifiers())
