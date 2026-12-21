@@ -638,6 +638,7 @@ def main():
     hoja_de('rana_cueva_posturas', de_datos('rana_cueva'), (('CROAR', 0), ('OTEAR', 0), ('LIMPIARSE_OJO', 0), ('ESTIRAR_PATAS', 0), ('HINCHARSE', 0), ('DESCANSAR', 0)), 'rana_cueva')
     hoja_de('sapo_partero_posturas', de_datos('sapo_partero'), (('PITAR', 0), ('HINCHARSE', 0), ('OTEAR', 0), ('REVISAR_HUEVOS', 0), ('ESTIRAR_PATAS', 0), ('DESCANSAR', 0)), 'sapo_partero')
     hoja_de('arana_ciega_posturas', de_datos('arana_ciega'), (('PALPAR', 0), ('LIMPIAR_PATAS', 0), ('BALANCEARSE', 0), ('ASEARSE', 0), ('ENCOGERSE', 0), ('DESCANSAR', 0)), 'arana_ciega')
+    hoja_de('grillo_cueva_posturas', de_datos('grillo_cueva'), (('MOVER_ANTENAS', 0), ('LIMPIAR_ANTENA', 0), ('SALTITO', 0), ('ESTIRARSE', 0), ('ASEARSE', 0), ('DESCANSAR', 0)), 'grillo_cueva')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

@@ -29,6 +29,7 @@ ANIMALES = {
     'rana_cueva': ('Rana de cueva', 'Cave Frog', 'd8c4b8', 'a8808a', []),
     'sapo_partero': ('Sapo partero', 'Midwife Toad', '8a7458', 'ece0b0', []),
     'arana_ciega': ('Araña ciega de cueva', 'Blind Cave Spider', 'd8cdb4', '8a7a5c', []),
+    'grillo_cueva': ('Grillo de cueva', 'Cave Cricket', 'a8845a', '5e4630', []),
     # --ANIMALES--
 }
 
@@ -65,6 +66,7 @@ CUADERNO = {
     'rana_cueva': ('Charcas y grutas húmedas', 'Grillos, gusanos y mosquitos', 'Pacífico', 'Pálida, verdosa, anaranjada o negra con manchas amarillas (rara). Croa, otea, se limpia el ojo, estira las patas, se hincha y descansa.'),
     'sapo_partero': ('Grutas, bosques y pedregales húmedos', 'Grillos, gusanos y escarabajos', 'Pacífico', 'Pardo, verdoso, gris o rojizo (raro). Pita, se hincha, otea, revisa los huevos, estira las patas y descansa.'),
     'arana_ciega': ('Grutas y galerías oscuras', 'Grillos y otros insectos', 'Pacífico', 'Pálida, parda, blanca o negra con marcas rojas (rara). Palpa el suelo, limpia las patas, se balancea, se asea, se encoge y descansa.'),
+    'grillo_cueva': ('Grutas y galerías húmedas', 'Restos de plantas e insectos', 'Pacífico', 'Pardo, oscuro, pálido o verdoso con bandas amarillas (raro). Mueve las antenas, se las limpia, salta, se estira, se asea y descansa.'),
     # --CUADERNO--
 }
 
@@ -96,5 +98,6 @@ CUADERNO_EN = {
     'rana_cueva': ('Pools and damp grottoes', 'Crickets, worms and gnats', 'Passive', 'Pale, greenish, orange or black with yellow spots (rare). It croaks, scans, cleans its eye, stretches its legs, puffs up and rests.'),
     'sapo_partero': ('Damp grottoes, woods and scree', 'Crickets, worms and beetles', 'Passive', 'Brown, greenish, grey or reddish (rare). It peeps, puffs up, scans, checks its eggs, stretches its legs and rests.'),
     'arana_ciega': ('Dark grottoes and galleries', 'Crickets and other insects', 'Passive', 'Pale, brown, white or black with red marks (rare). It feels the ground, cleans its legs, sways, grooms, curls up and rests.'),
+    'grillo_cueva': ('Damp grottoes and galleries', 'Plant scraps and insects', 'Passive', 'Brown, dark, pale or greenish with yellow bands (rare). It waves its antennae, cleans them, hops, stretches, grooms and rests.'),
     # --CUADERNO_EN--
 }
