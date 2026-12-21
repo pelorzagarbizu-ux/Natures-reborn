@@ -445,7 +445,7 @@ public final class ModEntities {
 	public static void init() {
 		// más animales ya al generar cada trozo de mundo nuevo (por defecto casi todos los biomas solo dan un 10 %)
 		BiomeModifications.create(AnimalesMod.id("mas_criaturas")).add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.POST_PROCESSING,
-			BiomeSelectors.foundInOverworld(), ctx -> ctx.getMobSpawnSettings().setCreatureSpawnProbability(0.5F));
+			BiomeSelectors.foundInOverworld(), ctx -> ctx.getMobSpawnSettings().setCreatureGenerationProbability(0.5F));
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TIGRE, 2, 1, 1);

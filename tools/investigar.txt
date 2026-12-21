@@ -1,1 +1,0 @@
-firmas net/fabricmc/fabric/api/biome/v1/BiomeModificationContext$MobSpawnSettingsContext
