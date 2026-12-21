@@ -26,9 +26,6 @@ public class AranaCiegaModel extends Cuadrupedo4Model {
 		if (s.accion != 0) {
 			this.accion(s);
 		}
-		if (s.accion != 0) {
-			this.accion(s);
-		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */

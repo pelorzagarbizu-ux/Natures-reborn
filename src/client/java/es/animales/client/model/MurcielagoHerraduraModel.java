@@ -18,6 +18,7 @@ public class MurcielagoHerraduraModel extends Ave4Model {
 
 	@Override
 	protected void extra(final AnimalRenderState s, final float t) {
+		this.plegarPuntas(s);
 		float abierta = 0.35F + 0.65F * s.valor[1];   // alas plegadas en reposo, desplegadas del todo en vuelo
 		rw.yScale = abierta; lw.yScale = abierta;
 		if (s.accion != 0) {
@@ -61,6 +62,18 @@ public class MurcielagoHerraduraModel extends Ave4Model {
 				le.zRot += (-0.2F + -0.15F * Mth.sin(t * 8F)) * e;
 			}
 			default -> {}
+		}
+	}
+
+	/** En reposo la punta del ala se pliega contra el cuerpo (si no, sobresale a los lados como una tabla). */
+	private void plegarPuntas(final AnimalRenderState s) {
+		float v = s.valor[1];
+		for (String lado : new String[] {"right", "left"}) {
+			ModelPart ala = lado.equals("right") ? rw : lw;
+			ModelPart punta = ala.hasChild(lado + "_wing_tip") ? ala.getChild(lado + "_wing_tip") : null;
+			if (punta != null) {
+				punta.zRot *= v; punta.xRot *= v; punta.yRot *= v;
+			}
 		}
 	}
 }
