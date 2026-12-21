@@ -265,21 +265,25 @@ public class Yak extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int RUMIAR = 1, REVOLCARSE = 2, GRUNIR = 3, HOZAR = 4;
+	public static final int RUMIAR = 1, REVOLCARSE = 2, GRUNIR = 3, HOZAR = 4, ESTIRARSE = 5, SACUDIR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 26 && !this.isVehicle()) {
+		if (dado < 20 && !this.isVehicle()) {
 			this.empezarAccion(RUMIAR, 260);
-		} else if (dado >= 26 && dado < 42 && !this.isVehicle() && !this.tieneCofre()) {
+		} else if (dado >= 20 && dado < 32 && !this.isVehicle() && !this.tieneCofre()) {
 			this.empezarAccion(REVOLCARSE, 120);
-		} else if (dado >= 42 && dado < 62 && !this.isVehicle()) {
+		} else if (dado >= 32 && dado < 47 && !this.isVehicle()) {
 			this.empezarAccion(GRUNIR, 50);
-		} else if (dado >= 62 && dado < 82 && !this.isVehicle()) {
+		} else if (dado >= 47 && dado < 62 && !this.isVehicle()) {
 			this.empezarAccion(HOZAR, 110);
+		} else if (dado >= 62 && dado < 77) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 77 && dado < 92) {
+			this.empezarAccion(SACUDIR_CABEZA, 50);
 		}
 	}
 

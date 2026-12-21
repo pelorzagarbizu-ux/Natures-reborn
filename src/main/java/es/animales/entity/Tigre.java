@@ -55,21 +55,25 @@ public class Tigre extends AnimalBase {
 	public int getAmbientSoundInterval() { return 240; }
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int BEBER = 1, AFILARSE = 2, LAMERSE = 3, TUMBARSE = 4;
+	public static final int BEBER = 1, AFILARSE = 2, LAMERSE = 3, TUMBARSE = 4, ESTIRARSE = 5, OTEAR = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 22) {
+		if (dado < 15) {
 			this.empezarAccion(BEBER, 110);
-		} else if (dado >= 22 && dado < 46 && !this.isBaby()) {
+		} else if (dado >= 15 && dado < 32 && !this.isBaby()) {
 			this.empezarAccion(AFILARSE, 100);
-		} else if (dado >= 46 && dado < 72) {
+		} else if (dado >= 32 && dado < 50) {
 			this.empezarAccion(LAMERSE, 100);
-		} else if (dado >= 72 && dado < 100) {
+		} else if (dado >= 50 && dado < 70) {
 			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 70 && dado < 84) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 84 && dado < 91) {
+			this.empezarAccion(OTEAR, 110);
 		}
 	}
 

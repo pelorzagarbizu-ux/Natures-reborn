@@ -40,6 +40,9 @@ public class HienaModel extends AnimalModel {
 			float c = campana(g);
 			head.xRot += 0.4F * c; jaw.xRot += 0.8F * c; rf.xRot -= 0.5F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -104,10 +107,22 @@ public class HienaModel extends AnimalModel {
 				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
 				body.zRot += ang; head.zRot += ang * 0.5F;
 			}
+			case Hiena.RISA -> {
+				head.xRot += (-0.4F) * e;
+				head.y += (-1F) * e;
+				body.xRot += (-0.03F + 0.04F * Mth.sin(t * 2.6F)) * e;
+				tail.xRot += (0.8F + 0.2F * Mth.sin(t * 2.6F)) * e;
+			}
+			case Hiena.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

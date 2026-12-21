@@ -95,6 +95,21 @@ public class RenoModel extends AnimalModel {
 				body.zRot += (0.07F) * e;
 				tail.zRot += (0.4F * Mth.sin(t * 0.4F)) * e;
 			}
+			case Reno.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				neck.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Reno.ALZAR_CABEZA -> {
+				neck.xRot += (-0.5F + 0.04F * Mth.sin(t * 0.4F)) * e;
+				head.xRot += (-0.15F) * e;
+				head.yRot += (0.5F * Mth.sin(t * 0.35F)) * e;
+				tail.xRot += (0.3F) * e;
+			}
 			default -> {}
 		}
 	}

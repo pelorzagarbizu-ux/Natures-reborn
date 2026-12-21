@@ -47,21 +47,25 @@ public class LoboArtico extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int OLFATEAR_NIEVE = 1, CAVAR = 2, TUMBARSE = 3, REVOLCARSE = 4;
+	public static final int OLFATEAR_NIEVE = 1, CAVAR = 2, TUMBARSE = 3, REVOLCARSE = 4, AULLAR = 5, ESTIRARSE = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 26) {
+		if (dado < 19) {
 			this.empezarAccion(OLFATEAR_NIEVE, 100);
-		} else if (dado >= 26 && dado < 44) {
+		} else if (dado >= 19 && dado < 32) {
 			this.empezarAccion(CAVAR, 100);
-		} else if (dado >= 44 && dado < 72) {
+		} else if (dado >= 32 && dado < 53) {
 			this.empezarAccion(TUMBARSE, 260);
-		} else if (dado >= 72 && dado < 88) {
+		} else if (dado >= 53 && dado < 65) {
 			this.empezarAccion(REVOLCARSE, 110);
+		} else if (dado >= 65 && dado < 80) {
+			this.empezarAccion(AULLAR, 110);
+		} else if (dado >= 80 && dado < 95) {
+			this.empezarAccion(ESTIRARSE, 90);
 		}
 	}
 
@@ -97,6 +101,11 @@ public class LoboArtico extends AnimalBase {
 			if (pasados % 6 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
 					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == AULLAR) {
+			if (pasados % 50 == 6) {
+				this.playSound(SoundEvents.FOX_SCREECH, 0.5F, 0.7F);
 			}
 		}
 	}

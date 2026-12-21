@@ -77,6 +77,9 @@ public class JabaliModel extends AnimalModel {
 			this.jaw.xRot += entra * Mth.abs(Mth.sin(t * 1.3F)) * 0.3F;
 			this.body.xRot += entra * 0.08F;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -141,10 +144,22 @@ public class JabaliModel extends AnimalModel {
 				body.xRot += (-0.05F) * e;
 				tail.zRot += (0.4F * Mth.sin(t * 0.5F)) * e;
 			}
+			case Jabali.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Jabali.ESTIRAR_PATA -> {
+				lh.xRot += (0.9F + 0.08F * Mth.sin(t * 0.7F)) * e;
+				lh.y += (-0.5F) * e;
+				body.xRot += (-0.03F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.4F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

@@ -142,21 +142,25 @@ public class Gacela extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int SALTAR = 1, ALERTA = 2, TUMBARSE = 3, RASCARSE = 4;
+	public static final int SALTAR = 1, ALERTA = 2, TUMBARSE = 3, RASCARSE = 4, ESTIRARSE = 5, ESTIRAR_PATA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 22) {
+		if (dado < 16) {
 			this.empezarAccion(SALTAR, 50);
-		} else if (dado >= 22 && dado < 52) {
+		} else if (dado >= 16 && dado < 38) {
 			this.empezarAccion(ALERTA, 90);
-		} else if (dado >= 52 && dado < 74) {
+		} else if (dado >= 38 && dado < 54) {
 			this.empezarAccion(TUMBARSE, 240);
-		} else if (dado >= 74 && dado < 94) {
+		} else if (dado >= 54 && dado < 69) {
 			this.empezarAccion(RASCARSE, 80);
+		} else if (dado >= 69 && dado < 84) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 84 && dado < 88) {
+			this.empezarAccion(ESTIRAR_PATA, 80);
 		}
 	}
 

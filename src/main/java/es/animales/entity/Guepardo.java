@@ -103,21 +103,25 @@ public class Guepardo extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int SENTARSE = 1, CHIRRIAR = 2, TUMBARSE = 3, REVOLCARSE = 4;
+	public static final int SENTARSE = 1, CHIRRIAR = 2, TUMBARSE = 3, REVOLCARSE = 4, ESTIRARSE = 5, LAMERSE = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 28) {
+		if (dado < 20) {
 			this.empezarAccion(SENTARSE, 160);
-		} else if (dado >= 28 && dado < 50) {
+		} else if (dado >= 20 && dado < 36) {
 			this.empezarAccion(CHIRRIAR, 70);
-		} else if (dado >= 50 && dado < 78) {
+		} else if (dado >= 36 && dado < 56) {
 			this.empezarAccion(TUMBARSE, 260);
-		} else if (dado >= 78 && dado < 100 && !this.isBaby()) {
+		} else if (dado >= 56 && dado < 72 && !this.isBaby()) {
 			this.empezarAccion(REVOLCARSE, 100);
+		} else if (dado >= 72 && dado < 86) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 86 && dado < 91) {
+			this.empezarAccion(LAMERSE, 100);
 		}
 	}
 
@@ -140,6 +144,11 @@ public class Guepardo extends AnimalBase {
 			if (pasados % 6 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
 					net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == LAMERSE) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 0.8F);
 			}
 		}
 	}

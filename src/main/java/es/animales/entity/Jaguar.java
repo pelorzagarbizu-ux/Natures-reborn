@@ -64,21 +64,25 @@ public class Jaguar extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int PESCAR = 1, OLFATEAR = 2, ESTIRARSE = 3, TUMBARSE = 4;
+	public static final int PESCAR = 1, OLFATEAR = 2, ESTIRARSE = 3, TUMBARSE = 4, LAMERSE = 5, OTEAR = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 24) {
+		if (dado < 18) {
 			this.empezarAccion(PESCAR, 110);
-		} else if (dado >= 24 && dado < 48) {
+		} else if (dado >= 18 && dado < 36) {
 			this.empezarAccion(OLFATEAR, 90);
-		} else if (dado >= 48 && dado < 72) {
+		} else if (dado >= 36 && dado < 54) {
 			this.empezarAccion(ESTIRARSE, 90);
-		} else if (dado >= 72 && dado < 100) {
+		} else if (dado >= 54 && dado < 76) {
 			this.empezarAccion(TUMBARSE, 260);
+		} else if (dado >= 76 && dado < 81) {
+			this.empezarAccion(LAMERSE, 100);
+		} else if (dado >= 81 && dado < 88) {
+			this.empezarAccion(OTEAR, 110);
 		}
 	}
 
@@ -97,6 +101,11 @@ public class Jaguar extends AnimalBase {
 		if (accion == TUMBARSE) {
 			if (pasados % 120 == 6) {
 				this.playSound(SoundEvents.SNIFFER_SNIFFING, 0.2F, 1F);
+			}
+		}
+		if (accion == LAMERSE) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 0.8F);
 			}
 		}
 	}

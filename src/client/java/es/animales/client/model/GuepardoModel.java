@@ -48,6 +48,9 @@ public class GuepardoModel extends AnimalModel {
 			float c = campana(a);
 			rf.xRot -= 1.4F * c; lf.xRot -= 1.4F * c; jaw.xRot += 0.6F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -124,10 +127,24 @@ public class GuepardoModel extends AnimalModel {
 				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
 				body.zRot += ang; head.zRot += ang * 0.5F;
 			}
+			case Guepardo.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Guepardo.LAMERSE -> {
+				rf.xRot += (-1.35F + 0.1F * Mth.sin(t * 2F)) * e;
+				rf.y += (-1.5F) * e;
+				head.xRot += (0.6F + 0.12F * Mth.sin(t * 2F)) * e;
+				head.yRot += (-0.5F) * e;
+				body.zRot += (0.05F) * e;
+				tail.zRot += (0.4F * Mth.sin(t * 0.4F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

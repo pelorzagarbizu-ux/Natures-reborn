@@ -155,21 +155,25 @@ public class Nu extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int BRINCAR = 1, BEBER = 2, ARRODILLARSE = 3, REVOLCARSE = 4;
+	public static final int BRINCAR = 1, BEBER = 2, ARRODILLARSE = 3, REVOLCARSE = 4, ESTIRARSE = 5, SACUDIR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 18 && !this.isBaby()) {
+		if (dado < 15 && !this.isBaby()) {
 			this.empezarAccion(BRINCAR, 60);
-		} else if (dado >= 18 && dado < 38) {
+		} else if (dado >= 15 && dado < 32) {
 			this.empezarAccion(BEBER, 120);
-		} else if (dado >= 38 && dado < 56 && !this.isBaby()) {
+		} else if (dado >= 32 && dado < 47 && !this.isBaby()) {
 			this.empezarAccion(ARRODILLARSE, 90);
-		} else if (dado >= 56 && dado < 72) {
+		} else if (dado >= 47 && dado < 60) {
 			this.empezarAccion(REVOLCARSE, 100);
+		} else if (dado >= 60 && dado < 77) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 77 && dado < 94) {
+			this.empezarAccion(SACUDIR_CABEZA, 50);
 		}
 	}
 

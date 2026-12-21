@@ -132,21 +132,25 @@ public class CabraMontes extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int RAMONEAR = 1, OTEAR = 2, TUMBARSE = 3, RASCARSE = 4;
+	public static final int RAMONEAR = 1, OTEAR = 2, TUMBARSE = 3, RASCARSE = 4, ESTIRARSE = 5, SACUDIR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 24 && !this.isBaby()) {
+		if (dado < 16 && !this.isBaby()) {
 			this.empezarAccion(RAMONEAR, 120);
-		} else if (dado >= 24 && dado < 50) {
+		} else if (dado >= 16 && dado < 33) {
 			this.empezarAccion(OTEAR, 100);
-		} else if (dado >= 50 && dado < 74) {
+		} else if (dado >= 33 && dado < 49) {
 			this.empezarAccion(TUMBARSE, 240);
-		} else if (dado >= 74 && dado < 100) {
+		} else if (dado >= 49 && dado < 66) {
 			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 66 && dado < 79) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 79 && dado < 92) {
+			this.empezarAccion(SACUDIR_CABEZA, 50);
 		}
 	}
 

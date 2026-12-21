@@ -60,21 +60,25 @@ public class Jabali extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int REVOLCARSE = 1, TUMBARSE = 2, ROZARSE = 3, OLFATEAR = 4;
+	public static final int REVOLCARSE = 1, TUMBARSE = 2, ROZARSE = 3, OLFATEAR = 4, ESTIRARSE = 5, ESTIRAR_PATA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 26) {
+		if (dado < 19) {
 			this.empezarAccion(REVOLCARSE, 110);
-		} else if (dado >= 26 && dado < 52) {
+		} else if (dado >= 19 && dado < 38) {
 			this.empezarAccion(TUMBARSE, 260);
-		} else if (dado >= 52 && dado < 76) {
+		} else if (dado >= 38 && dado < 55) {
 			this.empezarAccion(ROZARSE, 100);
-		} else if (dado >= 76 && dado < 100) {
+		} else if (dado >= 55 && dado < 72) {
 			this.empezarAccion(OLFATEAR, 90);
+		} else if (dado >= 72 && dado < 86) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 86 && dado < 90) {
+			this.empezarAccion(ESTIRAR_PATA, 80);
 		}
 	}
 

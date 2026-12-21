@@ -72,21 +72,25 @@ public class Reno extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int TUMBARSE = 1, SACUDIRSE = 2, RETOZAR = 3, RASCARSE = 4;
+	public static final int TUMBARSE = 1, SACUDIRSE = 2, RETOZAR = 3, RASCARSE = 4, ESTIRARSE = 5, ALZAR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 24) {
+		if (dado < 19) {
 			this.empezarAccion(TUMBARSE, 240);
-		} else if (dado >= 24 && dado < 42) {
+		} else if (dado >= 19 && dado < 33) {
 			this.empezarAccion(SACUDIRSE, 40);
-		} else if (dado >= 42 && dado < 60) {
+		} else if (dado >= 33 && dado < 47) {
 			this.empezarAccion(RETOZAR, 60);
-		} else if (dado >= 60 && dado < 78) {
+		} else if (dado >= 47 && dado < 61) {
 			this.empezarAccion(RASCARSE, 80);
+		} else if (dado >= 61 && dado < 77) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 77 && dado < 93) {
+			this.empezarAccion(ALZAR_CABEZA, 100);
 		}
 	}
 

@@ -43,6 +43,9 @@ public class OsoHormigueroModel extends AnimalModel {
 			float c = campana(g);
 			rf.xRot -= 0.8F * c; lf.xRot -= 0.8F * c; rf.zRot -= 0.6F * c; lf.zRot += 0.6F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -58,7 +61,7 @@ public class OsoHormigueroModel extends AnimalModel {
 				lf.xRot += (-0.6F + 0.9F * Mth.sin(t * 1.3F + 3.14F)) * e;
 				rf.y += (-0.8F) * e;
 				lf.y += (-0.8F) * e;
-				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 2.2F)) * e;
+				lengua.visible = true; lengua.zScale += (-0.4F + 0.4F * Mth.sin(t * 2.2F)) * e;
 				tail.zRot += (0.2F * Mth.sin(t * 0.5F)) * e;
 			}
 			case OsoHormiguero.DORMIR -> {
@@ -99,7 +102,7 @@ public class OsoHormigueroModel extends AnimalModel {
 				rf.zRot += (0.3F) * e;
 				lf.zRot += (-0.3F) * e;
 				tail.xRot += (0.4F) * e;
-				tongue.visible = true; tongue.zScale += (-0.4F + 0.4F * Mth.sin(t * 1.6F)) * e;
+				lengua.visible = true; lengua.zScale += (-0.4F + 0.4F * Mth.sin(t * 1.6F)) * e;
 			}
 			case OsoHormiguero.RASCARSE -> {
 				rf.xRot += (-1.5F + 0.35F * Mth.sin(t * 1.4F)) * e;
@@ -110,10 +113,22 @@ public class OsoHormigueroModel extends AnimalModel {
 				body.zRot += (0.07F) * e;
 				tail.zRot += (0.3F * Mth.sin(t * 0.5F)) * e;
 			}
+			case OsoHormiguero.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case OsoHormiguero.ESTIRAR_PATA -> {
+				lh.xRot += (0.9F + 0.08F * Mth.sin(t * 0.7F)) * e;
+				lh.y += (-0.5F) * e;
+				body.xRot += (-0.03F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.4F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

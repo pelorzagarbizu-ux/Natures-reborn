@@ -71,21 +71,25 @@ public class Lince extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int ABALANZARSE = 1, ESCUCHAR = 2, TUMBARSE = 3, OLFATEAR_NIEVE = 4;
+	public static final int ABALANZARSE = 1, ESCUCHAR = 2, TUMBARSE = 3, OLFATEAR_NIEVE = 4, ESTIRARSE = 5, LAMERSE = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 22 && !this.isBaby()) {
+		if (dado < 16 && !this.isBaby()) {
 			this.empezarAccion(ABALANZARSE, 50);
-		} else if (dado >= 22 && dado < 50) {
+		} else if (dado >= 16 && dado < 37) {
 			this.empezarAccion(ESCUCHAR, 100);
-		} else if (dado >= 50 && dado < 78) {
+		} else if (dado >= 37 && dado < 58) {
 			this.empezarAccion(TUMBARSE, 260);
-		} else if (dado >= 78 && dado < 100) {
+		} else if (dado >= 58 && dado < 74) {
 			this.empezarAccion(OLFATEAR_NIEVE, 100);
+		} else if (dado >= 74 && dado < 89) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 89 && dado < 94) {
+			this.empezarAccion(LAMERSE, 100);
 		}
 	}
 
@@ -112,6 +116,11 @@ public class Lince extends AnimalBase {
 			if (pasados % 8 == 0) {
 				level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
 					net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.6, 0.2, 0.6, 0.1);
+			}
+		}
+		if (accion == LAMERSE) {
+			if (pasados % 20 == 6) {
+				this.playSound(SoundEvents.GOAT_EAT, 0.3F, 0.8F);
 			}
 		}
 	}

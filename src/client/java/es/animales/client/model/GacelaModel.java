@@ -83,6 +83,21 @@ public class GacelaModel extends Cuadrupedo4Model {
 				body.zRot += (0.06F) * e;
 				tail.zRot += (0.8F * Mth.sin(t * 1.3F)) * e;
 			}
+			case Gacela.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				neck.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Gacela.ESTIRAR_PATA -> {
+				lh.xRot += (0.9F + 0.08F * Mth.sin(t * 0.7F)) * e;
+				lh.y += (-0.5F) * e;
+				body.xRot += (-0.03F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.4F)) * e;
+			}
 			default -> {}
 		}
 	}

@@ -1421,6 +1421,51 @@ def animales():
         dict(n='OTEAR', peso=14, dur=110, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('head', 'rx', -0.35), P_('head', 'ry', 0.0, 0.5, 0.4)], vista=2),
         dict(n='DESCANSAR', peso=16, dur=140, cond='this.onGround() && this.getTarget() == null && !this.isInWater()', sonido=None, polvo=None, pose=[P_('body', 'y', 0.8), P_('head', 'rx', 0.2)], vista=2),
     ])
+    return _mas_acciones(a)
+
+
+def _mas_acciones(a):
+    """Dos acciones más para los animales que tenían cuatro (estirarse, sacudir la cabeza, alzar la cabeza, estirar una pata, lamerse, otear, aullar, reír)."""
+    def acc(n, dur, pose, sonido=None, vista=0, peso=20):
+        return dict(n=n, peso=peso, dur=dur, cond='true', sonido=sonido, polvo=None, pose=pose, vista=vista)
+    def estirarse(cuello):
+        return acc('ESTIRARSE', 90, [P_('body', 'rx', 0.14), P_('rf', 'rx', -0.75), P_('lf', 'rx', -0.75), P_('rf', 'y', 2.0), P_('lf', 'y', 2.0),
+                                     P_('neck' if cuello else 'head', 'rx', -0.3), P_('tail', 'rx', -0.4, 0.1, 0.5)])
+    def sacudir_cabeza(cuello):
+        pose = [P_('head', 'ry', 0.0, 0.45, 2.4), P_('head', 'rz', 0.0, 0.2, 1.7), P_('tail', 'rz', 0.0, 0.7, 1.6)]
+        if cuello:
+            pose.append(P_('neck', 'ry', 0.0, 0.15, 2.4))
+        return acc('SACUDIR_CABEZA', 50, pose)
+    def alzar_cabeza(cuello):
+        return acc('ALZAR_CABEZA', 100, [P_('neck' if cuello else 'head', 'rx', -0.5, 0.04, 0.4), P_('head', 'rx', -0.15), P_('head', 'ry', 0.0, 0.5, 0.35), P_('tail', 'rx', 0.3)])
+    estirar_pata = acc('ESTIRAR_PATA', 80, [P_('lh', 'rx', 0.9, 0.08, 0.7), P_('lh', 'y', -0.5), P_('body', 'rx', -0.03), P_('tail', 'rz', 0.0, 0.3, 0.4)])
+    otear = acc('OTEAR', 110, [P_('head', 'rx', -0.28), P_('head', 'ry', 0.0, 0.6, 0.4), P_('body', 'rx', -0.04), P_('tail', 'rz', 0.0, 0.3, 0.3)])
+    lamerse = acc('LAMERSE', 100, [P_('rf', 'rx', -1.35, 0.1, 2.0), P_('rf', 'y', -1.5), P_('head', 'rx', 0.6, 0.12, 2.0), P_('head', 'ry', -0.5),
+                                   P_('body', 'rz', 0.05), P_('tail', 'rz', 0.0, 0.4, 0.4)], ('GOAT_EAT', 20, 0.3, 0.8))
+    rascarse = acc('RASCARSE_PATA', 80, [P_('lh', 'rx', -0.9, 0.5, 3.0), P_('head', 'rx', 0.3), P_('head', 'rz', 0.25), P_('body', 'rz', 0.06), P_('tail', 'rz', 0.0, 0.3, 0.5)])
+    plan = {
+        'nu': ('E', 'S'), 'okapi': ('E', 'P'), 'ciervo': ('A', 'P'), 'reno': ('E', 'A'), 'gacela': ('E', 'P'), 'cabra_montes': ('E', 'S'),
+        'yak': ('E', 'S'), 'jabali': ('E', 'P'), 'tapir': ('E', 'S'), 'oso_hormiguero': ('E', 'P'),
+        'leon': ('O', 'S'), 'tigre': ('E', 'O'), 'leopardo_nieves': ('E', 'L'), 'jaguar': ('L', 'O'), 'guepardo': ('E', 'L'), 'lince': ('E', 'L'),
+        'lobo_artico': ('H', 'E'), 'hiena': ('R', 'E'),
+    }
+    hiena_risa = acc('RISA', 70, [P_('head', 'rx', -0.4), P_('head', 'y', -1.0), P_('body', 'rx', -0.03, 0.04, 2.6), P_('tail', 'rx', 0.8, 0.2, 2.6)], ('FOX_SCREECH', 20, 0.5, 1.4))
+    aullar = acc('AULLAR', 110, [P_('head', 'rx', -0.95), P_('head', 'y', -1.5), P_('body', 'rx', -0.08), P_('tail', 'rx', 0.5, 0.1, 0.8)], ('FOX_SCREECH', 50, 0.5, 0.7))
+    for k, (x, y) in plan.items():
+        cu = a[k]['cuello']
+        hechas = {ac['n'] for ac in a[k]['acciones']}
+        for c in (x, y):
+            n = {'E': estirarse(cu), 'S': sacudir_cabeza(cu), 'A': alzar_cabeza(cu), 'P': estirar_pata, 'O': otear, 'L': lamerse, 'H': aullar, 'R': hiena_risa}[c]
+            if n['n'] not in hechas:
+                a[k]['acciones'].append(n)
+                hechas.add(n['n'])
+            else:
+                a[k]['acciones'].append(dict(rascarse, n='RASCARSE_PATA'))
+        total = sum(ac['peso'] for ac in a[k]['acciones'])
+        if total > 96:      # los pesos son tramos de una tirada de 0 a 99: si pasan de 100 las últimas no salen nunca
+            f_ = 96.0 / total
+            for ac in a[k]['acciones']:
+                ac['peso'] = max(4, int(ac['peso'] * f_))
     return a
 
 

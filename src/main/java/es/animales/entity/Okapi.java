@@ -122,21 +122,25 @@ public class Okapi extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int RAMONEAR = 1, ESCUCHAR = 2, DORMIR = 3, ACICALAR = 4;
+	public static final int RAMONEAR = 1, ESCUCHAR = 2, DORMIR = 3, ACICALAR = 4, ESTIRARSE = 5, ESTIRAR_PATA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 28) {
+		if (dado < 20) {
 			this.empezarAccion(RAMONEAR, 120);
-		} else if (dado >= 28 && dado < 54) {
+		} else if (dado >= 20 && dado < 39) {
 			this.empezarAccion(ESCUCHAR, 80);
-		} else if (dado >= 54 && dado < 72) {
+		} else if (dado >= 39 && dado < 52) {
 			this.empezarAccion(DORMIR, 300);
-		} else if (dado >= 72 && dado < 90) {
+		} else if (dado >= 52 && dado < 65) {
 			this.empezarAccion(ACICALAR, 100);
+		} else if (dado >= 65 && dado < 79) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 79 && dado < 83) {
+			this.empezarAccion(ESTIRAR_PATA, 80);
 		}
 	}
 

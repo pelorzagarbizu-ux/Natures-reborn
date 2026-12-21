@@ -40,6 +40,9 @@ public class JaguarModel extends AnimalModel {
 			head.zRot += 0.4F * c; head.xRot += 0.3F * c; jaw.xRot += 0.9F * c;
 			rf.xRot -= 1.2F * c; lf.xRot -= 1.0F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -97,10 +100,21 @@ public class JaguarModel extends AnimalModel {
 				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
 				tail.zRot += (0.5F * Mth.sin(t * 0.25F)) * e;
 			}
+			case Jaguar.LAMERSE -> {
+				rf.xRot += (-1.35F + 0.1F * Mth.sin(t * 2F)) * e;
+				rf.y += (-1.5F) * e;
+				head.xRot += (0.6F + 0.12F * Mth.sin(t * 2F)) * e;
+				head.yRot += (-0.5F) * e;
+				body.zRot += (0.05F) * e;
+				tail.zRot += (0.4F * Mth.sin(t * 0.4F)) * e;
+			}
+			case Jaguar.OTEAR -> {
+				head.xRot += (-0.28F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.4F)) * e;
+				body.xRot += (-0.04F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.3F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

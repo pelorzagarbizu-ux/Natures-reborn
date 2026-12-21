@@ -92,21 +92,25 @@ public class Leon extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int BOSTEZAR = 1, LAMERSE = 2, ESTIRARSE = 3, REVOLCARSE = 4;
+	public static final int BOSTEZAR = 1, LAMERSE = 2, ESTIRARSE = 3, REVOLCARSE = 4, OTEAR = 5, SACUDIR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 24) {
+		if (dado < 16) {
 			this.empezarAccion(BOSTEZAR, 70);
-		} else if (dado >= 24 && dado < 50) {
+		} else if (dado >= 16 && dado < 33) {
 			this.empezarAccion(LAMERSE, 100);
-		} else if (dado >= 50 && dado < 76) {
+		} else if (dado >= 33 && dado < 50) {
 			this.empezarAccion(ESTIRARSE, 90);
-		} else if (dado >= 76 && dado < 100 && !this.isBaby()) {
+		} else if (dado >= 50 && dado < 66 && !this.isBaby()) {
 			this.empezarAccion(REVOLCARSE, 100);
+		} else if (dado >= 66 && dado < 73) {
+			this.empezarAccion(OTEAR, 110);
+		} else if (dado >= 73 && dado < 86) {
+			this.empezarAccion(SACUDIR_CABEZA, 50);
 		}
 	}
 

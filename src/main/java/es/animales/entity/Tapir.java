@@ -126,21 +126,25 @@ public class Tapir extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int REVOLCARSE = 1, TUMBARSE = 2, RAMONEAR = 3, OLFATEAR_AIRE = 4;
+	public static final int REVOLCARSE = 1, TUMBARSE = 2, RAMONEAR = 3, OLFATEAR_AIRE = 4, ESTIRARSE = 5, SACUDIR_CABEZA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 24) {
+		if (dado < 16) {
 			this.empezarAccion(REVOLCARSE, 110);
-		} else if (dado >= 24 && dado < 48) {
+		} else if (dado >= 16 && dado < 32) {
 			this.empezarAccion(TUMBARSE, 260);
-		} else if (dado >= 48 && dado < 74) {
+		} else if (dado >= 32 && dado < 49) {
 			this.empezarAccion(RAMONEAR, 120);
-		} else if (dado >= 74 && dado < 100) {
+		} else if (dado >= 49 && dado < 66) {
 			this.empezarAccion(OLFATEAR_AIRE, 90);
+		} else if (dado >= 66 && dado < 79) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 79 && dado < 92) {
+			this.empezarAccion(SACUDIR_CABEZA, 50);
 		}
 	}
 

@@ -61,6 +61,9 @@ public class LeonModel extends AnimalModel {
 			float c = campana(a);
 			rf.xRot -= 1.6F * c; rf.y -= 2F * c; jaw.xRot += 0.7F * c; head.xRot += 0.2F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -117,10 +120,18 @@ public class LeonModel extends AnimalModel {
 				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
 				body.zRot += ang; head.zRot += ang * 0.5F;
 			}
+			case Leon.OTEAR -> {
+				head.xRot += (-0.28F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.4F)) * e;
+				body.xRot += (-0.04F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.3F)) * e;
+			}
+			case Leon.SACUDIR_CABEZA -> {
+				head.yRot += (0.45F * Mth.sin(t * 2.4F)) * e;
+				head.zRot += (0.2F * Mth.sin(t * 1.7F)) * e;
+				tail.zRot += (0.7F * Mth.sin(t * 1.6F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

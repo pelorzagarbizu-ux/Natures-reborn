@@ -150,21 +150,25 @@ public class Ciervo extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int BERREAR = 1, FROTAR = 2, TUMBARSE = 3, SACUDIRSE = 4;
+	public static final int BERREAR = 1, FROTAR = 2, TUMBARSE = 3, SACUDIRSE = 4, ALZAR_CABEZA = 5, ESTIRAR_PATA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 18 && !this.hembra() && !this.isBaby()) {
+		if (dado < 15 && !this.hembra() && !this.isBaby()) {
 			this.empezarAccion(BERREAR, 80);
-		} else if (dado >= 18 && dado < 36 && !this.hembra() && !this.isBaby()) {
+		} else if (dado >= 15 && dado < 30 && !this.hembra() && !this.isBaby()) {
 			this.empezarAccion(FROTAR, 100);
-		} else if (dado >= 36 && dado < 60) {
+		} else if (dado >= 30 && dado < 50) {
 			this.empezarAccion(TUMBARSE, 240);
-		} else if (dado >= 60 && dado < 76) {
+		} else if (dado >= 50 && dado < 63) {
 			this.empezarAccion(SACUDIRSE, 36);
+		} else if (dado >= 63 && dado < 80) {
+			this.empezarAccion(ALZAR_CABEZA, 100);
+		} else if (dado >= 80 && dado < 84) {
+			this.empezarAccion(ESTIRAR_PATA, 80);
 		}
 	}
 

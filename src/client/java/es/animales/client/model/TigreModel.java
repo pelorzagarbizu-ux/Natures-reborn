@@ -89,6 +89,9 @@ public class TigreModel extends AnimalModel {
 			this.head.z -= 1.2F * c;
 			this.jaw.xRot += 0.6F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -150,10 +153,22 @@ public class TigreModel extends AnimalModel {
 				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
 				tail.zRot += (0.5F * Mth.sin(t * 0.25F)) * e;
 			}
+			case Tigre.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Tigre.OTEAR -> {
+				head.xRot += (-0.28F) * e;
+				head.yRot += (0.6F * Mth.sin(t * 0.4F)) * e;
+				body.xRot += (-0.04F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.3F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

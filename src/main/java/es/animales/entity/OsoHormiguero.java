@@ -79,21 +79,25 @@ public class OsoHormiguero extends AnimalBase {
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
-	public static final int ESCARBAR = 1, DORMIR = 2, OTEAR = 3, RASCARSE = 4;
+	public static final int ESCARBAR = 1, DORMIR = 2, OTEAR = 3, RASCARSE = 4, ESTIRARSE = 5, ESTIRAR_PATA = 6;
 
 	@Override protected boolean tieneAcciones() { return true; }
 
 	@Override
 	protected void buscarAccion(final ServerLevel level) {
 		int dado = this.random.nextInt(100);
-		if (dado < 28) {
+		if (dado < 21) {
 			this.empezarAccion(ESCARBAR, 120);
-		} else if (dado >= 28 && dado < 50) {
+		} else if (dado >= 21 && dado < 37) {
 			this.empezarAccion(DORMIR, 300);
-		} else if (dado >= 50 && dado < 76) {
+		} else if (dado >= 37 && dado < 56) {
 			this.empezarAccion(OTEAR, 110);
-		} else if (dado >= 76 && dado < 100) {
+		} else if (dado >= 56 && dado < 74) {
 			this.empezarAccion(RASCARSE, 90);
+		} else if (dado >= 74 && dado < 89) {
+			this.empezarAccion(ESTIRARSE, 90);
+		} else if (dado >= 89 && dado < 93) {
+			this.empezarAccion(ESTIRAR_PATA, 80);
 		}
 	}
 

@@ -51,6 +51,9 @@ public class LoboArticoModel extends AnimalModel {
 			this.head.z -= 2.0F * c;
 			this.jaw.xRot += 0.7F * c;
 		}
+		if (s.accion != 0) {
+			this.accion(s);
+		}
 	}
 
 	/** Las posturas propias (generadas por tools/gen/acciones.py). */
@@ -95,7 +98,7 @@ public class LoboArticoModel extends AnimalModel {
 				body.yScale += (0.04F * Mth.sin(t * 0.08F)) * e;
 				tail.xRot += (1.2F) * e;
 				tail.zRot += (0.5F) * e;
-				rEar.zRot += (0.12F * Mth.sin(t * 0.2F)) * e;
+				re.zRot += (0.12F * Mth.sin(t * 0.2F)) * e;
 			}
 			case LoboArtico.REVOLCARSE -> {
 				body.y += (5F) * e;
@@ -119,10 +122,22 @@ public class LoboArticoModel extends AnimalModel {
 				rodar(head, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
 				body.zRot += ang; head.zRot += ang * 0.5F;
 			}
+			case LoboArtico.AULLAR -> {
+				head.xRot += (-0.95F) * e;
+				head.y += (-1.5F) * e;
+				body.xRot += (-0.08F) * e;
+				tail.xRot += (0.5F + 0.1F * Mth.sin(t * 0.8F)) * e;
+			}
+			case LoboArtico.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				head.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
 			default -> {}
-		}
-		if (s.accion != 0) {
-			this.accion(s);
 		}
 	}
 }

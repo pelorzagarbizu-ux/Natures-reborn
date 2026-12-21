@@ -78,6 +78,18 @@ public class CiervoModel extends Cuadrupedo4Model {
 				re.zRot += (0.5F * Mth.sin(t * 2.1F)) * e;
 				le.zRot += (0.5F * Mth.sin(t * 2.1F + 1F)) * e;
 			}
+			case Ciervo.ALZAR_CABEZA -> {
+				neck.xRot += (-0.5F + 0.04F * Mth.sin(t * 0.4F)) * e;
+				head.xRot += (-0.15F) * e;
+				head.yRot += (0.5F * Mth.sin(t * 0.35F)) * e;
+				tail.xRot += (0.3F) * e;
+			}
+			case Ciervo.ESTIRAR_PATA -> {
+				lh.xRot += (0.9F + 0.08F * Mth.sin(t * 0.7F)) * e;
+				lh.y += (-0.5F) * e;
+				body.xRot += (-0.03F) * e;
+				tail.zRot += (0.3F * Mth.sin(t * 0.4F)) * e;
+			}
 			default -> {}
 		}
 	}

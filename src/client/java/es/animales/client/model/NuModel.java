@@ -88,6 +88,21 @@ public class NuModel extends Cuadrupedo4Model {
 				rodar(neck, body, ang); rodar(rf, body, ang); rodar(lf, body, ang); rodar(rh, body, ang); rodar(lh, body, ang);
 				body.zRot += ang; neck.zRot += ang * 0.5F;
 			}
+			case Nu.ESTIRARSE -> {
+				body.xRot += (0.14F) * e;
+				rf.xRot += (-0.75F) * e;
+				lf.xRot += (-0.75F) * e;
+				rf.y += (2F) * e;
+				lf.y += (2F) * e;
+				neck.xRot += (-0.3F) * e;
+				tail.xRot += (-0.4F + 0.1F * Mth.sin(t * 0.5F)) * e;
+			}
+			case Nu.SACUDIR_CABEZA -> {
+				head.yRot += (0.45F * Mth.sin(t * 2.4F)) * e;
+				head.zRot += (0.2F * Mth.sin(t * 1.7F)) * e;
+				tail.zRot += (0.7F * Mth.sin(t * 1.6F)) * e;
+				neck.yRot += (0.15F * Mth.sin(t * 2.4F)) * e;
+			}
 			default -> {}
 		}
 	}
