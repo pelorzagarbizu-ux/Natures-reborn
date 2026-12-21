@@ -94,6 +94,12 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.Numbat;
+import es.animales.entity.PerroSalvaje;
+import es.animales.entity.LoboCrin;
+import es.animales.entity.Serval;
+import es.animales.entity.Coati;
+import es.animales.entity.Huron;
 import es.animales.entity.CiempiesGigante;
 import es.animales.entity.GrilloCueva;
 import es.animales.entity.AranaCiega;
@@ -341,6 +347,18 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<Numbat> NUMBAT = animal("numbat", Numbat::new, MobCategory.AMBIENT, 0.4F, 0.4F, Numbat::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<PerroSalvaje> PERRO_SALVAJE = animal("perro_salvaje", PerroSalvaje::new, MobCategory.AMBIENT, 0.7F, 0.85F, PerroSalvaje::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<LoboCrin> LOBO_CRIN = animal("lobo_crin", LoboCrin::new, MobCategory.AMBIENT, 0.7F, 1.2F, LoboCrin::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Serval> SERVAL = animal("serval", Serval::new, MobCategory.AMBIENT, 0.7F, 0.9F, Serval::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Coati> COATI = animal("coati", Coati::new, MobCategory.AMBIENT, 0.6F, 0.6F, Coati::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Huron> HURON = animal("huron", Huron::new, MobCategory.AMBIENT, 0.5F, 0.4F, Huron::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<CiempiesGigante> CIEMPIES_GIGANTE = animal("ciempies_gigante", CiempiesGigante::new, MobCategory.AMBIENT, 0.6F, 0.35F, CiempiesGigante::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<GrilloCueva> GRILLO_CUEVA = animal("grillo_cueva", GrilloCueva::new, MobCategory.AMBIENT, 0.4F, 0.35F, GrilloCueva::createAttributes,
@@ -546,6 +564,12 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.SAVANNA), NUMBAT, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), PERRO_SALVAJE, 5, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.PLAINS), LOBO_CRIN, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), SERVAL, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE), COATI, 7, 2, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.SUNFLOWER_PLAINS), HURON, 6, 1, 3);
 		aparece(BiomeSelectors.foundInOverworld(), CIEMPIES_GIGANTE, 4, 1, 1);
 		aparece(BiomeSelectors.foundInOverworld(), GRILLO_CUEVA, 8, 2, 4);
 		aparece(BiomeSelectors.foundInOverworld(), ARANA_CIEGA, 6, 1, 2);

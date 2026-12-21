@@ -208,6 +208,12 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.NARVAL, "narval", es.animales.client.model.capas.NarvalLayer::create, es.animales.client.model.NarvalModel::new, 0.7F, 1.0F, false);
 		animal(ModEntities.MEDUSA, "medusa", es.animales.client.model.capas.MedusaLayer::create, es.animales.client.model.MedusaModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.CANGREJO, "cangrejo", es.animales.client.model.capas.CangrejoLayer::create, es.animales.client.model.CangrejoModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.NUMBAT, "numbat", es.animales.client.model.capas.NumbatLayer::create, es.animales.client.model.NumbatModel::new, 0.25F, 1.0F, false);
+		animal(ModEntities.PERRO_SALVAJE, "perro_salvaje", es.animales.client.model.capas.PerroSalvajeLayer::create, es.animales.client.model.PerroSalvajeModel::new, 0.4F, 1.0F, false);
+		animal(ModEntities.LOBO_CRIN, "lobo_crin", es.animales.client.model.capas.LoboCrinLayer::create, es.animales.client.model.LoboCrinModel::new, 0.4F, 1.0F, false);
+		animal(ModEntities.SERVAL, "serval", es.animales.client.model.capas.ServalLayer::create, es.animales.client.model.ServalModel::new, 0.4F, 1.0F, false);
+		animal(ModEntities.COATI, "coati", es.animales.client.model.capas.CoatiLayer::create, es.animales.client.model.CoatiModel::new, 0.35F, 1.0F, false);
+		animal(ModEntities.HURON, "huron", es.animales.client.model.capas.HuronLayer::create, es.animales.client.model.HuronModel::new, 0.3F, 1.0F, false);
 		animal(ModEntities.CIEMPIES_GIGANTE, "ciempies_gigante", es.animales.client.model.capas.CiempiesGiganteLayer::create, es.animales.client.model.CiempiesGiganteModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.GRILLO_CUEVA, "grillo_cueva", es.animales.client.model.capas.GrilloCuevaLayer::create, es.animales.client.model.GrilloCuevaModel::new, 0.2F, 1.0F, false);
 		animal(ModEntities.ARANA_CIEGA, "arana_ciega", es.animales.client.model.capas.AranaCiegaLayer::create, es.animales.client.model.AranaCiegaModel::new, 0.4F, 1.0F, false);

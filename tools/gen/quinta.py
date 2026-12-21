@@ -31,6 +31,12 @@ ANIMALES = {
     'arana_ciega': ('Araña ciega de cueva', 'Blind Cave Spider', 'd8cdb4', '8a7a5c', [('seda_cueva', 0, 2, 1)]),
     'grillo_cueva': ('Grillo de cueva', 'Cave Cricket', 'a8845a', '5e4630', [('quitina', 0, 1, 0)]),
     'ciempies_gigante': ('Ciempiés gigante', 'Giant Centipede', 'a8442c', 'e0b45c', [('quitina', 1, 2, 1)]),
+    'huron': ('Hurón', 'Ferret', '4a3a2c', 'd8c8a4', []),
+    'coati': ('Coatí', 'Coati', '7a5030', 'd8c098', []),
+    'serval': ('Serval', 'Serval', 'd8a448', 'f4e8c8', []),
+    'lobo_crin': ('Lobo de crin', 'Maned Wolf', 'c0642c', '2a1e18', []),
+    'perro_salvaje': ('Perro salvaje africano', 'African Wild Dog', 'b8742c', '1c1612', []),
+    'numbat': ('Numbat', 'Numbat', '9a5c34', 'e0d0b0', []),
     # --ANIMALES--
 }
 
@@ -73,6 +79,12 @@ CUADERNO = {
     'arana_ciega': ('Grutas y galerías oscuras', 'Grillos y otros insectos', 'Pacífico', 'Pálida, parda, blanca o negra con marcas rojas (rara). Palpa el suelo, limpia las patas, se balancea, se asea, se encoge y descansa.'),
     'grillo_cueva': ('Grutas y galerías húmedas', 'Restos de plantas e insectos', 'Pacífico', 'Pardo, oscuro, pálido o verdoso con bandas amarillas (raro). Mueve las antenas, se las limpia, salta, se estira, se asea y descansa.'),
     'ciempies_gigante': ('Grutas y galerías profundas', 'Insectos, arañas y ratones', 'Agresivo si se le molesta', 'Rojizo, pardo, verde o albino (raro). Mueve las antenas, ondula, se enrosca, limpia las patas, otea y descansa.'),
+    'huron': ('Llanuras y bosques', 'Conejos, ratones y huevos', 'Pacífico, curioso', 'Polecat con antifaz, albino de ojos rosas, canela o plateado. Olfatea, hace el baile de guerra, se rasca, se sacude, se estira, se yergue y se enrosca.'),
+    'coati': ('Selvas y junglas', 'Frutas, insectos y huevos', 'Pacífico, sociable', 'Pardo, rojizo, grisáceo o casi negro (raro). Hurga con el hocico, se rasca, se sacude, se estira, otea, se yergue y se asea.'),
+    'serval': ('Sabanas', 'Roedores, aves y conejos', 'Pacífico, huidizo', 'Dorado manchado, melánico (casi negro), pálido o arena claro (raro). Salta sobre la presa, otea, se rasca, se sacude, se estira, se lame y descansa.'),
+    'lobo_crin': ('Sabanas y llanuras', 'Frutas, roedores y aves', 'Pacífico, solitario', 'Rojizo, dorado claro, oscuro o albino pálido (raro). Otea, olfatea, se rasca, se sacude, se estira, aúlla y descansa.'),
+    'perro_salvaje': ('Sabanas', 'Gacelas, antílopes y conejos', 'Neutral, en manada', 'Clásico, oscuro, claro o casi blanco (raro). Olfatea, otea, se rasca, se sacude, se estira, aúlla y descansa.'),
+    'numbat': ('Desiertos y sabanas áridas', 'Termitas y hormigas', 'Pacífico, diurno', 'Pardo rojizo, grisáceo, canela claro u oscuro (raro). Busca termitas, olfatea, se rasca, se sacude, se estira, otea y se sienta.'),
     # --CUADERNO--
 }
 
@@ -106,5 +118,11 @@ CUADERNO_EN = {
     'arana_ciega': ('Dark grottoes and galleries', 'Crickets and other insects', 'Passive', 'Pale, brown, white or black with red marks (rare). It feels the ground, cleans its legs, sways, grooms, curls up and rests.'),
     'grillo_cueva': ('Damp grottoes and galleries', 'Plant scraps and insects', 'Passive', 'Brown, dark, pale or greenish with yellow bands (rare). It waves its antennae, cleans them, hops, stretches, grooms and rests.'),
     'ciempies_gigante': ('Deep grottoes and galleries', 'Insects, spiders and mice', 'Aggressive if disturbed', 'Reddish, brown, green or albino (rare). It waves its antennae, undulates, coils, cleans its legs, scans and rests.'),
+    'huron': ('Plains and forests', 'Rabbits, mice and eggs', 'Passive, curious', 'Masked polecat, pink-eyed albino, cinnamon or silver. It sniffs, does its war dance, scratches, shakes, stretches, stands up and curls up.'),
+    'coati': ('Jungles', 'Fruit, insects and eggs', 'Passive, sociable', 'Brown, reddish, grey or almost black (rare). It roots with its snout, scratches, shakes, stretches, scans, stands up and grooms.'),
+    'serval': ('Savannas', 'Rodents, birds and rabbits', 'Passive, skittish', 'Spotted gold, melanistic (almost black), pale or light sand (rare). It pounces, scans, scratches, shakes, stretches, licks itself and rests.'),
+    'lobo_crin': ('Savannas and plains', 'Fruit, rodents and birds', 'Passive, solitary', 'Reddish, light gold, dark or pale albino (rare). It scans, sniffs, scratches, shakes, stretches, howls and rests.'),
+    'perro_salvaje': ('Savannas', 'Gazelles, antelopes and rabbits', 'Neutral, in packs', 'Classic, dark, light or almost white (rare). It sniffs, scans, scratches, shakes, stretches, howls and rests.'),
+    'numbat': ('Deserts and arid savannas', 'Termites and ants', 'Passive, diurnal', 'Reddish brown, grey, light cinnamon or dark (rare). It hunts termites, sniffs, scratches, shakes, stretches, scans and sits.'),
     # --CUADERNO_EN--
 }

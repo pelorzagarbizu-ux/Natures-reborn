@@ -640,6 +640,12 @@ def main():
     hoja_de('arana_ciega_posturas', de_datos('arana_ciega'), (('PALPAR', 0), ('LIMPIAR_PATAS', 0), ('BALANCEARSE', 0), ('ASEARSE', 0), ('ENCOGERSE', 0), ('DESCANSAR', 0)), 'arana_ciega')
     hoja_de('grillo_cueva_posturas', de_datos('grillo_cueva'), (('MOVER_ANTENAS', 0), ('LIMPIAR_ANTENA', 0), ('SALTITO', 0), ('ESTIRARSE', 0), ('ASEARSE', 0), ('DESCANSAR', 0)), 'grillo_cueva')
     hoja_de('ciempies_gigante_posturas', de_datos('ciempies_gigante'), (('MOVER_ANTENAS', 0), ('ONDULAR', 0), ('ENROSCARSE', 0), ('LIMPIAR_PATAS', 0), ('OTEAR', 0), ('DESCANSAR', 0)), 'ciempies_gigante')
+    hoja_de('huron_posturas', de_datos('huron'), (('OLFATEAR', 0), ('BAILE_DE_GUERRA', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('ERGUIRSE', 0), ('ENROSCARSE', 0)), 'huron')
+    hoja_de('coati_posturas', de_datos('coati'), (('HURGAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('ERGUIRSE', 0), ('ASEARSE', 0)), 'coati')
+    hoja_de('serval_posturas', de_datos('serval'), (('SALTO_CAZA', 0), ('OTEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('LAMERSE', 0), ('DESCANSAR', 0)), 'serval')
+    hoja_de('lobo_crin_posturas', de_datos('lobo_crin'), (('OTEAR', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('AULLAR', 0), ('DESCANSAR', 0)), 'lobo_crin')
+    hoja_de('perro_salvaje_posturas', de_datos('perro_salvaje'), (('OLFATEAR', 0), ('OTEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('AULLAR', 0), ('DESCANSAR', 0)), 'perro_salvaje')
+    hoja_de('numbat_posturas', de_datos('numbat'), (('BUSCAR_TERMITAS', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('SENTARSE', 0)), 'numbat')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 

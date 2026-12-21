@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animales:item/perro_salvaje_spawn_egg"
+  }
+}

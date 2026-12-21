@@ -98,6 +98,8 @@ public final class CuadernoDatos {
 		ORDEN.add("koi");
 		ORDEN.add("betta");
 		ORDEN.add("guppy");
+		ORDEN.add("pez_ciego");
+		ORDEN.add("gamba_ciega");
 		ORDEN.add("tetra_neon");
 		ORDEN.add("pez_mariposa");
 		ORDEN.add("pez_volador");
@@ -105,8 +107,6 @@ public final class CuadernoDatos {
 		ORDEN.add("rodaballo");
 		ORDEN.add("pez_napoleon");
 		ORDEN.add("lampuga");
-		ORDEN.add("pez_ciego");
-		ORDEN.add("gamba_ciega");
 		ORDEN.add("orangutan");
 		ORDEN.add("chimpance");
 		ORDEN.add("lemur");
@@ -176,6 +176,12 @@ public final class CuadernoDatos {
 		ORDEN.add("arana_ciega");
 		ORDEN.add("grillo_cueva");
 		ORDEN.add("ciempies_gigante");
+		ORDEN.add("huron");
+		ORDEN.add("coati");
+		ORDEN.add("serval");
+		ORDEN.add("lobo_crin");
+		ORDEN.add("perro_salvaje");
+		ORDEN.add("numbat");
 		TOTAL = ORDEN.size();
 	}
 }
