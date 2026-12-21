@@ -1,6 +1,4 @@
-fuente net/minecraft/world/item/trading/TradeCost
-fuente net/minecraft/world/item/ItemStackTemplate
-buscar VILLAGER_TRADE|TRADE_SET
-fuente net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer
-buscar static Holder<PoiType> register|private static PoiType register|public static .* register\(final Registry<PoiType>
-archivo data/minecraft/tags/point_of_interest_type/acquirable_job_site.json
+firmas net/fabricmc/fabric/api/biome/v1/BiomeModificationContext
+lista fabric/api/biome/v1/BiomeModificationContext
+lista SpawnSettingsContext
+firmas net/minecraft/world/level/biome/MobSpawnSettings
