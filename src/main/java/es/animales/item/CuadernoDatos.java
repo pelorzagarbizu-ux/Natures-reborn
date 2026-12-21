@@ -106,6 +106,7 @@ public final class CuadernoDatos {
 		ORDEN.add("pez_napoleon");
 		ORDEN.add("lampuga");
 		ORDEN.add("pez_ciego");
+		ORDEN.add("gamba_ciega");
 		ORDEN.add("orangutan");
 		ORDEN.add("chimpance");
 		ORDEN.add("lemur");

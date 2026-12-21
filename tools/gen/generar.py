@@ -93,6 +93,7 @@ ANIMALES = {
     'tilapia': ('TilapiaLayer', {}),
     'carpin': ('CarpinLayer', {}),
     'pez_ciego': ('PezCiegoLayer', {}),
+    'gamba_ciega': ('GambaCiegaLayer', {}),
     'koi': ('KoiLayer', {}),
     'betta': ('BettaLayer', {}),
     'guppy': ('GuppyLayer', {}),

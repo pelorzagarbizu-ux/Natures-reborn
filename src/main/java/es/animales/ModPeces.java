@@ -64,6 +64,7 @@ public final class ModPeces {
 	public static final EntityType<Pez> RODABALLO = pez("rodaballo", 0.31F, 0.21F, 7);
 	public static final EntityType<Pez> PEZ_NAPOLEON = pez("pez_napoleon", 0.52F, 0.59F, 12);
 	public static final EntityType<Pez> PEZ_CIEGO = pez("pez_ciego", 0.3F, 0.28F, 6);
+	public static final EntityType<Pez> GAMBA_CIEGA = pez("gamba_ciega", 0.25F, 0.2F, 5);
 	public static final EntityType<Pez> LAMPUGA = pez("lampuga", 0.44F, 0.46F, 10);
 
 	private ModPeces() {}
@@ -105,6 +106,7 @@ public final class ModPeces {
 		aparece(BiomeSelectors.tag(BiomeTags.IS_RIVER).or(BiomeSelectors.includeByKey(Biomes.SWAMP)), SILURO, 4, 1, 1);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE).or(BiomeSelectors.includeByKey(Biomes.MANGROVE_SWAMP)), PIRANA, 10, 3, 6);
 		aparece(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES, Biomes.DRIPSTONE_CAVES), PEZ_CIEGO, 10, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES, Biomes.DRIPSTONE_CAVES), GAMBA_CIEGA, 8, 3, 6);
 		aparece(oceano(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN), ANCHOA, 10, 3, 6);
 		aparece(oceano(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN).or(BiomeSelectors.includeByKey(Biomes.BEACH)), LUBINA, 7, 3, 6);
 		aparece(oceano(Biomes.LUKEWARM_OCEAN, Biomes.OCEAN), DORADA, 7, 3, 6);

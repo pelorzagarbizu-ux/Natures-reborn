@@ -66,7 +66,7 @@ HAB = {}
 for i in ['atun','sardina','caballa','pez_espada','pez_luna','mero','anchoa','lubina','dorada','merluza','rape','lenguado','besugo','salmonete','barracuda','arenque','rodaballo','pez_volador','lampuga']: HAB[i]='Mar'
 for i in ['pez_leon','pez_payaso','pez_cirujano','pez_loro','pez_mariposa','pez_napoleon']: HAB[i]='Arrecifes cálidos'
 for i in ['trucha','carpa','lucio','perca','siluro','anguila','esturion','tilapia','koi','carpin']: HAB[i]='Ríos y lagos'
-HAB['pez_ciego']='Lagos de cuevas frondosas y de goteras'
+HAB['pez_ciego']=HAB['gamba_ciega']='Lagos de cuevas frondosas y de goteras'
 for i in ['pirana','betta','guppy','tetra_neon','pez_angel']: HAB[i]='Ríos de la selva'
 for i in PECES:
     especial = {'pirana': 'Muerde a lo que esté herido en el agua.', 'pez_leon': 'Sus espinas pican y envenenan.',

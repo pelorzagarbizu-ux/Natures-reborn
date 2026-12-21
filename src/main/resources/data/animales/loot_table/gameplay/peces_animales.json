@@ -143,6 +143,11 @@
           "type": "minecraft:item",
           "name": "animales:pescado_pez_ciego",
           "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animales:pescado_gamba_ciega",
+          "weight": 12
         }
       ]
     }

@@ -55,6 +55,7 @@ PECES = {
     'betta':       ('Betta', (1, 3, 4), 'normal', '1a2aa0', '2a3ac0', '3a4ad0', 'c02a50', 'liso', {'velo', 'dorsal_alta'}),
     'guppy':       ('Guppy', (1, 2, 4), 'normal', '8a9090', 'a0a8a8', 'd0d4d4', 'f08a20', 'liso', {'velo'}),
     'pez_ciego':   ('Pez ciego de cueva', (1, 3, 6), 'normal', 'e8c0b8', 'f0d4cc', 'f8ece6', 'f0ccc4', 'liso', {'bigotes'}),
+    'gamba_ciega': ('Gamba ciega', (1, 3, 5), 'normal', 'f0d0c8', 'f4dcd4', 'fceee8', 'f0c8c0', 'liso', set()),
     'tetra_neon':  ('Tetra neón', (1, 2, 5), 'normal', '4a4a3a', 'c8c8b8', 'f0f0e8', 'd0d0c0', 'neon', set()),
     'pez_mariposa': ('Pez mariposa', (1, 5, 5), 'alto', 'f0d020', 'f0e8d0', 'f4f0e0', 'f0d020', 'mariposa', set()),
     'pez_volador': ('Pez volador', (2, 2, 7), 'normal', '1e3a7a', 'a8c0e0', 'f0f4f8', '8aa0c8', 'liso', {'alas', 'horquilla'}),

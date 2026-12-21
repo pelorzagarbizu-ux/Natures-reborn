@@ -56,6 +56,7 @@ public final class PecesClient {
 		pez(ModPeces.RODABALLO, "rodaballo", es.animales.client.model.capas.RodaballoLayer::create, 0.29F, true);
 		pez(ModPeces.PEZ_NAPOLEON, "pez_napoleon", es.animales.client.model.capas.PezNapoleonLayer::create, 0.5F, false);
 		pez(ModPeces.LAMPUGA, "lampuga", es.animales.client.model.capas.LampugaLayer::create, 0.42F, false);
+		pez(ModPeces.GAMBA_CIEGA, "gamba_ciega", es.animales.client.model.capas.GambaCiegaLayer::create, 0.2F, false);
 		pez(ModPeces.PEZ_CIEGO, "pez_ciego", es.animales.client.model.capas.PezCiegoLayer::create, 0.25F, false);
 	}
 
