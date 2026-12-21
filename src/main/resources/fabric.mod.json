@@ -12,7 +12,7 @@
 		"sources": "https://github.com/pelorzagarbizu-ux/Natures-reborn",
 		"issues": "https://github.com/pelorzagarbizu-ux/Natures-reborn/issues"
 	},
-	"license": "All-Rights-Reserved",
+	"license": "MIT",
 	"icon": "assets/animales/icon.png",
 	"environment": "*",
 	"entrypoints": {

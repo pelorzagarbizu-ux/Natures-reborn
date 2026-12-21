@@ -127,7 +127,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Esperar CI | `gh run list` falla por el renombrado: usar `gh api "repos/pelorzagarbizu-ux/Natures-reborn/actions/runs?head_sha=SHA&per_page=1"` y `.../actions/runs/ID` (script `/home/claude/esperar_ci.sh SHA`, puede haberse perdido) |
 | Generar | `PYTHONHASHSEED=0 python3 tools/gen/generar.py [ids]` (modelos + `build/preview/<id>_grande.png`); `PYTHONHASHSEED=0 python3 tools/gen/recursos.py` (idiomas, botín, iconos, armaduras); `python3 tools/gen/cuaderno.py` |
 | Comprobar | `python3 tools/gen/verificar_java.py` → "con problemas 0"; auditoría `/home/claude/auditar.py .` (puede haberse perdido; 17-18 avisos son falsos positivos conocidos) |
-| Licencia | aún "All-Rights-Reserved" en `fabric.mod.json`; Claude propuso MIT (sin respuesta) |
+| Licencia | MIT (decidido por el usuario el 2026-12-21); `LICENSE` en la raíz y `fabric.mod.json` actualizado |
 | Modrinth (normas desde 2026-08-13) | aviso de IA obligatorio; imágenes de IA prohibidas en la página; proyectos casi enteramente por IA solo "no listados"; licencia igual que en GitHub; slug propuesto `natures-reborn`; dependencia obligatoria: Fabric API; entorno cliente y servidor |
 | Tamaños aplicados (factor de escala) | bisonte 1.4, bufalo 1.25, cocodrilo 1.25, elefante 1.35, hipopotamo 1.4, jirafa 1.35, oso_pardo 1.25, oso_polar 1.25, rinoceronte 1.35, yak 1.3, morsa 1.3, orca 1.2, tiburon 1.3, alce 1.15, leon 1.1, gorila 1.1, lince 0.8, caracal 0.85 |
 
@@ -172,7 +172,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 3. Pendientes cuando el usuario quiera: licencia (MIT propuesta) y subida a Modrinth; expansión de cuevas.
 
 ## 12. Open questions ⚠️
-- Licencia: ¿MIT (propuesta), LGPL/GPL o todos los derechos reservados?
+- Licencia: resuelta, MIT.
 - ¿Cómo ve en el juego las animaciones nuevas, el vuelo, los tamaños y las armaduras 3D?
 
 ## 13. Re-attach checklist
