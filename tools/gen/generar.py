@@ -92,6 +92,7 @@ ANIMALES = {
     'esturion': ('EsturionLayer', {}),
     'tilapia': ('TilapiaLayer', {}),
     'carpin': ('CarpinLayer', {}),
+    'pez_ciego': ('PezCiegoLayer', {}),
     'koi': ('KoiLayer', {}),
     'betta': ('BettaLayer', {}),
     'guppy': ('GuppyLayer', {}),

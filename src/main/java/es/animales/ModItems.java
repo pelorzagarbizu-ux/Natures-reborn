@@ -342,7 +342,7 @@ public final class ModItems {
 		java.util.Map.entry("anguila", new float[] { 2, 0.2F }), java.util.Map.entry("esturion", new float[] { 3, 0.3F }),
 		java.util.Map.entry("tilapia", new float[] { 2, 0.2F }), java.util.Map.entry("arenque", new float[] { 1, 0.1F }),
 		java.util.Map.entry("rodaballo", new float[] { 2, 0.2F }), java.util.Map.entry("lampuga", new float[] { 2, 0.2F }),
-		java.util.Map.entry("pez_volador", new float[] { 1, 0.1F }));
+		java.util.Map.entry("pez_volador", new float[] { 1, 0.1F }), java.util.Map.entry("pez_ciego", new float[] { 1, 0.1F }));
 	static {
 		for (java.util.Map.Entry<String, EntityType<es.animales.entity.Pez>> e : ModPeces.TODOS.entrySet()) {
 			String id = e.getKey();

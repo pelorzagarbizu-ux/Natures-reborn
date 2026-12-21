@@ -22,7 +22,7 @@ COMESTIBLES = {
     'anchoa': (1, 0.1), 'lubina': (2, 0.2), 'dorada': (2, 0.2), 'merluza': (2, 0.2), 'rape': (3, 0.3),
     'lenguado': (2, 0.2), 'besugo': (2, 0.2), 'salmonete': (1, 0.1), 'barracuda': (2, 0.2), 'anguila': (2, 0.2),
     'esturion': (3, 0.3), 'tilapia': (2, 0.2), 'arenque': (1, 0.1), 'rodaballo': (2, 0.2), 'lampuga': (2, 0.2),
-    'pez_volador': (1, 0.1),
+    'pez_volador': (1, 0.1), 'pez_ciego': (1, 0.1),
 }
 
 # Nombres en inglés de los peces
@@ -35,7 +35,7 @@ PECES_EN = {
     'pez_loro': 'Parrotfish', 'barracuda': 'Barracuda', 'anguila': 'Eel', 'esturion': 'Sturgeon', 'tilapia': 'Tilapia',
     'carpin': 'Goldfish', 'koi': 'Koi', 'betta': 'Betta', 'guppy': 'Guppy', 'tetra_neon': 'Neon Tetra',
     'pez_mariposa': 'Butterflyfish', 'pez_volador': 'Flying Fish', 'arenque': 'Herring', 'rodaballo': 'Turbot',
-    'pez_napoleon': 'Napoleon Wrasse', 'lampuga': 'Mahi-mahi',
+    'pez_napoleon': 'Napoleon Wrasse', 'lampuga': 'Mahi-mahi', 'pez_ciego': 'Blind Cave Fish',
 }
 assert set(PECES_EN) == set(PECES), set(PECES) ^ set(PECES_EN)
 

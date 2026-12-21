@@ -99,7 +99,7 @@ EN = {
 }
 
 # Peces
-HAB_EN = {'Mar': 'Sea', 'Arrecifes cálidos': 'Warm reefs', 'Ríos y lagos': 'Rivers and lakes', 'Ríos de la selva': 'Jungle rivers'}
+HAB_EN = {'Mar': 'Sea', 'Arrecifes cálidos': 'Warm reefs', 'Ríos y lagos': 'Rivers and lakes', 'Ríos de la selva': 'Jungle rivers', 'Lagos de cuevas frondosas y de goteras': 'Lakes in lush and dripstone caves'}
 ESPECIAL_EN = {'pirana': 'Bites anything wounded in the water.', 'pez_leon': 'Its spines sting and are venomous.',
                'pez_payaso': 'Lives among sea anemones.', 'pez_espada': 'One of the fastest fish.',
                'pez_luna': 'The heaviest bony fish in the world.', 'rape': 'Lures its prey with a little light.'}

@@ -138,6 +138,11 @@
           "type": "minecraft:item",
           "name": "animales:pescado_pez_volador",
           "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animales:pescado_pez_ciego",
+          "weight": 12
         }
       ]
     }
