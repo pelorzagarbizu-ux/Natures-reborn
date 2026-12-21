@@ -22,6 +22,9 @@ public final class ModBlocks {
 	public static final Block COMEDERO = bloque("comedero", es.animales.block.Comedero::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
 
+	public static final Block FAROL_ESPELEOLOGO = bloque("farol_espeleologo", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.LANTERN).lightLevel(s -> 12).requiresCorrectToolForDrops());
+
 	private ModBlocks() {}
 
 	private static Block bloque(final String nombre, final java.util.function.Function<BlockBehaviour.Properties, Block> fabrica,

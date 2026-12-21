@@ -154,6 +154,7 @@ public final class ModItems {
 
 	// ---- bloques ----
 	public static final Item MESA_CURTIDO = registrarCon("mesa_curtido", p -> new BlockItem(ModBlocks.MESA_CURTIDO, p.useBlockDescriptionPrefix()), p -> p);
+	public static final Item FAROL_ESPELEOLOGO = registrarCon("farol_espeleologo", p -> new BlockItem(ModBlocks.FAROL_ESPELEOLOGO, p.useBlockDescriptionPrefix()), p -> p);
 	public static final Item PECERA = registrarCon("pecera", p -> new BlockItem(ModBlocks.PECERA, p.useBlockDescriptionPrefix()), p -> p);
 	public static final Item NASA = registrarCon("nasa", p -> new BlockItem(ModBlocks.NASA, p.useBlockDescriptionPrefix()), p -> p);
 	public static final Item COMEDERO = registrarCon("comedero", p -> new BlockItem(ModBlocks.COMEDERO, p.useBlockDescriptionPrefix()), p -> p);
@@ -450,6 +451,7 @@ public final class ModItems {
 					COMBATE.forEach(out::accept);
 					out.accept(MESA_CURTIDO);
 					out.accept(PECERA);
+					out.accept(FAROL_ESPELEOLOGO);
 					out.accept(NASA);
 					out.accept(COMEDERO);
 					HUEVOS.forEach(out::accept);

@@ -28,15 +28,24 @@ public final class ModAldeanos {
 
 	private ModAldeanos() {}
 
-	private static ResourceKey<TradeSet> nivel(final int n) {
-		return ResourceKey.create(Registries.TRADE_SET, AnimalesMod.id("naturalista/level_" + n));
+	public static final ResourceKey<PoiType> PUESTO_ESPELEOLOGO = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, AnimalesMod.id("espeleologo"));
+	public static final ResourceKey<VillagerProfession> ESPELEOLOGO = ResourceKey.create(Registries.VILLAGER_PROFESSION, AnimalesMod.id("espeleologo"));
+
+	private static ResourceKey<TradeSet> nivel(final String oficio, final int n) {
+		return ResourceKey.create(Registries.TRADE_SET, AnimalesMod.id(oficio + "/level_" + n));
+	}
+
+	public static void init() {
+		registrar("naturalista", PUESTO, NATURALISTA, ModBlocks.PECERA, SoundEvents.VILLAGER_WORK_FISHERMAN);
+		registrar("espeleologo", PUESTO_ESPELEOLOGO, ESPELEOLOGO, ModBlocks.FAROL_ESPELEOLOGO, SoundEvents.VILLAGER_WORK_TOOLSMITH);
 	}
 
 	@SuppressWarnings("unchecked")
-	public static void init() {
-		Set<BlockState> estados = Set.copyOf(ModBlocks.PECERA.getStateDefinition().getPossibleStates());
-		Registry.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, PUESTO, new PoiType(estados, 1, 1));
-		Holder<PoiType> holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOrThrow(PUESTO);
+	private static void registrar(final String oficio, final ResourceKey<PoiType> puesto, final ResourceKey<VillagerProfession> clave,
+			final net.minecraft.world.level.block.Block bloque, final net.minecraft.sounds.SoundEvent sonido) {
+		Set<BlockState> estados = Set.copyOf(bloque.getStateDefinition().getPossibleStates());
+		Registry.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, puesto, new PoiType(estados, 1, 1));
+		Holder<PoiType> holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOrThrow(puesto);
 		// el mapa bloque → puesto de trabajo es privado en esta versión (Fabric ya no trae ayuda para esto)
 		try {
 			java.lang.reflect.Field campo = PoiTypes.class.getDeclaredField("TYPE_BY_STATE");
@@ -46,14 +55,14 @@ public final class ModAldeanos {
 				mapa.put(s, holder);
 			}
 		} catch (ReflectiveOperationException e) {
-			AnimalesMod.LOGGER.error("No se pudo registrar la pecera como puesto de trabajo", e);
+			AnimalesMod.LOGGER.error("No se pudo registrar el puesto de trabajo de " + oficio, e);
 		}
-		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, NATURALISTA, new VillagerProfession(
-			Component.translatable("entity.animales.villager.naturalista"),
-			h -> h.is(PUESTO), h -> h.is(PUESTO),
+		Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, clave, new VillagerProfession(
+			Component.translatable("entity.animales.villager." + oficio),
+			h -> h.is(puesto), h -> h.is(puesto),
 			ImmutableSet.of(), ImmutableSet.of(),
-			SoundEvents.VILLAGER_WORK_FISHERMAN,
-			Int2ObjectMap.ofEntries(Int2ObjectMap.entry(1, nivel(1)), Int2ObjectMap.entry(2, nivel(2)), Int2ObjectMap.entry(3, nivel(3)),
-				Int2ObjectMap.entry(4, nivel(4)), Int2ObjectMap.entry(5, nivel(5)))));
+			sonido,
+			Int2ObjectMap.ofEntries(Int2ObjectMap.entry(1, nivel(oficio, 1)), Int2ObjectMap.entry(2, nivel(oficio, 2)), Int2ObjectMap.entry(3, nivel(oficio, 3)),
+				Int2ObjectMap.entry(4, nivel(oficio, 4)), Int2ObjectMap.entry(5, nivel(oficio, 5)))));
 	}
 }

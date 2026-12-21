@@ -39,7 +39,7 @@ for n, lista in NIVELES.items():
     escribir(os.path.join(D, 'animales/tags/villager_trade/naturalista/level_%d.json' % n), {'values': ids})
     escribir(os.path.join(D, 'animales/trade_set/naturalista/level_%d.json' % n), {
         'amount': CUANTOS[n], 'trades': '#animales:naturalista/level_%d' % n, 'random_sequence': 'animales:trade_set/naturalista/level_%d' % n})
-escribir(os.path.join(D, 'minecraft/tags/point_of_interest_type/acquirable_job_site.json'), {'replace': False, 'values': ['animales:naturalista']})
+escribir(os.path.join(D, 'minecraft/tags/point_of_interest_type/acquirable_job_site.json'), {'replace': False, 'values': ['animales:naturalista', 'animales:espeleologo']})
 print('ok')
 
 TEXTOS = {'entity.animales.villager.naturalista': ('Naturalista', 'Naturalist')}

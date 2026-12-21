@@ -460,6 +460,8 @@ def generar(es, en, escribir, A, D):
     TEXTOS.update(cuarta.TEXTOS)
     import naturalista
     TEXTOS.update(naturalista.TEXTOS)
+    import espeleologo
+    TEXTOS.update(espeleologo.TEXTOS)
     for k, (a, b) in TEXTOS.items():
         es[k] = a
         en[k] = b
