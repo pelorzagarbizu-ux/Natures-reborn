@@ -182,6 +182,10 @@ public final class CuadernoDatos {
 		ORDEN.add("lobo_crin");
 		ORDEN.add("perro_salvaje");
 		ORDEN.add("numbat");
+		ORDEN.add("mandril");
+		ORDEN.add("gibon");
+		ORDEN.add("manati");
+		ORDEN.add("leon_marino");
 		TOTAL = ORDEN.size();
 	}
 }

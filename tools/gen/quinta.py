@@ -37,6 +37,10 @@ ANIMALES = {
     'lobo_crin': ('Lobo de crin', 'Maned Wolf', 'c0642c', '2a1e18', []),
     'perro_salvaje': ('Perro salvaje africano', 'African Wild Dog', 'b8742c', '1c1612', []),
     'numbat': ('Numbat', 'Numbat', '9a5c34', 'e0d0b0', []),
+    'mandril': ('Mandril', 'Mandrill', '5a4c30', 'd01c24', []),
+    'gibon': ('Gibón', 'Gibbon', '22201e', 'f0ece0', []),
+    'manati': ('Manatí', 'Manatee', '8c8a84', 'b4b0a4', []),
+    'leon_marino': ('León marino', 'Sea Lion', '6a4a32', '8a6a4c', []),
     # --ANIMALES--
 }
 
@@ -85,6 +89,10 @@ CUADERNO = {
     'lobo_crin': ('Sabanas y llanuras', 'Frutas, roedores y aves', 'Pacífico, solitario', 'Rojizo, dorado claro, oscuro o albino pálido (raro). Otea, olfatea, se rasca, se sacude, se estira, aúlla y descansa.'),
     'perro_salvaje': ('Sabanas', 'Gacelas, antílopes y conejos', 'Neutral, en manada', 'Clásico, oscuro, claro o casi blanco (raro). Olfatea, otea, se rasca, se sacude, se estira, aúlla y descansa.'),
     'numbat': ('Desiertos y sabanas áridas', 'Termitas y hormigas', 'Pacífico, diurno', 'Pardo rojizo, grisáceo, canela claro u oscuro (raro). Busca termitas, olfatea, se rasca, se sacude, se estira, otea y se sienta.'),
+    'mandril': ('Selvas y junglas', 'Frutas, raíces e insectos', 'Neutral, en grupo', 'Macho adulto, hembra apagada, joven de colores pálidos u oscuro (raro). Se despioja, mueve las orejas, mastica, enseña los colmillos, se rasca, se estira y descansa.'),
+    'gibon': ('Selvas y junglas de bambú', 'Frutas, hojas e insectos', 'Pacífico, ágil', 'Negro de manos blancas, canela, plateado o blanco crema (raro). Canta, se despioja, mueve las orejas, mastica, se rasca, se estira y se cuelga.'),
+    'manati': ('Océanos cálidos', 'Algas y hierbas marinas', 'Pacífico, lento', 'Gris del Caribe, pardo amazónico de vientre claro, cubierto de algas (verdoso) o albino (raro). Pasta, respira, se estira, rueda, descansa y se rasca con la aleta.'),
+    'leon_marino': ('Costas y playas', 'Peces', 'Pacífico, juguetón', 'Pardo, oscuro de crin clara, dorado o crema (raro). Ladra, se estira, se rasca, se sacude, descansa y se yergue.'),
     # --CUADERNO--
 }
 
@@ -124,5 +132,9 @@ CUADERNO_EN = {
     'lobo_crin': ('Savannas and plains', 'Fruit, rodents and birds', 'Passive, solitary', 'Reddish, light gold, dark or pale albino (rare). It scans, sniffs, scratches, shakes, stretches, howls and rests.'),
     'perro_salvaje': ('Savannas', 'Gazelles, antelopes and rabbits', 'Neutral, in packs', 'Classic, dark, light or almost white (rare). It sniffs, scans, scratches, shakes, stretches, howls and rests.'),
     'numbat': ('Deserts and arid savannas', 'Termites and ants', 'Passive, diurnal', 'Reddish brown, grey, light cinnamon or dark (rare). It hunts termites, sniffs, scratches, shakes, stretches, scans and sits.'),
+    'mandril': ('Jungles', 'Fruit, roots and insects', 'Neutral, in groups', 'Adult male, dull female, pale-faced youngster or dark (rare). It grooms, wiggles its ears, chews, bares its fangs, scratches, stretches and rests.'),
+    'gibon': ('Jungles and bamboo jungles', 'Fruit, leaves and insects', 'Passive, agile', 'Black with white hands, cinnamon, silver or cream white (rare). It sings, grooms, wiggles its ears, chews, scratches, stretches and hangs.'),
+    'manati': ('Warm oceans', 'Seagrass and kelp', 'Passive, slow', 'Caribbean grey, brown Amazonian with a pale belly, algae-covered (greenish) or albino (rare). It grazes, breathes, stretches, rolls, rests and scratches with a flipper.'),
+    'leon_marino': ('Coasts and beaches', 'Fish', 'Passive, playful', 'Brown, dark with a pale mane, golden or cream (rare). It barks, stretches, scratches, shakes, rests and rears up.'),
     # --CUADERNO_EN--
 }

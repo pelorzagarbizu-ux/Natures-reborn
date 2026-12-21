@@ -208,6 +208,10 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.NARVAL, "narval", es.animales.client.model.capas.NarvalLayer::create, es.animales.client.model.NarvalModel::new, 0.7F, 1.0F, false);
 		animal(ModEntities.MEDUSA, "medusa", es.animales.client.model.capas.MedusaLayer::create, es.animales.client.model.MedusaModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.CANGREJO, "cangrejo", es.animales.client.model.capas.CangrejoLayer::create, es.animales.client.model.CangrejoModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.LEON_MARINO, "leon_marino", es.animales.client.model.capas.LeonMarinoLayer::create, es.animales.client.model.LeonMarinoModel::new, 0.5F, 1.0F, false);
+		animal(ModEntities.MANATI, "manati", es.animales.client.model.capas.ManatiLayer::create, es.animales.client.model.ManatiModel::new, 0.0F, 1.0F, false);
+		animal(ModEntities.GIBON, "gibon", es.animales.client.model.capas.GibonLayer::create, es.animales.client.model.GibonModel::new, 0.35F, 1.0F, false);
+		animal(ModEntities.MANDRIL, "mandril", es.animales.client.model.capas.MandrilLayer::create, es.animales.client.model.MandrilModel::new, 0.45F, 1.0F, false);
 		animal(ModEntities.NUMBAT, "numbat", es.animales.client.model.capas.NumbatLayer::create, es.animales.client.model.NumbatModel::new, 0.25F, 1.0F, false);
 		animal(ModEntities.PERRO_SALVAJE, "perro_salvaje", es.animales.client.model.capas.PerroSalvajeLayer::create, es.animales.client.model.PerroSalvajeModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.LOBO_CRIN, "lobo_crin", es.animales.client.model.capas.LoboCrinLayer::create, es.animales.client.model.LoboCrinModel::new, 0.4F, 1.0F, false);

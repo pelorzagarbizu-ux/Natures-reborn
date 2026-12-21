@@ -94,6 +94,10 @@ import es.animales.entity.Ballena;
 import es.animales.entity.Narval;
 import es.animales.entity.Medusa;
 import es.animales.entity.Cangrejo;
+import es.animales.entity.LeonMarino;
+import es.animales.entity.Manati;
+import es.animales.entity.Gibon;
+import es.animales.entity.Mandril;
 import es.animales.entity.Numbat;
 import es.animales.entity.PerroSalvaje;
 import es.animales.entity.LoboCrin;
@@ -347,6 +351,14 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<Cangrejo> CANGREJO = animal("cangrejo", Cangrejo::new, MobCategory.CREATURE, 0.7F, 0.4F, Cangrejo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<LeonMarino> LEON_MARINO = animal("leon_marino", LeonMarino::new, MobCategory.AMBIENT, 1.2F, 0.9F, LeonMarino::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Manati> MANATI = animal("manati", Manati::new, MobCategory.WATER_CREATURE, 1.5F, 0.9F, Manati::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<Gibon> GIBON = animal("gibon", Gibon::new, MobCategory.AMBIENT, 0.6F, 0.9F, Gibon::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<Mandril> MANDRIL = animal("mandril", Mandril::new, MobCategory.AMBIENT, 0.8F, 1.0F, Mandril::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Numbat> NUMBAT = animal("numbat", Numbat::new, MobCategory.AMBIENT, 0.4F, 0.4F, Numbat::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<PerroSalvaje> PERRO_SALVAJE = animal("perro_salvaje", PerroSalvaje::new, MobCategory.AMBIENT, 0.7F, 0.85F, PerroSalvaje::createAttributes,
@@ -564,6 +576,10 @@ public final class ModEntities {
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN), NARVAL, 2, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN), MEDUSA, 4, 2, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.MANGROVE_SWAMP), CANGREJO, 6, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.SNOWY_BEACH), LEON_MARINO, 6, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), MANATI, 2, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), GIBON, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), MANDRIL, 3, 3, 5);
 		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.SAVANNA), NUMBAT, 6, 1, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), PERRO_SALVAJE, 5, 3, 6);
 		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.PLAINS), LOBO_CRIN, 4, 1, 2);

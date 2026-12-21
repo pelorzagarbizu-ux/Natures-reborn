@@ -646,6 +646,10 @@ def main():
     hoja_de('lobo_crin_posturas', de_datos('lobo_crin'), (('OTEAR', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('AULLAR', 0), ('DESCANSAR', 0)), 'lobo_crin')
     hoja_de('perro_salvaje_posturas', de_datos('perro_salvaje'), (('OLFATEAR', 0), ('OTEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('AULLAR', 0), ('DESCANSAR', 0)), 'perro_salvaje')
     hoja_de('numbat_posturas', de_datos('numbat'), (('BUSCAR_TERMITAS', 0), ('OLFATEAR', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('OTEAR', 0), ('SENTARSE', 0)), 'numbat')
+    hoja_de('mandril_posturas', de_datos('mandril'), (('DESPIOJARSE', 0), ('MOVER_OREJAS', 0), ('MASTICAR', 0), ('ENSENAR_COLMILLOS', 0), ('RASCARSE', 0), ('ESTIRARSE', 0)), 'mandril')
+    hoja_de('gibon_posturas', de_datos('gibon'), (('CANTAR', 0), ('DESPIOJARSE', 0), ('MOVER_OREJAS', 0), ('MASTICAR', 0), ('RASCARSE', 0), ('ESTIRARSE', 0), ('COLGARSE', 0)), 'gibon')
+    hoja_de('manati_posturas', de_datos('manati'), (('PASTAR', 0), ('RESPIRAR', 0), ('ESTIRARSE', 0), ('RODAR', 0), ('DESCANSAR', 0), ('RASCARSE_ALETA', 0)), 'manati')
+    hoja_de('leon_marino_posturas', de_datos('leon_marino'), (('LADRAR', 0), ('ERGUIRSE', 0), ('RASCARSE', 0), ('SACUDIRSE', 0), ('ESTIRARSE', 0), ('DESCANSAR', 0)), 'leon_marino')
     hoja_de('cebra_posturas', cebra, (('revolcarse', 0), ('acicalar', 0), ('siesta', 0), ('encabritarse', 0)), 'cebra')
 
 
