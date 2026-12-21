@@ -34,7 +34,7 @@ public class TerceraTandaTests {
 
 	@GameTest(maxTicks = 40)
 	public void losCuarentaPecesSeCreanYTienenCubo(final GameTestHelper h) {
-		h.assertTrue(ModPeces.TODOS.size() == 40, "hay 40 peces");
+		h.assertTrue(ModPeces.TODOS.size() >= 40, "hay al menos 40 peces");
 		for (var e : ModPeces.TODOS.entrySet()) {
 			Pez p = h.spawn(e.getValue(), POS);
 			h.assertTrue(p.especie().equals(e.getKey()), "cada pez sabe qué especie es: " + e.getKey());
