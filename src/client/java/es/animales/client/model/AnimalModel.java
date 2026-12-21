@@ -87,6 +87,48 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		super.setupAnim(s);
 		if (this.vidaComun) {
 			this.vida(s);
+			if (s.nadando && this.nadoComun) {
+				this.nadar(s);
+			}
+		}
+	}
+
+	/** Modelos que ya nadan a su manera (o que viven siempre en el agua) y no reciben el nado común. */
+	private static final java.util.Set<String> NADO_PROPIO = java.util.Set.of("Tapir", "Capibara", "Nutria", "Castor", "Morsa",
+		"Orca", "Tiburon", "Cetaceo4", "Pulpo", "CalamarGigante", "Olm", "IguanaMarina", "Pinguino", "PinguinoMacaroni", "Ballena");
+	private final boolean nadoComun = !NADO_PROPIO.contains(this.getClass().getSimpleName().replace("Model", ""));
+
+	/**
+	 * Nado común: las patas reman a ritmo (más fuerte cuanto más deprisa va), el cuerpo se inclina un poco y flota con
+	 * un vaivén, la cabeza se alza para respirar y la cola serpentea. Las serpientes y lagartos (sin patas con nombre)
+	 * ondulan el cuerpo.
+	 */
+	private void nadar(final AnimalRenderState s) {
+		float t = s.ageInTicks, v = 0.35F + 0.65F * s.nadoVel;
+		float sem = (s.semilla * 0.618034F) % 1F;
+		float ph = t * (0.32F + 0.2F * s.nadoVel) + sem * 6.28F;
+		if (this.vBody != null) {
+			this.vBody.xRot -= 0.12F * v;
+			this.vBody.y += Mth.sin(ph * 0.5F) * 0.5F;
+			this.vBody.zRot += Mth.sin(ph) * 0.05F * v;
+		}
+		if (this.vNeck != null) {
+			this.vNeck.xRot -= 0.25F;
+		} else if (this.vHead != null) {
+			this.vHead.xRot -= 0.25F;
+		}
+		float remo = 0.8F * v;
+		if (this.vRf != null && this.vLf != null && this.vRh != null && this.vLh != null) {
+			this.vRf.xRot += Mth.sin(ph) * remo + 0.3F;
+			this.vLf.xRot += Mth.sin(ph + Mth.PI) * remo + 0.3F;
+			this.vRh.xRot += Mth.sin(ph + Mth.PI) * remo + 0.5F;
+			this.vLh.xRot += Mth.sin(ph) * remo + 0.5F;
+		} else if (this.vRl != null && this.vLl != null) {
+			this.vRl.xRot += Mth.sin(ph) * remo + 0.3F;
+			this.vLl.xRot += Mth.sin(ph + Mth.PI) * remo + 0.3F;
+		}
+		if (this.vTail != null) {
+			this.vTail.yRot += Mth.sin(ph * 0.9F) * 0.45F * v;
 		}
 	}
 

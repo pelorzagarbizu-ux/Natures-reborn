@@ -18,9 +18,13 @@ public class PezModel extends EntityModel<LivingEntityRenderState> {
 	@Override
 	public void setupAnim(final LivingEntityRenderState s) {
 		super.setupAnim(s);
-		float amp = s.isInWater ? 1.0F : 1.6F;
-		float frec = s.isInWater ? 0.6F : 1.4F;
-		this.cola.yRot = -amp * 0.45F * Mth.sin(frec * s.ageInTicks);
-		this.body.yRot = amp * 0.06F * Mth.sin(frec * s.ageInTicks + 1.0F);
+		// más rápido y más amplio cuanto más deprisa nada; parado, un coleteo suave; fuera del agua, coletea
+		float vel = Math.min(1F, s.walkAnimationSpeed * 4F);
+		float amp = s.isInWater ? 0.6F + 0.7F * vel : 1.6F;
+		float frec = s.isInWater ? 0.35F + 0.4F * vel : 1.4F;
+		float t = frec * s.ageInTicks + (s.id % 17) * 0.9F;
+		this.cola.yRot = -amp * 0.45F * Mth.sin(t);
+		this.body.yRot = amp * 0.12F * Mth.sin(t - 0.9F);
+		this.body.zRot = amp * 0.03F * Mth.sin(t * 0.5F);
 	}
 }

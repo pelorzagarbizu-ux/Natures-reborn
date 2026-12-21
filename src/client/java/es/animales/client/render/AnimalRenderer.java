@@ -60,6 +60,8 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.velY = (float) d.y;
 		s.velH = (float) d.horizontalDistance();
 		s.enSuelo = e.onGround() || e.isInWater();
+		s.nadando = e.isInWater() && !e.onGround() && !e.isPassenger();
+		s.nadoVel = Math.min(1F, s.velH * 12F);
 		s.golpe = e.hurtTime > 0 ? Math.max(0F, (e.hurtTime - pt) / 10F) : 0F;
 	}
 

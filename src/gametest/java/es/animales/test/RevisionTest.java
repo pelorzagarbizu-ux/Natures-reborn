@@ -18,6 +18,8 @@ import net.minecraft.world.phys.AABB;
 @SuppressWarnings("UnstableApiUsage")
 public class RevisionTest implements FabricClientGameTest {
 	private static final int ALTO_SUELO = 150;
+	private static final List<String> NADADORES = List.of("cebra", "lince", "jaguar", "oso_pardo", "elefante", "gorila", "cocodrilo",
+		"ciervo", "avestruz", "lobo_artico", "jirafa", "tigre", "lemur", "leon", "mapache", "nu", "hipopotamo", "pavo_real");
 
 	@Override
 	public void runTest(final ClientGameTestContext ctx) {
@@ -25,6 +27,9 @@ public class RevisionTest implements FabricClientGameTest {
 			return;
 		}
 		String solo = System.getenv("REVISION_SOLO");
+		if ("1".equals(System.getenv("REVISION_NADO"))) {   // solo los que nadan sin ser acuáticos, metidos en un estanque
+			solo = String.join(",", NADADORES);
+		}
 		List<String> ids = new ArrayList<>();
 		for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
 			var clave = BuiltInRegistries.ENTITY_TYPE.getKey(t);
@@ -78,6 +83,9 @@ public class RevisionTest implements FabricClientGameTest {
 		double w = tipo.getWidth(), h = tipo.getHeight();
 		boolean agua = tipo.getCategory() == MobCategory.WATER_CREATURE || tipo.getCategory() == MobCategory.WATER_AMBIENT || tipo.getCategory() == MobCategory.UNDERGROUND_WATER_CREATURE;
 		double tam = Math.max(w, h);
+		if ("1".equals(System.getenv("REVISION_NADO"))) {
+			agua = true;
+		}
 		server.runCommand("kill @e[type=!player]");
 		for (int by = 150; by < 176; by += 7) {
 			server.runCommand("fill -30 " + by + " -30 30 " + (by + 6) + " 30 minecraft:air");

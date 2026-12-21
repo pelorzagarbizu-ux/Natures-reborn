@@ -21,6 +21,9 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	/** Velocidad vertical y horizontal (bloques por tick). */
 	public float velY, velH;
 	public boolean enSuelo = true;
+	/** Nada en el agua (sin tocar el fondo) y lo deprisa que va (0..1). */
+	public boolean nadando;
+	public float nadoVel;
 	/** 1 justo al recibir un golpe, baja a 0. */
 	public float golpe;
 }
