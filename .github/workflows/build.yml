@@ -39,7 +39,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers imagemagick
       - name: prueba de cliente (carga modelos y texturas)
         env:
-          CAPTURAS_LOTE: ${{ vars.CAPTURAS_LOTE }}
+          CAPTURAS_LOTE: ${{ github.ref_name == 'revision' && 'revision' || vars.CAPTURAS_LOTE }}
+          REVISION_SOLO: ${{ vars.REVISION_SOLO }}
         run: ./gradlew runClientGameTest --stacktrace -Dfabric.client.gametest.disableNetworkSynchronizer=true
       - uses: actions/upload-artifact@v7
         if: always()

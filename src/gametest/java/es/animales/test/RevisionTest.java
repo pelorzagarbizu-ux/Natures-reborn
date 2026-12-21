@@ -1,0 +1,157 @@
+package es.animales.test;
+
+import es.animales.entity.AnimalBase;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.phys.AABB;
+
+/** Revisión total dentro del juego (lote "revision"): cada animal en reposo (3 vistas) y en cada una de sus acciones, más medidas de altura sobre el suelo. */
+@SuppressWarnings("UnstableApiUsage")
+public class RevisionTest implements FabricClientGameTest {
+	private static final int ALTO_SUELO = 150;
+
+	@Override
+	public void runTest(final ClientGameTestContext ctx) {
+		if (!"revision".equals(System.getenv("CAPTURAS_LOTE"))) {
+			return;
+		}
+		String solo = System.getenv("REVISION_SOLO");
+		List<String> ids = new ArrayList<>();
+		for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
+			var clave = BuiltInRegistries.ENTITY_TYPE.getKey(t);
+			if (clave.getNamespace().equals("animales") && t.getCategory() != MobCategory.MISC) {
+				ids.add(clave.getPath());
+			}
+		}
+		java.util.Collections.sort(ids);
+		System.out.println("REVISION total " + ids.size());
+		try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+			TestServerContext server = sp.getServer();
+			server.runCommand("gamerule send_command_feedback false");
+			server.runCommand("gamerule show_advancement_messages false");
+			server.runCommand("time set 6000");
+			server.runCommand("weather clear");
+			server.runCommand("gamemode spectator @a");
+			server.runCommand("tp @a 0 152 0");
+			ctx.waitTicks(10);
+			sp.getConnection().waitForChunksRender();
+			server.runCommand("fill -24 149 -24 24 149 24 minecraft:grass_block");
+			server.runCommand("fill -24 150 -24 24 170 24 minecraft:air");
+			ctx.waitTicks(40);
+			for (String id : ids) {
+				if (solo != null && !solo.isEmpty() && !java.util.Arrays.asList(solo.split(",")).contains(id)) {
+					continue;
+				}
+				try {
+					revisar(ctx, sp, server, id);
+				} catch (RuntimeException e) {
+					System.out.println("REVISION fallo " + id + ": " + e);
+				}
+			}
+		}
+	}
+
+	private static Mob buscar(final TestServerContext server, final Mob[] caja) {
+		server.runOnServer(s -> {
+			List<Mob> l = s.overworld().getEntitiesOfClass(Mob.class, new AABB(-20, 140, -20, 20, 175, 20), e -> true);
+			caja[0] = l.isEmpty() ? null : l.getFirst();
+		});
+		return caja[0];
+	}
+
+	private static void camara(final TestServerContext server, final double w, final double h, final double ang, final double dist, final double alto) {
+		double ca = Math.cos(Math.toRadians(ang)), sa = Math.sin(Math.toRadians(ang));
+		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f facing 0.5 %.2f 0.5", 0.5 + sa * dist, ALTO_SUELO + alto, 0.5 - ca * dist, ALTO_SUELO + h * 0.5 - 0.1));
+	}
+
+	private void revisar(final ClientGameTestContext ctx, final TestSingleplayerContext sp, final TestServerContext server, final String id) {
+		EntityType<?> tipo = BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.parse("animales:" + id));
+		double w = tipo.getWidth(), h = tipo.getHeight();
+		boolean agua = tipo.getCategory() == MobCategory.WATER_CREATURE || tipo.getCategory() == MobCategory.WATER_AMBIENT || tipo.getCategory() == MobCategory.UNDERGROUND_WATER_CREATURE;
+		double tam = Math.max(w, h);
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("fill -12 150 -12 12 170 12 minecraft:air");
+		double y = ALTO_SUELO;
+		if (agua) {
+			int r = (int) Math.ceil(tam * 3) + 4;
+			server.runCommand(String.format(Locale.ROOT, "fill %d 149 %d %d 160 %d minecraft:water", -r, -r, r, r));
+			y = ALTO_SUELO + Math.min(8, tam + 1);
+		}
+		server.runCommand(String.format(Locale.ROOT, "summon animales:%s 0.5 %.2f 0.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}", id, y));
+		ctx.waitTicks(25);
+		Mob[] caja = new Mob[1];
+		Mob m = buscar(server, caja);
+		if (m == null) {
+			System.out.println("REVISION no-aparece " + id);
+			return;
+		}
+		final double[] yy = new double[1];
+		server.runOnServer(s -> yy[0] = caja[0].getY());
+		System.out.printf(Locale.ROOT, "REVISION medida %s ancho=%.2f alto=%.2f y=%.3f agua=%s%n", id, w, h, yy[0], agua);
+		double d = tam * 1.9 + 0.9;
+		double al = agua ? Math.min(8, tam + 1) + h * 0.5 : h * 0.55 + 0.2;
+		if (agua) {
+			al = (y - ALTO_SUELO) + h * 0.5;
+		}
+		camara(server, w, h, 35, d, al);
+		ctx.waitTicks(8);
+		ctx.takeScreenshot(id + "-0a-frente");
+		camara(server, w, h, 100, d, al);
+		ctx.waitTicks(6);
+		ctx.takeScreenshot(id + "-0b-lado");
+		camara(server, w, h, 215, d, al + 0.3);
+		ctx.waitTicks(6);
+		ctx.takeScreenshot(id + "-0c-atras");
+		camara(server, w, h, 35, d, al);
+		int maxAcc = 0;
+		for (java.lang.reflect.Field f : m.getClass().getDeclaredFields()) {
+			if (f.getType() == int.class && java.lang.reflect.Modifier.isStatic(f.getModifiers()) && java.lang.reflect.Modifier.isFinal(f.getModifiers())
+					&& !f.getName().startsWith("ESP_") && f.getName().equals(f.getName().toUpperCase(Locale.ROOT))) {
+				try {
+					int v = f.getInt(null);
+					if (v >= 1 && v <= 12) {
+						maxAcc = Math.max(maxAcc, v);
+					}
+				} catch (IllegalAccessException e) {
+					// se ignora
+				}
+			}
+		}
+		System.out.println("REVISION acciones " + id + " " + maxAcc);
+		for (int k = 1; k <= maxAcc; k++) {
+			final int kk = k;
+			final int[] puesta = new int[1];
+			server.runOnServer(s -> {
+				if (caja[0] instanceof AnimalBase a) {
+					a.empezarAccion(kk, 400);
+					puesta[0] = a.accion();
+				}
+			});
+			if (puesta[0] != k) {
+				break;
+			}
+			ctx.waitTicks(28);
+			ctx.takeScreenshot(id + "-a" + k);
+			server.runOnServer(s -> {
+				if (caja[0] instanceof AnimalBase a) {
+					a.empezarAccion(0, 0);
+				}
+			});
+			ctx.waitTicks(4);
+		}
+		server.runOnServer(s -> {
+			if (caja[0] != null) {
+				System.out.printf(Locale.ROOT, "REVISION fin %s y=%.3f%n", id, caja[0].getY());
+			}
+		});
+	}
+}

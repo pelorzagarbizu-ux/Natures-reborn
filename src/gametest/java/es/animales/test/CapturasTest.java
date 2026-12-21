@@ -104,6 +104,9 @@ public class CapturasTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(final ClientGameTestContext ctx) {
+		if ("revision".equals(System.getenv("CAPTURAS_LOTE"))) {
+			return;
+		}
 		if ("armaduras".equals(System.getenv("CAPTURAS_LOTE"))) {
 			armaduras(ctx);
 			return;
