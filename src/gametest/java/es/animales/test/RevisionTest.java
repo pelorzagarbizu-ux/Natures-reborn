@@ -27,6 +27,9 @@ public class RevisionTest implements FabricClientGameTest {
 			return;
 		}
 		String solo = System.getenv("REVISION_SOLO");
+		if ("1".equals(System.getenv("REVISION_AVES"))) {
+			solo = "cabra_montes,colibri,condor,guacharo,martin_pescador,murcielago_herradura,murcielago_orejudo,murcielago_pescador,murcielago_vampiro,orangutan,salangana,tucan,aguila,buho";
+		}
 		if ("1".equals(System.getenv("REVISION_NADO"))) {   // solo los que nadan sin ser acuáticos, metidos en un estanque
 			solo = String.join(",", NADADORES);
 		}
@@ -106,6 +109,10 @@ public class RevisionTest implements FabricClientGameTest {
 		}
 		final double[] yy = new double[1];
 		server.runOnServer(s -> yy[0] = caja[0].getY());
+		if (!agua) {
+			server.runOnServer(s -> caja[0].setOnGround(true));   // sin IA no se actualiza solo: así se ve posado de verdad
+			ctx.waitTicks(5);
+		}
 		System.out.printf(Locale.ROOT, "REVISION medida %s ancho=%.2f alto=%.2f y=%.3f agua=%s%n", id, w, h, yy[0], agua);
 		double d = tam * 1.9 + 0.9;
 		double al = agua ? Math.min(8, tam + 1) + h * 0.5 : h * 0.55 + 0.2;
