@@ -109,7 +109,7 @@ def arreglar(t, clase):
         ps = _leer(t)
     # 1) patas que flotan
     if nombre not in NO_BAJAR:
-        patas = [_caja(p, c)[1][1] for p in ps for c in p['cajas'] if re.search(r'leg|foot|paw|flipper', p['nombre'])]
+        patas = [_caja(p, c)[1][1] for p in ps for c in p['cajas'] if re.search(r'leg|foot|paw|flipper|shin', p['nombre'])]
         if patas:
             d = 24.0 - max(patas)
             if 0.3 <= d <= 3.0:
