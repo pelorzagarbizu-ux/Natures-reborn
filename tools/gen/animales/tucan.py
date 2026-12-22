@@ -192,11 +192,11 @@ def modelo():
         P('right_wing', (-2.5, -2, -3), cajas=[C((-1, 0, 0), (1, 4, 6), ala, clave='ala'), C((-1, 1, 6), (1, 3, 4), ala, clave='primarias')]),
         P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 6), ala, clave='ala'), C((0, 1, 6), (1, 3, 4), ala, clave='primarias')]),
     ])
-    cabeza = P('head', (0, 16, -4), cajas=[
+    cabeza = P('head', (0, 15.2, -4), cajas=[
         C((-2, -2.5, -3), (4, 4, 4), cabeza_p),
         C((-1.5, -3, -2.5), (3, 1, 3), cabeza_p),                   # coronilla
         C((-1.5, -1.5, -0.5), (3, 4, 2.5), cabeza_p),               # cuello: une la cabeza con el pecho
-    ], hijos=[P('beak', (0, -0.5, -3), (8, 0, 0), cajas=[
+    ], hijos=[P('beak', (0, -0.5, -3), (2, 0, 0), cajas=[
         C((-1, -2, -5), (2, 4, 5), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
     ], hijos=[P('tip', (0, 0, -5), (5, 0, 0), cajas=[
         C((-1, -1.7, -3), (2, 3, 3), pico_f(0.58, 0.88)),      # punta, algo curvada hacia abajo

@@ -9,7 +9,7 @@ import net.minecraft.util.Mth;
 public class SalanganaModel extends Ave4Model {
 
 	public SalanganaModel(final ModelPart root) {
-		super(root);
+		super(root); this.cuerpoVertical = true;
 		aleteo = 1.1F; envergadura = 1.9F;
 	}
 

@@ -9,7 +9,7 @@ import net.minecraft.util.Mth;
 public class GuacharoModel extends Ave4Model {
 
 	public GuacharoModel(final ModelPart root) {
-		super(root);
+		super(root); this.cuerpoVertical = true;
 		aleteo = 0.7F; envergadura = 1.7F;
 	}
 

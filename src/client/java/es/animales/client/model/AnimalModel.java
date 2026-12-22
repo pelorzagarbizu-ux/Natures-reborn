@@ -26,6 +26,8 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	private final ModelPart vBody, vNeck, vHead, vJaw, vTail, vEarR, vEarL, vRf, vLf, vRh, vLh, vRl, vLl, vRw, vLw;
 	// parte que sube y baja al andar (la del cuerpo) y la que cabecea
 	private ModelPart pasoCuerpo, pasoCabeza;
+	/** Aves que posadas van erguidas (búho, guácharo, salangana): al volar se tumban del todo. */
+	protected boolean cuerpoVertical;
 	private final ModelPart alaDer, alaIzq;
 
 	protected AnimalModel(final ModelPart root) {
@@ -532,7 +534,8 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		lw.yRot += Mth.cos(ph) * 0.18F * aletea * vuelo;
 		rw.yScale = lw.yScale = 1.0F + (envergadura - 1.0F) * vuelo;
 		// cuerpo horizontal, morro arriba al subir y abajo al bajar; sube un poco con cada aletazo
-		float inclina = colibri ? 0.35F : 1.15F - sube * 0.3F;
+		float base = body.getInitialPose().xRot();   // cuánto viene ya inclinado el cuerpo posado
+		float inclina = colibri ? 0.35F : (this.cuerpoVertical ? 1.3F : 0.08F) - base - sube * 0.3F;
 		body.xRot += inclina * vuelo;
 		body.y -= bajada * 0.5F * aletea * vuelo;
 		body.zRot += s.ladeo * vuelo;   // se inclina hacia el lado al que gira

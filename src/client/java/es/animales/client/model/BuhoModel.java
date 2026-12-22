@@ -10,7 +10,7 @@ public class BuhoModel extends AnimalModel {
 	private final ModelPart body, head, rt, lt, rw, lw, tail, rl, ll;
 
 	public BuhoModel(final ModelPart root) {
-		super(root); this.ataqueComun = 1;
+		super(root); this.cuerpoVertical = true; this.ataqueComun = 1;
 		body = p("body"); head = p("head"); rt = p("head", "right_tuft"); lt = p("head", "left_tuft");
 		rw = p("body", "right_wing"); lw = p("body", "left_wing"); tail = p("body", "tail"); rl = p("right_leg"); ll = p("left_leg");
 	}

@@ -36,10 +36,10 @@ public final class TucanLayer {
 				.texOffs(14, 10).addBox(-2.0F, -2.5F, -3.0F, 4.0F, 4.0F, 4.0F)
 				.texOffs(52, 25).addBox(-1.5F, -3.0F, -2.5F, 3.0F, 1.0F, 3.0F)
 				.texOffs(52, 19).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 4.0F, 2.0F),
-			PartPose.offsetAndRotation(0.0F, 16.0F, -4.0F, 0.0F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, 15.2F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
 				.texOffs(0, 10).addBox(-1.0F, -2.0F, -5.0F, 2.0F, 4.0F, 5.0F),
-			PartPose.offsetAndRotation(0.0F, -0.5F, -3.0F, 0.1396F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -0.5F, -3.0F, 0.0349F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("tip", CubeListBuilder.create()
 				.texOffs(0, 25).addBox(-1.0F, -1.7F, -3.0F, 2.0F, 3.0F, 3.0F)
 				.texOffs(32, 31).addBox(-0.5F, -1.2F, -4.0F, 1.0F, 2.0F, 1.0F)
