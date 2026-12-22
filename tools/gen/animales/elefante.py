@@ -34,10 +34,12 @@ def modelo():
     def ore(q):
         if q.cara == 'frente':
             r = mez(c['rosa'], c['piel'], .35)
+            vena = np.abs(ruido(q.x * .45 + 20, q.y * .45, 0 * q.x, 5) - .5) < .035                   # venas
+            r = mez(r, c['oscuro'], vena * .4)
             borde = (np.abs(q.a) > .88) | (np.abs(q.b) > .9)
             return mez(r, c['piel'], borde * 1.0)
         return mez(c['piel'], c['oscuro'], suave(q.b, 0, 1) * .5)
-    pc, pp, R, T, O = capa(cuero, .05), capa(pierna, .04), capa(rostro, .05), capa(trompa, .03), capa(ore, .04)
+    pc, pp, R, T, O = capa(cuero, tipo='cuero'), capa(pierna, tipo='cuero'), capa(rostro, tipo='cuero'), capa(trompa, .03, tipo='liso'), capa(ore, tipo='liso')
     marfil = capa(lambda q: mez(c['marfil_os'], c['marfil'], suave(q.b, -1, .2)), .03)
     cuerpo = P('body', (0, 0, 0), cajas=[BC(0, -12, -18, 18, 21, 19, pc), BC(0, -11, 1, 17, 20, 18, pc), BC(0, -14, -14, 12, 2.5, 26, pc)], hijos=[
         P('tail', (0, -8, 19), (-15, 0, 0), cajas=[BC(0, -.5, -.5, 1, 12.5, 1, pp)], hijos=[P('tail_tip', (0, 12, 0), cajas=[BC(0, -.5, -1, 2, 3.5, 2, capa(c['linea']))])])])

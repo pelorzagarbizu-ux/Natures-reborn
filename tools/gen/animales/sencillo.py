@@ -1,21 +1,40 @@
 """Estilo sencillo y limpio: pocas cajas bien proporcionadas, colores casi planos con luz suave y algun mechon suelto,
 ojos pequenos delante y el dibujo de cada especie (rayas, manchas, mascaras) bien legible."""
+import copy
+
 import escultor
 from escultor import *  # noqa: F401,F403
 from escultor import B, BC, P, hx, mez, suave, ruido, celdas, dibujo, pega, np, _h, redondeo
 
 
-def capa(color, marcas=0.09, s=0, vol=1.0):
-    """Color plano con luz suave por escalones y unos pocos mechones de dos texeles."""
+def capa(color, marcas=0.09, s=0, vol=1.0, tipo='pelo', dientes=0.0):
+    """Color limpio con luz suave por escalones y textura: mechones cortos de tres tonos ('pelo'), arrugas y poros
+    ('cuero') o casi nada ('liso'). dientes: cuanto se deshilachan en mechones los cambios de color hacia abajo."""
     def m(q):
+        lado = q.cara not in ('arriba', 'abajo')
+        k = int(abs(q.X.mean() * 7) + abs(q.Z.mean() * 3)) + s * 17 + len(q.cara)
+        o = 0 * q.i
+        if dientes and lado:
+            q = copy.copy(q)
+            d = (_h(q.i // 2, o, o, k + 40) - .5) * 2 * dientes + (_h(q.i, o, o, k + 41) - .5) * dientes
+            q.Y = q.Y + d; q.y = q.y + d
         c = color(q) if callable(color) else color
         c = np.broadcast_to(c, q.X.shape + (3,)).astype(float)
-        luz = redondeo(q, vol)
-        luz = np.round(luz / .035) * .035
-        k = int(abs(q.X.mean() * 7) + abs(q.Z.mean() * 3)) + s * 17 + len(q.cara)
-        i, j = (q.i, q.j) if q.cara not in ('arriba', 'abajo') else (q.i, q.j)
-        g = _h(i, (j + 2 * (i % 3)) // 2, 0 * i, k)
-        luz = luz * np.where(g < marcas, .93, np.where(g > 1 - marcas * .7, 1.055, 1))
+        luz = np.round(redondeo(q, vol) / .035) * .035
+        n = ruido(q.X * .55 + 50, q.Y * .55 + 50, q.Z * .55 + 50, s + 5)          # zonas algo mas claras u oscuras
+        luz = luz * (1 + np.round((n - .5) * 5) * .018)
+        if tipo == 'pelo':
+            # mechones de 3 o 4 texeles: raiz oscura, punta clara; al tresbolillo para que no hagan rejilla
+            v = q.j + np.floor(_h(q.i, o, o, k) * 8)
+            g = _h(q.i, v // 4, o, k + 1); f = v % 4
+            hay = g < .30 + marcas
+            luz = luz * np.where(hay & (f == 0), 1.05, 1) * np.where(hay & (f == 2), .955, 1) * np.where(hay & (f == 3) & (g < .2), .91, 1)
+            luz = luz * np.where(g > 1 - marcas * .8, 1.045, 1)
+        elif tipo == 'cuero':
+            w = q.Y * 1.1 + ruido(q.X * .4, q.Y * .2, q.Z * .4, 8) * 4
+            fila = np.floor(w)
+            arruga = ((w - fila) < .5) & (ruido(q.X * .5 + fila * 3, fila, q.Z * .5, 9) > .60)
+            luz = luz * np.where(arruga, .93, 1) * np.where(_h(q.i, q.j, o, k) < .07, .95, 1) * np.where(_h(q.i, q.j, o, k + 2) > .95, 1.04, 1)
         return c * luz[..., None], None
     return m
 

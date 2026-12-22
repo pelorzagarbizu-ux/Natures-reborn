@@ -19,6 +19,8 @@ def modelo():
         r = mez(c['lomo'], c['piel'], suave(V, 7, 10)); r = mez(r, c['crema'], suave(V, 13.5, 15.5))
         d, _, z = celdas(S * 5.0 + .5, V / 3.0, L / 3.2, 3, .4)
         r = mez(r, c['centro'], (d < .30) * 1.0); r = mez(r, c['roseta'], ((d < .33) & (d > .19) & (ruido(L * .9, V * .9, S * 6, 6) > .36)) * 1.0)
+        d2, _, z2 = celdas(S * 5.0 + .5, V / 1.5 + .3, L / 1.6, 11, .5)            # motitas entre las rosetas
+        r = mez(r, c['roseta'], ((d2 < .2) & (d > .47) & (z2 > .35)) * .75)
         return mez(r, c['crema'], (V > 15) * 1.0)
 
     def motas(q):
@@ -39,7 +41,7 @@ def modelo():
     def cola(q):
         y = q.y + {'tail': 0, 'tail_mid': 8, 'tail_tip': 15}[q.pieza]
         return mez(mez(c['piel'], c['crema'], (q.cara == 'detras') * .8), c['roseta'], ((y % 3.5 < 1.1) | (y > 20.5)) * 1.0)
-    pc, pp, R, pco = capa(cuero, .05), capa(motas, .05), capa(rostro, .05), capa(cola, .06)
+    pc, pp, R, pco = capa(cuero, .06), capa(motas, .06), capa(rostro, .05), capa(cola, .06)
     cuerpo = P('body', (0, 12.5, 0), cajas=[BC(0, -4, -9, 8, 8, 9, pc), BC(0, -3.75, 0, 8.25, 8, 6, pc), BC(0, -4.25, 5, 8, 8, 5, pc)], hijos=[
         P('tail', (0, -2.5, 10), (80, 0, 0), cajas=[BC(0, -.5, -1.5, 3, 8.5, 3, pco)], hijos=[P('tail_mid', (0, 8, 0), (-12, 0, 0), cajas=[BC(0, -.25, -1.75, 3.5, 7.5, 3.5, pco)], hijos=[
             P('tail_tip', (0, 7, 0), (2, 0, 0), cajas=[BC(0, -.25, -2, 4, 7, 4, pco)])])])])

@@ -28,7 +28,7 @@ def modelo():
             r = mez(r, c['blanco'], ((q.y > .4) & (q.c < .1)) * 1.0)
         return r
     cola = lambda q: mez(mez(c['piel'], c['anillo'], ((q.z + (5 if q.pieza == 'tail_tip' else 0) + .75) % 3 < 1.25) * 1.0), c['negro'], ((q.pieza == 'tail_tip') & (q.z > 5)) * 1.0)
-    pc, R, pco, N = capa(pelaje, .09), capa(rostro, .05), capa(cola, .08), capa(c['negro'], .08)
+    pc, R, pco, N = capa(pelaje, .13, dientes=.9), capa(rostro, .05), capa(cola, .13), capa(lambda q: mez(c['negro'], c['lagrima'], (_h(q.i, q.j // 3, 0 * q.i, 4) > .88) * .3), .12)
     cuerpo = P('body', (0, 17.5, 0), cajas=[BC(0, -3.25, -5, 6.5, 6.5, 5, pc), BC(0, -3.5, 0, 7, 6.75, 6, pc)], hijos=[
         P('tail', (0, -2, 5.5), (-25, 0, 0), cajas=[BC(0, -2, -.5, 4, 4, 5.5, pco)], hijos=[P('tail_tip', (0, 0, 5), (6, 0, 0), cajas=[BC(0, -2.25, -.25, 4.5, 4.5, 6.25, pco)])])])
 

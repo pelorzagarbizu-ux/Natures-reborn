@@ -17,6 +17,7 @@ def modelo():
     def manto(q):
         V, L, S = desplegar(q)
         r = mez(c['lomo'], c['piel'], suave(V + 1.6 * ruido(q.X * .6, 0, q.Z * .6, 3), 10, 12.2))
+        r = mez(r, c['raya'], ((_h(q.i, q.j // 3, S * 0, 5) > .86) & (V < 12)) * .45)      # puntas negras del pelo
         return mez(r, c['claro'], suave(V, 14, 16) * .9)
     gorg = lambda q: mez(mez(c['lomo'], c['gorg'], suave(q.Y, 8.2, 10.2)), c['crema'], suave(q.Y, 13, 15.5) * .85)
     pata_t = lambda q: mez(c['piel'], c['claro'], suave(q.Y, 14, 18))
@@ -29,7 +30,7 @@ def modelo():
             r = mez(r, c['claro'], ((x > .9) & (x < 2.2) & (q.y > -2.6) & (q.y < -1.9)) * .9)
         return mez(r, c['crema'], (q.y > .9) * .9)
     cola = lambda q: mez(mez(c['piel'], c['lomo'], (q.cara == 'frente') * .7 + (q.cara in ('lado_a', 'lado_b')) * .25), c['raya'], (q.y > 8.5) * 1.0)
-    pc, G, R, pco = capa(manto, .1), capa(gorg, .12), capa(rostro, .06), capa(cola, .1)
+    pc, G, R, pco = capa(manto, .12, dientes=1.0), capa(gorg, .16, dientes=1.2), capa(rostro, .06), capa(cola, .12, dientes=.9)
     cuerpo = P('body', (0, 12.5, 0), cajas=[BC(0, -3.25, -7, 6.5, 7, 7, pc), BC(0, -3, 0, 6, 6, 5.5, pc), BC(0, -3.25, 5, 6, 6.5, 4.5, pc), BC(0, -4.25, -9.75, 8, 8.5, 5, G)], hijos=[
         P('tail', (0, -2.5, 9), (35, 0, 0), cajas=[BC(0, -.5, -1, 2, 3.5, 2, pco), BC(0, 2.5, -1.5, 3, 8, 3, pco)])])
     ore = oreja(c['oreja'], c['crema'], c['raya'])

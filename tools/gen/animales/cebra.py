@@ -37,7 +37,7 @@ def modelo():
     def cana(q):
         m = banda((np.abs(q.x) + .5) / 1.5, .4) if q.cara == 'arriba' else banda((q.z + 20.5) / 2.0)
         return mez(mez(c['claro'], c['raya'], m * 1.0), c['morro'], (q.c < -.35) | (q.cara == 'frente'))
-    pc, pn, pp, R = capa(cuerpo_, .03), capa(cuello, .03), capa(pierna, .03), capa(rostro, .03)
+    pc, pn, pp, R = capa(cuerpo_, .05), capa(cuello, .05), capa(pierna, .05), capa(rostro, .03)
     crin = capa(lambda q: mez(c['claro'], c['raya'], banda((q.y + 40) / max(1.9, paso * .75)) | (q.b < -.94)), .05)
     ore = oreja(c['claro'], mez(c['morro'], c['claro'], .45), c['raya'])
 

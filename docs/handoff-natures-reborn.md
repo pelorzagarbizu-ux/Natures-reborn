@@ -187,3 +187,8 @@ con algo más de detalle tipo Alex's Mobs, sin copiar modelos. Se rehacen en gru
 Taller: tools/gen/escultor.py (motor) y animales/sencillo.py (piezas comunes); los animales nuevos llevan HD = True y no pasan por detalle_hd ni volumen.
 Grupo 1: león, tigre, leopardo de las nieves, lobo ibérico, oso pardo, ciervo, elefante, jirafa, cebra y panda rojo.
 Se conservan: reno al 20% más grande y colmillos pequeños del hipopótamo.
+Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detalladas (hecho en sencillo.capa: mechones, cuero, dientes).
+
+### Pendiente
+- [ ] Rehacer las ANIMACIONES de los animales (pedido por Paul el 22-12-2026), sobre los modelos nuevos.
+- [ ] Seguir rehaciendo los animales en grupos de 10 con este mismo estilo.

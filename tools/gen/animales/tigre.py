@@ -46,7 +46,7 @@ def modelo():
             r = mez(r, c['raya'], ((q.z + .3 * q.y + 20) % 2.0 < .6) & ((q.y < 2.5) if q.cara != 'arriba' else (x < 3.5)))
         return r
     patilla = lambda q: mez(c['crema'], c['raya'], (np.abs((q.y + 20 + .5 * q.z) % 2 - 1) < .3) * (q.cara != 'frente'))
-    pc, pp, R = capa(cuero, .05), capa(pierna, .05), capa(rostro, .04)
+    pc, pp, R = capa(cuero, .05, dientes=.4), capa(pierna, .05, dientes=.3), capa(rostro, .04)
     cola = capa(lambda q: mez(mez(c['piel'], c['crema'], (q.cara == 'detras') * .7), c['raya'], (((q.y + (10 if q.pieza == 'tail_tip' else 0)) % 3 < 1.1) | ((q.pieza == 'tail_tip') & (q.y > 6))) * 1.0), .04)
     cuerpo = P('body', (0, 11, 0), cajas=[BC(0, -5, -11, 9.5, 10, 9, pc), BC(0, -4.25, -2, 8.5, 9, 8, pc), BC(0, -4.75, 5.5, 9, 9, 6, pc)], hijos=[
         P('tail', (0, -3.5, 11), (55, 0, 0), cajas=[BC(0, -.5, -1, 2, 10.5, 2, cola)], hijos=[P('tail_tip', (0, 10, 0), (-35, 0, 0), cajas=[BC(0, -.25, -1, 2, 8, 2, cola)])])])
