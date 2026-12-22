@@ -48,7 +48,6 @@ import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
@@ -99,13 +98,19 @@ public abstract class AnimalBase extends TamableAnimal {
 			this.setPathfindingMalus(PathType.WATER, 0.0F);
 		}
 		if (this.vuela()) {
-			this.moveControl = new FlyingMoveControl<>(this, 20, true);
+			this.moveControl = new FlyingMoveControl<>(this, 20, this.flotaEnElAire());
 			this.setPathfindingMalus(PathType.WATER, -1.0F);
 		}
 	}
 
 	/** Solo vive en el agua: fuera de ella se seca y le hace daño. */
 	protected boolean acuatico() { return false; }
+
+	/** Se queda quieto en el aire (colibrí, murciélagos); las demás aves bajan planeando y se posan. */
+	protected boolean flotaEnElAire() {
+		String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();
+		return id.equals("colibri") || id.startsWith("murcielago");
+	}
 
 	/** Vuela (con atributo de velocidad de vuelo). */
 	protected boolean vuela() { return false; }
@@ -547,7 +552,7 @@ public abstract class AnimalBase extends TamableAnimal {
 					&& cazador.getBbWidth() > this.getBbWidth() * 1.2F));
 		}
 		if (this.vuela()) {
-			this.goalSelector.addGoal(7, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+			this.goalSelector.addGoal(7, new es.animales.entity.ai.VueloGoal(this));
 		} else if (this.acuatico()) {
 			this.goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 10));
 		} else if (this.anfibio()) {
@@ -566,6 +571,9 @@ public abstract class AnimalBase extends TamableAnimal {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.vuela() && !this.flotaEnElAire() && !this.onGround() && this.getDeltaMovement().y < 0 && !this.isNoGravity()) {
+			this.setDeltaMovement(this.getDeltaMovement().multiply(1.0, 0.6, 1.0));   // baja planeando, como los loros
+		}
 		// comedero: los domesticados heridos buscan uno con comida cerca (aunque estén quietos haciendo algo)
 		if (this.level() instanceof ServerLevel sl && this.isTame() && this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth()
 				&& !this.isOrderedToSit() && !this.subidoAlDueno()) {

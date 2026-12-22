@@ -198,7 +198,8 @@ def _forma(i, mod):
         volumen.redondear(raiz)
     if getattr(mod, 'OJOS', None):
         raiz.ojos = mod.OJOS
-    return raiz
+    import alas_vuelo
+    return alas_vuelo.poner(i, raiz)
 
 
 def main():

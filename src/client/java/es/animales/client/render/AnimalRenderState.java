@@ -24,6 +24,8 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	/** Nada en el agua (sin tocar el fondo) y lo deprisa que va (0..1). */
 	public boolean nadando;
 	public float nadoVel;
+	/** Cuánto se ladea al girar en vuelo. */
+	public float ladeo;
 	/** 1 justo al recibir un golpe, baja a 0. */
 	public float golpe;
 }

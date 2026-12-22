@@ -53,6 +53,7 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.variante = e.variantes() > 1 ? Math.min(3, e.variante()) : 0;
 		s.tinte = e.tinte();
 		s.sentado = e.isInSittingPose();
+		s.ladeo = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(e.yBodyRot - e.yBodyRotO) * 0.05F, -0.5F, 0.5F);
 		s.subido = e.subidoAlDueno();
 		s.macho = e instanceof es.animales.entity.Leon l && l.macho();
 		s.semilla = e.getId();

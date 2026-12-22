@@ -184,8 +184,8 @@ def garra(p, cara, r):
 def modelo():
     tipo()
     cuerpo = P('body', (0, 18.5, 0), (-15, 0, 0), cajas=[
-        C((-2.5, -2.5, -4), (5, 5, 4), cuerpo_p),                  # pecho con el babero
-        C((-2, -2.5, 0), (4, 4, 4), lomo_p),                        # lomo
+        C((-3, -2.8, -4), (6, 6, 4), cuerpo_p),                    # pecho redondo con el babero
+        C((-2.5, -2.6, 0), (5, 5, 4), lomo_p),                        # lomo
         C((-1.5, -2, 4), (3, 3, 1), lomo_p),                        # rabadilla
     ], hijos=[
         P('tail', (0, -1, 4.5), (25, 0, 0), cajas=[C((-1.5, -0.5, 0), (3, 1, 4), cola), C((-1, -0.5, 4), (2, 1, 2), cola)]),
@@ -195,11 +195,13 @@ def modelo():
     cabeza = P('head', (0, 16, -4), cajas=[
         C((-2, -2.5, -3), (4, 4, 4), cabeza_p),
         C((-1.5, -3, -2.5), (3, 1, 3), cabeza_p),                   # coronilla
+        C((-1.5, -1.5, -0.5), (3, 4, 2.5), cabeza_p),               # cuello: une la cabeza con el pecho
     ], hijos=[P('beak', (0, -0.5, -3), (8, 0, 0), cajas=[
-        C((-1.5, -1.5, -4.5), (3, 3, 4.5), pico_f(0.0, 0.58)),      # base del pico
-    ], hijos=[P('tip', (0, 0, -4.5), (4, 0, 0), cajas=[
-        C((-1.5, -1.2, -3.5), (3, 2, 3.5), pico_f(0.58, 1.0)),      # punta, algo curvada hacia abajo
-        C((-1, 0.8, -3), (2, 1, 3), pico_f(0.6, 1.0)),               # mandíbula inferior
+        C((-1, -2, -5), (2, 4, 5), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
+    ], hijos=[P('tip', (0, 0, -5), (5, 0, 0), cajas=[
+        C((-1, -1.7, -3), (2, 3, 3), pico_f(0.58, 0.88)),      # punta, algo curvada hacia abajo
+        C((-0.5, -1.2, -4), (1, 2, 1), pico_f(0.88, 1.0)),
+        C((-0.5, 1.0, -2.8), (1, 1, 2.8), pico_f(0.6, 0.9)),               # mandíbula inferior
     ])])])
     pata_p = lambda n, x: P(n, (x, 21, 0.5), cajas=[
         C((-0.5, 0, -0.5), (1, 3, 1), pata, clave='pata'),

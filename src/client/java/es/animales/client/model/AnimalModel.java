@@ -26,6 +26,7 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	private final ModelPart vBody, vNeck, vHead, vJaw, vTail, vEarR, vEarL, vRf, vLf, vRh, vLh, vRl, vLl, vRw, vLw;
 	// parte que sube y baja al andar (la del cuerpo) y la que cabecea
 	private ModelPart pasoCuerpo, pasoCabeza;
+	private final ModelPart alaDer, alaIzq;
 
 	protected AnimalModel(final ModelPart root) {
 		super(root);
@@ -47,6 +48,8 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		this.vLw = primera(op("body", "left_wing"), op("left_wing"));
 		this.pasoCuerpo = this.vBody;
 		this.pasoCabeza = this.vNeck != null ? this.vNeck : this.vHead;
+		this.alaDer = op("right_flight");
+		this.alaIzq = op("left_flight");
 	}
 
 	private static ModelPart primera(final ModelPart... ps) {
@@ -85,11 +88,21 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	@Override
 	public void setupAnim(final AnimalRenderState s) {
 		super.setupAnim(s);
+		if (this.alaDer != null) {
+			this.alaDer.visible = this.alaIzq.visible = false;
+			this.vRwVisible(true);
+		}
 		if (this.vidaComun) {
 			this.vida(s);
 			if (s.nadando && this.nadoComun) {
 				this.nadar(s);
 			}
+		}
+	}
+
+	private void vRwVisible(final boolean v) {
+		if (this.vRw != null && this.vLw != null) {
+			this.vRw.visible = this.vLw.visible = v;
 		}
 	}
 
@@ -494,7 +507,7 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	 * ratos de planeo con las alas abiertas, alas más largas al extenderse, cola que se abre y patas recogidas.
 	 * Las alas en reposo cuelgan plegadas a los lados; zRot positivo abre el ala derecha.
 	 */
-	protected static void volar(final AnimalRenderState s, final float vuelo, final ModelPart body, final ModelPart head,
+	protected void volar(final AnimalRenderState s, final float vuelo, final ModelPart body, final ModelPart head,
 			final ModelPart rw, final ModelPart lw, final ModelPart tail, final ModelPart rl, final ModelPart ll, final float frec,
 			final float envergadura) {
 		if (vuelo <= 0) {
@@ -522,6 +535,11 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		float inclina = colibri ? 0.35F : 1.15F - sube * 0.3F;
 		body.xRot += inclina * vuelo;
 		body.y -= bajada * 0.5F * aletea * vuelo;
+		body.zRot += s.ladeo * vuelo;   // se inclina hacia el lado al que gira
+		// la cabeza y las patas sueltas siguen al cuerpo al tumbarse (si no, el cuello queda descolgado)
+		if (head != null && !body.hasChild("head") && !body.hasChild("neck")) {
+			seguir(head, body);
+		}
 		if (head != null) {
 			head.xRot -= (inclina - 0.05F) * vuelo;   // la cabeza sigue mirando al frente
 		}
@@ -530,8 +548,34 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 			tail.xScale = 1.0F + 0.35F * vuelo;      // abre la cola en abanico
 		}
 		if (rl != null && ll != null) {
+			seguir(rl, body);
+			seguir(ll, body);
 			rl.xRot += 1.3F * vuelo;
 			ll.xRot += 1.3F * vuelo;
+		}
+		if (this.alaDer == null) {
+			return;
+		}
+		// alas extendidas: el brazo bate y la mano va con retraso; al subir se recoge un poco hacia atrás; al planear,
+		// quietas y algo levantadas, con un leve temblor
+		boolean abiertas = vuelo > 0.35F;
+		this.alaDer.visible = this.alaIzq.visible = abiertas;
+		rw.visible = lw.visible = !abiertas;
+		if (!abiertas) {
+			return;
+		}
+		float amp = colibri ? 1.1F : 0.75F;
+		float brazo = Mth.sin(ph) * amp * aletea + (0.12F + Mth.sin(t * 0.11F) * 0.04F) * (1 - aletea);
+		float mano = Mth.sin(ph - 1.0F) * amp * 0.8F * aletea + 0.08F * (1 - aletea);
+		float recoge = Math.max(0F, -Mth.cos(ph)) * 0.45F * aletea;
+		for (ModelPart ala : new ModelPart[] {this.alaDer, this.alaIzq}) {
+			float l = ala == this.alaDer ? 1F : -1F;
+			seguir(ala, body);
+			ala.zRot = brazo * l + s.ladeo;
+			ala.yRot = recoge * 0.4F * l;
+			ModelPart punta = ala.getChild("tip");
+			punta.zRot = mano * l;
+			punta.yRot = recoge * l;
 		}
 	}
 }
