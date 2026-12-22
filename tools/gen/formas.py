@@ -17,9 +17,9 @@ def _caja(c, origen, tam):
     c.tam = tuple(int(v) for v in tam)
 
 
-def patas(raiz, mas, pie=0):
+def patas(raiz, mas, pie=0, nombres=PATAS):
     """Engorda las patas `mas` píxeles y, si se pide, añade un pie que sobresale por delante sin bajar del suelo."""
-    for n in PATAS:
+    for n in nombres:
         p = _p(raiz, n)
         if p is None:
             continue
@@ -47,6 +47,10 @@ def cuerpo(raiz, dw, dh, nombre='body'):
             _caja(c, (x + (dw / 2 if x + w / 2 > 0 else -dw / 2), y, z), (w, h, d))
         elif y <= oy + 0.5:                         # lo de encima sube
             _caja(c, (x, y - dh / 2, z), (w, h, d))
+    for hijo in b.hijos:                            # la crin y lo que va en lo alto sube con el lomo
+        x, y, z = hijo.pivote
+        if y <= oy + 1 and abs(x) < 1:
+            hijo.pivote = (x, y - dh / 2, z)
 
 
 def cabeza(raiz, dw, dh, morro=1):
@@ -164,5 +168,54 @@ def rinoceronte(r):
     cuerpo(r, 1, 1); patas(r, 1, 3); cabeza(r, 2, 1); orejas(r, 1); joroba(r, 9, 2, 8, -9)
 
 
-TANDA = {f.__name__: f for f in (ciervo, lobo_artico, lobo_iberico, oso_pardo, oso_polar, oso_negro, tigre, jirafa,
+def felino(r, pelo=False):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+    if pelo:
+        gorguera(r, 1, 2)
+
+
+def leopardo(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def guepardo(r):
+    cuerpo(r, 1, 0); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def jaguar(r):
+    felino(r, True); joroba(r, 6, 1, 5, -7)
+
+
+def puma(r):
+    felino(r)
+
+
+def lince(r):
+    felino(r, True)
+
+
+def hiena(r):
+    cuerpo(r, 1, 1); patas(r, 1, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def gorila(r):
+    cuerpo(r, 1, 1); cabeza(r, 1, 0)
+    patas(r, 1, 0, ('right_arm', 'left_arm', 'right_leg', 'left_leg'))
+    joroba(r, 10, 1, 8, -7)
+
+
+def bufalo(r):
+    patas(r, 1); cabeza(r, 1, 1); joroba(r, 9, 1, 7, -8)
+
+
+def bisonte(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1); gorguera(r, 1, 3, 2)
+
+
+def reno(r):
+    cervido(r)
+
+
+TANDA = {f.__name__: f for f in (leopardo, guepardo, jaguar, puma, lince, hiena, gorila, bufalo, bisonte, reno,
+                                 ciervo, lobo_artico, lobo_iberico, oso_pardo, oso_polar, oso_negro, tigre, jirafa,
                                  cebra, jabali, hipopotamo, rinoceronte)}

@@ -25,7 +25,7 @@ public final class JabaliLayer {
 			PartPose.offsetAndRotation(0.0F, 13.47F, 1.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("mane", CubeListBuilder.create()
 				.texOffs(52, 0).addBox(0.0F, -3.0F, -5.0F, 0.0F, 3.0F, 13.0F),
-			PartPose.offsetAndRotation(0.0F, -4.5F, -4.0F, 0.0F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -5.0F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p3 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(48, 48).addBox(-0.5F, 0.0F, 0.0F, 1.0F, 5.0F, 1.0F)
 				.texOffs(94, 48).addBox(-1.0F, 4.0F, -0.5F, 2.0F, 2.0F, 2.0F),
