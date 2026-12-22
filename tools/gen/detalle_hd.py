@@ -11,7 +11,6 @@ from PIL import Image, PngImagePlugin
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/assets/animales/textures/entity')
 MARCA = 'detalle_hd'
-LIMPIOS = ('leon', 'elefante', 'tucan')   # rehechos en estilo limpio: sin grano encima
 
 
 def _lum(c):
@@ -78,7 +77,7 @@ def main():
         info = PngImagePlugin.PngInfo()
         info.add_text(MARCA, '1')
         detallar(img, zlib.crc32(os.path.basename(ruta).encode()),
-                 os.path.basename(os.path.dirname(ruta)) not in LIMPIOS).save(ruta, pnginfo=info)
+                 False).save(ruta, pnginfo=info)
         hechas += 1
     print('texturas detalladas:', hechas)
 
