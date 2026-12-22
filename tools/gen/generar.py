@@ -233,3 +233,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import detalle_hd
+    detalle_hd.main()   # al final, todas las texturas nuevas pasan a alta resolución

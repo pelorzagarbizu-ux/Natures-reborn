@@ -534,6 +534,18 @@ public abstract class AnimalBase extends TamableAnimal {
 			this.goalSelector.addGoal(5, new AccionGoal());
 		}
 		this.objetivosPropios();
+		// comportamientos comunes: juego de las crías, manadas y huida de los depredadores
+		this.goalSelector.addGoal(5, new es.animales.entity.ai.JugarGoal(this));
+		if (this.caracter() != Caracter.AGRESIVO) {
+			this.goalSelector.addGoal(6, new es.animales.entity.ai.ManadaGoal(this));
+		}
+		if (this.caracter() == Caracter.PACIFICO && !this.acuatico()) {
+			// huyen de los cazadores del mod que sean bastante más grandes que ellos
+			this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(this, AnimalBase.class,
+				8.0F, 1.1, this.velocidadHuida(), o -> !this.isTame() && o instanceof AnimalBase cazador
+					&& cazador.caracter() == Caracter.AGRESIVO && !cazador.isBaby() && !cazador.isTame()
+					&& cazador.getBbWidth() > this.getBbWidth() * 1.2F));
+		}
 		if (this.vuela()) {
 			this.goalSelector.addGoal(7, new WaterAvoidingRandomFlyingGoal(this, 1.0));
 		} else if (this.acuatico()) {
