@@ -17,6 +17,9 @@ def modelo():
     C_.update(TONOS[SEMILLA[0] // 13])
     raiz = cuadrupedo(C_, cuerpo=(14, 11, 22), pata=(5, 7), cabeza=(10, 8, 8), hocico=(10, 5, 5), oreja=(2, 2, 1), orejas_rot=15,
                       interior_oreja='c4a0a8', cola=('normal', 1, 4), mandibula=True, ojos='lado', inclinacion=0,
-                      extras_cabeza=[C((-2.2, 2.5, -13), (1, 2, 1), liso('f0e8d4'), clave='colmillo'), C((1.2, 2.5, -13), (1, 2, 1), liso('f0e8d4'), clave='colmillo'),
-                                     C((-4, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera'), C((1, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera')])
+                      extras_cabeza=[C((-4, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera'), C((1, -5, -4), (3, 2, 3), piel(C_, (), 'cabeza', 0), clave='ojera')])
+    # colmillos pequeños en las comisuras, asomando desde la mandíbula (se abren con la boca)
+    jaw = raiz.buscar('jaw')
+    for x in (-4.6, 3.6):
+        jaw.cajas.append(C((x, -1.2, -6.2), (1, 2, 1), liso('e6dcc0'), clave='colmillo'))
     return raiz

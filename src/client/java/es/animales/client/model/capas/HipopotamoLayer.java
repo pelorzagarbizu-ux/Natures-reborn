@@ -30,13 +30,13 @@ public final class HipopotamoLayer {
 				.texOffs(0, 71).addBox(-5.9F, 0.0F, -7.0F, 1.0F, 4.0F, 6.0F, new CubeDeformation(0.03F))
 				.texOffs(0, 71).addBox(4.9F, 0.0F, -7.0F, 1.0F, 4.0F, 6.0F, new CubeDeformation(0.03F))
 				.texOffs(62, 54).addBox(-5.0F, -1.0F, -13.0F, 10.0F, 5.0F, 5.0F)
-				.texOffs(84, 81).addBox(-3.2F, 2.5F, -13.0F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.03F))
-				.texOffs(84, 81).addBox(0.2F, 2.5F, -13.0F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.03F))
 				.texOffs(54, 81).addBox(-4.0F, -6.0F, -4.0F, 3.0F, 2.0F, 3.0F)
 				.texOffs(54, 81).addBox(1.0F, -6.0F, -4.0F, 3.0F, 2.0F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 11.0F, -11.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p3.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(0, 81).addBox(-4.5F, 0.0F, -5.5F, 9.0F, 1.0F, 6.0F),
+				.texOffs(0, 81).addBox(-4.5F, 0.0F, -5.5F, 9.0F, 1.0F, 6.0F)
+				.texOffs(84, 81).addBox(-4.6F, -1.2F, -6.2F, 1.0F, 2.0F, 1.0F)
+				.texOffs(84, 81).addBox(3.6F, -1.2F, -6.2F, 1.0F, 2.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, -7.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = p3.addOrReplaceChild("right_ear", CubeListBuilder.create()
 				.texOffs(76, 81).addBox(-1.5F, -3.0F, -0.5F, 3.0F, 3.0F, 1.0F),
