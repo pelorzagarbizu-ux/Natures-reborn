@@ -98,10 +98,13 @@ class Base:
 
     def apoyar(self, m):
         """Sube o baja todo para que el tronco toque el suelo (tras rodar)."""
-        d = 24 - max(self.b.bajo(m, 'body', ('tail', 'neck')), self.b.bajo(m, self.b.suelta, ('antlers', 'mane', 'mane_body', 'right_ear', 'left_ear')) if self.b.suelta else 0)
+        fuera = ('antlers', 'mane', 'mane_body', 'right_ear', 'left_ear')
+        d = 24 - max(self.b.bajo(m, 'body', ('tail', 'neck')), self.b.bajo(m, 'neck', fuera) if self.b.cuello else 0)
         for k in m:
             if '/' not in k:
                 m[k] = m[k].copy(); m[k][1] += d
+        if self.b.suelta == 'head':        # el lomo descansa en el suelo y la cabeza se apoya a su lado
+            m['head'][1] -= max(0, self.b.bajo(m, 'head', fuera) - 24)
         return m
 
     # ---- comunes
