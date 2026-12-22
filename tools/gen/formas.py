@@ -275,6 +275,19 @@ def capibara(r):
     cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
 
 
+def zarpas(raiz):
+    """Pie de dos píxeles de alto y sin vuelo a los lados, para que no parezca un plato; engorda la caña si es un palo."""
+    for n in PATAS:
+        for c in _p(raiz, n).cajas:
+            (x, y, z), (w, h, d) = c.origen, c.tam
+            if c.clave in ('zarpa', 'pie') and h == 1:
+                _caja(c, (x + 0.2, y - 1, z + 0.5), (w, 2, d - 1))
+                if w == 5:
+                    _caja(c, (-2.25, y - 1, z + 0.5), (w, 2, d - 1))
+            elif c.clave == 'pata' and w == 1:
+                _caja(c, (x - 0.5, y, z), (2, h, 2))
+
+
 def caracal(r):
     felino(r); gorguera(r, 1, 2)
 
@@ -285,6 +298,7 @@ def serval(r):
 
 def leopardo_nieves(r):
     cuerpo(r, 2, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 3)
+    zarpas(r)
 
 
 def lobo_crin(r):
@@ -297,6 +311,7 @@ def perro_salvaje(r):
 
 def fenec(r):
     cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+    zarpas(r)
 
 
 def mapache(r):
