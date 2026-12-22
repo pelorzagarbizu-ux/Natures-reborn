@@ -143,11 +143,6 @@ def textura(raiz, tam, semilla=1):
     img = Image.new('RGBA', tam, TRANSP)
     pin = Pincel(img, rng)
     hechas = set()
-    auto = getattr(raiz, 'auto', None)
-    sitio = None
-    if auto:
-        import estilo_auto
-        sitio = estilo_auto.sitio_ojos(raiz)
     for p in raiz.todas():
         for c in p.cajas:
             if c.uv in hechas and c.clave:
@@ -157,20 +152,12 @@ def textura(raiz, tam, semilla=1):
             for nombre, r in caras.items():
                 if r[2] > 0 and r[3] > 0:
                     c.pintar(pin, nombre, r)
-            if auto:
-                estilo_auto.limpiar(img, caras, rng)
-                if sitio and p is sitio[0]:
-                    estilo_auto.quitar_ojos_de_lado(img, caras)
-                    if c is sitio[1]:
-                        estilo_auto.quitar_ojos_de_delante(img, caras, sitio)
             if VOLUMEN[0] and min(c.tam) > 0:
                 volumen(img, caras)
             if c.detalle:
                 c.detalle(pin, caras)
     ojos = getattr(raiz, 'ojos', None)
-    if sitio:
-        estilo_auto.ojos_delante(img, sitio, auto)
-    elif ojos:
+    if ojos:
         import ojos_bonitos
         ojos_bonitos.poner(raiz, img, **ojos)
     for p in raiz.todas():   # al final, se borran las cajas que esta variante no tiene

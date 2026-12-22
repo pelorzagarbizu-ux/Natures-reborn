@@ -5,8 +5,6 @@ from modelo import C, P
 from comun import *
 from pintura import mezcla, oscurecer, aclarar
 from pinceles2 import plumon
-from estilo import mechones
-REDONDEAR = False
 
 OJO = hx('0a0a0c')
 SEMILLA = [0]
@@ -59,7 +57,7 @@ def grad(t):
 
 def cuerpo_p(p, cara, r):
     b, o, l = trio('DORSO')
-    mechones(p, r, b, dens=0.08, luz=0.12)
+    plumon(p, r, cara, b, o, l)
     u, v, w, h = r
     if cara == 'abajo':
         for x in range(u, u + w):
@@ -86,7 +84,7 @@ def cuerpo_p(p, cara, r):
 
 def lomo_p(p, cara, r):
     b, o, l = trio('DORSO')
-    mechones(p, r, b, dens=0.1, largo=3, luz=0.14)
+    plumon(p, r, cara, b, o, l)
     u, v, w, h = r
     if cara == 'arriba' and G['v'] in (2, 3):
         for x in range(u, u + w):
@@ -99,22 +97,23 @@ def lomo_p(p, cara, r):
 
 def cabeza_p(p, cara, r):
     b, o, l = trio('CABEZA')
-    mechones(p, r, b, dens=0.08, luz=0.12)
+    plumon(p, r, cara, b, o, l)
     u, v, w, h = r
-    babero = c('BABERO') if G['v'] != 2 else b
     if cara in ('lado_a', 'lado_b'):
+        x = u + w - 2 if cara == 'lado_a' else u + 1
+        d = 1 if cara == 'lado_a' else -1
+        for xx in (x - d, x, x + d):
+            for yy in (v, v + 1):
+                if u <= xx < u + w and v <= yy < v + h:
+                    p.put(xx, yy, c('PIEL'))           # parche de piel desnuda alrededor del ojo
+        p.put(x, v + 1, OJO)
+        for xx in range(u, u + w):
+            p.put(xx, v + h - 1, c('BABERO') if G['v'] != 2 else b)
+    elif cara == 'frente':
         for x in range(u, u + w):
-            p.put(x, v + h - 1, babero)
-        x = u + w - 1 if cara == 'lado_a' else u
-        for yy in (v, v + 1, v + 2):
-            p.put(x, yy, c('PIEL'))                       # la piel de color asoma por el lado, sin ojo
-    elif cara == 'frente' and w >= 5:                     # ojos solo en la cara, con su antifaz de color
-        for x, d in ((u, 1), (u + w - 1, -1)):
-            for yy in (v, v + 1, v + 2):
-                p.put(x, yy, c('PIEL'))
-            p.put(x, v + 1, OJO)
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, babero)
+            p.put(x, v + h - 1, c('BABERO') if G['v'] != 2 else b)
+        for yy in range(v, v + h - 1):
+            p.put(u, yy, c('PIEL')); p.put(u + w - 1, yy, c('PIEL'))
     elif cara == 'abajo':
         for x in range(u, u + w):
             for y in range(v, v + h):
@@ -194,13 +193,12 @@ def modelo():
         P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 6), ala, clave='ala'), C((0, 1, 6), (1, 3, 4), ala, clave='primarias')]),
     ])
     cabeza = P('head', (0, 15.2, -4), cajas=[
-        C((-2.5, -3, -3), (5, 5, 4), cabeza_p),
-        C((-1.5, -3.8, -2), (3, 1, 3), cabeza_p),                   # coronilla
-        C((-1, -4.2, 0), (2, 1, 2), cabeza_p),                      # plumas de la nuca
+        C((-2, -2.5, -3), (4, 4, 4), cabeza_p),
+        C((-1.5, -3, -2.5), (3, 1, 3), cabeza_p),                   # coronilla
         C((-1.5, -1.5, -0.5), (3, 4, 2.5), cabeza_p),               # cuello: une la cabeza con el pecho
     ], hijos=[P('beak', (0, -0.5, -3), (2, 0, 0), cajas=[
-        C((-1, -2, -4), (2, 4, 4), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
-    ], hijos=[P('tip', (0, 0, -4), (5, 0, 0), cajas=[
+        C((-1, -2, -5), (2, 4, 5), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
+    ], hijos=[P('tip', (0, 0, -5), (5, 0, 0), cajas=[
         C((-1, -1.7, -3), (2, 3, 3), pico_f(0.58, 0.88)),      # punta, algo curvada hacia abajo
         C((-0.5, -1.2, -4), (1, 2, 1), pico_f(0.88, 1.0)),
         C((-0.5, 1.0, -2.8), (1, 1, 2.8), pico_f(0.6, 0.9)),               # mandíbula inferior

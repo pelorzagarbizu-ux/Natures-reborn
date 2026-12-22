@@ -190,9 +190,6 @@ ANIMALES = {
 ANTIGUOS = ['jabali', 'tigre', 'nutria', 'flamenco', 'koala', 'jirafa', 'ardilla', 'foca', 'tortuga_gigante', 'bisonte', 'hipopotamo', 'tejon', 'alce', 'aguila', 'mofeta', 'oso_pardo', 'leopardo_nieves', 'serpiente', 'lobo_artico', 'calamar_gigante', 'komodo', 'castor', 'leon', 'cebra', 'elefante', 'rinoceronte', 'guepardo', 'suricata', 'escorpion', 'gorila', 'perezoso', 'tucan', 'camaleon', 'cocodrilo', 'capibara', 'ornitorrinco', 'tiburon', 'pulpo', 'pinguino', 'morsa', 'mapache', 'pinguino_macaroni', 'panda_rojo', 'lince', 'reno', 'hiena', 'pavo_real', 'buho', 'oso_hormiguero', 'oso_polar', 'jaguar', 'avestruz', 'manta_raya']
 
 
-HECHOS_A_MANO = ('leon', 'elefante', 'tucan')
-
-
 def _forma(i, mod):
     """Modelo del animal; los de la primera tanda reciben volumen (lomo, pecho, mejillas, muslos)."""
     raiz = mod.modelo()
@@ -201,15 +198,6 @@ def _forma(i, mod):
         volumen.redondear(raiz)
     if getattr(mod, 'OJOS', None):
         raiz.ojos = mod.OJOS
-    import formas
-    if i in formas.TANDA:
-        formas.TANDA[i](raiz)
-    if i not in HECHOS_A_MANO:   # el resto recibe el estilo limpio de forma automática
-        import estilo_auto
-        from pintura import hx
-        estilo_auto.patas(raiz)
-        o = getattr(mod, 'OJOS', None) or {}
-        raiz.auto = hx(o.get('iris', 'b07c2c'))
     import alas_vuelo
     return alas_vuelo.poner(i, raiz)
 

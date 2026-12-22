@@ -21,7 +21,7 @@ def _dif(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2]) + abs(a[3] - b[3])
 
 
-def detallar(img, semilla, grano=True):
+def detallar(img, semilla):
     img = img.convert('RGBA')
     w, h = img.size
     a = img.load()
@@ -51,7 +51,7 @@ def detallar(img, semilla, grano=True):
             if _dif(der, aba) < 24 and _dif(der, arr) > 40 and _dif(aba, izq) > 40 and der[3]:
                 sub[3] = der
             # los ojos, brillos y puntos sueltos se quedan nítidos
-            nitido = not grano or _lum(p) < 28 or _lum(p) > 242 or min(_dif(p, n) for n in (arr, aba, izq, der)) > 150
+            nitido = _lum(p) < 28 or _lum(p) > 242 or min(_dif(p, n) for n in (arr, aba, izq, der)) > 150
             columnas = (rng.uniform(-1, 1), rng.uniform(-1, 1))
             for i, c in enumerate(sub):
                 dx, dy = i % 2, i // 2
@@ -76,8 +76,7 @@ def main():
             continue
         info = PngImagePlugin.PngInfo()
         info.add_text(MARCA, '1')
-        detallar(img, zlib.crc32(os.path.basename(ruta).encode()),
-                 False).save(ruta, pnginfo=info)
+        detallar(img, zlib.crc32(os.path.basename(ruta).encode())).save(ruta, pnginfo=info)
         hechas += 1
     print('texturas detalladas:', hechas)
 
