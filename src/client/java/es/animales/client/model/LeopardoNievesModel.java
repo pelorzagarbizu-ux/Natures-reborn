@@ -23,7 +23,6 @@ public class LeopardoNievesModel extends AnimalModel {
 		cabezaCria(this.head, s, 1.4F);
 
 		andar(pos, vel, 1.0F * (1 - acecho * 0.4F), 0.8F, rf, lf, rh, lh);
-		this.body.zRot += Mth.cos(pos * 0.8F) * 0.04F * vel;
 		mirar(this.head, s, 30, 45);
 		// la cola larguísima ondula en ola, casi tocando el suelo
 		this.tail.zRot = Mth.sin(t * 0.06F) * 0.25F;
@@ -39,12 +38,9 @@ public class LeopardoNievesModel extends AnimalModel {
 			this.tailTip.zRot += Mth.sin(t * 0.7F) * 0.6F * acecho;
 			this.rf.y += 1.5F * acecho; this.lf.y += 1.5F * acecho;
 		}
-		float a = progreso(s.ataque, t, 10);
+		float a = progreso(s.ataque, t, 13);
 		if (a >= 0) {
-			float c = campana(a);
-			this.rf.xRot -= 1.6F * c; this.lf.xRot -= 1.2F * c;
-			this.jaw.xRot += 0.6F * c;
-			this.head.z -= 1.0F * c;
+			zarpazo(a);
 		}
 		if (s.accion != 0) {
 			this.accion(s);
@@ -143,5 +139,6 @@ public class LeopardoNievesModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

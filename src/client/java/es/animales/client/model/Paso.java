@@ -1,0 +1,136 @@
+package es.animales.client.model;
+
+import java.util.Map;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
+
+/**
+ * Andares de los animales con rodilla (patas con una pieza "shin"). Cada pata apoya, empuja, se levanta doblándose y se
+ * adelanta; al ir deprisa el paso se funde con un galope. El tronco bota y se balancea, y la cabeza, las orejas y la cola
+ * lo siguen con algo de retraso. Las mismas cuentas están en tools/gen/pasos.py para verlas sin abrir el juego.
+ *
+ * @param largo       largo de la pata en píxeles del juego (decide la cadencia para que el pie no patine)
+ * @param amplitud    cuánto abre la pata al andar
+ * @param apoyo       parte del ciclo que el pie pasa en el suelo
+ * @param rodilla     cuánto se dobla
+ * @param bote        cuánto sube y baja el cuerpo
+ * @param balanceo    cuánto rueda el cuerpo hacia los lados
+ * @param cabeceo     cuánto cabecea
+ * @param cola        cuánto se mece la cola
+ * @param amplitudCorrer cuánto abre la pata al galope
+ * @param ambladura   mueve a la vez las dos patas del mismo lado (jirafa)
+ */
+record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
+		float amplitudCorrer, boolean ambladura) {
+	private static final Map<String, Paso> TODOS = Map.of(
+		"Leon", new Paso(10F, 0.40F, 0.64F, 0.75F, 0.35F, 0.045F, 0.05F, 0.16F, 0.72F, false),
+		"Tigre", new Paso(11F, 0.42F, 0.64F, 0.80F, 0.30F, 0.055F, 0.045F, 0.16F, 0.78F, false),
+		"LeopardoNieves", new Paso(8F, 0.46F, 0.62F, 0.85F, 0.28F, 0.055F, 0.045F, 0.18F, 0.85F, false),
+		"LoboIberico", new Paso(8.5F, 0.44F, 0.56F, 0.85F, 0.35F, 0.03F, 0.05F, 0.14F, 0.85F, false),
+		"OsoPardo", new Paso(12.5F, 0.36F, 0.66F, 0.60F, 0.45F, 0.075F, 0.07F, 0F, 0.62F, false),
+		"Ciervo", new Paso(12F, 0.38F, 0.60F, 0.75F, 0.35F, 0.02F, 0.07F, 0.05F, 0.85F, false),
+		"Elefante", new Paso(21F, 0.30F, 0.70F, 0.50F, 0.45F, 0.04F, 0.05F, 0.15F, 0.42F, false),
+		"Jirafa", new Paso(24F, 0.30F, 0.64F, 0.70F, 0.55F, 0.025F, 0.07F, 0.2F, 0.50F, true),
+		"Cebra", new Paso(13F, 0.38F, 0.60F, 0.75F, 0.40F, 0.025F, 0.08F, 0.15F, 0.80F, false),
+		"PandaRojo", new Paso(6F, 0.50F, 0.60F, 0.70F, 0.25F, 0.07F, 0.05F, 0.2F, 0.75F, false));
+
+	// en qué momento del ciclo pisa cada pata: trasera izq., delantera izq., trasera der., delantera der.
+	private static final float[] ANDAR = {0F, 0.25F, 0.5F, 0.75F};
+	private static final float[] AMBLAR = {0F, 0.10F, 0.5F, 0.60F};
+	private static final float[] GALOPE = {0F, 0.45F, 0.12F, 0.57F};
+	private static final float VUELTA = 6.2831855F;
+
+	/** El paso de ese modelo, o null si todavía usa el andar antiguo. */
+	static Paso de(final Class<?> modelo) {
+		return TODOS.get(modelo.getSimpleName().replace("Model", ""));
+	}
+
+	static float suave(final float x) {
+		float c = Mth.clamp(x, 0F, 1F);
+		return c * c * (3F - 2F * c);
+	}
+
+	/** Mueve el animal. suelta es la cabeza o el cuello si cuelgan de la raíz (deben seguir al cuerpo), o null. */
+	void mover(final float pos, final float vel, final float escala, final ModelPart body, final ModelPart suelta, final ModelPart cuello,
+			final ModelPart head, final ModelPart tail, final ModelPart re, final ModelPart le,
+			final ModelPart rf, final ModelPart lf, final ModelPart rh, final ModelPart lh) {
+		float k = suave(vel / 0.28F) * escala;
+		if (k <= 0.001F) {
+			return;
+		}
+		float g = suave((vel - 0.62F) / 0.28F), w = 1F - g;
+		float ritmo = 0.8F * this.apoyo * 25F / (2F * this.amplitud * this.largo);
+		float f = pos * ritmo, fase = f / VUELTA;
+		float amp = (this.amplitud * w + this.amplitudCorrer * g) * k;
+		float apoya = this.apoyo * w + 0.42F * g;
+
+		float y = (Mth.cos(2F * f + 0.6F) * this.bote * w - Mth.cos(f + 0.3F) * this.bote * 3F * g) * k;
+		float pitch = (-Mth.sin(f + 0.3F) * 0.165F * this.amplitudCorrer * g + Mth.sin(2F * f) * 0.012F * w) * k;
+		float roll = Mth.sin(f + 0.9F) * this.balanceo * w * k;
+		body.y += y;
+		body.xRot += pitch;
+		body.zRot += roll;
+		body.yRot += Mth.cos(f + 0.9F) * this.balanceo * 0.6F * w * k;
+		if (suelta != null) {
+			float dy = suelta.getInitialPose().y() - body.getInitialPose().y();
+			float dz = suelta.getInitialPose().z() - body.getInitialPose().z();
+			suelta.y += y + dy * (Mth.cos(pitch) - 1F) - dz * Mth.sin(pitch);
+			suelta.z += dy * Mth.sin(pitch) + dz * (Mth.cos(pitch) - 1F);
+			suelta.x -= dy * Mth.sin(roll) * 0.5F;
+		}
+		ModelPart asiente = cuello != null ? cuello : head;
+		if (asiente != null) {
+			asiente.xRot += (Mth.sin(2F * f - 0.9F) * this.cabeceo * w + Mth.sin(f - 0.5F) * this.cabeceo * 1.6F * g) * k;
+		}
+		if (cuello != null && head != null) {   // la cabeza compensa al cuello para no perder de vista el frente
+			head.xRot -= (Mth.sin(2F * f - 1.2F) * this.cabeceo * 0.8F * w + Mth.sin(f - 0.8F) * this.cabeceo * 1.2F * g) * k;
+		}
+		if (head != null) {
+			head.zRot -= roll * 0.5F;
+		}
+
+		ModelPart[] patas = {lh, lf, rh, rf};
+		float[] orden = this.ambladura ? AMBLAR : ANDAR;
+		for (int i = 0; i < 4; i++) {
+			ModelPart pata = patas[i];
+			float c = Mth.positiveModulo(fase - (orden[i] * w + GALOPE[i] * g), 1F);
+			float a, sube = 0F, dobla = 0F;
+			if (c < apoya) {   // apoyada: va hacia atrás empujando
+				float u = c / apoya;
+				a = (2F * u - 1F) * 0.75F - Mth.cos(Mth.PI * u) * 0.25F;
+			} else {           // en el aire: se dobla y se adelanta
+				float u = (c - apoya) / (1F - apoya);
+				a = Mth.cos(Mth.PI * u);
+				sube = Mth.sin(Mth.PI * u);
+				dobla = Mth.sin(Mth.PI * (float) Math.pow(u, 0.75));
+			}
+			boolean tras = i % 2 == 0;
+			pata.xRot += a * amp + (tras ? 0.10F : -0.06F) * g * k;
+			float dz = pata.getInitialPose().z() - body.getInitialPose().z();
+			pata.y += -sube * (0.35F + 0.9F * g) * k + y * 0.35F - dz * Mth.sin(pitch) * 0.7F;
+			pata.getChild("shin").xRot += dobla * this.rodilla * (0.85F + 0.55F * g) * k;
+		}
+
+		if (tail != null) {
+			tail.yRot += Mth.sin(f - 0.8F) * this.cola * (1F - 0.5F * g) * k;
+			tail.xRot += (Mth.sin(2F * f - 1F) * 0.05F * w + (0.38F + Mth.sin(f - 1F) * 0.10F) * g) * k;
+			ModelPart tramo = tail;
+			for (int j = 0; j < 2; j++) {   // los tramos siguientes llegan más tarde: la cola ondula
+				String n = tramo.hasChild("tail_mid") ? "tail_mid" : "tail_tip";
+				if (!tramo.hasChild(n)) {
+					break;
+				}
+				tramo = tramo.getChild(n);
+				tramo.yRot += Mth.sin(f - 1.6F - 0.8F * j) * this.cola * 1.3F * (1F - 0.4F * g) * k;
+				tramo.xRot += Mth.sin(2F * f - 2F - j) * 0.06F * k;
+			}
+		}
+		float bota = Mth.sin(2F * f + 0.4F) * 0.07F * k;
+		if (re != null) {
+			re.zRot += bota;
+		}
+		if (le != null) {
+			le.zRot -= bota;
+		}
+	}
+}

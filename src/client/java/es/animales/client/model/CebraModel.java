@@ -21,7 +21,7 @@ public class CebraModel extends AnimalModel {
 		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
 		cabezaCria(head, s, 1.4F);
 		andar(pos, vel, 1.1F, 0.8F, rf, lf, rh, lh);
-		neck.xRot += Mth.sin(pos * 0.8F) * 0.08F * vel + Mth.clamp(s.xRot, -20, 20) * Mth.DEG_TO_RAD;
+		neck.xRot += Mth.clamp(s.xRot, -20, 20) * Mth.DEG_TO_RAD;
 		neck.yRot += Mth.clamp(s.yRot, -35, 35) * Mth.DEG_TO_RAD * 0.6F;
 		head.yRot += Mth.clamp(s.yRot, -35, 35) * Mth.DEG_TO_RAD * 0.4F;
 		tail.zRot += Mth.sin(t * 0.15F) * 0.25F;
@@ -34,7 +34,11 @@ public class CebraModel extends AnimalModel {
 		float c = progreso(s.especial[es.animales.entity.Cebra.ESP_COZ], t, 14);
 		if (c >= 0) {
 			float k = campana(c);
-			rh.xRot -= 1.4F * k; lh.xRot -= 1.4F * k; body.xRot += 0.25F * k; neck.xRot += 0.4F * k;
+			// encoge las patas, levanta la grupa y las suelta hacia atrás
+			float carga = c < 0.4F ? Mth.sin(c / 0.4F * Mth.PI) : 0F;
+			rh.xRot += 1.5F * k - 0.6F * carga; lh.xRot += 1.4F * k - 0.6F * carga; rh.y -= 4F * k; lh.y -= 4F * k;
+			rh.getChild("shin").xRot += 1.2F * carga; lh.getChild("shin").xRot += 1.2F * carga;
+			body.xRot += 0.35F * k; body.y -= 0.5F * k; neck.y += 2.4F * k; neck.xRot += 0.35F * k; rf.xRot -= 0.2F * k; lf.xRot -= 0.2F * k;
 		}
 
 		if (s.accion != 0) {
@@ -83,5 +87,6 @@ public class CebraModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

@@ -190,5 +190,7 @@ Se conservan: reno al 20% más grande y colmillos pequeños del hipopótamo.
 Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detalladas (hecho en sencillo.capa: mechones, cuero, dientes).
 
 ### Pendiente
-- [ ] Rehacer las ANIMACIONES de los animales (pedido por Paul el 22-12-2026), sobre los modelos nuevos.
+- [ ] Rehacer las ANIMACIONES de cada animal junto con su modelo, estilo Naturalist (pedido por Paul el 22-12-2026). Hecho el grupo 1:
+  patas con rodilla (pieza shin, la crea sencillo.articular) y andares en Paso.java (vista previa: tools/gen/pasos.py salida.gif andar|correr ids).
+  Un animal nuevo necesita su línea en Paso.TODOS y en pasos.PASO, rodillas(e) al final de accion() y quitar los balanceos viejos tras andar().
 - [ ] Seguir rehaciendo los animales en grupos de 10 con este mismo estilo.

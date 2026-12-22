@@ -31,8 +31,6 @@ public class LeonModel extends AnimalModel {
 			rf.zScale = lf.zScale = rh.zScale = lh.zScale = 0.88F;
 		}
 		andar(pos, vel, 1.0F, 0.75F, rf, lf, rh, lh);
-		body.zRot += Mth.sin(pos * 0.75F) * 0.04F * vel;
-		head.y += Mth.sin(pos * 1.5F) * 0.4F * vel;
 		mirar(head, s, 25, 45);
 		tail.yRot += Mth.sin(t * 0.08F) * 0.35F; tail.xRot += Mth.sin(t * 0.06F) * 0.1F;
 		tip.xRot += Mth.sin(t * 0.08F + 1) * 0.3F;
@@ -56,10 +54,9 @@ public class LeonModel extends AnimalModel {
 			jaw.xRot += Math.max(0, Mth.sin(t * 0.05F)) * 0.6F * k;   // bostezos
 			tail.xRot += 0.9F * k;
 		}
-		float a = progreso(s.ataque, t, 10);
+		float a = progreso(s.ataque, t, 13);
 		if (a >= 0) {
-			float c = campana(a);
-			rf.xRot -= 1.6F * c; rf.y -= 2F * c; jaw.xRot += 0.7F * c; head.xRot += 0.2F * c;
+			zarpazo(a);
 		}
 		if (s.accion != 0) {
 			this.accion(s);
@@ -133,5 +130,6 @@ public class LeonModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

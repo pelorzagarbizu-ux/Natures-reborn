@@ -92,5 +92,6 @@ public class CiervoModel extends Cuadrupedo4Model {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

@@ -110,5 +110,6 @@ public class LoboIbericoModel extends Cuadrupedo4Model {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

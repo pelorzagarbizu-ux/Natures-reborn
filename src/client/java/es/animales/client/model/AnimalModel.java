@@ -29,13 +29,16 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	/** Aves que posadas van erguidas (búho, guácharo, salangana): al volar se tumban del todo. */
 	protected boolean cuerpoVertical;
 	private final ModelPart alaDer, alaIzq;
+	/** Andar con rodillas (modelos nuevos); null en los que aún usan el antiguo. */
+	protected final Paso paso;
 
 	protected AnimalModel(final ModelPart root) {
 		super(root);
 		this.raiz = root;
 		this.vBody = op("body");
+		this.paso = root.hasChild("right_front_leg") && root.getChild("right_front_leg").hasChild("shin") ? Paso.de(this.getClass()) : null;
 		this.vNeck = primera(op("neck"), op("body", "neck"));
-		this.vHead = primera(op("head"), op("neck", "head"), op("body", "head"), op("body", "neck", "head"));
+		this.vHead = primera(op("head"), op("neck", "head"), op("body", "head"), op("body", "neck", "head"), op("body", "neck", "neck_upper", "head"));
 		this.vJaw = this.vHead != null ? hijo(this.vHead, "jaw") : null;
 		this.vTail = primera(op("body", "tail"), op("tail"));
 		this.vEarR = this.vHead != null ? hijo(this.vHead, "right_ear") : null;
@@ -217,7 +220,7 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 			return;
 		}
 		float u = fase / dur;                       // 0..1 dentro del gesto
-		float e = quieto * Mth.clamp(Math.min(u, 1 - u) * 5F, 0F, 1F);   // entra y sale suave
+		float e = quieto * Paso.suave(Math.min(u, 1 - u) * 4F);   // entra y sale suave
 		boolean ave = this.vRw != null && this.vRl != null;
 		ModelPart cuello = this.vNeck != null ? this.vNeck : this.vHead;
 		switch (gesto) {
@@ -425,6 +428,12 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 	 */
 	protected void andar(final float pos, final float vel, final float amp, final float ritmo,
 			final ModelPart delDer, final ModelPart delIzq, final ModelPart trasDer, final ModelPart trasIzq) {
+		if (this.paso != null) {
+			ModelPart suelta = primera(op("neck"), op("head"));
+			this.paso.mover(pos, vel, Mth.clamp(amp, 0F, 1F), this.vBody, suelta, this.vNeck, this.vHead, this.vTail, this.vEarR, this.vEarL,
+				delDer, delIzq, trasDer, trasIzq);
+			return;
+		}
 		float a = Mth.cos(pos * ritmo) * amp * vel;
 		delDer.xRot += a;
 		trasIzq.xRot += a;
@@ -473,6 +482,55 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		}
 	}
 
+	/** Dobla las patas levantadas en las posturas propias (lamerse, afilarse, rascarse...), para que no queden tiesas. */
+	protected void rodillas(final float peso) {
+		if (this.paso == null) {
+			return;
+		}
+		for (ModelPart pata : new ModelPart[] {this.vRf, this.vLf, this.vRh, this.vLh}) {
+			boolean tumbada = pata.y - pata.getInitialPose().y() > 2.5F;
+			if (!tumbada) {
+				pata.getChild("shin").xRot += 0.6F * Paso.suave((-pata.xRot - 0.3F) / 0.6F) * peso;
+			}
+		}
+	}
+
+	/** Zarpazo: se agazapa echándose atrás, salta adelante con la pata extendida y vuelve a su sitio. a de 0 a 1. */
+	protected void zarpazo(final float a) {
+		if (a < 0) {
+			return;
+		}
+		float carga = a < 0.4F ? Mth.sin(a / 0.4F * Mth.PI) : 0F;
+		float golpe = a < 0.28F ? 0F : Mth.sin((a - 0.28F) / 0.72F * Mth.PI);
+		float z = 1.6F * carga - 2.6F * golpe;
+		this.vBody.z += z;
+		this.vHead.z += z - 0.6F * golpe;
+		this.vBody.y += 1.0F * carga;
+		this.vHead.y += 1.6F * carga - 1.0F * golpe;
+		this.vBody.xRot += 0.06F * carga - 0.10F * golpe;
+		this.vHead.xRot += 0.15F * carga - 0.15F * golpe;
+		this.vRf.z += z;
+		this.vLf.z += z;
+		this.vRf.y -= 2.0F * golpe;
+		this.vRf.xRot += -0.5F * carga - 1.5F * golpe;
+		this.vRf.zRot += 0.35F * carga - 0.25F * golpe;
+		this.vLf.xRot += 0.25F * golpe;
+		if (this.paso != null) {
+			this.vRf.getChild("shin").xRot += 1.1F * carga + 0.15F * golpe;
+			this.vRh.getChild("shin").xRot += 0.35F * carga;
+			this.vLh.getChild("shin").xRot += 0.35F * carga;
+		}
+		this.vRh.xRot += 0.30F * golpe - 0.2F * carga;
+		this.vLh.xRot += 0.30F * golpe - 0.2F * carga;
+		if (this.vJaw != null) {
+			this.vJaw.xRot += 0.75F * golpe;
+		}
+		if (this.vTail != null) {
+			this.vTail.xRot += 0.35F * golpe;
+		}
+		orejas(0.35F * Math.max(carga, golpe));
+	}
+
 	/** Progreso (0..1) de una animación especial ya lanzada, o -1 si no está activa. */
 	protected static float progreso(final net.minecraft.world.entity.AnimationState a, final float edad, final float duracionTicks) {
 		if (!a.isStarted()) {
@@ -489,7 +547,7 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 
 	/** Entra y sale suavemente al principio y al final de una animación (0..1). */
 	protected static float entrada(final float t) {
-		return t < 0 ? 0 : Mth.clamp(Math.min(t, 1 - t) * 6F, 0F, 1F);
+		return t < 0 ? 0 : Paso.suave(Math.min(t, 1 - t) * 5F);
 	}
 
 	/** Golpe rápido: sube deprisa (preparación) y suelta de golpe. 0..1 → 0..1..0 con el pico al 35 %. */

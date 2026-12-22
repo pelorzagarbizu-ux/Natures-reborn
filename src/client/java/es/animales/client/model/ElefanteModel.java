@@ -22,13 +22,11 @@ public class ElefanteModel extends AnimalModel {
 		super.setupAnim(s);
 		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
 		cabezaCria(head, s, 1.3F);
-		andar(pos, vel, 0.55F, 0.5F, rf, lf, rh, lh);
-		body.zRot += Mth.sin(pos * 0.5F) * 0.03F * vel;
-		head.y += Mth.sin(pos * 1.0F) * 0.5F * vel;
+		andar(pos, vel, 1.0F, 0.5F, rf, lf, rh, lh);
 		mirar(head, s, 15, 25);
 		// orejas abanicando y trompa curiosa
 		re.yRot += Mth.sin(t * 0.12F) * 0.25F; le.yRot -= Mth.sin(t * 0.12F + 0.5F) * 0.25F;
-		trunk.xRot += Mth.sin(t * 0.07F) * 0.12F; trunk2.xRot += Mth.sin(t * 0.07F + 0.6F) * 0.15F;
+		trunk.xRot += Mth.sin(t * 0.07F) * 0.12F; trunk.zRot += Mth.sin(pos * 0.48F - 0.8F) * 0.12F * vel; trunk2.zRot += Mth.sin(pos * 0.48F - 1.5F) * 0.14F * vel; trunk2.xRot += Mth.sin(t * 0.07F + 0.6F) * 0.15F;
 		trunk3.xRot += Mth.sin(t * 0.07F + 1.2F) * 0.2F; trunk.zRot += Mth.sin(t * 0.05F) * 0.08F;
 		tail.zRot += Mth.sin(t * 0.1F) * 0.2F;
 		float b = progreso(s.especial[Elefante.ESP_BARRITO], t, 30);
@@ -92,6 +90,7 @@ public class ElefanteModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 
 	/** Mastica: la cabeza sube y baja un poco mientras tiene la comida en la boca. */

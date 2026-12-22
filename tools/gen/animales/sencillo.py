@@ -133,8 +133,25 @@ def boca(color):
     return capa(lambda q: hx('a8504e') if q.cara == 'arriba' else color, .04)
 
 
+def articular(pata, corte=None):
+    """Parte la pata por la rodilla: la primera caja queda en el muslo y el resto cuelga de 'shin'. La cana sube un pixel
+    dentro del muslo para que no se abra hueco al doblar. La forma en reposo no cambia."""
+    arriba, resto = pata.cajas[0], pata.cajas[1:]
+    ky = resto[0].origen[1]
+    kz = resto[0].origen[2] + resto[0].tam[2] / 2.0
+    cajas = []
+    for n, c in enumerate(resto):
+        x, y, z = c.origen; w, h, d = c.tam
+        if n == 0:
+            y -= 1; h += 1
+        cajas.append(B((x, y - ky, z - kz), (w, h, d), c.mat, c.inflar))
+    pata.cajas = [arriba]
+    pata.hijos.append(P('shin', (0, ky, kz), cajas=cajas))
+    return pata
+
+
 def cuatro(del_, tras, xd, xt):
-    return [del_('right_front_leg', -xd), del_('left_front_leg', xd), tras('right_hind_leg', -xt), tras('left_hind_leg', xt)]
+    return [articular(p) for p in (del_('right_front_leg', -xd), del_('left_front_leg', xd), tras('right_hind_leg', -xt), tras('left_hind_leg', xt))]
 
 
 def paleta(base, tipos, semilla):

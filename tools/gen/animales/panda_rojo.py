@@ -41,6 +41,6 @@ def modelo():
         BC(-4.1, .25, -2.75, 1, 2.5, 2.5, capa(c['blanco'])), BC(4.1, .25, -2.75, 1, 2.5, 2.5, capa(c['blanco'])),
         BC(0, .25, -5.75, 3, 2.25, 2, hocico(c['blanco'], c['nariz'], c['linea'], 1, 1)),
     ], hijos=orejas(2.8, -2.8, -1.8, lambda l: [BC(0, -2.25, -.5, 2.75, 2.5, 1, capa(ore, .03))], 20))
-    del_ = lambda n, x: P(n, (x, 18, -3.5), cajas=[BC(0, -.5, -1.25, 2.75, 5, 2.5, N), pie(6, 2.75, 3.25, -1.75, 1.5, c['negro'], c['negro'] * .55, 2)])
-    tras = lambda n, x: P(n, (x, 18, 3.5), cajas=[BC(0, -1, -1.75, 3, 5.5, 3.5, N), pie(6, 2.75, 3.5, -1.75, 1.5, c['negro'], c['negro'] * .55, 2)])
+    del_ = lambda n, x: P(n, (x, 18, -3.5), cajas=[BC(0, -.5, -1.25, 2.75, 3.5, 2.5, N), BC(0, 3, -1, 2.25, 1.5, 2, N), pie(6, 2.75, 3.25, -1.75, 1.5, c['negro'], c['negro'] * .55, 2)])
+    tras = lambda n, x: P(n, (x, 18, 3.5), cajas=[BC(0, -1, -1.75, 3, 4, 3.5, N), BC(0, 3, -1.25, 2.5, 1.5, 2.5, N), pie(6, 2.75, 3.5, -1.75, 1.5, c['negro'], c['negro'] * .55, 2)])
     return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 2.1, 2.2))

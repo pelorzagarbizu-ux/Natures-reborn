@@ -1,0 +1,140 @@
+"""Prototipo de los andares (las mismas cuentas que Paso.java) para verlos sin abrir el juego.
+Uso: python3 tools/gen/pasos.py salida.gif andar|correr|quieto id..."""
+import importlib, math, os, sys
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [AQUI, os.path.join(AQUI, 'animales')]
+from math import sin, cos, pi
+
+# largo de pata en pixeles del juego, amplitud al andar, apoyo, rodilla, bote, balanceo, cabeceo, cola, amplitud al correr, ambladura
+PASO = {
+    'leon': (10, .40, .64, .75, .35, .045, .05, .16, .72, 0), 'tigre': (11, .42, .64, .80, .30, .055, .045, .16, .78, 0),
+    'leopardo_nieves': (8, .46, .62, .85, .28, .055, .045, .18, .85, 0), 'lobo_iberico': (8.5, .44, .56, .85, .35, .03, .05, .14, .85, 0),
+    'oso_pardo': (12.5, .36, .66, .60, .45, .075, .07, 0, .62, 0), 'ciervo': (12, .38, .60, .75, .35, .02, .07, .05, .85, 0),
+    'elefante': (21, .30, .70, .50, .45, .04, .05, .15, .42, 0), 'jirafa': (24, .30, .64, .70, .55, .025, .07, .2, .50, 1),
+    'cebra': (13, .38, .60, .75, .40, .025, .08, .15, .80, 0), 'panda_rojo': (6, .50, .60, .70, .25, .07, .05, .2, .75, 0)}
+ORDEN = ('left_hind_leg', 'left_front_leg', 'right_hind_leg', 'right_front_leg')
+ANDAR, AMBLAR, GALOPE = (0, .25, .5, .75), (0, .10, .5, .60), (0, .45, .12, .57)
+
+
+def pierna(f, d):
+    f %= 1.0
+    if f < d:
+        u = f / d
+        return (-1 + 2 * u) * .75 - cos(pi * u) * .25, 0, 0
+    u = (f - d) / (1 - d)
+    return cos(pi * u), sin(pi * u), sin(pi * u ** .75)
+
+
+def suave(x):
+    x = max(0, min(1, x)); return x * x * (3 - 2 * x)
+
+
+def ritmo(p):
+    return .8 * p[2] * 25 / (2 * p[1] * p[0])
+
+
+def postura(p, partes, fase, vel):
+    """fase en ciclos. Devuelve {pieza: [dx, dy, dz, rx, ry, rz]}."""
+    L, A, d, rod, bote, bal, cab, cola, Ag, amb = p
+    m = {}
+    def s(n, i, v):
+        m.setdefault(n, [0] * 6)[i] += v
+    k = suave(vel / .28); g = suave((vel - .62) / .28); w = 1 - g
+    amp = (A * w + Ag * g) * k; duty = d * w + .42 * g
+    f = 2 * pi * fase
+    y = (cos(2 * f + .6) * bote * w - cos(f + .3) * bote * 3 * g) * k
+    pitch = (-sin(f + .3) * .30 * Ag * .55 * g + sin(2 * f) * .012 * w) * k
+    s('body', 1, y); s('body', 3, pitch)
+    s('body', 5, sin(f + .9) * bal * w * k); s('body', 4, cos(f + .9) * bal * .6 * w * k)
+    delante = 'neck' if 'neck' in partes and partes['neck'][1] is None else 'head'
+    if delante in partes and partes[delante][1] is None:
+        dy, dz = (partes[delante][0][i] - partes['body'][0][i] for i in (1, 2))
+        s(delante, 1, y + dy * (cos(pitch) - 1) - dz * sin(pitch)); s(delante, 2, dy * sin(pitch) + dz * (cos(pitch) - 1))
+        s(delante, 0, -dy * sin(m['body'][5]) * .5)
+    s(delante, 3, (sin(2 * f - .9) * cab * w + sin(f - .5) * cab * 1.6 * g) * k)
+    if delante == 'neck':
+        s('head', 3, -(sin(2 * f - 1.2) * cab * .8 * w + sin(f - .8) * cab * 1.2 * g) * k)
+    s('head', 5, -m['body'][5] * .5)
+    off = [((AMBLAR if amb else ANDAR)[i]) * w + GALOPE[i] * g for i in range(4)]
+    for i, n in enumerate(ORDEN):
+        a, sube, dobla = pierna(fase - off[i], duty)
+        tras = 'hind' in n
+        s(n, 3, a * amp + (.10 if tras else -.06) * g * k)
+        s(n, 1, -sube * (.35 + .9 * g) * k + y * .35)
+        dz = partes[n][0][2] - partes['body'][0][2]
+        s(n, 1, -dz * sin(pitch) * .7)
+        s(n + '/shin', 3, dobla * rod * (.85 + .55 * g) * k)
+    t = sin(f - .8) * cola * (1 - .5 * g) * k
+    s('tail', 4, t); s('tail', 3, (sin(2 * f - 1) * .05 * w + (.38 + sin(f - 1) * .10) * g) * k)
+    for j, n in enumerate(('tail_mid', 'tail_tip')):
+        s(n, 4, sin(f - 1.6 - .8 * j) * cola * 1.3 * (1 - .4 * g) * k); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
+    e = sin(2 * f + .4) * .07 * k
+    s('right_ear', 5, e); s('left_ear', 5, -e)
+    return m
+
+
+def partes_de(r):
+    out = {}
+    def rec(p, padre):
+        out[p.nombre] = (p.pivote, padre)
+        for h in p.hijos:
+            rec(h, p.nombre)
+    for h in r.hijos:
+        rec(h, None)
+    return out
+
+
+def mover(r, m):
+    def rec(p, padre):
+        v = m.get(padre + '/' + p.nombre) if p.nombre == 'shin' else m.get(p.nombre)
+        if v:
+            p.pivote = tuple(a + b for a, b in zip(p.pivote, v[:3])); p.rot = tuple(a + b for a, b in zip(p.rot, v[3:]))
+        for h in p.hijos:
+            rec(h, p.nombre)
+    rec(r, '')
+
+
+def cuadros(a):
+    i, modo, W, N = a
+    import modelo, escultor
+    mod = importlib.import_module(i); mod.SEMILLA[0] = 0
+    vel = {'andar': .4, 'correr': 1.0}[modo]
+    out = []; tex = tam = caja = None
+    for n in range(N):
+        r = mod.modelo(); t = modelo.repartir(r)
+        tex = tex or escultor.textura(r, t)
+        mover(r, postura(PASO[i], partes_de(r), n / float(N), vel))
+        q0 = escultor.quads(r, ('tongue',))
+        import numpy as np
+        if caja is None:
+            pts = np.array([p for q, _ in q0 for p in q]); c = (pts.max(0) + pts.min(0)) / 2; rad = np.linalg.norm(pts - c, axis=1).max() * 1.08
+            caja = c, rad
+        c, rad = caja                    # camara fija: dos puntos invisibles marcan siempre el mismo encuadre
+        ancla = [c + rad * np.array(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))]
+        q0 = q0 + [([c + rad * np.array(v)] * 4, (0, 0, 0, 0)) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))]
+        modelo._quads = lambda ra, oc=(), q0=q0: q0
+        out.append(modelo.render(r, tex, math.radians(-68), math.radians(8), tam=(W, W)))
+    return out
+
+
+if __name__ == '__main__':
+    import multiprocessing as mp
+    from PIL import Image, ImageDraw
+    sal, modo, ids = sys.argv[1], sys.argv[2], sys.argv[3:]
+    N, W = (8, 230) if sal.endswith('.png') else (16, 300)
+    with mp.Pool(2) as p:
+        todo = p.map(cuadros, [(i, modo, W, N) for i in ids], chunksize=1)
+    if sal.endswith('.png'):
+        S = Image.new('RGB', (W * N, W * len(ids)))
+        for y, fs in enumerate(todo):
+            for x, im in enumerate(fs):
+                S.paste(im, (x * W, y * W))
+        S.save(sal)
+    else:
+        c = min(4, len(ids)); fr = []
+        for n in range(N):
+            S = Image.new('RGB', (W * c, W * ((len(ids) + c - 1) // c)))
+            for k, fs in enumerate(todo):
+                S.paste(fs[n], (k % c * W, k // c * W))
+            fr.append(S.quantize(128))
+        fr[0].save(sal, save_all=True, append_images=fr[1:], duration=50 if modo == 'andar' else 35, loop=0)

@@ -53,5 +53,5 @@ def modelo():
     def planta(q):
         r = mez(c['oscuro'], c['piel'], .4)
         return mez(r, c['una'], ((q.cara == 'frente') & (q.j >= q.h - 3) & (q.i % 5 >= 1) & (q.i % 5 < 4)) * 1.0) if q.cara == 'frente' else r
-    pata = lambda z: lambda n, x: P(n, (x, 8, z), cajas=[BC(0, -1, -3, 6.5, 14, 6.5, pp), BC(0, 13, -3.5, 7.5, 3, 7.5, capa(planta, .04))])
+    pata = lambda z: lambda n, x: P(n, (x, 8, z), cajas=[BC(0, -1, -3, 6.5, 8, 6.5, pp), BC(0, 7, -2.75, 6, 6, 6, pp), BC(0, 13, -3.5, 7.5, 3, 7.5, capa(planta, .04))])
     return P('root', hijos=[cuerpo, cabeza] + cuatro(pata(-13), pata(13), 5.4, 5.1))

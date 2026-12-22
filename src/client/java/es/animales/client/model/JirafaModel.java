@@ -33,12 +33,10 @@ public class JirafaModel extends AnimalModel {
 		this.tongue.visible = false;
 
 		// paso de ambladura: las dos patas de un mismo lado a la vez (como las jirafas de verdad)
-		float a = Mth.cos(pos * 0.5F) * 0.5F * vel;
-		this.rf.xRot += a; this.rh.xRot += a;
-		this.lf.xRot -= a; this.lh.xRot -= a;
+		andar(pos, vel, 1.0F, 0.5F, this.rf, this.lf, this.rh, this.lh);
 		// el cuello hace de péndulo al andar
-		this.neck.xRot += Mth.sin(pos * 0.5F) * 0.1F * vel + Mth.sin(t * 0.03F) * 0.03F;
-		this.neckUp.xRot += Mth.sin(pos * 0.5F + 0.6F) * 0.05F * vel;
+		this.neck.xRot += Mth.sin(t * 0.03F) * 0.03F;
+		this.neckUp.xRot += Mth.sin(pos * 0.42F - 1.6F) * 0.05F * vel;
 		this.head.yRot += Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD;
 		this.neck.yRot += Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD * 0.3F;
 		this.head.xRot += Mth.clamp(s.xRot, -20, 20) * Mth.DEG_TO_RAD;
@@ -111,5 +109,6 @@ public class JirafaModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

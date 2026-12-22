@@ -33,9 +33,7 @@ public class TigreModel extends AnimalModel {
 		float acecho = s.valor[0];
 
 		// paso felino: largo y suave, con los hombros rodando
-		andar(pos, vel, 0.95F * (1 - acecho * 0.4F), 0.7F, rf, lf, rh, lh);
-		this.body.zRot += Mth.cos(pos * 0.7F) * 0.04F * vel;
-		this.head.zRot -= Mth.cos(pos * 0.7F) * 0.03F * vel;
+		andar(pos, vel, 1.0F * (1 - acecho * 0.4F), 0.7F, rf, lf, rh, lh);
 		cabezaCria(this.head, s, 1.4F);
 		mirar(this.head, s, 30, 45);
 
@@ -47,7 +45,6 @@ public class TigreModel extends AnimalModel {
 
 		// cola: cuelga y se balancea; la punta tiene vida propia
 		this.tail.zRot = Mth.sin(t * 0.06F) * 0.2F;
-		this.tail.xRot += Mth.cos(pos * 0.7F) * 0.15F * vel;
 		this.tailTip.xRot += Mth.sin(t * 0.12F) * 0.25F;
 		this.tailTip.zRot = Mth.sin(t * 0.09F + 1F) * 0.3F;
 
@@ -80,14 +77,9 @@ public class TigreModel extends AnimalModel {
 		}
 
 		// zarpazo con una pata delantera y mordisco
-		float a = progreso(s.ataque, t, 10);
+		float a = progreso(s.ataque, t, 13);
 		if (a >= 0) {
-			float c = campana(a);
-			this.rf.xRot -= 1.7F * c;
-			this.rf.zRot += 0.3F * c;
-			this.rf.y -= 2.0F * c;
-			this.head.z -= 1.2F * c;
-			this.jaw.xRot += 0.6F * c;
+			zarpazo(a);
 		}
 		if (s.accion != 0) {
 			this.accion(s);
@@ -170,5 +162,6 @@ public class TigreModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

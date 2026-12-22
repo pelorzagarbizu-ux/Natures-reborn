@@ -46,10 +46,11 @@ public class Cuadrupedo4Model extends AnimalModel {
 		} else {
 			mirar(head, s, 25, 45);
 		}
-		andar(pos, vel, amp, ritmo, rf, lf, rh, lh);
-		body.zRot += Mth.cos(pos * ritmo) * 0.03F * vel;
+		andar(pos, vel, this.paso != null ? 1.0F : amp, ritmo, rf, lf, rh, lh);
+		float antiguo = this.paso != null ? 0F : vel;   // el andar nuevo ya mueve cuerpo y cola
+		body.zRot += Mth.cos(pos * ritmo) * 0.03F * antiguo;
 		if (tail != null) {
-			tail.yRot += Mth.sin(t * 0.11F) * colaVida + Mth.cos(pos * ritmo) * 0.2F * vel;
+			tail.yRot += Mth.sin(t * 0.11F) * colaVida + Mth.cos(pos * ritmo) * 0.2F * antiguo;
 			tail.xRot += Mth.sin(t * 0.07F) * 0.05F;
 		}
 		if (re != null && le != null) {   // tics de orejas

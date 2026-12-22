@@ -129,5 +129,6 @@ public class PandaRojoModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }

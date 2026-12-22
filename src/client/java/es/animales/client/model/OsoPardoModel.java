@@ -21,9 +21,7 @@ public class OsoPardoModel extends AnimalModel {
 		cabezaCria(this.head, s, 1.35F);
 
 		// andar pesado de plantígrado: hombros que ruedan y cabeza que se balancea
-		andar(pos, vel, 0.9F, 0.6F, rf, lf, rh, lh);
-		this.body.zRot += Mth.sin(pos * 0.6F) * 0.06F * vel;
-		this.head.yRot += Mth.sin(pos * 0.6F) * 0.12F * vel;
+		andar(pos, vel, 1.0F, 0.6F, rf, lf, rh, lh);
 		mirar(this.head, s, 20, 35);
 		this.body.yScale = 1.0F + Mth.sin(t * 0.06F) * 0.012F;
 		// olfatea el aire de vez en cuando
@@ -135,5 +133,6 @@ public class OsoPardoModel extends AnimalModel {
 			}
 			default -> {}
 		}
+		this.rodillas(e);
 	}
 }
