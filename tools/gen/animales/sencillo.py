@@ -134,19 +134,20 @@ def boca(color):
 
 
 def articular(pata, corte=None):
-    """Parte la pata por la rodilla: la primera caja queda en el muslo y el resto cuelga de 'shin'. La cana sube un pixel
-    dentro del muslo para que no se abra hueco al doblar. La forma en reposo no cambia."""
-    arriba, resto = pata.cajas[0], pata.cajas[1:]
-    ky = resto[0].origen[1]
-    kz = resto[0].origen[2] + resto[0].tam[2] / 2.0
+    """Parte la pata en tres: el muslo se queda en la pieza de siempre, la cana cuelga de la rodilla ('shin') y el pie del
+    tobillo ('foot'). La cana sube un pixel dentro del muslo para que no se abra hueco. En reposo la forma no cambia."""
+    arriba, medio, pie_ = pata.cajas[0], pata.cajas[1:-1], pata.cajas[-1]
+    ky = medio[0].origen[1]
+    kz = medio[0].origen[2] + medio[0].tam[2] / 2.0
     cajas = []
-    for n, c in enumerate(resto):
+    for n, c in enumerate(medio):
         x, y, z = c.origen; w, h, d = c.tam
         if n == 0:
             y -= 1; h += 1
         cajas.append(B((x, y - ky, z - kz), (w, h, d), c.mat, c.inflar))
+    (x, y, z), t = pie_.origen, pie_.tam
     pata.cajas = [arriba]
-    pata.hijos.append(P('shin', (0, ky, kz), cajas=cajas))
+    pata.hijos.append(P('shin', (0, ky, kz), cajas=cajas, hijos=[P('foot', (0, y - ky, 0), cajas=[B((x, 0, z - kz), t, pie_.mat, pie_.inflar)])]))
     return pata
 
 

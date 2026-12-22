@@ -10,6 +10,8 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	/** Acción propia en curso (0 ninguna), cuánto pesa la postura (0..1) y ticks desde que empezó. */
 	public int accion;
 	public float pesoAccion, edadAccion;
+	/** La acción sigue en marcha (false mientras se desvanece). */
+	public boolean accionViva;
 	public boolean agresivo;
 	public int variante;
 	public int tinte = -1;

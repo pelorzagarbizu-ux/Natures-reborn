@@ -49,6 +49,7 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		float peso = e.pesoAccion(pt);
 		s.pesoAccion = peso * peso * (3F - 2F * peso);   // entra y sale de cada postura con suavidad
 		s.accion = s.pesoAccion > 0.02F ? e.ultimaAccion() : 0;
+		s.accionViva = e.accion() != 0 && e.accion() == s.accion;
 		s.edadAccion = e.edadAccion(pt);
 		s.agresivo = e.isAggressive();
 		s.variante = e.variantes() > 1 ? Math.min(3, e.variante()) : 0;

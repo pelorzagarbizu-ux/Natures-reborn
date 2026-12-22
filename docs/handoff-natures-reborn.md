@@ -190,7 +190,10 @@ Se conservan: reno al 20% más grande y colmillos pequeños del hipopótamo.
 Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detalladas (hecho en sencillo.capa: mechones, cuero, dientes).
 
 ### Pendiente
-- [ ] Rehacer las ANIMACIONES de cada animal junto con su modelo, estilo Naturalist (pedido por Paul el 22-12-2026). Hecho el grupo 1:
-  patas con rodilla (pieza shin, la crea sencillo.articular) y andares en Paso.java (vista previa: tools/gen/pasos.py salida.gif andar|correr ids).
-  Un animal nuevo necesita su línea en Paso.TODOS y en pasos.PASO, rodillas(e) al final de accion() y quitar los balanceos viejos tras andar().
+- [ ] Rehacer TODAS las animaciones de cada animal junto con su modelo (pedido por Paul el 22-12-2026). Hecho el grupo 1 completo:
+  acciones propias, especiales, ataque, gestos, reposo, nado, acecho y sentado, por fotogramas clave con los pies clavados.
+  - tools/gen/movimientos.py: una clase por animal (Ak acción k, Ek especial k, Gk gesto k...). animador.py es el motor de posturas.
+  - exportar_animaciones.py (lo llama generar.py) escribe assets/animales/animaciones/<id>.bin; en el juego lo leen Movimientos.java y AnimadoModel.java.
+  - Andar y correr: Paso.java / pasos.py. Patas: muslo, shin (caña) y foot (pie), las crea sencillo.articular.
+  - Animal nuevo: clase en movimientos.ANIMALES, línea en Paso.TODOS y pasos.PASO, y su XModel extiende AnimadoModel.
 - [ ] Seguir rehaciendo los animales en grupos de 10 con este mismo estilo.

@@ -19,20 +19,21 @@ import net.minecraft.util.Mth;
  * @param cola        cuánto se mece la cola
  * @param amplitudCorrer cuánto abre la pata al galope
  * @param ambladura   mueve a la vez las dos patas del mismo lado (jirafa)
+ * @param colaLarga   la cola está dibujada hacia atrás (eje z); si no, hacia abajo, y sus tramos se mecen en otro eje
  */
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
-		float amplitudCorrer, boolean ambladura) {
+		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.of(
-		"Leon", new Paso(10F, 0.40F, 0.64F, 0.75F, 0.35F, 0.045F, 0.05F, 0.16F, 0.72F, false),
-		"Tigre", new Paso(11F, 0.42F, 0.64F, 0.80F, 0.30F, 0.055F, 0.045F, 0.16F, 0.78F, false),
-		"LeopardoNieves", new Paso(8F, 0.46F, 0.62F, 0.85F, 0.28F, 0.055F, 0.045F, 0.18F, 0.85F, false),
-		"LoboIberico", new Paso(8.5F, 0.44F, 0.56F, 0.85F, 0.35F, 0.03F, 0.05F, 0.14F, 0.85F, false),
-		"OsoPardo", new Paso(12.5F, 0.36F, 0.66F, 0.60F, 0.45F, 0.075F, 0.07F, 0F, 0.62F, false),
-		"Ciervo", new Paso(12F, 0.38F, 0.60F, 0.75F, 0.35F, 0.02F, 0.07F, 0.05F, 0.85F, false),
-		"Elefante", new Paso(21F, 0.30F, 0.70F, 0.50F, 0.45F, 0.04F, 0.05F, 0.15F, 0.42F, false),
-		"Jirafa", new Paso(24F, 0.30F, 0.64F, 0.70F, 0.55F, 0.025F, 0.07F, 0.2F, 0.50F, true),
-		"Cebra", new Paso(13F, 0.38F, 0.60F, 0.75F, 0.40F, 0.025F, 0.08F, 0.15F, 0.80F, false),
-		"PandaRojo", new Paso(6F, 0.50F, 0.60F, 0.70F, 0.25F, 0.07F, 0.05F, 0.2F, 0.75F, false));
+		"Leon", new Paso(10F, 0.40F, 0.64F, 0.75F, 0.35F, 0.045F, 0.05F, 0.16F, 0.72F, false, true),
+		"Tigre", new Paso(11F, 0.42F, 0.64F, 0.80F, 0.30F, 0.055F, 0.045F, 0.16F, 0.78F, false, false),
+		"LeopardoNieves", new Paso(8F, 0.46F, 0.62F, 0.85F, 0.28F, 0.055F, 0.045F, 0.18F, 0.85F, false, false),
+		"LoboIberico", new Paso(8.5F, 0.44F, 0.56F, 0.85F, 0.35F, 0.03F, 0.05F, 0.14F, 0.85F, false, false),
+		"OsoPardo", new Paso(12.5F, 0.36F, 0.66F, 0.60F, 0.45F, 0.075F, 0.07F, 0F, 0.62F, false, false),
+		"Ciervo", new Paso(12F, 0.38F, 0.60F, 0.75F, 0.35F, 0.02F, 0.07F, 0.05F, 0.85F, false, false),
+		"Elefante", new Paso(21F, 0.30F, 0.70F, 0.50F, 0.45F, 0.04F, 0.05F, 0.15F, 0.42F, false, false),
+		"Jirafa", new Paso(24F, 0.30F, 0.64F, 0.70F, 0.55F, 0.025F, 0.07F, 0.2F, 0.50F, true, false),
+		"Cebra", new Paso(13F, 0.38F, 0.60F, 0.75F, 0.40F, 0.025F, 0.08F, 0.15F, 0.80F, false, false),
+		"PandaRojo", new Paso(6F, 0.50F, 0.60F, 0.70F, 0.25F, 0.07F, 0.05F, 0.2F, 0.75F, false, true));
 
 	// en qué momento del ciclo pisa cada pata: trasera izq., delantera izq., trasera der., delantera der.
 	private static final float[] ANDAR = {0F, 0.25F, 0.5F, 0.75F};
@@ -105,10 +106,15 @@ record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote,
 				dobla = Mth.sin(Mth.PI * (float) Math.pow(u, 0.75));
 			}
 			boolean tras = i % 2 == 0;
-			pata.xRot += a * amp + (tras ? 0.10F : -0.06F) * g * k;
+			float muslo = a * amp + (tras ? 0.10F : -0.06F) * g * k;
+			pata.xRot += muslo;
 			float dz = pata.getInitialPose().z() - body.getInitialPose().z();
 			pata.y += -sube * (0.35F + 0.9F * g) * k + y * 0.35F - dz * Mth.sin(pitch) * 0.7F;
-			pata.getChild("shin").xRot += dobla * this.rodilla * (0.85F + 0.55F * g) * k;
+			float rod = dobla * this.rodilla * (0.85F + 0.55F * g) * k;
+			ModelPart cana = pata.getChild("shin");
+			cana.xRot += rod;
+			// el pie apoya plano y cuelga un poco mientras avanza
+			cana.getChild("foot").xRot += -(muslo + rod) * (0.9F - 0.75F * sube) + 0.25F * sube * k;
 		}
 
 		if (tail != null) {
@@ -121,7 +127,12 @@ record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote,
 					break;
 				}
 				tramo = tramo.getChild(n);
-				tramo.yRot += Mth.sin(f - 1.6F - 0.8F * j) * this.cola * 1.3F * (1F - 0.4F * g) * k;
+				float lado = Mth.sin(f - 1.6F - 0.8F * j) * this.cola * 1.3F * (1F - 0.4F * g) * k;
+				if (this.colaLarga) {
+					tramo.yRot += lado;
+				} else {
+					tramo.zRot -= lado;
+				}
 				tramo.xRot += Mth.sin(2F * f - 2F - j) * 0.06F * k;
 			}
 		}

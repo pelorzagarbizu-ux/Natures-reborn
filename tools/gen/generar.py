@@ -237,5 +237,9 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import movimientos, exportar_animaciones
+    for i in sys.argv[1:] or list(movimientos.ANIMALES):
+        if i in movimientos.ANIMALES:
+            print('animaciones', i, *exportar_animaciones.exportar(i))
     import detalle_hd
     detalle_hd.main()   # al final, todas las texturas nuevas pasan a alta resolución

@@ -33,7 +33,7 @@ def ritmo(p):
     return .8 * p[2] * 25 / (2 * p[1] * p[0])
 
 
-def postura(p, partes, fase, vel):
+def postura(p, partes, fase, vel, i_=''):
     """fase en ciclos. Devuelve {pieza: [dx, dy, dz, rx, ry, rz]}."""
     L, A, d, rod, bote, bal, cab, cola, Ag, amb = p
     m = {}
@@ -63,11 +63,14 @@ def postura(p, partes, fase, vel):
         s(n, 1, -sube * (.35 + .9 * g) * k + y * .35)
         dz = partes[n][0][2] - partes['body'][0][2]
         s(n, 1, -dz * sin(pitch) * .7)
-        s(n + '/shin', 3, dobla * rod * (.85 + .55 * g) * k)
+        rodilla = dobla * rod * (.85 + .55 * g) * k
+        s(n + '/shin', 3, rodilla)
+        s(n + '/foot', 3, -(m[n][3] + rodilla) * (.9 - .75 * sube) + .25 * sube * k)      # el pie apoya plano y cuelga al avanzar
     t = sin(f - .8) * cola * (1 - .5 * g) * k
     s('tail', 4, t); s('tail', 3, (sin(2 * f - 1) * .05 * w + (.38 + sin(f - 1) * .10) * g) * k)
     for j, n in enumerate(('tail_mid', 'tail_tip')):
-        s(n, 4, sin(f - 1.6 - .8 * j) * cola * 1.3 * (1 - .4 * g) * k); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
+        lado = sin(f - 1.6 - .8 * j) * cola * 1.3 * (1 - .4 * g) * k
+        s(n, 4 if i_ in ('leon', 'panda_rojo') else 5, lado if i_ in ('leon', 'panda_rojo') else -lado); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
     e = sin(2 * f + .4) * .07 * k
     s('right_ear', 5, e); s('left_ear', 5, -e)
     return m
@@ -86,11 +89,11 @@ def partes_de(r):
 
 def mover(r, m):
     def rec(p, padre):
-        v = m.get(padre + '/' + p.nombre) if p.nombre == 'shin' else m.get(p.nombre)
+        v = m.get(padre + '/' + p.nombre) if p.nombre in ('shin', 'foot') else m.get(p.nombre)
         if v:
             p.pivote = tuple(a + b for a, b in zip(p.pivote, v[:3])); p.rot = tuple(a + b for a, b in zip(p.rot, v[3:]))
         for h in p.hijos:
-            rec(h, p.nombre)
+            rec(h, padre if p.nombre == 'shin' else p.nombre)
     rec(r, '')
 
 
@@ -103,7 +106,7 @@ def cuadros(a):
     for n in range(N):
         r = mod.modelo(); t = modelo.repartir(r)
         tex = tex or escultor.textura(r, t)
-        mover(r, postura(PASO[i], partes_de(r), n / float(N), vel))
+        mover(r, postura(PASO[i], partes_de(r), n / float(N), vel, i))
         q0 = escultor.quads(r, ('tongue',))
         import numpy as np
         if caja is None:

@@ -482,55 +482,6 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		}
 	}
 
-	/** Dobla las patas levantadas en las posturas propias (lamerse, afilarse, rascarse...), para que no queden tiesas. */
-	protected void rodillas(final float peso) {
-		if (this.paso == null) {
-			return;
-		}
-		for (ModelPart pata : new ModelPart[] {this.vRf, this.vLf, this.vRh, this.vLh}) {
-			boolean tumbada = pata.y - pata.getInitialPose().y() > 2.5F;
-			if (!tumbada) {
-				pata.getChild("shin").xRot += 0.6F * Paso.suave((-pata.xRot - 0.3F) / 0.6F) * peso;
-			}
-		}
-	}
-
-	/** Zarpazo: se agazapa echándose atrás, salta adelante con la pata extendida y vuelve a su sitio. a de 0 a 1. */
-	protected void zarpazo(final float a) {
-		if (a < 0) {
-			return;
-		}
-		float carga = a < 0.4F ? Mth.sin(a / 0.4F * Mth.PI) : 0F;
-		float golpe = a < 0.28F ? 0F : Mth.sin((a - 0.28F) / 0.72F * Mth.PI);
-		float z = 1.6F * carga - 2.6F * golpe;
-		this.vBody.z += z;
-		this.vHead.z += z - 0.6F * golpe;
-		this.vBody.y += 1.0F * carga;
-		this.vHead.y += 1.6F * carga - 1.0F * golpe;
-		this.vBody.xRot += 0.06F * carga - 0.10F * golpe;
-		this.vHead.xRot += 0.15F * carga - 0.15F * golpe;
-		this.vRf.z += z;
-		this.vLf.z += z;
-		this.vRf.y -= 2.0F * golpe;
-		this.vRf.xRot += -0.5F * carga - 1.5F * golpe;
-		this.vRf.zRot += 0.35F * carga - 0.25F * golpe;
-		this.vLf.xRot += 0.25F * golpe;
-		if (this.paso != null) {
-			this.vRf.getChild("shin").xRot += 1.1F * carga + 0.15F * golpe;
-			this.vRh.getChild("shin").xRot += 0.35F * carga;
-			this.vLh.getChild("shin").xRot += 0.35F * carga;
-		}
-		this.vRh.xRot += 0.30F * golpe - 0.2F * carga;
-		this.vLh.xRot += 0.30F * golpe - 0.2F * carga;
-		if (this.vJaw != null) {
-			this.vJaw.xRot += 0.75F * golpe;
-		}
-		if (this.vTail != null) {
-			this.vTail.xRot += 0.35F * golpe;
-		}
-		orejas(0.35F * Math.max(carga, golpe));
-	}
-
 	/** Progreso (0..1) de una animación especial ya lanzada, o -1 si no está activa. */
 	protected static float progreso(final net.minecraft.world.entity.AnimationState a, final float edad, final float duracionTicks) {
 		if (!a.isStarted()) {
