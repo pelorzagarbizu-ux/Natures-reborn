@@ -156,6 +156,32 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		if (this.ataqueComun > 0) {
 			this.atacar(s, t);
 		}
+		// vida de fondo (siempre activa y muy suave): la cola se mece, las orejas dan sacudidas, la cabeza vagabundea
+		// y el peso pasa de un lado a otro. Cada animal usa su propia fase para que no se muevan todos a la vez.
+		if (s.valor[1] <= 0) {
+			float calma = 1.0F - Mth.clamp(s.walkAnimationSpeed * 6.0F, 0F, 1F);
+			float f1 = sem * 6.2832F;
+			if (this.vTail != null) {
+				this.vTail.yRot += Mth.sin(t * 0.07F + f1) * (0.05F + 0.09F * calma);
+			}
+			float sacudida = Math.max(0F, Mth.sin(t * 0.05F + f1 * 1.7F) - 0.92F) / 0.08F;   // de vez en cuando
+			if (sacudida > 0) {
+				float v = Mth.sin(t * 2.6F) * 0.28F * sacudida;
+				if (this.vEarR != null) {
+					this.vEarR.zRot += v;
+				}
+				if (this.vEarL != null) {
+					this.vEarL.zRot -= v * 0.8F;
+				}
+			}
+			if (this.vHead != null) {
+				this.vHead.yRot += Mth.sin(t * 0.031F + f1) * 0.05F * calma;
+				this.vHead.xRot += Mth.sin(t * 0.043F + f1 * 2F) * 0.03F * calma;
+			}
+			if (this.vBody != null) {
+				this.vBody.zRot += Mth.sin(t * 0.025F + f1) * 0.012F * calma;
+			}
+		}
 		// gestos en reposo: cada animal tiene su propio reloj y orden de gestos
 		float quieto = 1.0F - Mth.clamp(s.walkAnimationSpeed * 6.0F, 0F, 1F);
 		if (quieto <= 0 || s.sentado || s.isBaby && sem < 0.3F || !s.enSuelo && this.vRw != null || s.ataque.isStarted() || s.accion != 0) {
@@ -393,6 +419,25 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 			return;
 		}
 		float paso = Math.abs(Mth.sin(pos * ritmo));
+		float fase = pos * ritmo;
+		if (this.pasoCuerpo != null) {   // el cuerpo se balancea hacia la pata que apoya y gira un poco con cada paso
+			this.pasoCuerpo.zRot += Mth.cos(fase) * 0.04F * vel;
+			this.pasoCuerpo.yRot += Mth.sin(fase) * 0.03F * vel;
+		}
+		if (this.vTail != null) {
+			this.vTail.yRot += Mth.sin(fase) * 0.3F * vel;
+		}
+		if (this.vEarR != null) {   // las orejas rebotan con el paso
+			this.vEarR.zRot += Mth.sin(fase * 2F) * 0.07F * vel;
+		}
+		if (this.vEarL != null) {
+			this.vEarL.zRot -= Mth.sin(fase * 2F + 0.6F) * 0.07F * vel;
+		}
+		// la pata que avanza se levanta un poco del suelo
+		delDer.y -= Math.max(0F, Mth.cos(fase)) * 0.5F * vel;
+		trasIzq.y -= Math.max(0F, Mth.cos(fase)) * 0.5F * vel;
+		delIzq.y -= Math.max(0F, -Mth.cos(fase)) * 0.5F * vel;
+		trasDer.y -= Math.max(0F, -Mth.cos(fase)) * 0.5F * vel;
 		if (this.pasoCuerpo != null) {
 			this.pasoCuerpo.y -= paso * 0.6F * vel;
 		}

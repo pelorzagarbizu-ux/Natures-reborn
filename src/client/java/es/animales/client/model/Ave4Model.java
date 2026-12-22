@@ -29,6 +29,10 @@ public class Ave4Model extends AnimalModel {
 		mirar(head, s, 30, 60);
 		float paso = Mth.cos(pos * ritmo) * 0.9F * vel * (1 - vuelo);
 		rl.xRot += paso; ll.xRot -= paso;
+		body.zRot += Mth.cos(pos * ritmo) * 0.07F * vel * (1 - vuelo);   // se balancea al andar
+		tail.yRot += Mth.sin(pos * ritmo) * 0.2F * vel * (1 - vuelo);
+		rl.y -= Math.max(0F, Mth.cos(pos * ritmo)) * 0.5F * vel * (1 - vuelo);
+		ll.y -= Math.max(0F, -Mth.cos(pos * ritmo)) * 0.5F * vel * (1 - vuelo);
 		(neck != null ? neck : head).z -= Mth.sin(pos * ritmo * 2) * 0.6F * vel;   // cabeceo al andar
 		tail.xRot += Mth.sin(t * 0.09F) * 0.05F;
 		if (Mth.sin(t * 0.05F) > 0.97F) {   // se sacude
