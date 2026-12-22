@@ -251,7 +251,7 @@ public final class ModEntities {
 	// ---- tercera tanda ----
 	public static final EntityType<Lince> LINCE = animal("lince", Lince::new, MobCategory.CREATURE, 0.64F, 0.72F, Lince::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Reno> RENO = animal("reno", Reno::new, MobCategory.CREATURE, 1.1F, 1.6F, Reno::createAttributes,
+	public static final EntityType<Reno> RENO = animal("reno", Reno::new, MobCategory.CREATURE, 1.3F, 2.0F, Reno::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<Hiena> HIENA = animal("hiena", Hiena::new, MobCategory.CREATURE, 0.9F, 1.0F, Hiena::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);

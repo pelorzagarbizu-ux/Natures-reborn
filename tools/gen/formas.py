@@ -212,8 +212,25 @@ def bisonte(r):
     cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1); gorguera(r, 1, 3, 2)
 
 
+def alargar(r, n):
+    """Patas n píxeles más largas: todo lo demás sube y los pies siguen en el suelo."""
+    for p in r.hijos:
+        x, y, z = p.pivote
+        p.pivote = (x, y - n, z)
+        if p.nombre in PATAS:
+            alta = min(p.cajas, key=lambda c: c.origen[1])
+            tope = alta.origen[1]
+            for c in p.cajas:
+                (ox, oy, oz), (w, h, d) = c.origen, c.tam
+                if oy <= tope:                      # la caña de arriba se estira
+                    _caja(c, (ox, oy, oz), (w, h + n, d))
+                else:
+                    _caja(c, (ox, oy + n, oz), (w, h, d))
+
+
 def reno(r):
     cervido(r)
+    alargar(r, 3)
 
 
 TANDA = {f.__name__: f for f in (leopardo, guepardo, jaguar, puma, lince, hiena, gorila, bufalo, bisonte, reno,

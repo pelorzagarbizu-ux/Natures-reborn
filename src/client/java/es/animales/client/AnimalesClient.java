@@ -158,7 +158,7 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.PANDA_ROJO, "panda_rojo", PandaRojoLayer::create, PandaRojoModel::new, 0.4F, 1.0F, false);
 		// ---- tercera tanda ----
 		animal(ModEntities.LINCE, "lince", es.animales.client.model.capas.LinceLayer::create, es.animales.client.model.LinceModel::new, 0.40F, 0.80F, false);
-		animal(ModEntities.RENO, "reno", es.animales.client.model.capas.RenoLayer::create, es.animales.client.model.RenoModel::new, 0.7F, 1.0F, false);
+		animal(ModEntities.RENO, "reno", es.animales.client.model.capas.RenoLayer::create, es.animales.client.model.RenoModel::new, 0.8F, 1.2F, false);
 		animal(ModEntities.HIENA, "hiena", es.animales.client.model.capas.HienaLayer::create, es.animales.client.model.HienaModel::new, 0.6F, 1.0F, false);
 		animal(ModEntities.PAVO_REAL, "pavo_real", es.animales.client.model.capas.PavoRealLayer::create, es.animales.client.model.PavoRealModel::new, 0.4F, 1.0F, false);
 		animal(ModEntities.BUHO, "buho", es.animales.client.model.capas.BuhoLayer::create, es.animales.client.model.BuhoModel::new, 0.3F, 1.0F, false);
