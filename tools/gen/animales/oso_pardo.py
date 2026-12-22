@@ -19,7 +19,7 @@ def modelo():
         r = mez(r, c['claro'], ((_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 6) > .84) & (V < 9)) * .5)     # puntas claras en el lomo
         return mez(r, c['pata'], suave(V, 13, 16) * .6)
     pierna = lambda q: mez(c['piel'], c['pata'], suave(q.Y, 13.5, 18))
-    rostro = lambda q: mez(mez(c['piel'], c['claro'], suave(q.y, -4, -1) * .8), c['piel'], (q.cara == 'detras') * 1.0)
+    rostro = lambda q: mez(mez(mez(c['piel'], c['claro'], suave(q.y, -4, -1) * .8), c['lomo'], ((q.cara == 'frente') & (np.abs(q.x) < 1) & (q.y < -.5)) * .45), c['piel'], (q.cara == 'detras') * 1.0)
     pc, pp, R = capa(pelaje, .16, dientes=1.3), capa(pierna, .14, dientes=1.0), capa(rostro, .08)
     cuerpo = P('body', (0, 9.5, 0), (3, 0, 0), cajas=[BC(0, -5.5, -9, 12, 11.5, 10, pc), BC(0, -5, 1, 11.5, 11.5, 7.5, pc), BC(0, -7, -8, 8, 2, 7, pc)], hijos=[
         P('tail', (0, -4, 8), (-25, 0, 0), cajas=[BC(0, -1, 0, 2, 2, 1.5, pc)])])

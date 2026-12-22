@@ -18,13 +18,16 @@ def modelo():
         V, L, S = desplegar(q)
         r = mez(c['lomo'], c['piel'], suave(V, 5.5, 8.5))
         r = mez(r, c['lomo'], ((np.abs(q.X) < 1) & (q.cara == 'arriba')) * .5)      # raya del espinazo
+        r = mez(r, c['lomo'], (np.abs((L + .5 * V) % 7 - 3) < .6) * (V > 7) * (V < 12) * .16)       # costillas insinuadas
         return mez(r, c['claro'], suave(V, 12, 15.5) * .9 + (q.cara == 'abajo') * .1)
     pierna = lambda q: mez(c['piel'], c['claro'], suave(q.Y, 15, 21))
 
     def rostro(q):
+        x_ = np.abs(q.x)
         r = mez(c['lomo'], c['piel'], suave(q.y, -4, -2))
         if q.cara == 'frente':
             r = mez(r, c['claro'], suave(np.abs(q.x), 1.4, 2) * (q.y > -.6) * .8)
+        r = mez(r, c['lomo'], ((x_ < .5) & (q.y < -1.5) & (q.cara == 'frente')) * .8 + ((np.abs(x_ - 1.5) < .3) & (q.y < -3) & (q.cara == 'frente')) * .5)
         return mez(r, c['claro'], suave(q.y, .8, 2.2) * .7)
 
     def melena(q):

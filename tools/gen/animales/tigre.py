@@ -21,13 +21,15 @@ def modelo():
 
     def cuero(q):
         V, L, S = desplegar(q)
-        r = mez(c['lomo'], c['piel'], suave(V, 4.5, 8)); r = mez(r, c['claro'], suave(V, 10.5, 13.5) * .8)
+        r = mez(c['lomo'], c['piel'], suave(V + ruido(q.X * .7, q.Y * .7, q.Z * .7, 2) * 2, 5.5, 9)); r = mez(r, c['claro'], suave(V, 10.5, 13.5) * .8)
         r = mez(r, c['crema'], (V > 14.4) * 1.0)
         a, n = raya(L, V, S, 3.0, .19, 7)
         fin = 9.5 + 4.5 * _h(n, S, n * 0, 5)
         a = a & (V < fin) & (V > 3.5 + 1.5 * _h(n, S * 0, n * 0, 8))
         b, n = raya(L + 1.5, V, S, 3.0, .15, 12)
         b = b & (V > 11.5 + 1.5 * _h(n, S, n * 0, 3)) & (V < 14.6)
+        orla, _ = raya(L, V, S, 3.0, .27, 7)                        # orla tostada alrededor de cada raya
+        r = mez(r, c['lomo'], (orla & ~a & (V < fin + 1)) * .55)
         return mez(r, c['raya'], (a | b) * 1.0)
 
     def pierna(q):

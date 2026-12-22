@@ -22,19 +22,28 @@ def capa(color, marcas=0.09, s=0, vol=1.0, tipo='pelo', dientes=0.0):
         c = np.broadcast_to(c, q.X.shape + (3,)).astype(float)
         luz = np.round(redondeo(q, vol) / .035) * .035
         n = ruido(q.X * .55 + 50, q.Y * .55 + 50, q.Z * .55 + 50, s + 5)          # zonas algo mas claras u oscuras
-        luz = luz * (1 + np.round((n - .5) * 5) * .018)
+        luz = luz * (1 + np.round((n - .5) * 5) * .028)
         if tipo == 'pelo':
-            # mechones de 3 o 4 texeles: raiz oscura, punta clara; al tresbolillo para que no hagan rejilla
-            v = q.j + np.floor(_h(q.i, o, o, k) * 8)
-            g = _h(q.i, v // 4, o, k + 1); f = v % 4
-            hay = g < .30 + marcas
-            luz = luz * np.where(hay & (f == 0), 1.05, 1) * np.where(hay & (f == 2), .955, 1) * np.where(hay & (f == 3) & (g < .2), .91, 1)
-            luz = luz * np.where(g > 1 - marcas * .8, 1.045, 1)
+            # dos capas de mechones al tresbolillo: unos largos y suaves, otros cortos con raiz oscura y punta clara
+            v = q.j + np.floor(_h(q.i, o, o, k) * 10)
+            g = _h(q.i, v // 5, o, k + 1); f = v % 5
+            luz = luz * np.where(g < .22, .94, np.where(g > .80, 1.055, 1))
+            v = q.j + np.floor(_h(q.i, o, o, k + 7) * 8)
+            g = _h(q.i, v // 4, o, k + 8); f = v % 4
+            hay = g < .34 + marcas
+            luz = luz * np.where(hay & (f == 0), 1.075, 1) * np.where(hay & (f == 2), .93, 1) * np.where(hay & (f == 3), .885, 1)
+            # borde de abajo deshilachado en sombra y filo de luz arriba
+            if lado and q.h > 5:
+                luz = luz * np.where(q.j >= q.h - 1 - (_h(q.i, o, o, k + 3) * 2.4).astype(int), .90, 1) * np.where(q.j == 0, 1.05, 1)
         elif tipo == 'cuero':
             w = q.Y * 1.1 + ruido(q.X * .4, q.Y * .2, q.Z * .4, 8) * 4
             fila = np.floor(w)
             arruga = ((w - fila) < .5) & (ruido(q.X * .5 + fila * 3, fila, q.Z * .5, 9) > .60)
-            luz = luz * np.where(arruga, .93, 1) * np.where(_h(q.i, q.j, o, k) < .07, .95, 1) * np.where(_h(q.i, q.j, o, k + 2) > .95, 1.04, 1)
+            bajo = ((w - fila) >= .5) & (ruido(q.X * .5 + fila * 3, fila, q.Z * .5, 9) > .60)
+            luz = luz * np.where(arruga, .86, 1) * np.where(bajo, 1.05, 1)                       # surco y su filo de luz
+            u = q.Z * .8 + ruido(q.X * .3, q.Y * .5, q.Z * .3, 12) * 4 + q.X * .8
+            luz = luz * np.where(((u % 3) < .5) & (ruido(q.X * .4, q.Y * .6, q.Z * .4, 14) > .62), .91, 1)   # grietas cruzadas
+            luz = luz * np.where(_h(q.i, q.j, o, k) < .09, .94, 1) * np.where(_h(q.i, q.j, o, k + 2) > .93, 1.05, 1)
         return c * luz[..., None], None
     return m
 

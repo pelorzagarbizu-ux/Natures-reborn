@@ -20,6 +20,7 @@ def modelo():
             d1, d2, z = celdas(S * 5 + .5, V / paso, L / paso, 3 + int(paso * 10), .75)
             r = mez(c['fondo'], c['fondo_os'], (q.cara == 'abajo') * .6)
             m = mez(c['mancha'], c['mancha2'], (z > .5) * .6 + (d1 < .28) * .4)                  # centro mas oscuro
+            m = mez(m, c['oscuro'], ((d2 - d1 < .26)) * .22)                                  # filo tostado de la mancha
             return mez(r, m, ((d2 - d1 > .16) & (q.Y < hasta) & (q.cara != 'abajo')) * 1.0)
         return f
     pc, pn, pp = capa(manchas(4.2, 11), .05), capa(manchas(3.4, 99, True), .05), capa(manchas(2.6, 15), .05)

@@ -21,6 +21,7 @@ def modelo():
         k = suave(L, 0, 6) * 1.1
         f = (L + 40 - k * (V - 5) * .8 + (ruido(S * 5, V * .15, L * .15, 4) - .5) * 1.6)
         r = mez(c['claro'], c['raya'], (banda(f / paso, .5) & (V < fin) & (q.cara != 'abajo')) * 1.0)
+        r = mez(r, c['linea'], ((V > 4.5) & (V < 6) & (np.abs(q.X) < .75)) * .8)
         return mez(r, c['sombra'], (~banda(f / paso, .5) & banda(f / paso + .27, .14) & (L > 0) & (V < fin)) * .7)
     cuello = lambda q: mez(c['claro'], c['raya'], banda((q.y + 40 + .25 * q.z) / max(1.9, paso * .75)) * 1.0)
     pierna = lambda q: mez(c['claro'], c['raya'], (banda((q.Y + .2 * q.Z) / (2.0 if paso > 2.5 else 1.5)) & (q.Y > 9)) * 1.0)
