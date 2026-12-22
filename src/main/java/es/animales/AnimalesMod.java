@@ -15,6 +15,7 @@ public class AnimalesMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModSonidos.init();
 		ModEffects.init();
 		ModBlocks.init();
 		ModEntities.init();

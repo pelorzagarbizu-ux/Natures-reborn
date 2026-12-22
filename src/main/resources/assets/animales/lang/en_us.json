@@ -1396,5 +1396,10 @@
   "tag.item.animales.repara_escamas": "Repairs Scale Armor",
   "tag.item.animales.repara_plumas": "Repairs Feather Gear",
   "tag.item.animales.repara_polar": "Repairs Polar Armor",
-  "tag.item.animales.repara_sabana": "Repairs Savanna Armor"
+  "tag.item.animales.repara_sabana": "Repairs Savanna Armor",
+  "subtitles.animales.voz": "Animal calls",
+  "subtitles.animales.grito": "Animal roars",
+  "subtitles.animales.dano": "Animal hurts",
+  "subtitles.animales.muerte": "Animal dies",
+  "subtitles.animales.bajo": "Animal murmurs"
 }

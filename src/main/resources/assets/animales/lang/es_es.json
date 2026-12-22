@@ -1396,5 +1396,10 @@
   "tag.item.animales.repara_escamas": "Repara armadura de escamas",
   "tag.item.animales.repara_plumas": "Repara objetos de plumas",
   "tag.item.animales.repara_polar": "Repara armadura polar",
-  "tag.item.animales.repara_sabana": "Repara armadura de sabana"
+  "tag.item.animales.repara_sabana": "Repara armadura de sabana",
+  "subtitles.animales.voz": "Animal: voz",
+  "subtitles.animales.grito": "Animal: grito",
+  "subtitles.animales.dano": "Animal herido",
+  "subtitles.animales.muerte": "Animal muere",
+  "subtitles.animales.bajo": "Animal gruñe bajito"
 }

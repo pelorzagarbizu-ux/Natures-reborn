@@ -1,0 +1,807 @@
+{
+ "alce_i1": {
+  "archivo": "alce_i1.m4a",
+  "autor": "Linda Lötjönen",
+  "fuente": "https://www.inaturalist.org/observations/242675165",
+  "lic": "CC BY 4.0",
+  "titulo": "Alces alces — sonido 1205112"
+ },
+ "alce_i2": {
+  "archivo": "alce_i2.m4a",
+  "autor": "Linda Lötjönen",
+  "fuente": "https://www.inaturalist.org/observations/228107348",
+  "lic": "CC BY 4.0",
+  "titulo": "Alces alces — sonido 1125768"
+ },
+ "alce_i3": {
+  "archivo": "alce_i3.m4a",
+  "autor": "Linda Lötjönen",
+  "fuente": "https://www.inaturalist.org/observations/228107348",
+  "lic": "CC BY 4.0",
+  "titulo": "Alces alces — sonido 1125777"
+ },
+ "alce_i4": {
+  "archivo": "alce_i4.m4a",
+  "autor": "Linda Lötjönen",
+  "fuente": "https://www.inaturalist.org/observations/242907230",
+  "lic": "CC BY 4.0",
+  "titulo": "Alces alces — sonido 1206229"
+ },
+ "alce_s1": {
+  "archivo": "alce_s1.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/1225-Moose-Call.html",
+  "lic": "Dominio público",
+  "titulo": "Moose Call"
+ },
+ "alce_s2": {
+  "archivo": "alce_s2.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/1227-Moose.html",
+  "lic": "Dominio público",
+  "titulo": "Moose"
+ },
+ "bisonte_n2125578": {
+  "archivo": "bisonte_n2125578.m4a",
+  "autor": "Cody Stricker",
+  "fuente": "https://www.inaturalist.org/observations/392647177",
+  "lic": "CC BY 4.0",
+  "titulo": "Bos bison — sonido 2125578"
+ },
+ "capibara_n2008780": {
+  "archivo": "capibara_n2008780.wav",
+  "autor": "Nicolas Olejnik",
+  "fuente": "https://www.inaturalist.org/observations/369492429",
+  "lic": "CC BY 4.0",
+  "titulo": "Hydrochoerus hydrochaeris — sonido 2008780"
+ },
+ "capibara_n288393": {
+  "archivo": "capibara_n288393.mp3",
+  "autor": "Stan Rullman",
+  "fuente": "https://www.inaturalist.org/observations/90187694",
+  "lic": "CC BY 4.0",
+  "titulo": "Hydrochoerus hydrochaeris — sonido 288393"
+ },
+ "castor_n1363544": {
+  "archivo": "castor_n1363544.wav",
+  "autor": "Jono",
+  "fuente": "https://www.inaturalist.org/observations/268868404",
+  "lic": "CC BY 4.0",
+  "titulo": "Castor fiber — sonido 1363544"
+ },
+ "castor_n179064": {
+  "archivo": "castor_n179064.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/72399972",
+  "lic": "CC0 1.0",
+  "titulo": "Castor canadensis — sonido 179064"
+ },
+ "castor_n18046": {
+  "archivo": "castor_n18046.mp3",
+  "autor": "Thomas Koffel",
+  "fuente": "https://www.inaturalist.org/observations/10027070",
+  "lic": "CC BY 4.0",
+  "titulo": "Castor canadensis — sonido 18046"
+ },
+ "castor_n871394": {
+  "archivo": "castor_n871394.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/195861598",
+  "lic": "CC BY 4.0",
+  "titulo": "Myocastor coypus — sonido 871394"
+ },
+ "castor_n927480": {
+  "archivo": "castor_n927480.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/202310211",
+  "lic": "CC BY 4.0",
+  "titulo": "Myocastor coypus — sonido 927480"
+ },
+ "cebra_i1": {
+  "archivo": "cebra_i1.m4a",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/293825875",
+  "lic": "CC0 1.0",
+  "titulo": "Equus quagga — sonido 1547380"
+ },
+ "ciervo_i1": {
+  "archivo": "ciervo_i1.mp3",
+  "autor": "andrew_skotnicki",
+  "fuente": "https://www.inaturalist.org/observations/138361274",
+  "lic": "CC BY 4.0",
+  "titulo": "Cervus elaphus — sonido 548017"
+ },
+ "ciervo_i2": {
+  "archivo": "ciervo_i2.m4a",
+  "autor": "Valentin Moser",
+  "fuente": "https://www.inaturalist.org/observations/403951522",
+  "lic": "CC BY 4.0",
+  "titulo": "Cervus elaphus — sonido 2175495"
+ },
+ "ciervo_i3": {
+  "archivo": "ciervo_i3.m4a",
+  "autor": "Demian Hiß",
+  "fuente": "https://www.inaturalist.org/observations/407995322",
+  "lic": "CC BY 4.0",
+  "titulo": "Cervus elaphus — sonido 2195064"
+ },
+ "ciervo_i4": {
+  "archivo": "ciervo_i4.mp3",
+  "autor": "oskar0710",
+  "fuente": "https://www.inaturalist.org/observations/402582221",
+  "lic": "CC BY 4.0",
+  "titulo": "Cervus elaphus — sonido 2168773"
+ },
+ "ciervo_s1": {
+  "archivo": "ciervo_s1.mp3",
+  "autor": "Juan Carlos",
+  "fuente": "https://soundbible.com/2073-Red-Stag-Roar.html",
+  "lic": "Dominio público",
+  "titulo": "Red Stag Roar"
+ },
+ "elefante_c1": {
+  "archivo": "elefante_c1.ogg",
+  "autor": "தகவலுழவன் (Info-farmer)",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg",
+  "lic": "CC0 1.0",
+  "titulo": "Elephant voice - trumpeting.ogg"
+ },
+ "elefante_i1": {
+  "archivo": "elefante_i1.mp3",
+  "autor": "Tuoichen",
+  "fuente": "https://www.inaturalist.org/observations/48825579",
+  "lic": "CC BY 4.0",
+  "titulo": "Loxodonta africana — sonido 103908"
+ },
+ "elefante_s1": {
+  "archivo": "elefante_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1136-Elephant-Trumpeting.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Elephant Trumpeting"
+ },
+ "elefante_s2": {
+  "archivo": "elefante_s2.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1140-Elephant.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Elephant"
+ },
+ "guepardo_p1": {
+  "archivo": "guepardo_p1.wav",
+  "autor": "Smirnova, Volodin, Demina, Volodina",
+  "fuente": "https://doi.org/10.1371/journal.pone.0158546",
+  "lic": "CC BY 4.0",
+  "titulo": "Calls by captive cheetahs, S1 Audio"
+ },
+ "hiena_c2": {
+  "archivo": "hiena_c2.oga",
+  "autor": "Mathevon, Koralek, Weldele, Glickman, Theunissen",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giggling_call_of_a_spotted_hyena_%28Crocuta_crocuta%29_-_1472-6785-10-9-S2.oga",
+  "lic": "CC BY 2.0",
+  "titulo": "Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S2.oga"
+ },
+ "hiena_n1557042": {
+  "archivo": "hiena_n1557042.m4a",
+  "autor": "i_c_riddell",
+  "fuente": "https://www.inaturalist.org/observations/295627373",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 1557042"
+ },
+ "hiena_n1557043": {
+  "archivo": "hiena_n1557043.m4a",
+  "autor": "i_c_riddell",
+  "fuente": "https://www.inaturalist.org/observations/295627373",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 1557043"
+ },
+ "hiena_n16393": {
+  "archivo": "hiena_n16393.mp3",
+  "autor": "Valentin Moser",
+  "fuente": "https://www.inaturalist.org/observations/8825724",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 16393"
+ },
+ "hiena_n2229969": {
+  "archivo": "hiena_n2229969.m4a",
+  "autor": "i_c_riddell",
+  "fuente": "https://www.inaturalist.org/observations/414855897",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 2229969"
+ },
+ "hiena_n2229970": {
+  "archivo": "hiena_n2229970.m4a",
+  "autor": "i_c_riddell",
+  "fuente": "https://www.inaturalist.org/observations/414855903",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 2229970"
+ },
+ "hiena_n848954": {
+  "archivo": "hiena_n848954.wav",
+  "autor": "Michael Bakker Paiva",
+  "fuente": "https://www.inaturalist.org/observations/191742990",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 848954"
+ },
+ "hiena_n849632": {
+  "archivo": "hiena_n849632.wav",
+  "autor": "Michael Bakker Paiva",
+  "fuente": "https://www.inaturalist.org/observations/191858201",
+  "lic": "CC BY 4.0",
+  "titulo": "Crocuta crocuta — sonido 849632"
+ },
+ "hipopotamo_i1": {
+  "archivo": "hipopotamo_i1.mp3",
+  "autor": "Tuoichen",
+  "fuente": "https://www.inaturalist.org/observations/47189274",
+  "lic": "CC BY 4.0",
+  "titulo": "Hippopotamus amphibius — sonido 96727"
+ },
+ "jabali_n1115594": {
+  "archivo": "jabali_n1115594.wav",
+  "autor": "Stuart Fisher",
+  "fuente": "https://www.inaturalist.org/observations/226247249",
+  "lic": "CC BY 4.0",
+  "titulo": "Sus scrofa — sonido 1115594"
+ },
+ "jabali_n1685528": {
+  "archivo": "jabali_n1685528.wav",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/324761466",
+  "lic": "CC0 1.0",
+  "titulo": "Sus scrofa — sonido 1685528"
+ },
+ "jabali_n1726840": {
+  "archivo": "jabali_n1726840.mp3",
+  "autor": "Leon Haag-Fank",
+  "fuente": "https://www.inaturalist.org/observations/332453179",
+  "lic": "CC BY 4.0",
+  "titulo": "Sus scrofa — sonido 1726840"
+ },
+ "jabali_n2267054": {
+  "archivo": "jabali_n2267054.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/421168205",
+  "lic": "CC BY 4.0",
+  "titulo": "Sus scrofa — sonido 2267054"
+ },
+ "jabali_n449664": {
+  "archivo": "jabali_n449664.wav",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/118517713",
+  "lic": "CC0 1.0",
+  "titulo": "Sus scrofa — sonido 449664"
+ },
+ "jaguar_i1": {
+  "archivo": "jaguar_i1.m4a",
+  "autor": "Juan Cruzado Cortés",
+  "fuente": "https://www.inaturalist.org/observations/213325578",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera onca — sonido 1015847"
+ },
+ "jaguar_i2": {
+  "archivo": "jaguar_i2.m4a",
+  "autor": "Juan Cruzado Cortés",
+  "fuente": "https://www.inaturalist.org/observations/213325578",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera onca — sonido 1015848"
+ },
+ "jaguar_i3": {
+  "archivo": "jaguar_i3.mp3",
+  "autor": "Pedro Henrique Maloso Ramos",
+  "fuente": "https://www.inaturalist.org/observations/146129830",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera onca — sonido 582602"
+ },
+ "jirafa_c1": {
+  "archivo": "jirafa_c1.oga",
+  "autor": "Anton Baotic, Florian Sicks, Angela S. Stoeger",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffehum2.oga",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Giraffehum2.oga"
+ },
+ "jirafa_c2": {
+  "archivo": "jirafa_c2.oga",
+  "autor": "Anton Baotic, Florian Sicks, Angela S. Stoeger",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffehum3.oga",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Giraffehum3.oga"
+ },
+ "jirafa_c3": {
+  "archivo": "jirafa_c3.oga",
+  "autor": "Anton Baotic, Florian Sicks, Angela S. Stoeger",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffe_Hum.oga",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Giraffe Hum.oga"
+ },
+ "jirafa_c4": {
+  "archivo": "jirafa_c4.oga",
+  "autor": "Anton Baotic, Florian Sicks, Angela S. Stoeger",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffe_snort.oga",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Giraffe snort.oga"
+ },
+ "jirafa_c5": {
+  "archivo": "jirafa_c5.oga",
+  "autor": "Anton Baotic, Florian Sicks, Angela S. Stoeger",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffe_grunt.oga",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Giraffe grunt.oga"
+ },
+ "koala_n1255660": {
+  "archivo": "koala_n1255660.m4a",
+  "autor": "Cobi Calyx",
+  "fuente": "https://www.inaturalist.org/observations/252689328",
+  "lic": "CC BY 4.0",
+  "titulo": "Phascolarctos cinereus — sonido 1255660"
+ },
+ "koala_n1266133": {
+  "archivo": "koala_n1266133.mp3",
+  "autor": "Ben Fisher",
+  "fuente": "https://www.inaturalist.org/observations/254893210",
+  "lic": "CC BY 4.0",
+  "titulo": "Phascolarctos cinereus — sonido 1266133"
+ },
+ "koala_n1761243": {
+  "archivo": "koala_n1761243.m4a",
+  "autor": "graeme lunt",
+  "fuente": "https://www.inaturalist.org/observations/337792174",
+  "lic": "CC BY 4.0",
+  "titulo": "Phascolarctos cinereus — sonido 1761243"
+ },
+ "koala_n30722": {
+  "archivo": "koala_n30722.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/19150134",
+  "lic": "CC0 1.0",
+  "titulo": "Phascolarctos cinereus — sonido 30722"
+ },
+ "koala_n838610": {
+  "archivo": "koala_n838610.wav",
+  "autor": "graeme lunt",
+  "fuente": "https://www.inaturalist.org/observations/189334655",
+  "lic": "CC BY 4.0",
+  "titulo": "Phascolarctos cinereus — sonido 838610"
+ },
+ "leon_c1": {
+  "archivo": "leon_c1.ogg",
+  "autor": "த*உழவன் (Info-farmer)",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg",
+  "lic": "Dominio público",
+  "titulo": "Lion raring-sound1TamilNadu178.ogg"
+ },
+ "leon_i1": {
+  "archivo": "leon_i1.wav",
+  "autor": "abotto",
+  "fuente": "https://www.inaturalist.org/observations/334660060",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera leo — sonido 1740779"
+ },
+ "leon_i2": {
+  "archivo": "leon_i2.wav",
+  "autor": "Ashwin A",
+  "fuente": "https://www.inaturalist.org/observations/283524617",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera leo — sonido 1480371"
+ },
+ "leon_i3": {
+  "archivo": "leon_i3.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/303066452",
+  "lic": "CC0 1.0",
+  "titulo": "Panthera leo melanochaita — sonido 1590301"
+ },
+ "leon_i4": {
+  "archivo": "leon_i4.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/303066452",
+  "lic": "CC0 1.0",
+  "titulo": "Panthera leo melanochaita — sonido 1590302"
+ },
+ "leon_i5": {
+  "archivo": "leon_i5.m4a",
+  "autor": "Christiaan Viljoen",
+  "fuente": "https://www.inaturalist.org/observations/100806491",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera leo melanochaita — sonido 327850"
+ },
+ "leon_s1": {
+  "archivo": "leon_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1282-Lion-Roar.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Lion Roar"
+ },
+ "leon_s2": {
+  "archivo": "leon_s2.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1272-Roaring-Lion.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Roaring Lion"
+ },
+ "leon_s3": {
+  "archivo": "leon_s3.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1415-Growling-Lion.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Growling Lion"
+ },
+ "leon_s4": {
+  "archivo": "leon_s4.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1483-Lion-Growling.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Lion Growling"
+ },
+ "leon_s5": {
+  "archivo": "leon_s5.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1416-Lion.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Lion"
+ },
+ "leopardo_n2100673": {
+  "archivo": "leopardo_n2100673.wav",
+  "autor": "P Jeganathan",
+  "fuente": "https://www.inaturalist.org/observations/387570836",
+  "lic": "CC BY 4.0",
+  "titulo": "Panthera pardus — sonido 2100673"
+ },
+ "lince_i1": {
+  "archivo": "lince_i1.wav",
+  "autor": "Julia Moning",
+  "fuente": "https://www.inaturalist.org/observations/69259154",
+  "lic": "CC BY 4.0",
+  "titulo": "Lynx lynx — sonido 162970"
+ },
+ "lince_i2": {
+  "archivo": "lince_i2.wav",
+  "autor": "Julia Moning",
+  "fuente": "https://www.inaturalist.org/observations/69259154",
+  "lic": "CC BY 4.0",
+  "titulo": "Lynx lynx — sonido 162971"
+ },
+ "lince_i3": {
+  "archivo": "lince_i3.m4a",
+  "autor": "Aurelijus Narbutas",
+  "fuente": "https://www.inaturalist.org/observations/343477386",
+  "lic": "CC BY 4.0",
+  "titulo": "Lynx lynx — sonido 1810241"
+ },
+ "lince_i4": {
+  "archivo": "lince_i4.wav",
+  "autor": "Thomas Koffel",
+  "fuente": "https://www.inaturalist.org/observations/38076846",
+  "lic": "CC BY 4.0",
+  "titulo": "Lynx rufus — sonido 56059"
+ },
+ "lince_i5": {
+  "archivo": "lince_i5.mpga",
+  "autor": "lucky",
+  "fuente": "https://www.inaturalist.org/observations/249174262",
+  "lic": "CC BY 4.0",
+  "titulo": "Lynx rufus — sonido 1238364"
+ },
+ "lobo_c3": {
+  "archivo": "lobo_c3.ogg",
+  "autor": "Retron",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rallying.ogg",
+  "lic": "Dominio público",
+  "titulo": "Rallying.ogg"
+ },
+ "lobo_c4": {
+  "archivo": "lobo_c4.ogg",
+  "autor": "US Fish and Wildlife Service",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+  "lic": "Dominio público",
+  "titulo": "Wolf howls.ogg"
+ },
+ "lobo_crin_n1187084": {
+  "archivo": "lobo_crin_n1187084.wav",
+  "autor": "Celso Henrique Varela Rios",
+  "fuente": "https://www.inaturalist.org/observations/238325124",
+  "lic": "CC BY 4.0",
+  "titulo": "Chrysocyon brachyurus — sonido 1187084"
+ },
+ "lobo_crin_n1752371": {
+  "archivo": "lobo_crin_n1752371.wav",
+  "autor": "Celso Henrique Varela Rios",
+  "fuente": "https://www.inaturalist.org/observations/336455859",
+  "lic": "CC BY 4.0",
+  "titulo": "Chrysocyon brachyurus — sonido 1752371"
+ },
+ "lobo_crin_n497937": {
+  "archivo": "lobo_crin_n497937.wav",
+  "autor": "Jennifer Rycenga",
+  "fuente": "https://www.inaturalist.org/observations/126016017",
+  "lic": "CC BY 4.0",
+  "titulo": "Chrysocyon brachyurus — sonido 497937"
+ },
+ "lobo_i1": {
+  "archivo": "lobo_i1.wav",
+  "autor": "Matteo Bellucci",
+  "fuente": "https://www.inaturalist.org/observations/384171548",
+  "lic": "CC BY 4.0",
+  "titulo": "Canis lupus italicus — sonido 2084072"
+ },
+ "lobo_i2": {
+  "archivo": "lobo_i2.wav",
+  "autor": "Konshau Duman",
+  "fuente": "https://www.inaturalist.org/observations/136490057",
+  "lic": "CC BY 4.0",
+  "titulo": "Canis lupus — sonido 541263"
+ },
+ "lobo_i3": {
+  "archivo": "lobo_i3.m4a",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/187221630",
+  "lic": "CC0 1.0",
+  "titulo": "Canis lupus — sonido 829259"
+ },
+ "lobo_i4": {
+  "archivo": "lobo_i4.mp3",
+  "autor": "Ben Jobson",
+  "fuente": "https://www.inaturalist.org/observations/203870852",
+  "lic": "CC BY 4.0",
+  "titulo": "Canis lupus signatus — sonido 939925"
+ },
+ "lobo_i5": {
+  "archivo": "lobo_i5.wav",
+  "autor": "Mathew Zappa",
+  "fuente": "https://www.inaturalist.org/observations/186240724",
+  "lic": "CC BY 4.0",
+  "titulo": "Canis lupus — sonido 825191"
+ },
+ "lobo_s1": {
+  "archivo": "lobo_s1.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/278-Many-Wolves-Howling.html",
+  "lic": "Dominio público",
+  "titulo": "Many Wolves Howling"
+ },
+ "mapache_i1": {
+  "archivo": "mapache_i1.wav",
+  "autor": "Thomas Koffel",
+  "fuente": "https://www.inaturalist.org/observations/43169951",
+  "lic": "CC BY 4.0",
+  "titulo": "Procyon lotor — sonido 74306"
+ },
+ "mapache_i2": {
+  "archivo": "mapache_i2.wav",
+  "autor": "Thomas Koffel",
+  "fuente": "https://www.inaturalist.org/observations/43169951",
+  "lic": "CC BY 4.0",
+  "titulo": "Procyon lotor — sonido 74307"
+ },
+ "mapache_i3": {
+  "archivo": "mapache_i3.wav",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/147742560",
+  "lic": "CC0 1.0",
+  "titulo": "Procyon lotor — sonido 590973"
+ },
+ "mapache_i4": {
+  "archivo": "mapache_i4.mp3",
+  "autor": "William J. Deml",
+  "fuente": "https://www.inaturalist.org/observations/356575739",
+  "lic": "CC BY 4.0",
+  "titulo": "Procyon lotor — sonido 1912637"
+ },
+ "mapache_i5": {
+  "archivo": "mapache_i5.wav",
+  "autor": "Thomas Koffel",
+  "fuente": "https://www.inaturalist.org/observations/43169951",
+  "lic": "CC BY 4.0",
+  "titulo": "Procyon lotor — sonido 89022"
+ },
+ "mapache_s1": {
+  "archivo": "mapache_s1.mp3",
+  "autor": "J Dawg",
+  "fuente": "https://soundbible.com/1853-Raccoon.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Raccoon"
+ },
+ "nu_n1837527": {
+  "archivo": "nu_n1837527.m4a",
+  "autor": "le0p0ld_d",
+  "fuente": "https://www.inaturalist.org/observations/346963029",
+  "lic": "CC BY 4.0",
+  "titulo": "Connochaetes gnou — sonido 1837527"
+ },
+ "nu_n2118158": {
+  "archivo": "nu_n2118158.wav",
+  "autor": "Jono",
+  "fuente": "https://www.inaturalist.org/observations/391056098",
+  "lic": "CC BY 4.0",
+  "titulo": "Connochaetes taurinus mearnsi — sonido 2118158"
+ },
+ "nutria_n1740890": {
+  "archivo": "nutria_n1740890.wav",
+  "autor": "Konshau Duman",
+  "fuente": "https://www.inaturalist.org/observations/334674995",
+  "lic": "CC BY 4.0",
+  "titulo": "Lontra canadensis — sonido 1740890"
+ },
+ "nutria_n258919": {
+  "archivo": "nutria_n258919.wav",
+  "autor": "B Staffan Lindgren",
+  "fuente": "https://www.inaturalist.org/observations/83957952",
+  "lic": "CC BY 4.0",
+  "titulo": "Lontra canadensis — sonido 258919"
+ },
+ "nutria_n401647": {
+  "archivo": "nutria_n401647.wav",
+  "autor": "Guy Babineau",
+  "fuente": "https://www.inaturalist.org/observations/112460737",
+  "lic": "CC BY 4.0",
+  "titulo": "Lontra canadensis — sonido 401647"
+ },
+ "nutria_n609334": {
+  "archivo": "nutria_n609334.wav",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/150353044",
+  "lic": "CC0 1.0",
+  "titulo": "Lontra canadensis — sonido 609334"
+ },
+ "nutria_n609336": {
+  "archivo": "nutria_n609336.wav",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/150353044",
+  "lic": "CC0 1.0",
+  "titulo": "Lontra canadensis — sonido 609336"
+ },
+ "nutria_n836069": {
+  "archivo": "nutria_n836069.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/188752225",
+  "lic": "CC0 1.0",
+  "titulo": "Lutra lutra — sonido 836069"
+ },
+ "nutria_n836072": {
+  "archivo": "nutria_n836072.mp3",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/188752225",
+  "lic": "CC0 1.0",
+  "titulo": "Lutra lutra — sonido 836072"
+ },
+ "oso_n1": {
+  "archivo": "oso_n1.mp3",
+  "autor": "National Park Service",
+  "fuente": "https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm",
+  "lic": "Dominio público",
+  "titulo": "Yellowstone Sound Library — Grizzly bear"
+ },
+ "oso_n2": {
+  "archivo": "oso_n2.mp3",
+  "autor": "National Park Service",
+  "fuente": "https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm",
+  "lic": "Dominio público",
+  "titulo": "Yellowstone Sound Library — Grizzly bear"
+ },
+ "oso_n3": {
+  "archivo": "oso_n3.mp3",
+  "autor": "National Park Service",
+  "fuente": "https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm",
+  "lic": "Dominio público",
+  "titulo": "Yellowstone Sound Library — Grizzly bear"
+ },
+ "oso_n4": {
+  "archivo": "oso_n4.mp3",
+  "autor": "National Park Service",
+  "fuente": "https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm",
+  "lic": "Dominio público",
+  "titulo": "Yellowstone Sound Library — Grizzly bear"
+ },
+ "oso_negro_n1509051": {
+  "archivo": "oso_negro_n1509051.wav",
+  "autor": "Mary Krieger",
+  "fuente": "https://www.inaturalist.org/observations/287411149",
+  "lic": "CC BY 4.0",
+  "titulo": "Ursus americanus — sonido 1509051"
+ },
+ "oso_negro_n722623": {
+  "archivo": "oso_negro_n722623.m4a",
+  "autor": "Jared Shorma",
+  "fuente": "https://www.inaturalist.org/observations/165140438",
+  "lic": "CC BY 4.0",
+  "titulo": "Ursus americanus — sonido 722623"
+ },
+ "oso_s1": {
+  "archivo": "oso_s1.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/241-Bear-Growl-And-Roar.html",
+  "lic": "Dominio público",
+  "titulo": "Bear Growl And Roar"
+ },
+ "oso_s2": {
+  "archivo": "oso_s2.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/242-Bear-Growl-And-Roar-2.html",
+  "lic": "Dominio público",
+  "titulo": "Bear Growl And Roar 2"
+ },
+ "oso_s3": {
+  "archivo": "oso_s3.mp3",
+  "autor": "nps.gov",
+  "fuente": "https://soundbible.com/868-Bear-And-Ber-Cubs.html",
+  "lic": "Dominio público",
+  "titulo": "Bear And Ber Cubs"
+ },
+ "oso_s4": {
+  "archivo": "oso_s4.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1142-Bear.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Bear"
+ },
+ "puma_n106462": {
+  "archivo": "puma_n106462.mp3",
+  "autor": "Logan J.L. Bradley",
+  "fuente": "https://www.inaturalist.org/observations/49405380",
+  "lic": "CC BY 4.0",
+  "titulo": "Puma concolor couguar — sonido 106462"
+ },
+ "puma_n1189983": {
+  "archivo": "puma_n1189983.m4a",
+  "autor": "Martin Mortensen",
+  "fuente": "https://www.inaturalist.org/observations/238981410",
+  "lic": "CC BY 4.0",
+  "titulo": "Puma concolor — sonido 1189983"
+ },
+ "puma_n1907717": {
+  "archivo": "puma_n1907717.wav",
+  "autor": "L Reid",
+  "fuente": "https://www.inaturalist.org/observations/355877320",
+  "lic": "CC BY 4.0",
+  "titulo": "Puma concolor — sonido 1907717"
+ },
+ "puma_n2247903": {
+  "archivo": "puma_n2247903.wav",
+  "autor": "L Reid",
+  "fuente": "https://www.inaturalist.org/observations/418165750",
+  "lic": "CC BY 4.0",
+  "titulo": "Puma concolor — sonido 2247903"
+ },
+ "puma_n31044": {
+  "archivo": "puma_n31044.wav",
+  "autor": "José Garrido",
+  "fuente": "https://www.inaturalist.org/observations/20220193",
+  "lic": "CC BY 4.0",
+  "titulo": "Puma concolor — sonido 31044"
+ },
+ "tejon_n1289270": {
+  "archivo": "tejon_n1289270.m4a",
+  "autor": "Anónimo (iNaturalist)",
+  "fuente": "https://www.inaturalist.org/observations/259048051",
+  "lic": "CC0 1.0",
+  "titulo": "Meles meles — sonido 1289270"
+ },
+ "tejon_n1422765": {
+  "archivo": "tejon_n1422765.m4a",
+  "autor": "Claude Kolwelter",
+  "fuente": "https://www.inaturalist.org/observations/276134470",
+  "lic": "CC BY 4.0",
+  "titulo": "Meles meles — sonido 1422765"
+ },
+ "tejon_n1692183": {
+  "archivo": "tejon_n1692183.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/326172357",
+  "lic": "CC BY 4.0",
+  "titulo": "Meles meles — sonido 1692183"
+ },
+ "tejon_n1746620": {
+  "archivo": "tejon_n1746620.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/335515970",
+  "lic": "CC BY 4.0",
+  "titulo": "Meles meles — sonido 1746620"
+ },
+ "tigre_s1": {
+  "archivo": "tigre_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/1485-Tiger-Growling.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Tiger Growling"
+ }
+}

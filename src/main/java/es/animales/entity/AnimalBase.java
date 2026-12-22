@@ -674,18 +674,54 @@ public abstract class AnimalBase extends TamableAnimal {
 
 	// ---- sonidos ----
 
-	@Override
-	protected @Nullable SoundEvent getAmbientSound() { return this.sonidos().ambiente(); }
+	/** Sonido grabado de este animal (voz, grito, dano, muerte, bajo) o null si aún usa los prestados. */
+	protected @Nullable SoundEvent propio(final String tipo) {
+		String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();
+		SoundEvent s = es.animales.ModSonidos.de(id, tipo);
+		return s != null || tipo.equals("voz") ? s : es.animales.ModSonidos.de(id, "voz");
+	}
 
 	@Override
-	protected SoundEvent getHurtSound(final DamageSource source) { return this.sonidos().herido(); }
+	protected @Nullable SoundEvent getAmbientSound() {
+		SoundEvent s = this.propio("voz");
+		return s != null ? s : this.sonidos().ambiente();
+	}
 
 	@Override
-	protected SoundEvent getDeathSound() { return this.sonidos().muerte(); }
+	protected SoundEvent getHurtSound(final DamageSource source) {
+		SoundEvent s = this.propio("dano");
+		return s != null ? s : this.sonidos().herido();
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		SoundEvent s = this.propio("muerte");
+		return s != null ? s : this.sonidos().muerte();
+	}
+
+	/** Las grabaciones de verdad son largas: que no se pasen el día hablando. */
+	@Override
+	public int getAmbientSoundInterval() { return this.propio("voz") != null ? 320 : super.getAmbientSoundInterval(); }
 
 	@Override
 	public float getVoicePitch() {
-		return super.getVoicePitch() * this.sonidos().tono() * (this.isBaby() ? 1.3F : 1.0F);
+		float cria = this.isBaby() ? 1.3F : 1.0F;
+		if (this.propio("voz") != null) {   // la grabación ya tiene su tono: solo una pizca de variación
+			return (1.0F + (this.random.nextFloat() - 0.5F) * 0.12F) * cria;
+		}
+		return super.getVoicePitch() * this.sonidos().tono() * cria;
+	}
+
+	/** Las acciones que rugían, aullaban o gruñían con la voz de otra criatura usan ahora la suya. */
+	@Override
+	public void playSound(final SoundEvent sonido, final float volumen, final float tono) {
+		String tipo = es.animales.ModSonidos.tipoDe(sonido, volumen);
+		SoundEvent s = tipo != null ? this.propio(tipo) : null;
+		if (s != null) {
+			super.playSound(s, volumen, this.getVoicePitch());
+		} else {
+			super.playSound(sonido, volumen, tono);
+		}
 	}
 
 	@Override

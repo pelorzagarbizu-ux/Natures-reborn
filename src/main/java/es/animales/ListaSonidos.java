@@ -1,0 +1,30 @@
+package es.animales;
+
+import java.util.Map;
+
+/** Sonidos propios de cada animal. Lo escribe tools/sonidos/hacer.py. */
+final class ListaSonidos {
+	static final Map<String, String> TODOS = Map.ofEntries(
+		Map.entry("leon", "voz grito dano muerte bajo"),
+		Map.entry("tigre", "voz grito dano muerte bajo"),
+		Map.entry("leopardo_nieves", "voz grito dano muerte"),
+		Map.entry("lobo_iberico", "voz grito dano muerte"),
+		Map.entry("oso_pardo", "voz grito dano muerte bajo"),
+		Map.entry("ciervo", "voz grito dano muerte"),
+		Map.entry("elefante", "voz grito dano muerte"),
+		Map.entry("jirafa", "voz dano muerte"),
+		Map.entry("cebra", "voz grito dano muerte"),
+		Map.entry("panda_rojo", "voz dano muerte"),
+		Map.entry("guepardo", "voz grito dano muerte bajo"),
+		Map.entry("jaguar", "voz grito dano muerte bajo"),
+		Map.entry("lince", "voz grito dano muerte"),
+		Map.entry("oso_polar", "voz grito dano muerte"),
+		Map.entry("lobo_artico", "voz grito dano muerte"),
+		Map.entry("reno", "voz grito dano muerte"),
+		Map.entry("alce", "voz grito dano muerte"),
+		Map.entry("rinoceronte", "voz grito dano muerte"),
+		Map.entry("hipopotamo", "voz grito dano muerte"),
+		Map.entry("mapache", "voz grito dano muerte"));
+
+	private ListaSonidos() {}
+}
