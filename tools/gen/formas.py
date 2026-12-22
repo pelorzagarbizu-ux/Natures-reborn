@@ -233,6 +233,49 @@ def reno(r):
     alargar(r, 3)
 
 
-TANDA = {f.__name__: f for f in (leopardo, guepardo, jaguar, puma, lince, hiena, gorila, bufalo, bisonte, reno,
+def alce(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def okapi(r):
+    cervido(r)
+
+
+def tapir(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
+
+
+def nu(r):
+    cervido(r); joroba(r, 7, 1, 6, -7)
+
+
+def gacela(r):
+    cervido(r)
+
+
+def cabra_montes(r):
+    cuerpo(r, 1, 1); patas(r, 1); cuello(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def yak(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); gorguera(r, 1, 3, 2)
+
+
+def chimpance(r):
+    cuerpo(r, 1, 0); cabeza(r, 1, 1); orejas(r, 1)
+    patas(r, 1, 0, ('right_arm', 'left_arm', 'right_leg', 'left_leg'))
+
+
+def orangutan(r):
+    cuerpo(r, 1, 0); cabeza(r, 1, 1)
+    patas(r, 1, 0, ('right_arm', 'left_arm', 'right_leg', 'left_leg'))
+
+
+def capibara(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
+
+
+TANDA = {f.__name__: f for f in (alce, okapi, tapir, nu, gacela, cabra_montes, yak, chimpance, orangutan, capibara,
+                                 leopardo, guepardo, jaguar, puma, lince, hiena, gorila, bufalo, bisonte, reno,
                                  ciervo, lobo_artico, lobo_iberico, oso_pardo, oso_polar, oso_negro, tigre, jirafa,
                                  cebra, jabali, hipopotamo, rinoceronte)}

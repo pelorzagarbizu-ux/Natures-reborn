@@ -85,17 +85,17 @@ def sitio_ojos(raiz):
     alto = 2
     medio = max(1, int(h * 0.3))
     filas = sorted(range(0, h - alto + 1), key=lambda j: (abs(j - medio), j))
-    columnas = list(range(1 if w >= 5 else 0, w // 2 - t + 1)) + ([0] if w >= 5 else [])
-    for j in filas:
-        if j > h * 0.6:
-            continue
-        for i in columnas:
-            libre = all(not _tapado(cab, caja, caja.origen[0] + col + 0.5, caja.origen[1] + fila + 0.5)
-                        for dx in range(t) for col in (i + dx, w - 1 - i - dx) for fila in range(j, j + alto))
-            if libre:
-                return cab, caja, i, j, t
+    for ancho in ([2, 1] if t == 2 else [1]):   # si el hocico tapa los ojos grandes, prueban a caber más estrechos
+        columnas = list(range(1 if w >= 5 else 0, w // 2 - ancho + 1)) + ([0] if w >= 5 else [])
+        for j in filas:
+            if j > h * 0.6:
+                continue
+            for i in columnas:
+                libre = all(not _tapado(cab, caja, caja.origen[0] + col + 0.5, caja.origen[1] + fila + 0.5)
+                            for dx in range(ancho) for col in (i + dx, w - 1 - i - dx) for fila in range(j, j + alto))
+                if libre:
+                    return cab, caja, i, j, ancho
     return None
-
 
 def quitar_ojos_de_delante(img, caras, sitio):
     """Borra los ojos que la cara ya tuviera pintados a la altura de los nuevos, para que no salgan dobles."""

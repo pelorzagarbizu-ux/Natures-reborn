@@ -21,7 +21,7 @@ public final class CiervoLayer {
 			PartPose.offsetAndRotation(0.0F, 9.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(24, 31).addBox(-1.0F, -0.5F, -0.5F, 2.0F, 4.0F, 1.0F, new CubeDeformation(0.15F)),
-			PartPose.offsetAndRotation(0.0F, -3.0F, 8.0F, 0.4363F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -3.5F, 8.0F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("neck", CubeListBuilder.create()
 				.texOffs(68, 0).addBox(-2.5F, -9.5F, -2.5F, 5.0F, 11.0F, 5.0F, new CubeDeformation(0.1F))
 				.texOffs(88, 0).addBox(-3.0F, -5.0F, -3.0F, 6.0F, 7.0F, 6.0F)

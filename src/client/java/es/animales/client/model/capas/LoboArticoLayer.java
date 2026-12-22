@@ -26,7 +26,7 @@ public final class LoboArticoLayer {
 				.texOffs(80, 16).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F)
 				.texOffs(48, 16).addBox(-2.0F, 4.0F, -2.0F, 4.0F, 4.0F, 4.0F)
 				.texOffs(0, 34).addBox(-1.5F, 8.0F, -1.5F, 3.0F, 2.0F, 3.0F),
-			PartPose.offsetAndRotation(0.0F, -2.5F, 9.0F, 0.6109F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, -3.0F, 9.0F, 0.6109F, 0.0F, 0.0F));
 		PartDefinition p3 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(92, 0).addBox(-4.0F, -4.0F, -5.0F, 8.0F, 7.0F, 5.0F)
 				.texOffs(120, 16).addBox(-4.5F, -1.0F, -4.0F, 1.0F, 4.0F, 3.0F, new CubeDeformation(0.03F))
