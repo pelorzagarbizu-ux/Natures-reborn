@@ -11,7 +11,13 @@ PASO = {
     'leopardo_nieves': (8, .46, .62, .85, .28, .055, .045, .18, .85, 0), 'lobo_iberico': (8.5, .44, .56, .85, .35, .03, .05, .14, .85, 0),
     'oso_pardo': (12.5, .36, .66, .60, .45, .075, .07, 0, .62, 0), 'ciervo': (12, .38, .60, .75, .35, .02, .07, .05, .85, 0),
     'elefante': (21, .30, .70, .50, .45, .04, .05, .15, .42, 0), 'jirafa': (24, .30, .64, .70, .55, .025, .07, .2, .50, 1),
-    'cebra': (13, .38, .60, .75, .40, .025, .08, .15, .80, 0), 'panda_rojo': (6, .50, .60, .70, .25, .07, .05, .2, .75, 0)}
+    'cebra': (13, .38, .60, .75, .40, .025, .08, .15, .80, 0), 'panda_rojo': (6, .50, .60, .70, .25, .07, .05, .2, .75, 0),
+    'guepardo': (9.5, .46, .60, .85, .28, .04, .045, .16, .98, 0), 'jaguar': (10.5, .40, .65, .75, .32, .06, .05, .16, .76, 0),
+    'lince': (11, .42, .62, .85, .30, .045, .045, .10, .84, 0), 'oso_polar': (10, .36, .66, .60, .45, .075, .07, 0, .62, 0),
+    'lobo_artico': (8, .44, .56, .85, .35, .03, .05, .14, .85, 0), 'reno': (10, .40, .60, .75, .35, .025, .07, .05, .80, 0),
+    'alce': (17, .36, .62, .85, .50, .025, .07, .05, .62, 0), 'rinoceronte': (8, .36, .68, .55, .45, .05, .06, .15, .62, 0),
+    'hipopotamo': (7, .36, .68, .55, .40, .055, .05, .12, .58, 0), 'mapache': (6, .48, .60, .70, .28, .075, .05, .18, .72, 0)}
+LARGA = ('leon', 'panda_rojo', 'guepardo', 'jaguar', 'lince', 'hipopotamo', 'mapache')
 ORDEN = ('left_hind_leg', 'left_front_leg', 'right_hind_leg', 'right_front_leg')
 ANDAR, AMBLAR, GALOPE = (0, .25, .5, .75), (0, .10, .5, .60), (0, .45, .12, .57)
 
@@ -70,7 +76,7 @@ def postura(p, partes, fase, vel, i_=''):
     s('tail', 4, t); s('tail', 3, (sin(2 * f - 1) * .05 * w + (.38 + sin(f - 1) * .10) * g) * k)
     for j, n in enumerate(('tail_mid', 'tail_tip')):
         lado = sin(f - 1.6 - .8 * j) * cola * 1.3 * (1 - .4 * g) * k
-        s(n, 4 if i_ in ('leon', 'panda_rojo') else 5, lado if i_ in ('leon', 'panda_rojo') else -lado); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
+        s(n, 4 if i_ in LARGA else 5, lado if i_ in LARGA else -lado); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
     e = sin(2 * f + .4) * .07 * k
     s('right_ear', 5, e); s('left_ear', 5, -e)
     return m

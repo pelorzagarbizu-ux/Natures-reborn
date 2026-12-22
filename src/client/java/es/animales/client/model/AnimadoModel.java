@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
 
 /**
  * Animal con todos sus movimientos por fotogramas clave ({@link Movimientos}) y andares con rodilla ({@link Paso}).
- * Nombres: Ak la acción propia k, Ek la animación especial k, Gk el gesto común k, y REPOSO, NADAR, ATAQUE, ACECHO, SENTADO y
+ * Nombres: Ak la acción propia k, Ek la animación especial k, Gk el gesto común k, Vk el estado propio k, y REPOSO, NADAR, ATAQUE, ACECHO, SENTADO y
  * AGRESIVO. Cada animal solo añade lo suyo en {@link #extra}.
  */
 public abstract class AnimadoModel extends AnimalModel {
@@ -15,6 +15,8 @@ public abstract class AnimadoModel extends AnimalModel {
 	/** Cuánto le queda libre la cabeza para mirar (0 si un movimiento la necesita entera). */
 	protected float libre;
 	protected float cria = 1.4F, miraArriba = 25F, miraLado = 45F;
+	/** Los estados Vk se ven también andando (si no, solo parado). */
+	protected boolean estadoAndando = true;
 	private static final int N_GESTOS = 9;
 
 	protected AnimadoModel(final ModelPart root, final String id) {
@@ -95,6 +97,13 @@ public abstract class AnimadoModel extends AnimalModel {
 		}
 		if (s.valor[0] > 0F) {
 			this.movs.poner("ACECHO", t, s.valor[0]);
+		}
+		for (int i = 1; i < s.valor.length; i++) {   // estados propios: agotado, erguido, con algo en la boca...
+			if (s.valor[i] > 0F && this.movs.get("V" + i) != null) {
+				float w = s.valor[i] * (this.estadoAndando ? 1F : quieto) * (1F - ocupado);
+				this.movs.poner("V" + i, t, w);
+				ocupado = Math.max(ocupado, w * (this.estadoAndando ? 0.6F : 1F));
+			}
 		}
 		if (s.agresivo && ocupado < 0.5F) {
 			this.movs.poner("AGRESIVO", t, 1F);
