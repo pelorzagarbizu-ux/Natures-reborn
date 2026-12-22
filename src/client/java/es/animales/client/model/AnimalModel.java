@@ -568,12 +568,12 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		float brazo = Mth.sin(ph) * amp * aletea + (0.12F + Mth.sin(t * 0.11F) * 0.04F) * (1 - aletea);
 		float mano = Mth.sin(ph - 1.0F) * amp * 0.8F * aletea + 0.08F * (1 - aletea);
 		float recoge = Math.max(0F, -Mth.cos(ph)) * 0.45F * aletea;
-		for (ModelPart ala : new ModelPart[] {this.alaDer, this.alaIzq}) {
-			float l = ala == this.alaDer ? 1F : -1F;
-			seguir(ala, body);
-			ala.zRot = brazo * l + s.ladeo;
-			ala.yRot = recoge * 0.4F * l;
-			ModelPart punta = ala.getChild("tip");
+		for (ModelPart lado : new ModelPart[] {this.alaDer, this.alaIzq}) {
+			float l = lado == this.alaDer ? 1F : -1F;
+			seguir(lado, body);
+			lado.zRot = brazo * l + s.ladeo;
+			lado.yRot = recoge * 0.4F * l;
+			ModelPart punta = lado.getChild("tip");
 			punta.zRot = mano * l;
 			punta.yRot = recoge * l;
 		}
