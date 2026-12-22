@@ -104,3 +104,7 @@ Oficio nuevo cuyo puesto de trabajo es la **pecera**. Compra grillos, gusanos, p
 - `tools/gen/generar.py`: genera modelo, textura y vista previa de cada animal.
 - `tools/gen/recursos.py`: genera iconos, huevos, nombres (es/en) y tablas de botín desde `tools/gen/datos.py`.
 - Cada subida a GitHub compila, pasa las pruebas, comprueba que el juego carga los modelos y publica el `.jar` en Releases.
+
+## Sonidos
+
+Muchos animales suenan con grabaciones reales de licencia libre. Autores, enlaces y licencias en [CREDITOS_SONIDOS.md](CREDITOS_SONIDOS.md).

@@ -402,6 +402,8 @@ def main(solo=None):
     for t, (t_es, t_en) in ETIQUETAS.items():
         es['tag.item.animales.%s' % t] = t_es
         en['tag.item.animales.%s' % t] = t_en
+    for k, a, b in (('voz', 'Animal: voz', 'Animal calls'), ('grito', 'Animal: grito', 'Animal roars'), ('dano', 'Animal herido', 'Animal hurts'), ('muerte', 'Animal muere', 'Animal dies'), ('bajo', 'Animal gruñe bajito', 'Animal murmurs')):
+        es['subtitles.animales.' + k] = a; en['subtitles.animales.' + k] = b
     import cuaderno
     c_es, c_en = cuaderno.textos()
     es.update(c_es)

@@ -88,6 +88,7 @@ def main():
                 '| Animal | Grabación / Recording | Autor / Author | Licencia / Licence |\n|---|---|---|---|\n')
         for f, an in sorted(usadas.items(), key=lambda v: sorted(v[1])):
             d = F[f]; s.write('| %s | [%s](%s) | %s | %s |\n' % (', '.join(sorted(an)), d['titulo'], d['fuente'], d['autor'], d['lic']))
+    import shutil; shutil.copy(os.path.join(REPO, 'CREDITOS_SONIDOS.md'), os.path.join(REPO, 'src/main/resources/CREDITOS_SONIDOS.md'))     # tambien dentro del jar
     t = sum(os.path.getsize(os.path.join(d, x)) for d, _, ff in os.walk(SAL) for x in ff)
     print(len(J), 'sonidos,', t // 1024, 'kB')
 
