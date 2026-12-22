@@ -201,6 +201,9 @@ def _forma(i, mod):
         volumen.redondear(raiz)
     if getattr(mod, 'OJOS', None):
         raiz.ojos = mod.OJOS
+    import formas
+    if i in formas.TANDA:
+        formas.TANDA[i](raiz)
     if i not in HECHOS_A_MANO:   # el resto recibe el estilo limpio de forma automática
         import estilo_auto
         from pintura import hx
