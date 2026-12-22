@@ -193,6 +193,9 @@ ANTIGUOS = ['jabali', 'tigre', 'nutria', 'flamenco', 'koala', 'jirafa', 'ardilla
 def _forma(i, mod):
     """Modelo del animal; los de la primera tanda reciben volumen (lomo, pecho, mejillas, muslos)."""
     raiz = mod.modelo()
+    if getattr(mod, 'HD', False):
+        raiz.hd = True
+        return raiz
     if i in ANTIGUOS and getattr(mod, 'REDONDEAR', True):
         import volumen
         volumen.redondear(raiz)

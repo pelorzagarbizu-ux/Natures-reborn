@@ -1,137 +1,49 @@
-"""Jirafa (v2): manchas poligonales reticuladas, cruz alta y grupa caída, cuello que se afina, cabeza alargada,
-osiconos con penacho negro, crin corta, rodillas marcadas y cola con borla negra."""
-from modelo import C, P
-from comun import *
-from pintura import voronoi, pelaje, mezcla, oscurecer
+"""Jirafa: cuello largo con crin, manchas grandes de borde limpio y osiconos."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-CREMA = hx('f3e3bd'); CREMA_OS = hx('e1cc9c')
-MANCHAS = [hx('a8571f'), hx('b9672a'), hx('94481a'), hx('a95e26')]
-MANCHA_OS = hx('6e3412'); CRIN = hx('5a2c10'); PEZUNA = hx('2e241c'); OJO = hx('120c08'); PESTANA = hx('3a2414')
-HOCICO = hx('dcc49a'); HOCICO_OS = hx('b39a72'); NEGRO = hx('1c1410')
-
-
+HD = True
 SEMILLA = [0]
-OCULTAR = ('tongue',)
-# fondo, manchas, ancho de la línea, ¿bordes dentados?
-TIPOS = [(None, None, 1.0, False),                                                  # del norte: manchas grandes, líneas beige
-         ('fbf4e2', ['7c2f14', '8a3818', '6d2810', '843418'], 0.7, False),           # reticulada: rojo oscuro y red blanca fina
-         ('ecd29a', ['4a2a14', '573219', '3f220f', '502d16'], 1.1, True)]           # masái: chocolate, con forma de hoja
-
-
-def pintar_manchas(p, r, cara, tam, borde, sem):
-    fondo, tonos, ancho, dentado = TIPOS[SEMILLA[0] // 13]
-    base = CREMA if fondo is None else hx(fondo)
-    col = MANCHAS if tonos is None else [hx(t) for t in tonos]
-    voronoi(p, r, cara, base, col, tam=tam, borde=borde * ancho, semilla=sem)
-    if dentado:   # bordes rotos, como hojas de parra
-        u, v, w, h = r
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                if p.rng.random() < 0.16:
-                    p.put(x, y, base)
-
-
-def manchas(tam=4.5, sem=0):
-    def f(p, cara, r):
-        if cara == 'abajo':
-            pelaje(p, r, cara, CREMA, CREMA)
-            return
-        pintar_manchas(p, r, cara, tam, 1, sem)
-    return f
-
-
-def pata(p, cara, r):
-    """Manchas arriba que se hacen pequeñas y desaparecen hacia abajo; pezuña oscura."""
-    u, v, w, h = r
-    pintar_manchas(p, r, cara, 3.5, 0.8, u + v)
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            k = (y - v) / max(1, h - 1)
-            if k > 0.45 and p.rng.random() < (k - 0.35) * 1.8:
-                p.put(x, y, CREMA if p.rng.random() > 0.15 else CREMA_OS)
-            if y >= v + h - 2:
-                p.put(x, y, PEZUNA)
-            elif y == v + int(h * 0.55):
-                p.put(x, y, CREMA_OS)          # rodilla
-
-
-def cabeza_pinta(p, cara, r):
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b'):
-        pintar_manchas(p, r, cara, 2.5, 1, 77)
-        x = u + w - 2 if cara == 'lado_a' else u + 1
-        p.put(x, v + 1, OJO); p.put(x, v, PESTANA)
-        for xx in range(u, u + w):
-            p.put(xx, v + h - 1, CREMA)
-    elif cara == 'frente':
-        pelaje(p, r, cara, CREMA, CREMA_OS)
-        p.put(u + w // 2, v, MANCHA_OS)
-    else:
-        pelaje(p, r, cara, CREMA_OS, CREMA_OS)
-        if cara == 'arriba':
-            p.put(u + w // 2, v + h // 2, MANCHA_OS)
-
-
-def hocico(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, HOCICO, HOCICO_OS, mechon=0.05)
-    if cara == 'frente':
-        p.put(u, v, MANCHA_OS); p.put(u + w - 1, v, MANCHA_OS)
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, HOCICO_OS)
-
-
-def osicono(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, NEGRO if (y - v) < 1 or cara == 'arriba' else CREMA_OS)
-
-
-def borla(p, cara, r):
-    pelaje(p, r, cara, NEGRO, hx('2e2018'), mechon=0.1)
+REDONDEAR = False
+BASE = dict(fondo='f2e2bc', fondo_os='e2cd9e', mancha='b8692e', mancha2='a4571f', crin='6a3818', casco='3a2c22', morro='d8c096', nariz='6a5238', ojo='4a2c16', linea='3a2414', oscuro='4a2c18')
+TIPOS = [{}, dict(mancha='9a5a30', mancha2='7e4522', fondo='e8d4a8', fondo_os='d4bc8a'), dict(mancha='7c4220', mancha2='64331a', fondo='f6ead0', fondo_os='e6d4ac')]
 
 
 def modelo():
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def manchas(paso, hasta=99, local=False):
+        def f(q):
+            V, L, S = desplegar(q)
+            if local:
+                V = q.y; L = q.z + np.where(q.cara == 'frente', -1, 1) * (0 if q.cara in ('lado_a', 'lado_b') else 1) * (q.tam[0] / 2.0 - np.abs(q.x))
+            d1, d2, z = celdas(S * 5 + .5, V / paso, L / paso, 3 + int(paso * 10), .75)
+            r = mez(c['fondo'], c['fondo_os'], (q.cara == 'abajo') * .6)
+            m = mez(c['mancha'], c['mancha2'], (z > .5) * .8)
+            return mez(r, m, ((d2 - d1 > .16) & (q.Y < hasta) & (q.cara != 'abajo')) * 1.0)
+        return f
+    pc, pn, pp = capa(manchas(4.2, 11), .04), capa(manchas(3.4, 99, True), .04), capa(manchas(2.6, 15), .04)
+
+    def rostro(q):
+        r = mez(c['fondo'], c['mancha'], ((q.cara == 'arriba') | (q.y < -2.2)) * .55)
+        if q.cara in ('lado_a', 'lado_b'):
+            d, _, z = celdas(.5 + 0 * q.x, q.y / 2.0, q.z / 2.0, 4, .5)
+            r = mez(r, c['mancha'], ((d < .3) & (z > .3)) * .9)
+        return r
+    R, crin = capa(rostro, .04), capa(lambda q: mez(c['crin'], c['mancha'], (q.i % 3 == 0) * .3), .1)
+    ore = oreja(c['fondo_os'], c['fondo'], c['mancha'])
     cabeza = P('head', (0, -11.5, 0), (-30, 0, 0), cajas=[
-        C((-2.5, -3.5, -4), (5, 4.5, 5), cabeza_pinta),
-        C((-2, -2.5, -9), (4, 3.5, 5), cabeza_pinta),                  # cara alargada
-        C((-1.8, -1.5, -10.5), (4, 3, 2), hocico),                      # morro
-        C((-1.8, -5.5, -1.5), (1, 2, 1), osicono), C((0.8, -5.5, -1.5), (1, 2, 1), osicono),
-        C((-0.5, -4, -4.5), (1, 1, 2), lambda p, c, r: pelaje(p, r, c, MANCHA_OS, MANCHA_OS)),    # bulto frontal
-    ], hijos=[
-        P('jaw', (0, 1, -6), cajas=[C((-1.5, 0, -4.5), (3, 1, 4), liso(HOCICO_OS))], hijos=[
-            P('tongue', (0, 0, -0.5), cajas=[C((-0.5, -0.4, -4), (1, 1, 4), liso(hx('5a3a6e')), clave='lengua')]),
-        ]),
-        P('right_ear', (-2.5, -3, 0), (0, 0, -80), cajas=[C((-0.5, -3, -1), (1, 3, 2), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA_OS), clave='oreja')]),
-        P('left_ear', (2.5, -3, 0), (0, 0, 80), cajas=[C((-0.5, -3, -1), (1, 3, 2), lambda p, c, r: pelaje(p, r, c, CREMA, CREMA_OS), clave='oreja')]),
-    ])
-    cuello = P('neck', (0, -4, -6.5), (22, 0, 0), cajas=[
-        C((-2.5, -11, -2.5), (5, 11, 5), manchas(5, 1)),
-        C((0, -11, 2.5), (0, 11, 2), plano_recortado(CRIN, MANCHA_OS, 0.85)),
-    ], hijos=[
-        P('neck_upper', (0, -10.5, 0), cajas=[
-            C((-2, -12, -2), (4, 12, 4), manchas(4.5, 2)),
-            C((0, -12, 2), (0, 12, 2), plano_recortado(CRIN, MANCHA_OS, 0.85)),
-        ], hijos=[cabeza]),
-    ])
-    cuerpo = P('body', (0, 2.5, 0), (-9, 0, 0), cajas=[
-        C((-4.5, -5.5, -8), (9, 10, 8), manchas(6.5, 3)),             # cruz alta y pecho
-        C((-4, -4.5, 0), (8, 9, 8), manchas(6.5, 4)),                 # grupa más baja
-        C((-3, 3.5, -6), (6, 2, 10), manchas(6, 5)),                  # vientre
-    ], hijos=[
-        cuello,
-        P('tail', (0, -3.5, 8), (18, 0, 0), cajas=[
-            C((-0.5, 0, -0.5), (1, 10, 1), lambda p, c, r: pelaje(p, r, c, CREMA_OS, MANCHA_OS)),
-            C((-1, 9, -1), (2, 5, 2), borla),
-        ]),
-    ])
-    pt = lambda n, x, z, y: P(n, (x, y, z), cajas=[
-        C((-1.5, 0, -1.5), (3, 6, 3), manchas(3.5, 7), clave='muslo%d' % y),
-        C((-1, 5.5, -1), (2, 24 - y - 5, 2), pata, clave='pata%d' % (24 - y)),
-    ])
-    return P('root', hijos=[
-        cuerpo,
-        pt('right_front_leg', -2.5, -5.5, 6), pt('left_front_leg', 2.5, -5.5, 6),
-        pt('right_hind_leg', -2.3, 5.5, 7.5), pt('left_hind_leg', 2.3, 5.5, 7.5),
-    ])
+        BC(0, -4.5, -4, 5.5, 5.5, 5.5, con_ojos(R, 'manso', t['ojo'], t['linea'], 1, 2)),
+        BC(0, -1.5, -9, 4, 3, 5, hocico(lambda q: mez(c['fondo'], c['morro'], suave(q.c, .4, -.4)), c['morro'], c['linea'], .1, .1, True)),
+        BC(-1.5, -7, -1.5, 1, 3, 1, capa(lambda q: mez(c['mancha'], c['oscuro'], (q.b < -.3) * 1.0))), BC(1.5, -7, -1.5, 1, 3, 1, capa(lambda q: mez(c['mancha'], c['oscuro'], (q.b < -.3) * 1.0))),
+        BC(-1, -1, -9.25, .5, .5, .5, capa(c['nariz'])), BC(1, -1, -9.25, .5, .5, .5, capa(c['nariz'])),
+    ], hijos=[P('jaw', (0, 1, -6), cajas=[BC(0, 0, -2.75, 3, 1.25, 4, boca(c['morro']))], hijos=[P('tongue', (0, 0, -.5), cajas=[BC(0, -.4, -4, 1, 1, 4, capa(hx('4a3458')))])])]
+        + orejas(2.4, -2.8, .4, lambda l: [BC(0, -3.5, -.5, 1.5, 3.75, 1, ore)], 72, 10))
+    cuerpo = P('body', (0, 2.5, 0), (-9, 0, 0), cajas=[BC(0, -5.5, -8.5, 9, 10.5, 8.5, pc), BC(0, -4.75, 0, 8, 9.5, 8.5, pc)], hijos=[
+        P('neck', (0, -4, -6.5), (22, 0, 0), cajas=[BC(0, -11, -2.5, 5, 13, 5.5, pn), BC(0, -11, 3, 1, 12, 1, crin)], hijos=[
+            P('neck_upper', (0, -10.5, 0), cajas=[BC(0, -12, -2, 4, 12.5, 4.5, pn), BC(0, -13, 2.5, 1, 13, 1, crin)], hijos=[cabeza])]),
+        P('tail', (0, -3.5, 8), (18, 0, 0), cajas=[BC(0, -.5, -.5, 1, 9.5, 1, capa(c['fondo_os'])), BC(0, 8.5, -1, 2, 5, 2, capa(c['crin']))])])
+    cas = capa(c['casco'], .05)
+    del_ = lambda n, x: P(n, (x, 6, -5.5), cajas=[BC(0, -3, -1.75, 3.5, 9, 4, pp), BC(0, 6, -1.25, 2.5, 10, 2.5, pp), BC(0, 16, -1.5, 3, 2, 3, cas)])
+    tras = lambda n, x: P(n, (x, 7.5, 5.5), cajas=[BC(0, -3.5, -2, 3.5, 9.5, 4.5, pp), BC(0, 6, -.75, 2.5, 8.5, 2.5, pp), BC(0, 14.5, -1, 3, 2, 3, cas)])
+    return P('root', hijos=[cuerpo] + cuatro(del_, tras, 2.6, 2.3))

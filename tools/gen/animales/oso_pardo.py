@@ -1,21 +1,32 @@
-"""Oso pardo: corpulento, joroba muscular en los hombros, cabeza ancha con hocico claro, orejas redondas, patas gruesas con garras."""
-from molde4 import *
-C_ = {'flanco': '5a3a22', 'lomo': '4a2e1a', 'claro': '74502f', 'vientre': '4e321e', 'cara': '6a4a2e', 'hocico': '8a6a4a', 'nariz': '161010',
-      'ojo': '1a1008', 'pata': '3e2616', 'unas': 'e2d8c0'}
-# 0 pardo europeo, 1 grizzly (lomo plateado y patas oscuras), 2 rubio
-VARIANTES = [C_,
-             dict(C_, flanco='56422f', lomo='8d7a62', claro='ab987c', vientre='3c2c1e', cara='75603f', hocico='9a8262', pata='281a0f'),
-             dict(C_, flanco='b08752', lomo='9c7444', claro='cda76e', vientre='94703f', cara='bb935c', hocico='dcc194', pata='7a5830')]
+"""Oso pardo: joroba sobre los hombros, cabezón con morro claro y zarpas con garras largas."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
+
+HD = True
 SEMILLA = [0]
-OJOS = dict(modo='frente', iris='b07a30', desde=1, brillo=True, parpado='2a1a10')
+REDONDEAR = False
+BASE = dict(piel='6e4a2e', lomo='54361f', claro='8a6242', pata='412a1a', morro='b08c64', nariz='1c1412', ojo='6a4420', linea='24160e', garra='d8c8a8')
+TIPOS = [{}, dict(piel='6e5a46', lomo='9c8a72', claro='8c765e', pata='3a2a1e', morro='a8906e'),
+         dict(piel='bc9460', lomo='a67e4c', claro='d2ae7c', pata='8a6840', morro='e4cca4')]
 
 
 def modelo():
-    v = SEMILLA[0] // 13
-    C_ = VARIANTES[v]
-    raiz = cuadrupedo(C_, ojos='frente', cuerpo=(12, 11, 17), pata=(5, 10), cabeza=(8, 7, 6), hocico=(4, 3, 3), oreja=(3, 3, 1), orejas_rot=10,
-                      interior_oreja=['7a5a3e', '6e5540', 'd2ac7c'][v], cola=('normal', 2, 2), pies='zarpa', mandibula=True, inclinacion=3,
-                      extras_cuerpo=[C((-5, -6.6, -8), (10, 3, 8), piel(C_), clave='joroba')])
-    cab = raiz.buscar('head')
-    cab.cajas.append(C((-3, 0.5, -6.5), (6, 2, 2), liso(C_['cara']), clave='mofletes', inflar=0.1))
-    return raiz
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V + 2 * ruido(q.X * .5, 0, q.Z * .5, 3), 3.5, 7))
+        return mez(r, c['pata'], suave(V, 13, 16) * .6)
+    pierna = lambda q: mez(c['piel'], c['pata'], suave(q.Y, 13.5, 18))
+    rostro = lambda q: mez(mez(c['piel'], c['claro'], suave(q.y, -4, -1) * .8), c['piel'], (q.cara == 'detras') * 1.0)
+    pc, pp, R = capa(pelaje, .11), capa(pierna, .09), capa(rostro, .08)
+    cuerpo = P('body', (0, 9.5, 0), (3, 0, 0), cajas=[BC(0, -5.5, -9, 12, 11.5, 10, pc), BC(0, -5, 1, 11.5, 11.5, 7.5, pc), BC(0, -7, -8, 8, 2, 7, pc)], hijos=[
+        P('tail', (0, -4, 8), (-25, 0, 0), cajas=[BC(0, -1, 0, 2, 2, 1.5, pc)])])
+    ore = oreja(c['lomo'] if SEMILLA[0] != 13 else c['piel'], c['pata'], c['piel'])
+    cabeza = P('head', (0, 7.5, -8.5), cajas=[
+        BC(0, -4, -6, 9, 8, 7, con_ojos(R, 'chico', t['ojo'], t['linea'], 2, 5)),
+        BC(0, 0, -9.5, 4.5, 3.5, 4, hocico(lambda q: mez(c['morro'], c['claro'], (q.cara == 'arriba') * .5 + (q.c > .3) * .2), c['nariz'], c['linea'], 1.25, 1.25)),
+    ], hijos=[P('jaw', (0, 3.5, -5), cajas=[BC(0, -.25, -3.5, 3.5, 1.25, 4, boca(c['morro'] * .92))])] + orejas(3.4, -3.8, -2.5, lambda l: [BC(0, -2, -.5, 3, 2.5, 1.5, ore)], 14))
+    del_ = lambda n, x: P(n, (x, 14, -5), cajas=[BC(0, -3, -2.75, 5.5, 6, 5.5, pc), BC(0, 3, -2.25, 4.5, 5.5, 4.5, pp), pie(10, 5, 6, -3.25, 2, c['pata'], c['lomo'] * .6, 4, c['garra'])])
+    tras = lambda n, x: P(n, (x, 14, 5), cajas=[BC(0, -3, -3, 5.5, 7, 6, pc), BC(0, 4, -2, 4.5, 4.5, 4.5, pp), pie(10, 5, 6, -3, 2, c['pata'], c['lomo'] * .6, 4, c['garra'])])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 3.5, 3.4))

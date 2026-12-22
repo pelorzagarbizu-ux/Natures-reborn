@@ -139,6 +139,9 @@ def volumen(img, caras):
 
 
 def textura(raiz, tam, semilla=1):
+    if getattr(raiz, 'hd', False):      # animales del estilo sencillo: se pintan por posicion
+        import escultor
+        return escultor.textura(raiz, tam)
     rng = random.Random(semilla)
     img = Image.new('RGBA', tam, TRANSP)
     pin = Pincel(img, rng)
@@ -343,7 +346,7 @@ def generar(id_animal, clase, raiz, semilla=1, preview=True, ocultar_preview=(),
     with open(ruta_java, 'w') as fh:
         from arreglos import arreglar
         fh.write(arreglar(java_layer(clase, raiz, tam), clase))
-    if preview:
+    if preview and not getattr(raiz, 'hd', False):
         out = os.path.join(RAIZ, 'build/preview')
         os.makedirs(out, exist_ok=True)
         a = render(raiz, tex, math.radians(-35), math.radians(-20), ocultar=ocultar_preview)

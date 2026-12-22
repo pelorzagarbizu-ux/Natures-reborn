@@ -68,8 +68,10 @@ def detallar(img, semilla):
 
 def main():
     hechas = 0
+    animales = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'animales')
+    nuevos = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(animales, '*.py')) if '\nHD = True' in open(f).read()}
     for ruta in sorted(glob.glob(os.path.join(BASE, '*', '*.png'))):
-        if os.path.basename(os.path.dirname(ruta)) in ('projectiles', 'equipment'):
+        if os.path.basename(os.path.dirname(ruta)) in ('projectiles', 'equipment') or os.path.basename(os.path.dirname(ruta)) in nuevos:
             continue
         img = Image.open(ruta)
         if img.info.get(MARCA):

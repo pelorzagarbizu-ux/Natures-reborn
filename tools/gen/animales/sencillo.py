@@ -1,0 +1,114 @@
+"""Estilo sencillo y limpio: pocas cajas bien proporcionadas, colores casi planos con luz suave y algun mechon suelto,
+ojos pequenos delante y el dibujo de cada especie (rayas, manchas, mascaras) bien legible."""
+import escultor
+from escultor import *  # noqa: F401,F403
+from escultor import B, BC, P, hx, mez, suave, ruido, celdas, dibujo, pega, np, _h, redondeo
+
+
+def capa(color, marcas=0.09, s=0, vol=1.0):
+    """Color plano con luz suave por escalones y unos pocos mechones de dos texeles."""
+    def m(q):
+        c = color(q) if callable(color) else color
+        c = np.broadcast_to(c, q.X.shape + (3,)).astype(float)
+        luz = redondeo(q, vol)
+        luz = np.round(luz / .035) * .035
+        k = int(abs(q.X.mean() * 7) + abs(q.Z.mean() * 3)) + s * 17 + len(q.cara)
+        i, j = (q.i, q.j) if q.cara not in ('arriba', 'abajo') else (q.i, q.j)
+        g = _h(i, (j + 2 * (i % 3)) // 2, 0 * i, k)
+        luz = luz * np.where(g < marcas, .93, np.where(g > 1 - marcas * .7, 1.055, 1))
+        return c * luz[..., None], None
+    return m
+
+
+def desplegar(q):
+    """Piel desplegada: V baja por el costado, L va de cabeza a cola, S es el lado."""
+    W = q.tam[0] / 2.0
+    d = W - np.abs(q.x - (q.x.max() + q.x.min()) / 2.0) if q.cara in ('frente', 'detras', 'arriba', 'abajo') else 0 * q.x
+    V, L = q.Y, q.Z
+    if q.cara == 'arriba':
+        V = V - d
+    elif q.cara == 'abajo':
+        V = V + d
+    elif q.cara == 'frente':
+        L = L - d
+    elif q.cara == 'detras':
+        L = L + d
+    return V, L, np.where(q.X > 0, 1, 0)
+
+
+OJO = {
+    'fiera': ["KKKK", "IWNK", "iiNK"],
+    'dulce': ["KKK", "WNN", "NNN", "NNi"],
+    'manso': ["KKKK", "NWNN", "NNNN", ".ii."],
+    'chico': ["KKK", "WNN", "iNN"],
+}
+
+
+def con_ojos(base, tipo, iris, linea, sep, fila, blanco='f6f0e0', extra=None):
+    I = hx(iris)
+    d = dibujo(OJO[tipo], dict(K=hx(linea), I=I, i=I * .75, N=hx('100c0a'), W=hx('ffffff'), w=hx(blanco)))
+
+    def m(q):
+        img, a = base(q)
+        if q.cara == 'frente':
+            img = img.copy(); n = d[1].shape[1]; c = q.w // 2
+            pega(img, d, c - sep - n, fila); pega(img, d, q.w - (c - sep), fila, espejo=True)
+        return img, a
+    return m
+
+
+def pie(y, ancho, largo, z, alto, color, dedo, dedos=3, garra=None):
+    """Zarpa de una pieza con los dedos marcados por delante."""
+    def f(q):
+        c = np.broadcast_to(color(q) if callable(color) else color, q.X.shape + (3,)).astype(float)
+        if q.cara == 'frente':
+            paso = q.w / float(dedos)
+            corte = (q.i % paso < 1) & (q.i >= 1) & (q.j >= q.h - 2)
+            c = mez(c, dedo, corte * 1.0)
+            if garra is not None:
+                c = mez(c, garra, ((q.i % paso >= 1) & (q.i % paso < 2) & (q.j == q.h - 1)) * 1.0)
+        return mez(c, dedo, (q.cara == 'abajo') * .6)
+    return BC(0, y - alto, z, ancho, alto, largo, capa(f, .05))
+
+
+def oreja(fuera, dentro, borde=None, marco=0.62, techo=-0.55):
+    def f(q):
+        if q.cara == 'frente':
+            return mez(borde if borde is not None else fuera, dentro, ((np.abs(q.a) < marco) & (q.b > techo)) * 1.0)
+        return fuera
+    return capa(f, .04)
+
+
+def orejas(x, y, z, forma, giro, abre=0):
+    return [P('right_ear', (-x, y, z), (0, abre, -giro), cajas=forma(-1)), P('left_ear', (x, y, z), (0, -abre, giro), cajas=forma(1))]
+
+
+def hocico(color, nariz, linea, ancho=1.0, alto=1.0, boca=True):
+    """Morro con la nariz pintada arriba de la cara de delante y la raya de la boca."""
+    def f(q):
+        c = np.broadcast_to(color(q) if callable(color) else color, q.X.shape + (3,)).astype(float)
+        r = np.abs(q.x)
+        y = (q.j + .5) / escultor.K
+        if q.cara == 'frente':
+            c = mez(c, nariz, ((r < ancho) & (y < alto)) * 1.0)
+            if boca:
+                c = mez(c, linea, ((r < .5) & (y >= alto) & (q.j < q.h - 1)) * .22 + ((q.j == q.h - 1) & (np.abs(q.a) < .8)) * .42)
+        elif q.cara == 'arriba':
+            c = mez(c, nariz * 1.12, ((r < ancho) & (q.j == q.h - 1)) * 1.0)
+        elif q.cara in ('lado_a', 'lado_b') and boca:
+            c = mez(c, linea, ((q.j == q.h - 1) & (q.c < .3)) * .35)
+        return c
+    return capa(f, .04)
+
+
+def boca(color):
+    return capa(lambda q: hx('a8504e') if q.cara == 'arriba' else color, .04)
+
+
+def cuatro(del_, tras, xd, xt):
+    return [del_('right_front_leg', -xd), del_('left_front_leg', xd), tras('right_hind_leg', -xt), tras('left_hind_leg', xt)]
+
+
+def paleta(base, tipos, semilla):
+    t = dict(base, **tipos[semilla // 13])
+    return t, {k: hx(v) for k, v in t.items()}
