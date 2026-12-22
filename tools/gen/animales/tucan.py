@@ -199,8 +199,8 @@ def modelo():
         C((-1, -4.2, 0), (2, 1, 2), cabeza_p),                      # plumas de la nuca
         C((-1.5, -1.5, -0.5), (3, 4, 2.5), cabeza_p),               # cuello: une la cabeza con el pecho
     ], hijos=[P('beak', (0, -0.5, -3), (2, 0, 0), cajas=[
-        C((-1, -2, -5), (2, 4, 5), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
-    ], hijos=[P('tip', (0, 0, -5), (5, 0, 0), cajas=[
+        C((-1, -2, -4), (2, 4, 4), pico_f(0.0, 0.58)),              # base del pico: alto y estrecho
+    ], hijos=[P('tip', (0, 0, -4), (5, 0, 0), cajas=[
         C((-1, -1.7, -3), (2, 3, 3), pico_f(0.58, 0.88)),      # punta, algo curvada hacia abajo
         C((-0.5, -1.2, -4), (1, 2, 1), pico_f(0.88, 1.0)),
         C((-0.5, 1.0, -2.8), (1, 1, 2.8), pico_f(0.6, 0.9)),               # mandíbula inferior

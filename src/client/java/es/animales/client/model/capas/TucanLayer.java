@@ -26,11 +26,11 @@ public final class TucanLayer {
 			PartPose.offsetAndRotation(0.0F, -1.0F, 4.5F, 0.4363F, 0.0F, 0.0F));
 		PartDefinition p3 = p1.addOrReplaceChild("right_wing", CubeListBuilder.create()
 				.texOffs(20, 0).addBox(-1.0F, 0.0F, 0.0F, 1.0F, 4.0F, 6.0F)
-				.texOffs(32, 10).addBox(-1.0F, 1.0F, 6.0F, 1.0F, 3.0F, 4.0F),
+				.texOffs(30, 10).addBox(-1.0F, 1.0F, 6.0F, 1.0F, 3.0F, 4.0F),
 			PartPose.offsetAndRotation(-2.5F, -2.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p4 = p1.addOrReplaceChild("left_wing", CubeListBuilder.create()
 				.texOffs(20, 0).addBox(0.0F, 0.0F, 0.0F, 1.0F, 4.0F, 6.0F)
-				.texOffs(32, 10).addBox(0.0F, 1.0F, 6.0F, 1.0F, 3.0F, 4.0F),
+				.texOffs(30, 10).addBox(0.0F, 1.0F, 6.0F, 1.0F, 3.0F, 4.0F),
 			PartPose.offsetAndRotation(2.5F, -2.0F, -3.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p5 = root.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 10).addBox(-2.5F, -3.0F, -3.0F, 5.0F, 5.0F, 4.0F)
@@ -39,13 +39,13 @@ public final class TucanLayer {
 				.texOffs(52, 19).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 4.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 15.2F, -4.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p6 = p5.addOrReplaceChild("beak", CubeListBuilder.create()
-				.texOffs(18, 10).addBox(-1.0F, -2.0F, -5.0F, 2.0F, 4.0F, 5.0F),
+				.texOffs(18, 10).addBox(-1.0F, -2.0F, -4.0F, 2.0F, 4.0F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, -0.5F, -3.0F, 0.0349F, 0.0F, 0.0F));
 		PartDefinition p7 = p6.addOrReplaceChild("tip", CubeListBuilder.create()
 				.texOffs(0, 25).addBox(-1.0F, -1.7F, -3.0F, 2.0F, 3.0F, 3.0F)
 				.texOffs(40, 31).addBox(-0.5F, -1.2F, -4.0F, 1.0F, 2.0F, 1.0F)
 				.texOffs(28, 31).addBox(-0.5F, 1.0F, -2.8F, 1.0F, 1.0F, 2.0F),
-			PartPose.offsetAndRotation(0.0F, 0.0F, -5.0F, 0.0873F, 0.0F, 0.0F));
+			PartPose.offsetAndRotation(0.0F, 0.0F, -4.0F, 0.0873F, 0.0F, 0.0F));
 		PartDefinition p8 = root.addOrReplaceChild("right_leg", CubeListBuilder.create()
 				.texOffs(8, 31).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
 				.texOffs(34, 31).addBox(-1.0F, 2.5F, -1.8F, 1.0F, 1.0F, 2.0F)

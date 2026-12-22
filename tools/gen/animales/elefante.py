@@ -17,10 +17,10 @@ BLANCO = hx('fbf6ea')
 def piel(dir='h', dens=0.22):
     def f(p, cara, r):
         base = GRIS_OS if cara == 'abajo' else GRIS
-        mechones(p, r, base, dens=0.05, largo=1, sombra=0.08, luz=0.07)
+        mechones(p, r, base, dens=0.025, largo=1, sombra=0.06, luz=0.05)
         u, v, w, h = r
         if cara not in ('arriba', 'abajo'):   # arrugas: pliegues cortos y sueltos, con su brillo debajo
-            for _ in range(int(w * h * dens / 6) + 1):
+            for _ in range(int(w * h * dens / 14) + 1):
                 x, y = u + p.rng.randrange(w), v + p.rng.randrange(h)
                 for k in range(p.rng.randrange(2, 5)):
                     if x + k < u + w:
