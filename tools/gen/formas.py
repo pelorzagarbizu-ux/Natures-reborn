@@ -275,7 +275,56 @@ def capibara(r):
     cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
 
 
-TANDA = {f.__name__: f for f in (alce, okapi, tapir, nu, gacela, cabra_montes, yak, chimpance, orangutan, capibara,
+def caracal(r):
+    felino(r); gorguera(r, 1, 2)
+
+
+def serval(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def leopardo_nieves(r):
+    cuerpo(r, 2, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 3)
+
+
+def lobo_crin(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def perro_salvaje(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def fenec(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def mapache(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def tejon(r):
+    cuerpo(r, 2, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+def panda_rojo(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1); gorguera(r, 1, 2)
+
+
+def koala(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
+
+
+def wombat(r):
+    cuerpo(r, 2, 1); patas(r, 1); cabeza(r, 2, 1); orejas(r, 1)
+
+
+def coati(r):
+    cuerpo(r, 1, 1); patas(r, 1); cabeza(r, 1, 1); orejas(r, 1)
+
+
+TANDA = {f.__name__: f for f in (caracal, serval, leopardo_nieves, lobo_crin, perro_salvaje, fenec, mapache, tejon,
+                                 panda_rojo, koala, wombat, coati, alce, okapi, tapir, nu, gacela, cabra_montes, yak, chimpance, orangutan, capibara,
                                  leopardo, guepardo, jaguar, puma, lince, hiena, gorila, bufalo, bisonte, reno,
                                  ciervo, lobo_artico, lobo_iberico, oso_pardo, oso_polar, oso_negro, tigre, jirafa,
                                  cebra, jabali, hipopotamo, rinoceronte)}
