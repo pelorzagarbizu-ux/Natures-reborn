@@ -113,7 +113,7 @@ def cervido(r, pecho=True):
 
 
 def lobo(r):
-    cuerpo(r, 1, 1); patas(r, 1, 2); cabeza(r, 1, 1); gorguera(r, 1, 2); orejas(r, 1)
+    cuerpo(r, 1, 1); patas(r, 1, 1); cabeza(r, 1, 1); gorguera(r, 1, 2)
 
 
 def ciervo(r):
