@@ -157,7 +157,7 @@ public class RevisionTest implements FabricClientGameTest {
 			if (puesta[0] != k) {
 				break;
 			}
-			ctx.waitTicks(28);
+			ctx.waitTicks(38);
 			ctx.takeScreenshot(id + "-a" + k);
 			server.runOnServer(s -> {
 				if (caja[0] instanceof AnimalBase a) {
@@ -165,6 +165,31 @@ public class RevisionTest implements FabricClientGameTest {
 				}
 			});
 			ctx.waitTicks(4);
+		}
+		if ("1".equals(System.getenv("REVISION_AVES"))) {   // además: animaciones especiales, ataque y cría
+			for (int k = 0; k < 4; k++) {
+				final int kk = k;
+				ctx.waitTicks(16);
+				server.runOnServer(s -> {
+					if (caja[0] instanceof AnimalBase a) {
+						if (kk == 3) {
+							a.level().broadcastEntityEvent(a, (byte) 4);
+						} else {
+							a.animacionEspecial(kk);
+						}
+					}
+				});
+				ctx.waitTicks(kk == 3 ? 6 : 14);
+				ctx.takeScreenshot(id + (kk == 3 ? "-ataque" : "-e" + kk));
+				ctx.waitTicks(kk == 3 ? 10 : 60);
+			}
+			server.runOnServer(s -> {
+				if (caja[0] instanceof net.minecraft.world.entity.AgeableMob a) {
+					a.setBaby(true);
+				}
+			});
+			ctx.waitTicks(12);
+			ctx.takeScreenshot(id + "-cria");
 		}
 		server.runOnServer(s -> {
 			if (caja[0] != null) {
