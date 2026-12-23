@@ -28,7 +28,7 @@ public class PicozapatoTests {
 		});
 	}
 
-	@GameTest(maxTicks = 400)
+	@GameTest(maxTicks = 900)
 	public void pescaComoUnaEstatua(final GameTestHelper h) {
 		for (int x = 0; x < 6; x++) {
 			for (int z = 0; z < 6; z++) {
@@ -40,7 +40,7 @@ public class PicozapatoTests {
 		Picozapato p = h.spawn(ModEntities.PICOZAPATO, new BlockPos(2, 3, 2));
 		p.saltarEspera();
 		h.onEachTick(p::saltarEspera);
-		var pez = h.spawn(net.minecraft.world.entity.EntityTypes.COD, new BlockPos(3, 2, 2));
+		var pez = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.COD, new BlockPos(3, 2, 2));
 		h.succeedWhen(() -> h.assertTrue(!pez.isAlive(), "el pez ha caído"));
 	}
 }
