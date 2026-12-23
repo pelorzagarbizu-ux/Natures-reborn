@@ -41,6 +41,16 @@ ANIMALES = {
     'gibon': ('Gibón', 'Gibbon', '22201e', 'f0ece0', []),
     'manati': ('Manatí', 'Manatee', '8c8a84', 'b4b0a4', []),
     'leon_marino': ('León marino', 'Sea Lion', '6a4a32', '8a6a4c', []),
+    'buey_almizclero': ('Buey almizclero', 'Musk Ox', '4a3426', 'b8a482', [('lana_yak', 1, 3, 1), ('minecraft:beef', 1, 3, 1)]),
+    'facoquero': ('Facóquero', 'Warthog', '86766a', '8a5630', [('carne_jabali', 1, 2, 1), ('colmillo_jabali', 0, 1, 1)]),
+    'gloton': ('Glotón', 'Wolverine', '3c281c', 'c09a66', [('minecraft:leather', 0, 1, 1)]),
+    'manul': ('Manul', "Pallas's Cat", 'a89e8c', '4a4238', []),
+    'gineta': ('Gineta', 'Common Genet', 'c0aa86', '2a1e16', []),
+    'orix': ('Órix', 'Oryx', 'b0a294', '1c1614', [('carne_ciervo', 1, 2, 1), ('minecraft:leather', 0, 2, 1)]),
+    'tarsio': ('Tarsio', 'Tarsier', '9a7c60', 'e0861c', []),
+    'lagarto_gorguera': ('Lagarto de gorguera', 'Frilled Lizard', '9a8468', 'c85a2a', []),
+    'dragon_barbudo': ('Dragón barbudo', 'Bearded Dragon', 'c49a64', '5a4a3c', []),
+    'tortuga_caiman': ('Tortuga caimán', 'Alligator Snapping Turtle', '4e4430', 'f07a88', [('trozo_caparazon', 1, 2, 1)]),
     # --ANIMALES--
 }
 
@@ -93,6 +103,16 @@ CUADERNO = {
     'gibon': ('Selvas y junglas de bambú', 'Frutas, hojas e insectos', 'Pacífico, ágil', 'Negro de manos blancas, canela, plateado o blanco crema (raro). Canta, se despioja, mueve las orejas, mastica, se rasca, se estira y se cuelga.'),
     'manati': ('Océanos cálidos', 'Algas y hierbas marinas', 'Pacífico, lento', 'Gris del Caribe, pardo amazónico de vientre claro, cubierto de algas (verdoso) o albino (raro). Pasta, respira, se estira, rueda, descansa y se rasca con la aleta.'),
     'leon_marino': ('Costas y playas', 'Peces', 'Pacífico, juguetón', 'Pardo, oscuro de crin clara, dorado o crema (raro). Ladra, se estira, se rasca, se sacude, descansa y se yergue.'),
+    'buey_almizclero': ('Llanuras y taigas nevadas', 'Trigo y bayas', 'Neutral, en manada', 'Si asoma un cazador, los adultos cierran un círculo con las crías dentro y los cuernos hacia fuera. No te acerques al corro.'),
+    'facoquero': ('Sabanas', 'Zanahorias, patatas y raíces', 'Neutral', 'Come de rodillas, se baña en barro y corre con la cola tiesa como una antena. De los leones huye; a los demás les planta los colmillos.'),
+    'gloton': ('Taigas', 'Carne', 'Neutral, sin miedo a nada', 'Pesa poco, pero se enfrenta a ciervos y hasta a lobos y osos. A menudo son ellos los que se marchan.'),
+    'manul': ('Montañas y praderas altas', 'Conejo y pollo', 'Pacífico y gruñón', 'No corre bien, así que se aplasta contra el suelo y se queda quieto como una piedra. Acércate agachado o con comida, o te bufará.'),
+    'gineta': ('Bosques', 'Ratas, pollo y bayas', 'Pacífica, domesticable', 'Trepa a los troncos, marca su territorio haciendo el pino y caza ratas y lepismas. Domestícala con conejo crudo.'),
+    'orix': ('Desiertos', 'Trigo y cactus', 'Neutral, en grupo', 'Vive en pleno desierto. Quien lo ataca de cerca se pincha con sus dos espadas, y el grupo entero sale en su defensa.'),
+    'tarsio': ('Selvas', 'Grillos y ojos de araña', 'Pacífico, nocturno', 'Cada ojo es tan grande como su cerebro. Gira la cabeza casi del todo y de noche salta de tronco en tronco.'),
+    'lagarto_gorguera': ('Sabanas', 'Grillos y gusanos', 'Pacífico, teatrero', 'Si lo asustas abre el paraguas del cuello y sisea; si no te lo crees, huye a dos patas.'),
+    'dragon_barbudo': ('Desiertos y badlands', 'Grillos, gusanos y dientes de león', 'Pacífico, domesticable', 'Saluda con la mano a quien se acerca. Domestícalo con grillos y se subirá a tu hombro (agáchate con la mano vacía).'),
+    'tortuga_caiman': ('Pantanos y manglares', 'Peces', 'Neutral, muy paciente', 'Se tumba en el fondo con la boca abierta y mueve el gusanito rosa de su lengua. El pez que pica no vuelve.'),
     # --CUADERNO--
 }
 
@@ -136,5 +156,15 @@ CUADERNO_EN = {
     'gibon': ('Jungles and bamboo jungles', 'Fruit, leaves and insects', 'Passive, agile', 'Black with white hands, cinnamon, silver or cream white (rare). It sings, grooms, wiggles its ears, chews, scratches, stretches and hangs.'),
     'manati': ('Warm oceans', 'Seagrass and kelp', 'Passive, slow', 'Caribbean grey, brown Amazonian with a pale belly, algae-covered (greenish) or albino (rare). It grazes, breathes, stretches, rolls, rests and scratches with a flipper.'),
     'leon_marino': ('Coasts and beaches', 'Fish', 'Passive, playful', 'Brown, dark with a pale mane, golden or cream (rare). It barks, stretches, scratches, shakes, rests and rears up.'),
+    'buey_almizclero': ('Snowy plains and taigas', 'Wheat and berries', 'Neutral, in herds', 'When a hunter shows up, the adults form a ring with the calves inside and their horns outwards. Keep away from it.'),
+    'facoquero': ('Savannas', 'Carrots, potatoes and roots', 'Neutral', 'It kneels to eat, bathes in mud and runs with its tail up like an aerial. It flees from lions and faces everything else.'),
+    'gloton': ('Taigas', 'Meat', 'Neutral and fearless', 'Light but fierce: it takes on deer and even wolves and bears. Quite often they are the ones who leave.'),
+    'manul': ('Mountains and high meadows', 'Rabbit and chicken', 'Passive and grumpy', 'A poor runner, so it flattens itself and stays still as a stone. Sneak up or bring food, or it will hiss at you.'),
+    'gineta': ('Forests', 'Rats, chicken and berries', 'Passive, tameable', 'It climbs trunks, marks its territory with a handstand and hunts rats and silverfish. Tame it with raw rabbit.'),
+    'orix': ('Deserts', 'Wheat and cactus', 'Neutral, in groups', 'At home in the open desert. Whoever hits it up close gets stabbed by its two swords, and the whole group joins in.'),
+    'tarsio': ('Jungles', 'Crickets and spider eyes', 'Passive, nocturnal', 'Each eye is as big as its brain. It turns its head almost all the way round and leaps from trunk to trunk at night.'),
+    'lagarto_gorguera': ('Savannas', 'Crickets and worms', 'Passive, dramatic', 'Startle it and it pops open its neck umbrella and hisses; if you do not buy it, it runs off on two legs.'),
+    'dragon_barbudo': ('Deserts and badlands', 'Crickets, worms and dandelions', 'Passive, tameable', 'It waves at anyone who comes close. Tame it with crickets and it will ride on your shoulder (sneak with an empty hand).'),
+    'tortuga_caiman': ('Swamps and mangroves', 'Fish', 'Neutral, very patient', 'It lies on the bottom with its mouth open, wiggling the pink worm on its tongue. The fish that bites never comes back.'),
     # --CUADERNO_EN--
 }

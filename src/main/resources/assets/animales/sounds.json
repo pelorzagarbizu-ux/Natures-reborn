@@ -3483,5 +3483,289 @@
     "sounds": [
       "animales:grillo_cueva/muerte1"
     ]
+  },
+  "entity.buey_almizclero.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:buey_almizclero/voz1",
+      "animales:buey_almizclero/voz2",
+      "animales:buey_almizclero/voz3"
+    ]
+  },
+  "entity.buey_almizclero.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:buey_almizclero/grito1",
+      "animales:buey_almizclero/grito2"
+    ]
+  },
+  "entity.buey_almizclero.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:buey_almizclero/dano1"
+    ]
+  },
+  "entity.buey_almizclero.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:buey_almizclero/muerte1"
+    ]
+  },
+  "entity.buey_almizclero.bajo": {
+    "subtitle": "subtitles.animales.bajo",
+    "sounds": [
+      "animales:buey_almizclero/bajo1"
+    ]
+  },
+  "entity.facoquero.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:facoquero/voz1",
+      "animales:facoquero/voz2",
+      "animales:facoquero/voz3"
+    ]
+  },
+  "entity.facoquero.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:facoquero/grito1",
+      "animales:facoquero/grito2"
+    ]
+  },
+  "entity.facoquero.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:facoquero/dano1"
+    ]
+  },
+  "entity.facoquero.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:facoquero/muerte1"
+    ]
+  },
+  "entity.gloton.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:gloton/voz1",
+      "animales:gloton/voz2",
+      "animales:gloton/voz3"
+    ]
+  },
+  "entity.gloton.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:gloton/grito1",
+      "animales:gloton/grito2"
+    ]
+  },
+  "entity.gloton.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:gloton/dano1"
+    ]
+  },
+  "entity.gloton.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:gloton/muerte1"
+    ]
+  },
+  "entity.gloton.bajo": {
+    "subtitle": "subtitles.animales.bajo",
+    "sounds": [
+      "animales:gloton/bajo1"
+    ]
+  },
+  "entity.manul.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:manul/voz1",
+      "animales:manul/voz2",
+      "animales:manul/voz3"
+    ]
+  },
+  "entity.manul.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:manul/grito1",
+      "animales:manul/grito2"
+    ]
+  },
+  "entity.manul.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:manul/dano1"
+    ]
+  },
+  "entity.manul.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:manul/muerte1"
+    ]
+  },
+  "entity.gineta.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:gineta/voz1",
+      "animales:gineta/voz2",
+      "animales:gineta/voz3"
+    ]
+  },
+  "entity.gineta.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:gineta/grito1",
+      "animales:gineta/grito2"
+    ]
+  },
+  "entity.gineta.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:gineta/dano1"
+    ]
+  },
+  "entity.gineta.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:gineta/muerte1"
+    ]
+  },
+  "entity.orix.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:orix/voz1",
+      "animales:orix/voz2",
+      "animales:orix/voz3"
+    ]
+  },
+  "entity.orix.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:orix/grito1"
+    ]
+  },
+  "entity.orix.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:orix/dano1"
+    ]
+  },
+  "entity.orix.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:orix/muerte1"
+    ]
+  },
+  "entity.tarsio.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:tarsio/voz1",
+      "animales:tarsio/voz2",
+      "animales:tarsio/voz3"
+    ]
+  },
+  "entity.tarsio.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:tarsio/grito1",
+      "animales:tarsio/grito2"
+    ]
+  },
+  "entity.tarsio.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:tarsio/dano1"
+    ]
+  },
+  "entity.tarsio.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:tarsio/muerte1"
+    ]
+  },
+  "entity.lagarto_gorguera.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:lagarto_gorguera/voz1",
+      "animales:lagarto_gorguera/voz2"
+    ]
+  },
+  "entity.lagarto_gorguera.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:lagarto_gorguera/grito1"
+    ]
+  },
+  "entity.lagarto_gorguera.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:lagarto_gorguera/dano1",
+      "animales:lagarto_gorguera/dano2"
+    ]
+  },
+  "entity.lagarto_gorguera.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:lagarto_gorguera/muerte1"
+    ]
+  },
+  "entity.dragon_barbudo.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:dragon_barbudo/voz1",
+      "animales:dragon_barbudo/voz2"
+    ]
+  },
+  "entity.dragon_barbudo.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:dragon_barbudo/grito1"
+    ]
+  },
+  "entity.dragon_barbudo.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:dragon_barbudo/dano1",
+      "animales:dragon_barbudo/dano2"
+    ]
+  },
+  "entity.dragon_barbudo.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:dragon_barbudo/muerte1"
+    ]
+  },
+  "entity.tortuga_caiman.voz": {
+    "subtitle": "subtitles.animales.voz",
+    "sounds": [
+      "animales:tortuga_caiman/voz1",
+      "animales:tortuga_caiman/voz2"
+    ]
+  },
+  "entity.tortuga_caiman.grito": {
+    "subtitle": "subtitles.animales.grito",
+    "sounds": [
+      "animales:tortuga_caiman/grito1",
+      "animales:tortuga_caiman/grito2"
+    ]
+  },
+  "entity.tortuga_caiman.dano": {
+    "subtitle": "subtitles.animales.dano",
+    "sounds": [
+      "animales:tortuga_caiman/dano1"
+    ]
+  },
+  "entity.tortuga_caiman.muerte": {
+    "subtitle": "subtitles.animales.muerte",
+    "sounds": [
+      "animales:tortuga_caiman/muerte1"
+    ]
+  },
+  "entity.tortuga_caiman.bajo": {
+    "subtitle": "subtitles.animales.bajo",
+    "sounds": [
+      "animales:tortuga_caiman/bajo1"
+    ]
   }
 }

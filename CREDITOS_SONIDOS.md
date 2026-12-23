@@ -10,9 +10,9 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | aguila | [Haliaeetus leucocephalus — sonido 1771046](https://www.inaturalist.org/observations/339186324) | Robert Brewer | CC BY 4.0 |
 | alce | [Moose Call](https://soundbible.com/1225-Moose-Call.html) | fws.gov | Dominio público |
 | alce | [Moose](https://soundbible.com/1227-Moose.html) | fws.gov | Dominio público |
-| alce, gacela, okapi, reno | [Alces alces — sonido 1125768](https://www.inaturalist.org/observations/228107348) | Linda Lötjönen | CC BY 4.0 |
-| anaconda, arana_ciega, cecilia, ciempies_gigante, cobra, culebra_cuevas, escorpion, serpiente | [Pituophis catenifer sayi — sonido 1945073](https://www.inaturalist.org/observations/360761247) | ayden | CC BY 4.0 |
-| anaconda, avestruz, camaleon, cecilia, chuckwalla, cisne, cocodrilo, equidna, iguana_marina, komodo, monstruo_gila, oso_hormiguero, pangolin, serpiente, tortuga_gigante, varano_roca | [Alligator Hissing](https://soundbible.com/233-Alligator-Hissing.html) | fws.gov | Dominio público |
+| alce, gacela, okapi, orix, reno | [Alces alces — sonido 1125768](https://www.inaturalist.org/observations/228107348) | Linda Lötjönen | CC BY 4.0 |
+| anaconda, arana_ciega, cecilia, ciempies_gigante, cobra, culebra_cuevas, escorpion, lagarto_gorguera, serpiente | [Pituophis catenifer sayi — sonido 1945073](https://www.inaturalist.org/observations/360761247) | ayden | CC BY 4.0 |
+| anaconda, avestruz, camaleon, cecilia, chuckwalla, cisne, cocodrilo, dragon_barbudo, equidna, iguana_marina, komodo, lagarto_gorguera, monstruo_gila, oso_hormiguero, pangolin, serpiente, tortuga_caiman, tortuga_gigante, varano_roca | [Alligator Hissing](https://soundbible.com/233-Alligator-Hissing.html) | fws.gov | Dominio público |
 | arana_ciega, cangrejo, ciempies_gigante, escorpion | [Alpheidae — sonido 657700](https://www.inaturalist.org/observations/156839631) | Malaika Mathew Chawla | CC BY 4.0 |
 | arana_ciega, cangrejo, escorpion | [Alpheidae — sonido 665281](https://www.inaturalist.org/observations/157691288) | Jade Fortnash | CC0 |
 | ardilla, liebre_artica | [Sciurus carolinensis — sonido 1737685](https://www.inaturalist.org/observations/334209495) | Elena Obradović | CC BY 4.0 |
@@ -20,7 +20,9 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | avestruz, casuario | [Dromaius novaehollandiae — sonido 781925](https://www.inaturalist.org/observations/175847918) | gsexauer | CC0 |
 | ballena | [Humpback whale feeding call](https://www.nps.gov/glba/learn/nature/soundclips.htm) | National Park Service, Glacier Bay (NPS / C. Gabriele) | Dominio público |
 | ballena | [Megaptera novaeangliae — sonido 155021](https://www.inaturalist.org/observations/66985486) | Alberto Alcalá | CC BY-SA 4.0 |
-| bisonte, bufalo, rinoceronte, yak | [Bos bison — sonido 2125578](https://www.inaturalist.org/observations/392647177) | Cody Stricker | CC BY 4.0 |
+| bisonte, buey_almizclero, bufalo, rinoceronte, yak | [Bos bison — sonido 2125578](https://www.inaturalist.org/observations/392647177) | Cody Stricker | CC BY 4.0 |
+| buey_almizclero, cerdo_hormiguero, facoquero, jabali, rinoceronte, wombat, yak | [Sus scrofa — sonido 1115594](https://www.inaturalist.org/observations/226247249) | Stuart Fisher | CC BY 4.0 |
+| buey_almizclero, gacela, nu, okapi, orix | [Connochaetes taurinus mearnsi — sonido 2118158](https://www.inaturalist.org/observations/391056098) | Jono | CC BY 4.0 |
 | bufalo, nu | [Connochaetes gnou — sonido 1837527](https://www.inaturalist.org/observations/346963029) | le0p0ld_d | CC BY 4.0 |
 | buho | [Bubo bubo — sonido 1308338](https://www.inaturalist.org/observations/261889982) | Céline | CC BY 4.0 |
 | buho, guacharo | [Tyto furcata punctatissima — sonido 1268995](https://www.inaturalist.org/observations/255396785) | Adam Jackson | CC0 |
@@ -30,17 +32,16 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | cabra_montes | [Rupicapra rupicapra — sonido 25134](https://www.inaturalist.org/observations/15486090) | Philipp Pavelka | CC BY 4.0 |
 | capibara, cerdo_hormiguero, wombat | [Hydrochoerus hydrochaeris — sonido 288393](https://www.inaturalist.org/observations/90187694) | Stan Rullman | CC BY 4.0 |
 | capibara, wombat | [Hydrochoerus hydrochaeris — sonido 2008780](https://www.inaturalist.org/observations/369492429) | Nicolas Olejnik | CC BY 4.0 |
-| caracal, leopardo_nieves, puma, serval | [Puma concolor — sonido 1189983](https://www.inaturalist.org/observations/238981410) | Martin Mortensen | CC BY 4.0 |
+| caracal, gineta, leopardo_nieves, manul, puma, serval | [Puma concolor — sonido 1189983](https://www.inaturalist.org/observations/238981410) | Martin Mortensen | CC BY 4.0 |
+| caracal, lince, manul, serval | [Lynx rufus — sonido 56059](https://www.inaturalist.org/observations/38076846) | Thomas Koffel | CC BY 4.0 |
 | caracal, lince, serval | [Lynx lynx — sonido 1810241](https://www.inaturalist.org/observations/343477386) | Aurelijus Narbutas | CC BY 4.0 |
-| caracal, lince, serval | [Lynx rufus — sonido 56059](https://www.inaturalist.org/observations/38076846) | Thomas Koffel | CC BY 4.0 |
 | caracal, puma, serval | [Puma concolor couguar — sonido 106462](https://www.inaturalist.org/observations/49405380) | Logan J.L. Bradley | CC BY 4.0 |
 | castor | [Myocastor coypus — sonido 871394](https://www.inaturalist.org/observations/195861598) | Yves Bas | CC BY 4.0 |
 | castor | [Myocastor coypus — sonido 927480](https://www.inaturalist.org/observations/202310211) | Yves Bas | CC BY 4.0 |
 | casuario | [Casuarius casuarius — sonido 2140123](https://www.inaturalist.org/observations/395748186) | Richard Littauer | CC BY 4.0 |
 | cebra | [Equus quagga — sonido 1547380](https://www.inaturalist.org/observations/293825875) | Anónimo (iNaturalist) | CC0 1.0 |
-| cerdo_hormiguero, demonio_tasmania, mofeta, oso_hormiguero, tejon, tejon_miel, wombat | [Meles meles — sonido 1289270](https://www.inaturalist.org/observations/259048051) | Anónimo (iNaturalist) | CC0 1.0 |
+| cerdo_hormiguero, demonio_tasmania, gloton, mofeta, oso_hormiguero, tejon, tejon_miel, wombat | [Meles meles — sonido 1289270](https://www.inaturalist.org/observations/259048051) | Anónimo (iNaturalist) | CC0 1.0 |
 | cerdo_hormiguero, equidna, oso_hormiguero, pangolin, topo_nariz_estrellada | [Myrmecophaga tridactyla — sonido 1299606](https://www.inaturalist.org/observations/260551679) | Martha Lucia Ortiz-Moreno | CC BY 4.0 |
-| cerdo_hormiguero, jabali, rinoceronte, wombat, yak | [Sus scrofa — sonido 1115594](https://www.inaturalist.org/observations/226247249) | Stuart Fisher | CC BY 4.0 |
 | chimpance, gorila, lemur, orangutan | [Pan troglodytes — sonido 1242644](https://www.inaturalist.org/observations/250108651) | Elliot Greiner | CC BY 4.0 |
 | chimpance, gorila, lemur, orangutan, suricata | [Pan troglodytes — sonido 1686746](https://www.inaturalist.org/observations/325001961) | Allan Harris | CC0 1.0 |
 | ciempies_gigante, escorpion, puercoespin, serpiente | [Rattlesnake Rattle](https://soundbible.com/237-Rattlesnake-Rattle.html) | fws.gov | Dominio público |
@@ -51,15 +52,15 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | cisne | [Cygnus buccinator — sonido 2196860](https://www.inaturalist.org/observations/408380392) | Sean Frey | CC BY 4.0 |
 | cisne | [Cygnus cygnus — sonido 1438143](https://www.inaturalist.org/observations/278167069) | Andrejus Gaidamavičius | CC BY 4.0 |
 | cisne | [Cygnus cygnus — sonido 1793739](https://www.inaturalist.org/observations/341566832) | Andrejus Gaidamavičius | CC BY 4.0 |
-| coati, demonio_tasmania, lemur, mapache, mofeta, tejon, tejon_miel | [Raccoon](https://soundbible.com/1853-Raccoon.html) | J Dawg | CC BY 3.0 |
-| coati, lemur, numbat | [Nasua narica — sonido 73444](https://www.inaturalist.org/observations/6434549) | Donají Graham | CC0 1.0 |
+| coati, demonio_tasmania, gineta, gloton, lemur, mapache, mofeta, tejon, tejon_miel | [Raccoon](https://soundbible.com/1853-Raccoon.html) | J Dawg | CC BY 3.0 |
+| coati, gineta, lemur, numbat, tarsio | [Nasua narica — sonido 73444](https://www.inaturalist.org/observations/6434549) | Donají Graham | CC0 1.0 |
 | cocodrilo | [Alligator bellow](https://commons.wikimedia.org/wiki/File:Alligatorbellow1.ogg) | U.S. Fish and Wildlife Service | Dominio público |
-| cocodrilo, komodo | [Alligator Crocodile Growl](https://soundbible.com/560-Alligator-Crocodile-Growl.html) | Mike Koenig | CC BY 3.0 |
+| cocodrilo, komodo, tortuga_caiman | [Alligator Crocodile Growl](https://soundbible.com/560-Alligator-Crocodile-Growl.html) | Mike Koenig | CC BY 3.0 |
 | colibri | [Calypte anna — sonido 32005](https://www.inaturalist.org/observations/21072062) | Rudyard | CC0 |
 | colibri | [Calypte anna — sonido 1365724](https://www.inaturalist.org/observations/269170107) | Brian Starzomski | CC0 |
 | condor | [Coragyps atratus — sonido 2164868](https://www.inaturalist.org/observations/401399454) | Marcello Mastroianni Albuquerque Araújo | CC BY 4.0 |
 | condor | [Gyps fulvus — sonido 2026856](https://www.inaturalist.org/observations/372596921) | Yves Bas | CC BY 4.0 |
-| demonio_tasmania, huron, tejon_miel | [Neogale vison — sonido 2205762](https://www.inaturalist.org/observations/410169853) | Cam Mackinnon | CC BY 4.0 |
+| demonio_tasmania, gloton, huron, tarsio, tejon_miel | [Neogale vison — sonido 2205762](https://www.inaturalist.org/observations/410169853) | Cam Mackinnon | CC BY 4.0 |
 | demonio_tasmania, leopardo_nieves, puma | [Puma concolor — sonido 31044](https://www.inaturalist.org/observations/20220193) | José Garrido | CC BY 4.0 |
 | elefante | [Loxodonta africana — sonido 103908](https://www.inaturalist.org/observations/48825579) | Tuoichen | CC BY 4.0 |
 | elefante | [Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | தகவலுழவன் (Info-farmer) | CC0 1.0 |
@@ -68,17 +69,19 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | equidna, musarana_cueva, ornitorrinco, perezoso, rata_monte, rata_topo_desnuda, topo_nariz_estrellada | [Guinea Pig](https://soundbible.com/2144-Guinea-Pig.html) | Daniel Simon | CC BY 3.0 |
 | erizo | [Erinaceus europaeus — sonido 1566128](https://www.inaturalist.org/observations/297413268) | Mathew Robinson | CC0 |
 | erizo | [Erinaceus europaeus — sonido 1985633](https://www.inaturalist.org/observations/366082636) | j_bur | CC0 |
+| facoquero, jabali | [Sus scrofa — sonido 449664](https://www.inaturalist.org/observations/118517713) | Anónimo (iNaturalist) | CC0 1.0 |
 | fenec, perro_salvaje | [Vulpes vulpes — sonido 133868](https://www.inaturalist.org/observations/58209632) | Claudia Schipp | CC0 1.0 |
 | fenec, perro_salvaje | [Vulpes vulpes — sonido 1323421](https://www.inaturalist.org/observations/263952120) | Ghostomelon | CC BY 4.0 |
 | flamenco | [Phoenicopterus roseus — sonido 1690066](https://www.inaturalist.org/observations/325698139) | Mateusz Bronikowski | CC BY 4.0 |
 | foca | [Halichoerus grypus — sonido 1285833](https://www.inaturalist.org/observations/258494470) | Valentin Moser | CC BY 4.0 |
 | foca, morsa | [Seal Call Zoo](https://soundbible.com/142-Seal-Call-Zoo.html) | Mike Koenig | CC BY 3.0 |
 | frailecillo | [Fratercula arctica — sonido 742086](https://www.inaturalist.org/observations/167903634) | Steve Lawson | CC BY 4.0 |
-| gacela, nu, okapi | [Connochaetes taurinus mearnsi — sonido 2118158](https://www.inaturalist.org/observations/391056098) | Jono | CC BY 4.0 |
 | geco_cueva, geco_leopardo, geco_tokay | [Gekko gecko — sonido 943482](https://www.inaturalist.org/observations/204349934) | Gerard Chartier | CC BY 4.0 |
 | geco_tokay | [Gekko gecko — sonido 148865](https://www.inaturalist.org/observations/64921567) | Gerard Chartier | CC BY 4.0 |
 | geco_tokay | [Gekko gecko — sonido 148862](https://www.inaturalist.org/observations/64921563) | Gerard Chartier | CC BY 4.0 |
 | gibon, lemur, orangutan | [Hylobatidae — sonido 1741338](https://www.inaturalist.org/observations/334750821) | abotto | CC BY 4.0 |
+| gineta, manul | [Felis catus — sonido 1805243](https://www.inaturalist.org/observations/342887103) | Miyrumiyru | CC0 |
+| gloton, tejon_miel | [Ursus americanus — sonido 722623](https://www.inaturalist.org/observations/165140438) | Jared Shorma | CC BY 4.0 |
 | gorila, oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar](https://soundbible.com/241-Bear-Growl-And-Roar.html) | fws.gov | Dominio público |
 | gorila, oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar 2](https://soundbible.com/242-Bear-Growl-And-Roar-2.html) | fws.gov | Dominio público |
 | grillo_cueva | [Gryllus bimaculatus — sonido 172855](https://www.inaturalist.org/observations/71325017) | Stuart Fisher | CC BY 4.0 |
@@ -93,7 +96,6 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | huron, numbat | [Mustela nigripes — sonido 981570](https://www.inaturalist.org/observations/209159542) | Juan Cruzado Cortés | CC BY 4.0 |
 | huron, numbat | [Mustela nigripes — sonido 981571](https://www.inaturalist.org/observations/209159542) | Juan Cruzado Cortés | CC BY 4.0 |
 | jabali | [Sus scrofa — sonido 1726840](https://www.inaturalist.org/observations/332453179) | Leon Haag-Fank | CC BY 4.0 |
-| jabali | [Sus scrofa — sonido 449664](https://www.inaturalist.org/observations/118517713) | Anónimo (iNaturalist) | CC0 1.0 |
 | jaguar, leon | [Lion Growling](https://soundbible.com/1483-Lion-Growling.html) | Mike Koenig | CC BY 3.0 |
 | jaguar, leon, leopardo | [Roaring Lion](https://soundbible.com/1272-Roaring-Lion.html) | Mike Koenig | CC BY 3.0 |
 | jaguar, leon, leopardo | [Growling Lion](https://soundbible.com/1415-Growling-Lion.html) | Mike Koenig | CC BY 3.0 |
@@ -163,6 +165,5 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | sapo_partero | [Alytes obstetricans — sonido 164362](https://www.inaturalist.org/observations/69618539) | Julia Moning | CC BY 4.0 |
 | sapo_partero | [Alytes obstetricans — sonido 1043677](https://www.inaturalist.org/observations/216416578) | Wouter Beukema | CC BY 4.0 |
 | sapo_partero | [Tiny Frog](https://soundbible.com/1335-Tiny-Frog.html) | snottyboy | CC BY 3.0 |
-| tejon_miel | [Ursus americanus — sonido 722623](https://www.inaturalist.org/observations/165140438) | Jared Shorma | CC BY 4.0 |
 | tortuga_gigante | [Testudines — sonido 1425859](https://www.inaturalist.org/observations/276619901) | Yannick Pochon | CC BY 4.0 |
 | tucan | [Ramphastos sulfuratus — sonido 1756628](https://www.inaturalist.org/observations/337111146) | keesgroenendijk | CC BY 4.0 |

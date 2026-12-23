@@ -435,6 +435,26 @@ public final class ModEntities {
 		EntityType.Builder.<es.animales.entity.FlechaAguila>of(es.animales.entity.FlechaAguila::new, MobCategory.MISC).noLootTable()
 			.sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build(CLAVE_FLECHA));
 
+	public static final EntityType<es.animales.entity.BueyAlmizclero> BUEY_ALMIZCLERO = animal("buey_almizclero", es.animales.entity.BueyAlmizclero::new, MobCategory.CREATURE, 1.5F, 1.5F, es.animales.entity.BueyAlmizclero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Facoquero> FACOQUERO = animal("facoquero", es.animales.entity.Facoquero::new, MobCategory.CREATURE, 0.95F, 0.95F, es.animales.entity.Facoquero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Gloton> GLOTON = animal("gloton", es.animales.entity.Gloton::new, MobCategory.CREATURE, 0.7F, 0.6F, es.animales.entity.Gloton::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Manul> MANUL = animal("manul", es.animales.entity.Manul::new, MobCategory.CREATURE, 0.6F, 0.55F, es.animales.entity.Manul::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Gineta> GINETA = animal("gineta", es.animales.entity.Gineta::new, MobCategory.CREATURE, 0.5F, 0.5F, es.animales.entity.Gineta::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Orix> ORIX = animal("orix", es.animales.entity.Orix::new, MobCategory.CREATURE, 0.95F, 1.5F, es.animales.entity.Orix::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Tarsio> TARSIO = animal("tarsio", es.animales.entity.Tarsio::new, MobCategory.CREATURE, 0.35F, 0.42F, es.animales.entity.Tarsio::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.LagartoGorguera> LAGARTO_GORGUERA = animal("lagarto_gorguera", es.animales.entity.LagartoGorguera::new, MobCategory.CREATURE, 0.5F, 0.4F, es.animales.entity.LagartoGorguera::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.DragonBarbudo> DRAGON_BARBUDO = animal("dragon_barbudo", es.animales.entity.DragonBarbudo::new, MobCategory.CREATURE, 0.5F, 0.3F, es.animales.entity.DragonBarbudo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.TortugaCaiman> TORTUGA_CAIMAN = animal("tortuga_caiman", es.animales.entity.TortugaCaiman::new, MobCategory.CREATURE, 1F, 0.6F, es.animales.entity.TortugaCaiman::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -473,6 +493,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), TORTUGA_CAIMAN, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS), DRAGON_BARBUDO, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), LAGARTO_GORGUERA, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), TARSIO, 4, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT), ORIX, 4, 2, 5);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.WOODED_BADLANDS), GINETA, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.GROVE), MANUL, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA), GLOTON, 2, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), FACOQUERO, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA), BUEY_ALMIZCLERO, 3, 3, 6);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)), ERIZO, 8, 1, 3);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), JABALI, 7, 2, 4);
 		aparece(BiomeSelectors.tag(BiomeTags.IS_JUNGLE), TIGRE, 2, 1, 1);

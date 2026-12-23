@@ -320,6 +320,19 @@ public abstract class AnimalBase extends TamableAnimal {
 	protected void guardarPropio(final ValueOutput out) {}
 	protected void leerPropio(final ValueInput in) {}
 
+	// ---- trepadores (los mueve TroncoGoal, en el servidor) ----
+	private boolean agarrado, saltando;
+
+	public void trepar(final boolean agarrado, final boolean saltando) {
+		this.agarrado = agarrado;
+		this.saltando = saltando;
+	}
+
+	/** Está sujeto a un tronco. */
+	public boolean agarrado() { return this.agarrado; }
+	/** Va por el aire de un tronco a otro. */
+	public boolean saltando() { return this.saltando; }
+
 	// ---- domesticación ----
 
 	/** Si se puede domesticar con comida (false para la mayoría). */
@@ -601,7 +614,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		} else {
 			int estado = 0;
 			for (int i = 1; i < 4; i++) {
-				estado |= Math.round(Mth.clamp(this.objetivoValor(i), 0F, 1F) * 15F) << (4 * i);
+				estado |= Math.round(Mth.clamp(this.forzado == i ? 1F : this.objetivoValor(i), 0F, 1F) * 15F) << (4 * i);
 			}
 			if (this.entityData.get(DATA_ESTADO) != estado) {
 				this.entityData.set(DATA_ESTADO, estado);
@@ -655,6 +668,11 @@ public abstract class AnimalBase extends TamableAnimal {
 		}
 		return this.valorAnimO[i] + (this.valorAnim[i] - this.valorAnimO[i]) * partialTicks;
 	}
+
+	private int forzado;
+
+	/** Para las pruebas: deja puesto el estado i (0: ninguno). */
+	public void forzarValor(final int i) { this.forzado = i; }
 
 	/** Hacia dónde tiende cada valor de animación 1..3 (se calcula en el servidor). */
 	protected float objetivoValor(final int i) { return 0.0F; }

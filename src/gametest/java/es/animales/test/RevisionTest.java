@@ -234,6 +234,9 @@ public class RevisionTest implements FabricClientGameTest {
 	}
 
 	/** Los estados propios que no son acciones: volar, colgarse, enroscarse, alzarse... (sin IA hay que ponerlos a mano). */
+	private static final java.util.Set<String> NUEVOS = java.util.Set.of("buey_almizclero", "facoquero", "manul", "gineta", "orix", "tarsio", "lagarto_gorguera", "tortuga_caiman");
+	private static final java.util.Set<String> CON_V2 = java.util.Set.of("gineta", "tarsio");
+
 	private static void estados(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
 		final boolean[] hay = new boolean[2];
 		server.runOnServer(s -> {
@@ -251,6 +254,10 @@ public class RevisionTest implements FabricClientGameTest {
 				e.enterrarse(true);
 				hay[0] = true;
 			}
+			if (NUEVOS.contains(id)) {   // los estados propios, uno detrás de otro
+				((AnimalBase) caja[0]).forzarValor(CON_V2.contains(id) ? 2 : 1);
+				hay[0] = true;
+			}
 			if (!hay[0] && !caja[0].isInWater()) {
 				caja[0].setNoGravity(true);
 				caja[0].setOnGround(false);
@@ -266,6 +273,16 @@ public class RevisionTest implements FabricClientGameTest {
 			ctx.waitTicks(40);
 			ctx.takeScreenshot(id + "-v1c");
 		}
+		if (id.equals("tarsio")) {
+			server.runOnServer(s -> ((AnimalBase) caja[0]).forzarValor(1));
+			ctx.waitTicks(34);
+			ctx.takeScreenshot(id + "-v2");
+		}
+		server.runOnServer(s -> {
+			if (caja[0] instanceof AnimalBase a) {
+				a.forzarValor(0);
+			}
+		});
 		if (hay[1]) {
 			server.runOnServer(s -> ((es.animales.entity.MurcielagoBase) caja[0]).colgar(true));
 			ctx.waitTicks(34);

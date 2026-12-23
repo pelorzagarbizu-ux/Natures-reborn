@@ -186,6 +186,16 @@ public final class CuadernoDatos {
 		ORDEN.add("gibon");
 		ORDEN.add("manati");
 		ORDEN.add("leon_marino");
+		ORDEN.add("buey_almizclero");
+		ORDEN.add("facoquero");
+		ORDEN.add("gloton");
+		ORDEN.add("manul");
+		ORDEN.add("gineta");
+		ORDEN.add("orix");
+		ORDEN.add("tarsio");
+		ORDEN.add("lagarto_gorguera");
+		ORDEN.add("dragon_barbudo");
+		ORDEN.add("tortuga_caiman");
 		TOTAL = ORDEN.size();
 	}
 }
