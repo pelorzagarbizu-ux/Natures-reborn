@@ -208,20 +208,20 @@ Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detallada
 ## Grupo 2 (publicado)
 guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopotamo, mapache. `Vk` en movimientos.py = estado propio k (valor[k]).
 
-## Grupos 3 y 4 (hechos en la rama `cuevas`; NO publicar hasta que Paul los vea)
+## Grupos 3 y 4 (publicados en `main` el 23-12-2026)
 - Grupo 3: jabali (crias rayadas), bisonte, hiena, leopardo, puma, oso_negro, capibara, castor, nutria, koala.
 - Grupo 4: tejon, lobo_crin, nu, bufalo, gacela, tapir, okapi, mofeta, suricata, gorila (sus brazos son `right/left_front_leg`; el codo dobla con angulo negativo).
 - Con sonido de un pariente cambiado de tono: leopardo, oso_negro, parte del castor; bufalo (bisonte y nu), gacela (nu y alce), tapir (nutria), okapi (ciervo, nu y alce),
   mofeta (mapache y tejon), suricata (nutria, mapache y chimpance), gorila (chimpance y oso), parte del tejon (mapache).
 - Paul (23-12-2026): los modelos son SOLO el animal: sin pez en la nutria ni garcilla en el bufalo (quitados). Ojos de la capibara: tipo 'sereno' (parpado caido).
 
-## Grupos 5 y 6 (en la rama `cuevas`; NO publicar hasta que Paul los vea)
+## Grupos 5 y 6 (publicados en `main` el 23-12-2026)
 - Grupo 5: orangutan (sin hoja: se tapa con las manos cuando llueve), chimpance, gibon, mandril, lemur, cabra_montes, yak (alforjas solo con cofre), caracal, serval, fenec.
 - Grupo 6: perro_salvaje, coati, huron, tejon_miel, demonio_tasmania, wombat, marmota, liebre_artica, ardilla, numbat.
 - `Simio` en movimientos.py: posturas del gorila ajustadas a otros monos. `ovillo()`: dormir enroscado.
 - Con voz de un pariente (sin grabacion propia libre): orangutan, mandril (papion), lemur, yak, caracal, serval, fenec (zorro), perro_salvaje, huron (turon americano), tejon_miel, demonio_tasmania, wombat, liebre_artica, numbat.
 
-## Grupos 7, 8 y 9 (en la rama `cuevas`; NO publicar hasta que Paul los vea)
+## Grupos 7, 8 y 9 (publicados en `main` el 23-12-2026)
 - Grupo 7: perezoso (V1 colgado boca abajo), oso_hormiguero, pangolin (V1 bola), puercoespin, equidna (el huevo que llevaba se ha quitado), ornitorrinco, cerdo_hormiguero, rata_monte, rata_topo_desnuda, topo_nariz_estrellada (la estrella se mueve en su modelo Java).
 - Grupo 8: tortuga_gigante, komodo, cocodrilo, camaleon, iguana_marina, varano_roca, monstruo_gila, chuckwalla, geco_leopardo, geco_tokay.
 - Grupo 9: geco_cueva, salamandra_china, salamandra_cueva, olm, sapo_partero (sin huevos en las patas), rana_cueva, musarana_cueva, foca, leon_marino, morsa.
@@ -230,7 +230,7 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
   bufido de aligator en lagartos, pangolin y equidna; cobaya en ratas, topo, musarana, perezoso y ornitorrinco; elefante marino en la morsa; sapo de vientre de fuego en las salamandras y el olm (no hay salamandras libres; OJO: buscar 'Caudata' en iNaturalist devuelve un pajaro, comprobar siempre el `titulo`); otra tortuga en la gigante.
 - OJO: hasta el 23-12-2026 cualquier rama subida (tambien `aves`) republicaba la descarga `ultima`; ahora solo publica `main`.
 
-## Grupo 10 (en la rama `cuevas`; NO pasar a `main` hasta que Paul lo diga)
+## Grupo 10 (publicado en `main` el 23-12-2026)
 - flamenco, avestruz, kiwi, casuario, pavo_real (variante 1 = hembra, sin cola larga), pinguino, pinguino_macaroni, cisne, ciguena, pelicano.
 - `tools/gen/animales/ave.py`: alas de dos tramos y patas de ave. En movimientos.py: `Ave`, `Zancuda`, `Corredora`, `Pinguino`, `PavoReal`. `Paso.moverAve`: andar a dos patas (se usa si el modelo no tiene patas delanteras).
 - `AnimalBase.llamar("voz", volumen)`: suena con la voz grabada sin pisar la anterior (como mucho una cada 30 ticks).
