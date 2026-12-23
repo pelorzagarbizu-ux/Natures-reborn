@@ -1745,8 +1745,511 @@ class Koala(PandaRojo):
     SENTADO = V1
 
 
+# ---- grupo 4
+def _cava(self, dur, periodo=9.0, hoci=.9):
+    """Escarba a toda velocidad con las dos manos por turnos."""
+    def f(t):
+        k = tramo(t, 0, 7, dur - 9, dur); w = tramo(t, 3, 8, dur - 12, dur - 6); q = max(.55, self.q)
+        def mano(f0):
+            u = (t / periodo + f0) % 1.0
+            return dict(z=curva(u, (0, -3.2), (.5, 1.6), (.75, -1), (1, -3.2)) * q * w, y=curva(u, (0, .4), (.1, 0), (.5, 0), (.75, 2), (1, .4)) * q * w)
+        return self.P(**{**self.baja(k * hoci, h=(3 * onda(t, periodo / 2) * w, 6 * onda(t, periodo * 3) * w, 0), rol=2.5 * onda(t, periodo) * w, ore=(12 * k, 0), cola=(0, 14 * onda(t, periodo) * w)), 'rf': mano(0), 'lf': mano(.5), 'rh': dict(z=.8 * q * k), 'lh': dict(z=-.3 * q * k)})
+    return Anim(f, dur)
+
+
+class Tejon(PandaRojo):
+    cola_suelo = (4, 0)
+    morro = 23.6
+
+    def _bajar(self, k):
+        q = self.q
+        return dict(alza=-6 * k, y=.8 * q * k, h=(20 * k, 0, 0), hd=(5 * q * k, -1 * q * k), rf=dict(z=-1.6 * q * k), lf=dict(z=.6 * q * k))
+
+    def erguido(self, K, **o):
+        d = dict(alza=60 * K, z=2.2 * K, y=-5.0 * K, rh=dict(z=.2 * K, x=.4 * K), lh=dict(z=.2 * K, x=.4 * K), rf=dict(ang=(-48 * K, 44 * K, 20 * K), ab=-4 * K), lf=dict(ang=(-48 * K, 44 * K, 20 * K), ab=-4 * K), cola=(40 * K, 0))
+        d.update(o)
+        return d
+
+    def A2(self):
+        return _rastrea(self, 20)
+
+    def A3(self):
+        return PandaRojo.A4(self)
+
+    def A4(self):
+        return _a(self.G6(), 110)
+
+    def A5(self):
+        return _a(self.G3(), 60, 46)
+
+    def A6(self):
+        return self.vigila()
+
+    def E0(self):
+        return _cava(self, 50)
+
+    def E1(self):       # se hincha y bufa
+        def f(t):
+            k = curva(t, (0, 0), (6, 1), (22, .95), (30, 0)); v = onda(t, 4) * k; p = curva(t, (6, 0), (9, 1), (14, 0))
+            m = self.P(y=-1.0 * k, alza=-5 * k, z=.8 * k - 1.0 * p, h=(4 * k + 2 * v, 0, 2 * v), hd=(.8 * k, -.8 * k - .8 * p), ore=(20 * k, 0), cola=(46 * k, 8 * v), rol=1.2 * v)
+            return m
+        return Anim(f, 30)
+
+
+class LoboCrin(LoboIberico):
+    def A1(self):
+        return self.vigila()
+
+    def A2(self):
+        return _rastrea(self, 20)
+
+    def A3(self):       # con esas patas se rasca de pie
+        return _a(self.G5(), 90, 80)
+
+    def A4(self):
+        return _a(self.G3(), 70, 46)
+
+    def A5(self):
+        return _a(self.G6(), 110)
+
+    def A6(self):       # su ladrido ronco y espaciado (uno cada 40, suena en el 6)
+        def f(t):
+            u = t % 40.0; w = tramo(t, 0, 5, 108, 120); c = curva(u, (1, 0), (4, 1), (6, 0)); g = curva(u, (4, 0), (7, 1), (15, .7), (24, 0)); q = self.q
+            return self.P(alza=(3 * g - 2 * c) * w, z=(.6 * c - .5 * g) * q * w, h=((-10 + 8 * c - 26 * g) * w, 0, 1.5 * onda(t, 5) * g * w), jaw=(34 * g) * w, ore=((22 * g) * w, 0), rf=dict(z=-.8 * q * w), cola=(8 * w, 6 * onda(t, 40) * w))
+        return Anim(f, 120)
+
+    def A7(self):
+        return LoboIberico.A4(self)
+
+
+class Nu(Ciervo):
+    calma = .8
+    morro = 23.0
+    nuca = 20
+
+    def _bajar(self, k):
+        q = self.q
+        return dict(alza=-7 * k, y=.8 * q * k, n=(66 * k, 0, 0), h=(6 * k, 0, 0), rf=dict(z=-1.8 * q * k), lf=dict(z=1.0 * q * k), cola=(4 * k, 0))
+
+    def A1(self):
+        return Reno.A3(self)
+
+    def A2(self):
+        return self.beber(24, 120, 0)
+
+    def A3(self):       # se arrodilla y cornea el suelo (golpe en el 6 de cada 30)
+        def f(t):
+            K = tramo(t, 0, 5, 76, 90); u = t % 30.0; g = curva(u, (0, .3), (6, 1), (10, .8), (20, -.3), (30, .3)); l = onda(t, 30); q = self.q
+            rod = dict(ang=(-30 * K, 118 * K, 40 * K), z=0)
+            return self.P(alza=-17 * K, y=2.4 * q * K, n=((38 + 8 * g) * K, 8 * l * K, 0), h=((26 + 8 * g) * K, 0, 16 * l * K), rf=rod, lf=rod, rh=dict(z=.6 * q * K), lh=dict(z=1.0 * q * K), ore=(16 * K, 0), cola=(20 * K, 20 * onda(t, 15) * K))
+        return Anim(f, 90)
+
+    def A4(self):
+        return self.revuelca(125)
+
+    def A5(self):
+        return _a(self.G6(), 90)
+
+    def sacude(self, dur):
+        def f(t):
+            w = tramo(t, 1, dur * .2, dur * .6, dur * .95)
+            return self.P(y=.3 * self.q * w, n=(10 * w, 8 * onda(t, 10, -.1) * w, 0), h=(6 * w, 0, 26 * onda(t, 10) * w), ore=(0, 24 * onda(t, 10, .1) * w), rol=2 * onda(t, 10, -.2) * w, cola=(8 * w, 20 * onda(t, 12) * w))
+        return Anim(f, dur)
+
+    def A6(self):
+        return self.sacude(50)
+
+    def E1(self):
+        return self.sacude(20)
+    E2 = None
+
+    def ATAQUE(self):
+        return Alce.ATAQUE(self)
+
+
+class Bufalo(Rinoceronte):
+    boca = True
+    morro = 23.2
+
+    def _bajar(self, k):
+        q = self.q
+        return dict(alza=-6 * k, y=.7 * q * k, h=(16 * k, 0, 0), hd=(5.4 * q * k, 0), rf=dict(z=-1.4 * q * k), lf=dict(z=.8 * q * k))
+
+    def A1(self):
+        return Rinoceronte.A2(self)
+
+    def A2(self):       # rumia echado, moviendo la quijada de lado
+        def f(t):
+            w = suave(t, 26, 44); p = max(0, t - 44)
+            return self.echado(t, h=((3 + 1.5 * onda(p, 12)) * w, 12 * onda(p, 160) * w, 3.5 * onda(p, 12, .25) * w), jaw=(5 + 4 * onda(p, 12)) * w, ore=(0, 18 * tramo(p % 80, 24, 26, 28, 31) * w), cola=(0, 24 * tramo(p % 40, 8, 12, 22, 30) * onda(p, 9)))
+        return Anim(f, 204, 44)
+
+    def A3(self):       # quieto, con la garza encima: solo orejas y cola
+        def f(t):
+            w = suave(t, 0, 12); p = max(0, t - 12)
+            return self.P(rol=.8 * onda(p, 74) * w, h=(3 * w, 7 * onda(p, 148) * w, 0), ore=(0, (16 * tramo(p % 37, 6, 8, 9, 12) + 14 * tramo(p % 37, 14, 16, 17, 20)) * w), cola=(4 * w, 26 * tramo(p % 74, 20, 26, 40, 50) * onda(p, 11) * w), rh=dict(z=-1.0 * self.q * w, pie=18 * w))
+        return Anim(f, 160, 12)
+
+    def A4(self):       # amenaza: resopla en el 4 y en el 40 y escarba con la mano
+        def f(t):
+            K = tramo(t, 0, 4, 52, 60); r = curva(t % 36, (0, .3), (5, 1), (14, .2), (36, .3)); q = self.q; u = (t / 12.0) % 1.0; e = tramo(t, 8, 12, 34, 38) + tramo(t, 44, 47, 52, 56)
+            d = self.baja(.35 * K, h=((8 - 24 * r) * K, 0, 6 * onda(t, 24) * K), jaw=16 * r * K, ore=(20 * K, 0), cola=(46 * K, 10 * onda(t, 12) * K))
+            d['rf'] = dict(z=curva(u, (0, -2.6), (.5, 2.0), (.75, -1), (1, -2.6)) * q * e, y=curva(u, (0, .4), (.1, 0), (.5, 0), (.75, 2), (1, .4)) * q * e)
+            return self.P(**d)
+        return Anim(f, 60)
+
+    def E0(self):
+        return self.pastar(60)
+
+
+class Gacela(Ciervo):
+    morro = 23.2
+
+    def bota(self, t, periodo):
+        """Bote con las cuatro patas tiesas: despega en el 6."""
+        p = t % periodo; q = self.q
+        c = curva(p, (0, .2), (3.5, 1), (6, 0)) + curva(p, (periodo - 3, 0), (periodo - 1, .7), (periodo, .2)); v = curva(p, (5, 0), (5 + (periodo - 8) / 2.0, 1), (periodo - 3, 0))
+        return c, v
+
+    def A1(self):
+        def f(t):
+            c, v = self.bota(t, 16.0); w = 1 - suave(t, 46, 50); q = self.q
+            if v < .02:
+                return self.P(y=1.6 * q * c * w, n=(8 * c * w, 0, 0), h=(4 * c * w, 0, 0))
+            tie = dict(ang=(0, 4 * v, 34 * v))
+            return self.P(y=-9.5 * q * v, alza=2 * v, n=(12 * v, 0, 0), h=(18 * v, 0, 0), ore=(-8 * v, 0), rf=tie, lf=tie, rh=tie, lh=tie, cola=(60 * v, 0))
+        return Anim(f, 50)
+
+    def A2(self):
+        return self.vigila()
+
+    def A3(self):
+        return self.rumia()
+
+    def A4(self):
+        return _a(self.G5(), 80, 80)
+
+    def A5(self):
+        return _a(self.G6(), 90)
+
+    def A6(self):
+        a = Ciervo.A6(self)
+        return _a(a, 80, 78)
+    E1 = None
+    E2 = None
+
+    def V1(self):
+        def f(t):
+            tie = dict(ang=(0, 4, 34))
+            return self.P(alza=2, n=(10, 0, 0), h=(14, 0, 0), ore=(-8, 0), rf=tie, lf=tie, rh=tie, lh=tie, cola=(60, 6 * onda(t, 4)))
+        return Anim(f, 8, 0)
+
+
+class Tapir(Rinoceronte):
+    calma = .8
+    V1 = None
+
+    def tr(self, a, b=0):
+        return {'trunk': (a, b, 0)}
+
+    def _con(self, a, fn):
+        return Elefante._con(self, a, fn)
+
+    def _bajar(self, k):
+        q = self.q
+        return dict(alza=-7 * k, y=.9 * q * k, h=(22 * k, 0, 0), hd=(5.6 * q * k, -.6 * q * k), rf=dict(z=-1.6 * q * k), lf=dict(z=1.0 * q * k))
+
+    def REPOSO(self):   # la trompita no para quieta
+        return self._con(Base.REPOSO(self), lambda t: self.tr(14 * onda(t, 53.333), 16 * onda(t, 80)))
+
+    def A1(self):
+        return self.revuelca(130)
+
+    def A2(self):
+        return self.siesta()
+
+    def A3(self):       # ramonea: estira la trompa, agarra y tira (en el 6 de cada 24)
+        def f(t):
+            K = tramo(t, 0, 6, 108, 120); u = t % 24.0; g = curva(u, (0, .2), (4, 1), (8, .9), (13, -.6), (24, .2)); q = self.q
+            return self.P(alza=6 * K, z=-.4 * q * K, y=-.4 * q * K, h=((-26 + 9 * curva(u, (4, 0), (7, 1), (12, 0))) * K, 8 * onda(t, 48) * K, 2 * onda(t, 8) * K), ore=(-10 * K, 8 * onda(t, 24) * K), rf=dict(z=-1.0 * q * K), mas=self.tr(-52 * g * K, 10 * onda(t, 24) * K), cola=(0, 14 * onda(t, 16) * K))
+        return Anim(f, 120)
+
+    def huele(self, dur, periodo=20.0):
+        def f(t):
+            K = tramo(t, 0, 6, dur - 12, dur); s = onda(t - 1, periodo / 2.0)
+            return self.P(alza=4 * K, h=((-24 + 2 * s) * K, 14 * onda(t, dur) * K, 0), ore=(-12 * K, 0), mas=self.tr((-46 + 18 * s) * K, 18 * onda(t, periodo * 1.5) * K), rf=dict(z=-1.0 * self.q * K))
+        return Anim(f, dur)
+
+    def A4(self):
+        return self.huele(90)
+
+    def A5(self):
+        return _a(self.G6(), 90)
+
+    def A6(self):
+        def f(t):
+            w = tramo(t, 2, 8, 32, 46)
+            return self.P(y=.3 * self.q * w, h=(8 * w, 6 * onda(t, 9, -.1) * w, 24 * onda(t, 9) * w), ore=(0, 26 * onda(t, 9, .1) * w), rol=2.5 * onda(t, 9, -.2) * w, mas=self.tr(10 * w, 34 * onda(t, 9, -.15) * w), cola=(0, 20 * onda(t, 9) * w))
+        return Anim(f, 50)
+
+    def E0(self):
+        return self._con(self.pastar(60), lambda t: self.tr(18 * onda(t, 14) * tramo(t, 12, 16, 42, 48), 0))
+
+    def E1(self):
+        return self.huele(40)
+
+    def G1(self):
+        return self._con(Base.G1(self), lambda t: self.tr(20 * onda(t, 8) * tramo(t, 12, 18, 66, 76), 16 * onda(t, 22) * tramo(t, 12, 18, 66, 76)))
+
+    def ATAQUE(self):
+        return Base.ATAQUE(self)
+
+
+class Okapi(Ungulado):
+    morro = 23.0
+    lengua = 'tongue'
+
+    def len(self, z, a, b=0):
+        return {'tongue': (0, 0, z, a, b, 0)}
+
+    def A1(self):       # ramonea con la lengua (bocado en el 6 de cada 20)
+        def f(t):
+            K = tramo(t, 0, 5, 108, 120); u = t % 20.0; g = curva(u, (0, .1), (5, 1), (8, .8), (13, 0), (20, .1)); ti = curva(u, (5, 0), (8, 1), (13, 0)); q = self.q
+            return self.P(alza=3 * K, n=((-14 + 5 * ti) * K, 6 * onda(t, 40) * K, 0), h=((-20 + 8 * ti) * K, 0, 5 * onda(t, 40) * K), ore=(0, 10 * onda(t, 20) * K), rf=dict(z=-1.0 * q * K), mas=self.len((2.6 - 3.4 * g) * K, (-46 * g) * K, 16 * onda(t, 20) * K), cola=(0, 14 * onda(t, 14) * K))
+        return Anim(f, 120)
+
+    def A2(self):
+        return _orejas(self, 80)
+
+    def A3(self):       # duerme echado con la cabeza vuelta sobre el lomo
+        def f(t):
+            w = suave(t, 26, 52); p = max(0, t - 52)
+            return self.echado(t, n=((-16 + 1 * onda(p, 80)) * w + 24 * tramo(t, 0, 10, 14, 28), 118 * w, 0), h=((44 + 1 * onda(p, 80)) * w, 16 * w, 0), ore=(16 * w, 14 * w + 14 * tramo(p % 80, 40, 42, 43, 46)), cola=(0, 0))
+        return Anim(f, 212, 52)
+
+    def A4(self):       # se vuelve y se lame el costado (en el 6 de cada 30)
+        def f(t):
+            K = tramo(t, 0, 5, 86, 100); g = .5 + .5 * onda(t - 1.5, 15)
+            return self.P(gui=5 * K, n=(12 * K, 66 * K, 0), h=((10 + 7 * g) * K, 44 * K, 0), ore=(10 * K, 0), mas=self.len((1 - 1.8 * g) * K, (-10 - 20 * g) * K), cola=(0, 12 * onda(t, 20) * K))
+        return Anim(f, 100)
+
+    def A5(self):
+        return _a(self.G6(), 90)
+
+    def A6(self):
+        a = Ciervo.A6(self)
+        return _a(a, 80, 78)
+
+    def E0(self):
+        return self.pastar(60)
+
+    def E1(self):       # se lame la oreja con esa lengua larguisima
+        def f(t):
+            K = tramo(t, 0, 9, 40, 50); g = onda(t, 16)
+            return self.P(n=(-3 * K, 10 * K, 0), h=(6 * K, 16 * K, 22 * K + 3 * g * K), ore=(0, 14 * K + 8 * g * K), mas=self.len(-.8 * K, (-74 + 16 * g) * K, 24 * K))
+        return Anim(f, 50)
+
+    def ATAQUE(self):
+        return self.topetazo()
+
+
+class Mofeta(PandaRojo):
+    cola_suelo = (0, 0)
+    morro = 23.6
+
+    def _bajar(self, k):
+        return Tejon._bajar(self, k)
+
+    def erguido(self, K, **o):
+        d = dict(alza=58 * K, z=1.4 * K, y=-1.6 * K, rh=dict(z=-.2 * K, x=.3 * K), lh=dict(z=-.2 * K, x=.3 * K), rf=dict(ang=(-50 * K, 44 * K, 20 * K), ab=-4 * K), lf=dict(ang=(-50 * K, 44 * K, 20 * K), ab=-4 * K), cola=(26 * K, 0), cola2=(-20 * K, 0))
+        d.update(o)
+        return d
+
+    def A2(self):
+        return _rastrea(self, 20)
+
+    def A3(self):
+        return _cava(self, 100)
+
+    def A4(self):
+        return PandaRojo.A4(self)
+
+    def A5(self):       # se abanica con el plumero
+        def f(t):
+            w = tramo(t, 0, 10, 86, 100)
+            return self.P(rol=1.5 * onda(t, 25) * w, h=(-4 * w, 8 * onda(t, 50) * w, 0), cola=(18 * w, 30 * onda(t, 25) * w), cola2=(-14 * w, 24 * onda(t, 25, -.18) * w))
+        return Anim(f, 100)
+
+    def A6(self):
+        return _a(self.G6(), 110)
+
+    def E0(self):       # aviso: plumero tieso y pisotones con las dos manos
+        def f(t):
+            w = tramo(t, 0, 6, 42, 50); p = max(0, onda(t, 10)) * w
+            pata = dict(ang=(-26 * p, 40 * p, 0)) if p > .02 else {}
+            return self.P(alza=(3 + 9 * p) * w, y=-.7 * p, h=(4 * w - 4 * p, 0, 0), hd=(0, -.4 * w), ore=(14 * w, 0), rf=pata, lf=pata, cola=(40 * w, 4 * onda(t, 5) * w), cola2=(-30 * w, 0))
+        return Anim(f, 50)
+
+    def E1(self):       # pino sobre las manos con la cola por delante
+        def f(t):
+            K = curva(t, (0, 0), (8, 1), (22, 1), (30, 0)); v = onda(t, 6) * K
+            z = suave(K, .02, .3)
+            return self.P(alza=(-62 + 2 * v) * K, y=-3.6 * K, z=-2.6 * K, h=(24 * K, 0, 0), rf=dict(z=0), lf=dict(z=0), rh=dict(ang=((-10 + 6 * v) * z, 40 * z, 20 * z), ab=6 * K), lh=dict(ang=((-4 - 6 * v) * z, 40 * z, 20 * z), ab=6 * K), cola=(40 * K, 5 * v), cola2=(10 * K, 0))
+        return Anim(f, 30)
+
+
+class Suricata(PandaRojo):
+    cola_suelo = (24, 0)
+    morro = 23.6
+    SENTADO = None
+
+    def _bajar(self, k):
+        return Tejon._bajar(self, k)
+
+    def erguido(self, K, **o):
+        """Tiesa como un palo, apoyada en el rabo."""
+        d = dict(alza=80 * K, z=1.6 * K, y=-2.2 * K, rh=dict(z=-1.0 * K, x=.2 * K), lh=dict(z=-1.0 * K, x=.2 * K), rf=dict(ang=(-16 * K, 0, 40 * K), ab=2 * K), lf=dict(ang=(-16 * K, 0, 40 * K), ab=2 * K), cola=(62 * K, 0))
+        d.update(o)
+        return d
+
+    def otea(self, dentro):
+        def f(t):
+            K = suave(t, 0, 12) if dentro else 1; p = max(0, t - 14) if dentro else t; g = 44 * curva(p % 80, (0, 0), (7, 1), (26, .95), (33, -1), (52, -.95), (58, .3), (72, .25), (80, 0))
+            return self.P(**self.erguido(K, h=((-4 + 2 * onda(p, 20)) * K, g, 0), rol=1.5 * onda(p, 40)))
+        return Anim(f, 94 if dentro else 80, 14 if dentro else 0)
+
+    def A1(self):
+        return self.otea(True)
+
+    def V1(self):       # centinela
+        return self.otea(False)
+
+    def A2(self):
+        return _cava(self, 100, 8.0)
+
+    def A3(self):
+        return PandaRojo.A2(self)
+
+    def A4(self):
+        return _rastrea(self, 18)
+
+    def A5(self):
+        return PandaRojo.A4(self)
+
+    def A6(self):       # toma el sol sentada, panza arriba y brazos abiertos
+        def f(t):
+            K = suave(t, 0, 16); p = max(0, t - 18)
+            return self.P(**self.erguido(K, y=.6 * K, alza=(96 + 2 * onda(p, 60)) * K, h=((-16 + 2 * onda(p, 60)) * K, 8 * onda(p, 120) * K, 5 * onda(p, 60) * K), rf=dict(ang=(-14 * K, -14 * K, 20 * K), ab=-34 * K), lf=dict(ang=(-14 * K, -14 * K, 20 * K), ab=-34 * K), rh=dict(ang=(-82 * K, 6 * K, 0), ab=-14 * K), lh=dict(ang=(-82 * K, 6 * K, 0), ab=-14 * K)))
+        return Anim(f, 138, 18)
+    E1 = None
+
+
+class Gorila(OsoPardo):
+    """Los brazos son las patas de delante: el codo dobla al reves que una rodilla (angulo negativo)."""
+    boca = False
+    calma = .6
+
+    def __init__(self, raiz):
+        OsoPardo.__init__(self, raiz)
+        self.q = 1.0
+
+    def _bajar(self, k):
+        return dict(alza=-10 * k, y=2.5 * k, h=(34 * k, 0, 0), hd=(3 * k, -2 * k), rf=dict(z=-4 * k), lf=dict(z=-2 * k))
+
+    def baja(self, k=1.0, meta=None, **o):      # no llega con la cara al suelo: solo se inclina
+        self._baja = ((meta,), 1.0)
+        return Base.baja(self, k, meta, **o)
+
+    def sienta(self, K, **o):
+        """Sentado sobre el culo, espalda casi recta y piernas dobladas delante."""
+        d = dict(alza=40 * K, y=4.6 * K, z=1.5 * K, h=(4 * K, 0, 0), rh=dict(ang=(-88 * K, 46 * K, 34 * K), ab=-14 * K, y=0), lh=dict(ang=(-88 * K, 46 * K, 34 * K), ab=-14 * K, y=0), rf=dict(ang=(-12 * K, -34 * K, 20 * K), ab=-4 * K), lf=dict(ang=(-12 * K, -34 * K, 20 * K), ab=-4 * K))
+        d.update(o)
+        return d
+
+    def pie(self, K, **o):
+        d = dict(alza=54 * K, y=-6.5 * K, z=2.5 * K, rh=dict(z=-1.5 * K, x=.8 * K), lh=dict(z=-1.5 * K, x=.8 * K), rf=dict(ang=(-6 * K, -22 * K, 10 * K), ab=-8 * K), lf=dict(ang=(-6 * K, -22 * K, 10 * K), ab=-8 * K))
+        d.update(o)
+        return d
+
+    def A1(self):       # sentado, se busca bichos en el brazo con la otra mano
+        def f(t):
+            K = suave(t, 0, 18); w = suave(t, 14, 26); p = max(0, t - 26); r = onda(p, 11) * w; g = onda(p, 134)
+            return self.P(**self.sienta(K, h=((14 + 2 * r) * w + 4 * K, 16 * w + 4 * g * w, 5 * w), rf=dict(ang=((-46 + 4 * r) * K, (-70 + 6 * r) * K, 10 * K), ab=22 * K), lf=dict(ang=((-48 + 3 * g) * K, -30 * K, 10 * K), ab=8 * K)))
+        return Anim(f, 160, 26)
+
+    def A2(self):       # recoge ramas a un lado y a otro y las aplasta (golpe en el 6 de cada 12)
+        def f(t):
+            K = suave(t, 0, 6); u = t % 24.0; a = curva(u, (0, .5), (6, 0), (12, .5), (15, 1), (18, .5), (24, .5)); s = onda(t - 6, 24, .25)
+            der = curva(u, (0, .8), (6, 0), (14, 0), (20, 1), (24, .8)); izq = curva(u, (2, 0), (8, 1), (12, .8), (18, 0), (24, 0))
+            m = lambda v: dict(ang=((-44 - 46 * v) * K, (-20 - 30 * v) * K, 14 * K), ab=-6 * K)
+            return self.P(**self.sienta(K, alza=22 * K, h=((24 + 3 * onda(t, 12)) * K, 16 * s * K, 0), rol=2.5 * s * K, rf=m(der), lf=m(izq)))
+        return Anim(f, 120, 24)
+
+    def A3(self):       # siesta: sentado, brazos cruzados y la barbilla en el pecho
+        def f(t):
+            K = suave(t, 0, 26); w = suave(t, 18, 34); p = max(0, t - 34); r = onda(p, 80)
+            c = curva(p % 160, (90, 0), (120, 9), (124, -3), (134, 0))
+            return self.P(**self.sienta(K, alza=(34 + 1.2 * r) * K, h=((8 * K + 20 * w) + 1.5 * r + c * .6, 0, 5 * w), rf=dict(ang=((-4 + 1.5 * r) * K, -84 * K, 0), ab=24 * K), lf=dict(ang=((-14 + 1.5 * r) * K, -84 * K, 0), ab=24 * K)))
+        return Anim(f, 194, 34)
+
+    def A4(self):       # se pone de pie y mira a lo lejos
+        def f(t):
+            K = suave(t, 0, 14); p = max(0, t - 16); g = 28 * curva(p % 84, (0, 0), (12, 1), (36, .9), (48, -1), (72, -.9), (84, 0))
+            return self.P(**self.pie(K, h=((6 + 1.5 * onda(p, 28)) * K, g, 0), rol=1.2 * onda(p, 42) * K))
+        return Anim(f, 100, 16)
+
+    def E0(self):       # se golpea el pecho con los punos por turnos
+        def f(t):
+            K = tramo(t, 0, 7, 32, 40); w = tramo(t, 5, 9, 29, 33); a, b = max(0, onda(t, 5)), max(0, onda(t, 5, .5)); v = onda(t, 2.5) * w
+            m = lambda x: dict(ang=((26 - 22 * x * w) * K, (-134 + 30 * x * w) * K, 0), ab=(16 - 20 * x * w) * K)
+            return self.P(**self.pie(K, h=((-10 + v) * K, 0, 5 * onda(t, 20) * w), rol=2 * onda(t, 5) * w, rf=m(a), lf=m(b)))
+        return Anim(f, 40)
+
+    def E1(self):       # sentado, se lleva hojas a la boca
+        def f(t):
+            K = tramo(t, 0, 14, 66, 80); g = .5 - .5 * math.cos(2 * math.pi * t / 26.0); r = onda(t, 7)
+            return self.P(**self.sienta(K, h=((8 + 2 * r) * K, 5 * onda(t, 52) * K, 2 * onda(t, 14) * K), rf=dict(ang=(-30 * K, (-46 - 80 * g) * K, 10 * K), ab=(6 + 18 * g) * K), lf=dict(ang=(-26 * K, -46 * K, 10 * K), ab=2 * K)))
+        return Anim(f, 80)
+
+    def ATAQUE(self):   # alza los dos brazos y los descarga
+        def f(t):
+            K = curva(t, (0, 0), (6, 1), (9, .6), (12, .1), (18, 0)); g = curva(t, (6, 0), (10, 1), (13, .8), (18, 0)); z = curva(t, (0, 0), (5, 1), (11, 1), (15, 0))
+            m = dict(ang=((-150 * (1 - g) - 62 * g) * z, (-30 * (1 - g)) * z, 10 * z), ab=-4 * z) if z > .001 else {}
+            return self.P(alza=30 * K - 8 * g, y=-3.5 * K + 1.5 * g, z=2 * K - 4 * g, h=(-8 * K + 12 * g, 0, 0), rf=m, lf=m, rh=dict(z=1.2 * g))
+        return Anim(f, 18)
+
+    def NADAR(self):    # braceando con los dos brazos por turnos
+        def f(t):
+            u = 2 * math.pi * t / 20.0
+            br = lambda a: dict(ang=(-46 + 34 * math.cos(a), -34 - 26 * math.sin(a), 14))
+            tr = lambda a: dict(ang=(6 + 24 * math.cos(a), 34 + 26 * math.sin(a), 24))
+            return self.P(alza=10 + 1.5 * math.sin(2 * u), y=.5 * math.sin(2 * u), rol=2.5 * math.sin(u), h=(-12 + 2 * math.sin(2 * u + 1), 0, 0), rf=br(u), lf=br(u + math.pi), rh=tr(u + math.pi), lh=tr(u))
+        return Anim(f, 20, 0)
+
+    def G5(self):       # se rasca el pecho
+        def f(t):
+            w = tramo(t, 0, 14, 64, 80); r = onda(t, 9) * tramo(t, 14, 20, 58, 66)
+            return self.P(alza=6 * w, x=.8 * w, h=(10 * w, 10 * w, 6 * w), rf=dict(ang=((-30 + 4 * r) * w, (-92 + 10 * r) * w, 0), ab=14 * w))
+        return Anim(f, 80)
+
+    def G6(self):       # se despereza echando el cuerpo atras
+        def f(t):
+            a = tramo(t, 0, 20, 44, 70)
+            return self.P(z=3 * a, y=1.6 * a, alza=-8 * a, h=(-16 * a, 0, 0), rf=dict(z=-4 * a), lf=dict(z=-4 * a))
+        return Anim(f, 82)
+
+    def G8(self):
+        return self.vigila()
+
+    def AGRESIVO(self):
+        def f(t):
+            return self.P(y=.8, z=-1, h=(10 + onda(t, 8), 0, onda(t, 8, .3)), hd=(1, -1), rf=dict(z=-1.5, x=.8), lf=dict(z=-1.5, x=.8))
+        return Anim(f, 24, 0)
+
+
 ANIMALES = {'leon': Leon, 'tigre': Tigre, 'leopardo_nieves': LeopardoNieves, 'lobo_iberico': LoboIberico, 'oso_pardo': OsoPardo, 'ciervo': Ciervo,
             'elefante': Elefante, 'jirafa': Jirafa, 'cebra': Cebra, 'panda_rojo': PandaRojo,
             'guepardo': Guepardo, 'jaguar': Jaguar, 'lince': Lince, 'oso_polar': OsoPolar, 'lobo_artico': LoboArtico, 'reno': Reno, 'alce': Alce,
             'rinoceronte': Rinoceronte, 'hipopotamo': Hipopotamo, 'mapache': Mapache, 'jabali': Jabali, 'bisonte': Bisonte, 'hiena': Hiena, 'leopardo': Leopardo, 'puma': Puma, 'oso_negro': OsoNegro,
-            'capibara': Capibara, 'castor': Castor, 'nutria': Nutria, 'koala': Koala}
+            'capibara': Capibara, 'castor': Castor, 'nutria': Nutria, 'koala': Koala, 'tejon': Tejon, 'lobo_crin': LoboCrin, 'nu': Nu, 'bufalo': Bufalo, 'gacela': Gacela, 'tapir': Tapir,
+            'okapi': Okapi, 'mofeta': Mofeta, 'suricata': Suricata, 'gorila': Gorila}

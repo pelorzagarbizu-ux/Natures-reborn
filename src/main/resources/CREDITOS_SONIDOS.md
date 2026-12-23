@@ -8,19 +8,25 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 |---|---|---|---|
 | alce | [Moose Call](https://soundbible.com/1225-Moose-Call.html) | fws.gov | Dominio público |
 | alce | [Moose](https://soundbible.com/1227-Moose.html) | fws.gov | Dominio público |
-| alce, reno | [Alces alces — sonido 1125768](https://www.inaturalist.org/observations/228107348) | Linda Lötjönen | CC BY 4.0 |
-| bisonte, rinoceronte | [Bos bison — sonido 2125578](https://www.inaturalist.org/observations/392647177) | Cody Stricker | CC BY 4.0 |
+| alce, gacela, okapi, reno | [Alces alces — sonido 1125768](https://www.inaturalist.org/observations/228107348) | Linda Lötjönen | CC BY 4.0 |
+| bisonte, bufalo, rinoceronte | [Bos bison — sonido 2125578](https://www.inaturalist.org/observations/392647177) | Cody Stricker | CC BY 4.0 |
+| bufalo, nu | [Connochaetes gnou — sonido 1837527](https://www.inaturalist.org/observations/346963029) | le0p0ld_d | CC BY 4.0 |
 | capibara | [Hydrochoerus hydrochaeris — sonido 2008780](https://www.inaturalist.org/observations/369492429) | Nicolas Olejnik | CC BY 4.0 |
 | capibara | [Hydrochoerus hydrochaeris — sonido 288393](https://www.inaturalist.org/observations/90187694) | Stan Rullman | CC BY 4.0 |
 | castor | [Myocastor coypus — sonido 871394](https://www.inaturalist.org/observations/195861598) | Yves Bas | CC BY 4.0 |
 | castor | [Myocastor coypus — sonido 927480](https://www.inaturalist.org/observations/202310211) | Yves Bas | CC BY 4.0 |
 | cebra | [Equus quagga — sonido 1547380](https://www.inaturalist.org/observations/293825875) | Anónimo (iNaturalist) | CC0 1.0 |
-| ciervo | [Red Stag Roar](https://soundbible.com/2073-Red-Stag-Roar.html) | Juan Carlos | Dominio público |
 | ciervo | [Cervus elaphus — sonido 548017](https://www.inaturalist.org/observations/138361274) | andrew_skotnicki | CC BY 4.0 |
+| ciervo, okapi | [Red Stag Roar](https://soundbible.com/2073-Red-Stag-Roar.html) | Juan Carlos | Dominio público |
 | elefante | [Loxodonta africana — sonido 103908](https://www.inaturalist.org/observations/48825579) | Tuoichen | CC BY 4.0 |
 | elefante | [Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | தகவலுழவன் (Info-farmer) | CC0 1.0 |
 | elefante | [Elephant Trumpeting](https://soundbible.com/1136-Elephant-Trumpeting.html) | Mike Koenig | CC BY 3.0 |
 | elefante | [Elephant](https://soundbible.com/1140-Elephant.html) | Mike Koenig | CC BY 3.0 |
+| gacela, nu, okapi | [Connochaetes taurinus mearnsi — sonido 2118158](https://www.inaturalist.org/observations/391056098) | Jono | CC BY 4.0 |
+| gorila | [Pan troglodytes — sonido 1242644](https://www.inaturalist.org/observations/250108651) | Elliot Greiner | CC BY 4.0 |
+| gorila, oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar](https://soundbible.com/241-Bear-Growl-And-Roar.html) | fws.gov | Dominio público |
+| gorila, oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar 2](https://soundbible.com/242-Bear-Growl-And-Roar-2.html) | fws.gov | Dominio público |
+| gorila, suricata | [Pan troglodytes — sonido 1686746](https://www.inaturalist.org/observations/325001961) | Allan Harris | CC0 1.0 |
 | guepardo | [Calls by captive cheetahs, S1 Audio](https://doi.org/10.1371/journal.pone.0158546) | Smirnova, Volodin, Demina, Volodina | CC BY 4.0 |
 | hiena | [Crocuta crocuta — sonido 1557042](https://www.inaturalist.org/observations/295627373) | i_c_riddell | CC BY 4.0 |
 | hiena | [Crocuta crocuta — sonido 849632](https://www.inaturalist.org/observations/191858201) | Michael Bakker Paiva | CC BY 4.0 |
@@ -51,15 +57,15 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | lobo_artico, lobo_iberico | [Rallying.ogg](https://commons.wikimedia.org/wiki/File:Rallying.ogg) | Retron | Dominio público |
 | lobo_artico, lobo_iberico | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | US Fish and Wildlife Service | Dominio público |
 | lobo_artico, lobo_iberico | [Many Wolves Howling](https://soundbible.com/278-Many-Wolves-Howling.html) | fws.gov | Dominio público |
-| mapache | [Procyon lotor — sonido 89022](https://www.inaturalist.org/observations/43169951) | Thomas Koffel | CC BY 4.0 |
-| mapache | [Raccoon](https://soundbible.com/1853-Raccoon.html) | J Dawg | CC BY 3.0 |
-| mapache, panda_rojo | [Procyon lotor — sonido 74306](https://www.inaturalist.org/observations/43169951) | Thomas Koffel | CC BY 4.0 |
-| nutria | [Lontra canadensis — sonido 258919](https://www.inaturalist.org/observations/83957952) | B Staffan Lindgren | CC BY 4.0 |
-| nutria | [Lutra lutra — sonido 836072](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
-| nutria | [Lontra canadensis — sonido 1740890](https://www.inaturalist.org/observations/334674995) | Konshau Duman | CC BY 4.0 |
-| nutria | [Lutra lutra — sonido 836069](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
-| oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar](https://soundbible.com/241-Bear-Growl-And-Roar.html) | fws.gov | Dominio público |
-| oso_negro, oso_pardo, oso_polar | [Bear Growl And Roar 2](https://soundbible.com/242-Bear-Growl-And-Roar-2.html) | fws.gov | Dominio público |
+| lobo_crin | [Chrysocyon brachyurus — sonido 1187084](https://www.inaturalist.org/observations/238325124) | Celso Henrique Varela Rios | CC BY 4.0 |
+| mapache, mofeta | [Procyon lotor — sonido 89022](https://www.inaturalist.org/observations/43169951) | Thomas Koffel | CC BY 4.0 |
+| mapache, mofeta, panda_rojo, suricata, tejon | [Procyon lotor — sonido 74306](https://www.inaturalist.org/observations/43169951) | Thomas Koffel | CC BY 4.0 |
+| mapache, mofeta, tejon | [Raccoon](https://soundbible.com/1853-Raccoon.html) | J Dawg | CC BY 3.0 |
+| mofeta, tejon | [Meles meles — sonido 1289270](https://www.inaturalist.org/observations/259048051) | Anónimo (iNaturalist) | CC0 1.0 |
+| nutria, suricata, tapir | [Lontra canadensis — sonido 258919](https://www.inaturalist.org/observations/83957952) | B Staffan Lindgren | CC BY 4.0 |
+| nutria, suricata, tapir | [Lutra lutra — sonido 836072](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
+| nutria, suricata, tapir | [Lutra lutra — sonido 836069](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
+| nutria, tapir | [Lontra canadensis — sonido 1740890](https://www.inaturalist.org/observations/334674995) | Konshau Duman | CC BY 4.0 |
 | oso_negro, oso_pardo, oso_polar | [Bear](https://soundbible.com/1142-Bear.html) | Mike Koenig | CC BY 3.0 |
 | oso_pardo | [Yellowstone Sound Library — Grizzly bear](https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm) | National Park Service | Dominio público |
 | oso_polar | [Yellowstone Sound Library — Grizzly bear](https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm) | National Park Service | Dominio público |

@@ -803,5 +803,33 @@
   "fuente": "https://soundbible.com/1485-Tiger-Growling.html",
   "lic": "CC BY 3.0",
   "titulo": "Tiger Growling"
+ },
+ "chimpance_n1686746": {
+  "archivo": "chimpance_n1686746.m4a",
+  "autor": "Allan Harris",
+  "fuente": "https://www.inaturalist.org/observations/325001961",
+  "lic": "CC0 1.0",
+  "titulo": "Pan troglodytes — sonido 1686746"
+ },
+ "chimpance_n1242644": {
+  "archivo": "chimpance_n1242644.m4a",
+  "autor": "Elliot Greiner",
+  "fuente": "https://www.inaturalist.org/observations/250108651",
+  "lic": "CC BY 4.0",
+  "titulo": "Pan troglodytes — sonido 1242644"
+ },
+ "chimpance_n1112283": {
+  "archivo": "chimpance_n1112283.m4a",
+  "autor": "Elliot Greiner",
+  "fuente": "https://www.inaturalist.org/observations/225701024",
+  "lic": "CC BY 4.0",
+  "titulo": "Pan troglodytes — sonido 1112283"
+ },
+ "chimpance_n1073686": {
+  "archivo": "chimpance_n1073686.m4a",
+  "autor": "Elliot Greiner",
+  "fuente": "https://www.inaturalist.org/observations/219972298",
+  "lic": "CC BY 4.0",
+  "titulo": "Pan troglodytes — sonido 1073686"
  }
 }

@@ -1,116 +1,41 @@
-"""Ñu: cruz alta y grupa baja, cara larga y negra, crin erizada, barba colgante y cola de crin.
-Tipos: 0 azul (gris pizarra con rayas, barba negra), 1 de barba blanca (pardo grisáceo), 2 negro (chocolate, cola blanca,
-cuernos hacia delante)."""
-from comun import hx, mezcla, oscurecer, aclarar
-from esqueleto import Esqueleto, tope
-from ungulado import *
-from modelo import P
+"""Ñu: hombros altos y grupa baja, cara larga negra, barba, crin y cuernos de vaca."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-# lomo, flanco, vientre, cara, crin, barba, cola
-TIPOS = [
-    ('4a505a', '6e747c', '585a5e', '1a1818', '141212', '161414', '141212'),
-    ('6a5a4a', '8a7a66', '74665a', '241c18', '1c1612', 'e6dfce', '201a16'),
-    ('2a1c14', '4a3222', '3a281c', '140e0a', 'cbb896', '18100a', 'efe9da'),
-]
-
-
-def especie():
-    return SEMILLA[0] // 13
-
-
-def c(i):
-    return hx(TIPOS[especie()][i])
-
-
-def piel(q, lp, cara):
-    col = capa(c(0), c(1), c(2), 5, 12)(q)
-    x, y, z = q
-    if especie() < 2 and cara != 'abajo' and -12 < z < 1 and y < 12.5 and (z + y * 0.18) % 2.6 < 1.0:
-        col = oscurecer(col, 0.3)                       # rayas del cuello y la paletilla
-    return col
-
-
-def cara_(q, lp, cara):
-    x, y, z = lp
-    col = grano(c(3), x, y, z, 0.15, 0.06, 1.0)
-    if cara in ('lado_a', 'lado_b') and y > 1.0:
-        col = mezcla(col, c(1), 0.35)
-    return col
-
-
-def morro(q, lp, cara):
-    x, y, z = lp
-    if cara == 'frente' and 0.0 < y < 1.6 and 0.8 < abs(x) < 2.4:
-        return hx('050404')
-    col = grano(hx('2a2422'), x, y, z, 0.1, 0.1, 1.0)
-    return oscurecer(col, 0.3) if cara == 'frente' and y > 2.0 else col
-
-
-def cuerno_(t):
-    return lambda q, lp, cara: mezcla(hx('5a5046'), hx('1e1a16'), t)
-
-
-def pelo(i):
-    return fleco(TIPOS_[i], None)
-
-
-def crin(i):
-    def f(q, lp, cara):
-        k = int(q[2] * 1.6 + q[0] + 90)
-        return c(i) if k % 3 else mezcla(c(i), c(1), 0.35)
-    return f
-
-
-def pata(q, lp, cara):
-    col = piel(q, lp, cara) if q[1] < 15 else mezcla(c(2), c(1), 0.5)
-    if q[1] > 19.5:
-        col = mezcla(col, c(3), 0.35)
-    return col
-
-
-def oreja(q, lp, cara):
-    return mezcla(c(1), hx('c8a89a'), 0.5) if cara == 'frente' and abs(lp[1]) < 0.6 and abs(lp[0]) < 3.2 else mezcla(c(0), c(3), 0.35)
+REDONDEAR = False
+BASE = dict(piel='6e7278', lomo='565a60', claro='8a8e94', raya='34363a', negro='201d1d', barba='262222', cola='1c1919', pata='5e5a56', casco='16120f', nariz='0e0c0c', ojo='2e1c12', linea='0c0a0a', cuerno='3a342e', cuerno_cl='8c8474')
+TIPOS = [{}, dict(piel='8a7866', lomo='6e5e4e', claro='a89682', raya='4a3e34', negro='30261f', barba='ece4d2', cola='261e18', pata='7a6856'), dict(piel='50382a', lomo='38261c', claro='6a4e3a', raya='261912', negro='1c1310', barba='1c1310', cola='efe8d8', pata='3e2c22')]
 
 
 def modelo():
-    e = Esqueleto(especie)
-    azul, negro = (0, 1), (2,)
-    tail = e.parte('tail', (0, -3, 8), (28, 0, 0), [
-        ((-0.5, -0.5, -0.5), (1, 5, 1), crin(6), 'cola', {'inflar': 0.2}),
-        ((-1.5, 4, -1), (3, 8, 2), crin(6), 'cola_crin')])
-    body = e.parte('body', (0, 9, 0), (0, 0, 0), [
-        ((-4.5, -5, -8), (9, 10, 8), piel, 'pecho'),
-        ((-4, -4, 0), (8, 8, 8), piel, 'grupa'),
-        ((-3, -6.5, -7), (6, 2, 7), piel, 'cruz'),
-    ], hijos=[tail])
-    cuernos, orejas = [], []
-    for nombre, s in (('right', -1), ('left', 1)):
-        caja = lambda x0, y0, z0, w, h, d, s=s: ((x0 if s > 0 else -x0 - w, y0, z0), (w, h, d))
-        punta = e.parte(nombre + '_horn_tip', (s * 4, 0, 0), (0, 0, -s * 10), [
-            (*caja(-1, -3.5, -0.5, 1, 4, 1), cuerno_(0.9), 'cu2', {'solo': azul, 'inflar': 0.1})])
-        cuernos.append(e.parte(nombre + '_horn', (s * 2, -2.6, -1.5), (0, s * 8, s * 10), [
-            (*caja(0, -0.8, -0.8, 4, 2, 2), cuerno_(0.2), 'cu1', {'solo': azul, 'inflar': -0.1})], hijos=[punta]))
-        fin = e.parte(nombre + '_horn_n_tip', (0, 0.5, -3.5), (-15, 0, s * 12), [
-            ((-0.5, -5, -0.5), (1, 5, 1), cuerno_(0.9), 'cn2', {'solo': negro, 'inflar': 0.1})])
-        cuernos.append(e.parte(nombre + '_horn_n', (s * 2, -3, -2.5), (25, -s * 25, 0), [
-            ((-1, -0.8, -4), (2, 2, 4), cuerno_(0.3), 'cn1', {'solo': negro, 'inflar': -0.1})], hijos=[fin]))
-        orejas.append(e.parte(nombre + '_ear', (s * 2.8, -0.8, 0), (0, s * 15, s * 18), [
-            (*caja(0, -1, -0.5, 4, 2, 1), oreja, 'oreja')]))
-    head = e.parte('head', (0, -1, -5), (44, 0, 0), [
-        ((-3, -3, -5), (6, 6, 6), cara_, 'craneo'),
-        ((-2.5, -2.4, -10), (5, 5, 5), morro, 'morro'),
-        ((-1.5, -3.6, -6), (3, 1, 6), crin(5), 'tupe'),
-    ], hijos=cuernos + orejas)
-    neck = e.parte('neck', (0, 6.5, -7.5), (-8, 0, 0), [
-        ((-2.5, -3.5, -5), (5, 8, 6), piel, 'cuello'),
-        ((-0.5, -6.5, -5), (1, 4, 7), crin(4), 'crin'),
-        ((-1, 4, -5), (2, 4, 6), crin(5), 'barba'),
-    ], hijos=[head])
-    raiz = P('root', hijos=[body, neck] + patas(e, 2.8, -6, 6.5, 11, 2, pata, casco))
-    e.montar(raiz)
-    recortar(neck.cajas[1])
-    recortar(neck.cajas[2])
-    recortar(tail.cajas[1])
-    ojo(head.cajas[0], '0a0807', '6a5a50', 'b0702c')
-    return raiz
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V + ruido(q.X * .5, 0, q.Z * .5, 3), 5, 8)); r = mez(r, c['claro'], suave(V, 11, 14) * .35)
+        o = .7 * np.sin(V * .7 + 2)
+        return mez(r, c['raya'], ((np.abs((L + o) % 2.4 - 1.2) < .42) & (L < -.5) & (V > 5) & (V < 13.5)) * .8)
+    pierna = lambda q: mez(c['piel'], c['pata'], suave(q.Y, 14, 18))
+    cuello = lambda q: mez(mez(c['lomo'], c['piel'], suave(q.y, -4, 0)), c['raya'], ((np.abs((q.z + .5 * np.sin(q.y)) % 2.2 - 1.1) < .4) & (q.cara in ('lado_a', 'lado_b'))) * .8)
+    rostro = lambda q: mez(c['negro'], c['piel'], ((q.cara in ('lado_a', 'lado_b')) & (q.c > .3)) * .45 + (_h(q.i, q.j // 3, 0 * q.i, 4) > .85) * .12)
+
+    def bezo(q):
+        r = mez(c['negro'], c['piel'], suave(q.c, 1.4, -1) * .3); x = np.abs(q.x)
+        return mez(r, c['nariz'], ((q.cara == 'frente') & (np.abs(x - 1.5) < .6) & (np.abs(q.b + .3) < .3)) * 1.0)
+    pc, pp, Cu, R, M, Ba = capa(pelaje, .1, dientes=.5), capa(pierna, .06), capa(cuello, .12, dientes=.4), capa(rostro, .07), capa(bezo, .04), capa(c['barba'], .2, dientes=1.0)
+    cr, co = capa(c['negro'], .18), capa(c['cola'], .16, dientes=1.0)
+    asta = capa(c['cuerno'], .04, tipo='liso'); punta = capa(lambda q: mez(c['cuerno_cl'], c['cuerno'], suave(q.b, -.6, .8)), .04, tipo='liso')
+
+    def cuerno(n, s):
+        return P(n, (s * 1.6, -3.5, -1.5), (0, s * 8, s * 100), cajas=[BC(0, -4.5, -.9, 1.75, 5, 1.75, asta)], hijos=[P(n + '_tip', (0, -4.2, 0), (0, 0, -s * 105), cajas=[BC(0, -3.75, -.6, 1.25, 4, 1.25, punta)])])
+    cuerpo = P('body', (0, 9, 0), (-3, 0, 0), cajas=[BC(0, -5.75, -8.5, 8.75, 11, 8.5, pc), BC(0, -4.75, 0, 7.75, 8.75, 8.5, pc), BC(0, -6.5, -7.5, 4, 1, 7, cr)], hijos=[P('tail', (0, -3.5, 8.25), (16, 0, 0), cajas=[BC(0, 0, -.5, 1, 4, 1, pc), BC(0, 3.5, -.75, 2, 7.5, 1.75, co)])])
+    ore = oreja(c['negro'], c['piel'], c['negro'])
+    cabeza = P('head', (0, -6.5, 0), (-46, 0, 0), cajas=[BC(0, -3.5, -5, 5.5, 6, 6, con_ojos(R, 'chico', t['ojo'], t['linea'], 2, 1)), BC(0, -1, -10.5, 4.75, 4, 6, M), BC(0, 2, -5, 2, 4.5, 4, Ba)],
+               hijos=orejas(2.4, -2.4, .4, lambda l: [BC(0, -3.5, -.5, 1.5, 3.75, 1, ore)], 74) + [cuerno('right_horn', -1), cuerno('left_horn', 1)])
+    nuca = P('neck', (0, 6, -7), (72, 0, 0), cajas=[BC(0, -7.5, -2.75, 5, 9.5, 6, Cu), BC(0, -7.5, 3, 1.5, 9, 2, cr), BC(0, -6.5, -4.25, 2, 7, 2, Ba)], hijos=[cabeza])
+    cas = capa(lambda q: mez(c['casco'], c['casco'] * .4, ((q.cara == 'frente') & (np.abs(q.a) < .25)) * 1.0), .04)
+    del_ = lambda n, x: P(n, (x, 13, -6), cajas=[BC(0, -4, -2, 3.25, 8, 4, pc), BC(0, 4, -1.25, 2.25, 5.5, 2.25, pp), BC(0, 9, -1.75, 2.75, 2, 3.25, cas)])
+    tras = lambda n, x: P(n, (x, 13, 6.5), cajas=[BC(0, -4, -2.25, 3.25, 7.75, 4.75, pc), BC(0, 3.5, -.5, 2.25, 6, 2.25, pp), BC(0, 9, -1, 2.75, 2, 3.25, cas)])
+    return P('root', hijos=[cuerpo, nuca] + cuatro(del_, tras, 2.8, 2.5))
