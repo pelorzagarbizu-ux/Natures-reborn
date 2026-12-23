@@ -5998,7 +5998,7 @@ class Escorpion(Artropodo):
 
     def V1(self):       # enterrado: solo asoman el lomo y la aguja
         def f(t):
-            m = self.rabo(2 + onda(t, 80), 2 * onda(t, 160)); m.update(self.brazos((-14, 0, 0), (-14, 0, 0))); return self.P(y=3.1, pies={n: (-.5, 1.5, 0) for n in self.zancas}, mas=m)
+            m = self.rabo(2 + onda(t, 80), 2 * onda(t, 160)); m.update(self.brazos((-14, 0, 0), (-14, 0, 0))); r = self.P(y=4.7, pies={n: (-.6, 3.0, 0) for n in self.zancas}, mas=m); r[self.b.ruta['tail']][3] = (-8 + 2 * onda(t, 80)) * RAD; return r   # sin la ayuda que levanta la cola del suelo
         return Anim(f, 160, 0)
 
     def V2(self):       # amenaza

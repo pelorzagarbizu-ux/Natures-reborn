@@ -249,3 +249,12 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 
 ## Quedan por rehacer (los peces no se tocan)
 - Grupo 13: erizo, cecilia, culebra_cuevas, calamar_gigante, pulpo, medusa, cangrejo, escorpion, ciempies_gigante, grillo_cueva, arana_ciega, gamba_ciega.
+  HECHO (en `cuevas`, pendiente de su visto bueno para `main`). Con este quedan rehechos TODOS los animales.
+
+### Grupo 13 (23-12-2026)
+- Formas: modulo nuevo `artropodo.py` (patas de tres piezas leg_/fem_/tib_); `ofidio.py` admite `lados` (patas del ciempies). Ojos nuevos tipo 'cuenta' (erizo).
+- Movimientos: clases Erizo, Cecilia, CulebraCuevas, CiempiesGigante, Artropodo (los pies se quedan clavados) y sus hijas, CalamarGigante, Pulpo, Medusa.
+- Java: `ArtropodoModel` (patas en ola), `CangrejoModel` (anda de lado), `CiempiesGiganteModel`, `PulpoModel`, `MedusaModel` (latido por escala, al compas de NADAR), `OfidioModel` sin lengua obligatoria. `Erizo` sigue siendo TamableAnimal, pero su modelo es un `AnimadoModel` con `AnimalRenderState`: valor[1] bola, valor[2] dormido. Borrados `Cuadrupedo4Model`, `ErizoRenderState`, `ErizoAnimaciones` y el `ErizoLayer` viejo.
+- La gamba ciega sigue en el sistema de peces; `PezModel.gamba` le mueve patas y antenas (solo si existe la pieza `pleo0r`).
+- Sonidos: erizo y grillo, de verdad (iNaturalist). Cangrejo, escorpion, arana y ciempies: chasquidos de gamba pistola y siseos/cascabel de serpiente adaptados. Cecilia y culebra: siseos. Calamar, pulpo y medusa son mudos: siguen con los del calamar de Minecraft.
+- Sin ver en el juego: andar, reptar y nadar en marcha.

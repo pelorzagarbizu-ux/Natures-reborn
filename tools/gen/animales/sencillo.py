@@ -64,7 +64,7 @@ def desplegar(q):
     return V, L, np.where(q.X > 0, 1, 0)
 
 
-OJO = {
+OJO = {'cuenta': ('NW', 'NN', 'NN'), 
     'fiera': ["KKKK", "IWNK", "iiNK"],
     'dulce': ["KKK", "WNN", "NNN", "NNi"],
     'manso': ["KKKK", "NWNN", "NNNN", ".ii."],
