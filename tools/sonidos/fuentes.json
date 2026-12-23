@@ -964,5 +964,194 @@
   "fuente": "https://www.inaturalist.org/observations/334209495",
   "lic": "CC BY 4.0",
   "titulo": "Sciurus carolinensis — sonido 1737685"
+ },
+ "cobaya_s1": {
+  "archivo": "cobaya_s1.mp3",
+  "autor": "Daniel Simon",
+  "fuente": "https://soundbible.com/2144-Guinea-Pig.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Guinea Pig"
+ },
+ "oso_h_n1299606": {
+  "archivo": "oso_h_n1299606.m4a",
+  "autor": "Martha Lucia Ortiz-Moreno",
+  "fuente": "https://www.inaturalist.org/observations/260551679",
+  "lic": "CC BY 4.0",
+  "titulo": "Myrmecophaga tridactyla — sonido 1299606"
+ },
+ "aligator_s2": {
+  "archivo": "aligator_s2.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/233-Alligator-Hissing.html",
+  "lic": "Dominio público",
+  "titulo": "Alligator Hissing"
+ },
+ "puerco_n_n19394": {
+  "archivo": "puerco_n_n19394.m4a",
+  "autor": "Kai Joaquin",
+  "fuente": "https://www.inaturalist.org/observations/10674531",
+  "lic": "CC BY 4.0",
+  "titulo": "Erethizon dorsatum — sonido 19394"
+ },
+ "cascabel_s1": {
+  "archivo": "cascabel_s1.mp3",
+  "autor": "fws.gov",
+  "fuente": "https://soundbible.com/237-Rattlesnake-Rattle.html",
+  "lic": "Dominio público",
+  "titulo": "Rattlesnake Rattle"
+ },
+ "tortm_n1425859": {
+  "archivo": "tortm_n1425859.wav",
+  "autor": "Yannick Pochon",
+  "fuente": "https://www.inaturalist.org/observations/276619901",
+  "lic": "CC BY 4.0",
+  "titulo": "Testudines — sonido 1425859"
+ },
+ "aligator_s1": {
+  "archivo": "aligator_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/560-Alligator-Crocodile-Growl.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Alligator Crocodile Growl"
+ },
+ "aligator_c1": {
+  "archivo": "aligator_c1.ogg",
+  "autor": "U.S. Fish and Wildlife Service",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Alligatorbellow1.ogg",
+  "lic": "Dominio público",
+  "titulo": "Alligator bellow"
+ },
+ "tokay_n943482": {
+  "archivo": "tokay_n943482.wav",
+  "autor": "Gerard Chartier",
+  "fuente": "https://www.inaturalist.org/observations/204349934",
+  "lic": "CC BY 4.0",
+  "titulo": "Gekko gecko — sonido 943482"
+ },
+ "tokay_n148865": {
+  "archivo": "tokay_n148865.mp3",
+  "autor": "Gerard Chartier",
+  "fuente": "https://www.inaturalist.org/observations/64921567",
+  "lic": "CC BY 4.0",
+  "titulo": "Gekko gecko — sonido 148865"
+ },
+ "tokay_n148862": {
+  "archivo": "tokay_n148862.mp3",
+  "autor": "Gerard Chartier",
+  "fuente": "https://www.inaturalist.org/observations/64921563",
+  "lic": "CC BY 4.0",
+  "titulo": "Gekko gecko — sonido 148862"
+ },
+ "salam_n55221": {
+  "archivo": "salam_n55221.mp3",
+  "autor": "Fernando Sessegolo",
+  "fuente": "https://www.inaturalist.org/observations/37747274",
+  "lic": "CC0",
+  "titulo": "Chiroxiphia caudata — sonido 55221"
+ },
+ "salam_n56584": {
+  "archivo": "salam_n56584.mp3",
+  "autor": "Fernando Sessegolo",
+  "fuente": "https://www.inaturalist.org/observations/38281190",
+  "lic": "CC0",
+  "titulo": "Chiroxiphia caudata — sonido 56584"
+ },
+ "salam_n340117": {
+  "archivo": "salam_n340117.wav",
+  "autor": "Vinicius Augusto De Souza",
+  "fuente": "https://www.inaturalist.org/observations/103581705",
+  "lic": "CC BY 4.0",
+  "titulo": "Chiroxiphia caudata — sonido 340117"
+ },
+ "sapo_p_n164362": {
+  "archivo": "sapo_p_n164362.mp3",
+  "autor": "Julia Moning",
+  "fuente": "https://www.inaturalist.org/observations/69618539",
+  "lic": "CC BY 4.0",
+  "titulo": "Alytes obstetricans — sonido 164362"
+ },
+ "sapo_p_n1043677": {
+  "archivo": "sapo_p_n1043677.mp3",
+  "autor": "Wouter Beukema",
+  "fuente": "https://www.inaturalist.org/observations/216416578",
+  "lic": "CC BY 4.0",
+  "titulo": "Alytes obstetricans — sonido 1043677"
+ },
+ "rana_s1": {
+  "archivo": "rana_s1.mp3",
+  "autor": "snottyboy",
+  "fuente": "https://soundbible.com/1335-Tiny-Frog.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Tiny Frog"
+ },
+ "rana_s2": {
+  "archivo": "rana_s2.mp3",
+  "autor": "snottyboy",
+  "fuente": "https://soundbible.com/1336-Frog-Croaking.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Frog Croaking"
+ },
+ "ranatoro_s1": {
+  "archivo": "ranatoro_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/972-Bull-Frog.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Bull Frog"
+ },
+ "rana_n1213267": {
+  "archivo": "rana_n1213267.wav",
+  "autor": "Josiah Londerée",
+  "fuente": "https://www.inaturalist.org/observations/244313545",
+  "lic": "CC BY 4.0",
+  "titulo": "Hylidae — sonido 1213267"
+ },
+ "foca_s1": {
+  "archivo": "foca_s1.mp3",
+  "autor": "Mike Koenig",
+  "fuente": "https://soundbible.com/142-Seal-Call-Zoo.html",
+  "lic": "CC BY 3.0",
+  "titulo": "Seal Call Zoo"
+ },
+ "foca_g_n1285833": {
+  "archivo": "foca_g_n1285833.mp3",
+  "autor": "Valentin Moser",
+  "fuente": "https://www.inaturalist.org/observations/258494470",
+  "lic": "CC BY 4.0",
+  "titulo": "Halichoerus grypus — sonido 1285833"
+ },
+ "leonm_n581289": {
+  "archivo": "leonm_n581289.mp3",
+  "autor": "Charla",
+  "fuente": "https://www.inaturalist.org/observations/145868221",
+  "lic": "CC BY 4.0",
+  "titulo": "Zalophus californianus — sonido 581289"
+ },
+ "leonm_n1657397": {
+  "archivo": "leonm_n1657397.m4a",
+  "autor": "Jennifer Rycenga",
+  "fuente": "https://www.inaturalist.org/observations/318634584",
+  "lic": "CC BY 4.0",
+  "titulo": "Zalophus californianus — sonido 1657397"
+ },
+ "elefm_n612976": {
+  "archivo": "elefm_n612976.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/150850259",
+  "lic": "CC0",
+  "titulo": "Mirounga leonina — sonido 612976"
+ },
+ "elefm_n497720": {
+  "archivo": "elefm_n497720.mp3",
+  "autor": "Nicolas Olejnik",
+  "fuente": "https://www.inaturalist.org/observations/125968022",
+  "lic": "CC BY 4.0",
+  "titulo": "Mirounga leonina — sonido 497720"
+ },
+ "elefm_n1705590": {
+  "archivo": "elefm_n1705590.m4a",
+  "autor": "Chris (CP) and Pamela (PP) Pipes",
+  "fuente": "https://www.inaturalist.org/observations/328858513",
+  "lic": "CC0",
+  "titulo": "Mirounga angustirostris — sonido 1705590"
  }
 }

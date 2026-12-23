@@ -136,6 +136,10 @@ public class SapoPartero extends AnimalBase {
 
 	@Override
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
+		net.minecraft.sounds.SoundEvent voz = this.propio("voz");
+		if (accion == PITAR && voz != null && pasados % 20 == 2 && pasados > 8 && pasados < 88) {
+			this.playSound(voz, 0.7F, this.getVoicePitch());
+		}
 	}
 
 	@Override public int variantes() { return 4; }
