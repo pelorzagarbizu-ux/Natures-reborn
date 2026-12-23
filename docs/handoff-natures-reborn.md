@@ -277,3 +277,10 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Arreglo general: los animales acuáticos no hacían nunca sus acciones propias (pedían pies en el suelo); ahora sí, con `AnimalBase.enSuSitio()`. `leTeme()` quita el miedo a una presa.
 - Ojo: `isImmobile()` a true para la IA entera (y `customServerAiStep`); los contadores van en `tick()`.
 - Sonidos del grupo 2: reales en correcaminos, carpintero, gaviota, cuervo, elefante marino y ermitaño; adaptados en picozapato, secretario y beluga; el martillo es mudo salvo al recibir daño.
+
+## Tanda nueva (diciembre 2026), grupo 1: bichos y pequeños — hecho, en `cuevas`, SIN publicar en `main`
+- `mariposa`, `libelula`, `mantis`, `escarabajo_hercules`, `caracol_gigante`, `quokka`, `chinchilla`, `jerbo`, `aye_aye`, `fosa`. El mod queda en 205.
+- Piezas nuevas: `tools/gen/animales/alado.py` (alas recortadas), clases `Insecto`… `Fosa` en `movimientos.py` ("grupo 17"), `ai/PosarseGoal` (posarse en flores o en quien está quieto), `AnimalBase.posado()/bajando()`.
+- Sonidos: libélula (abejorro) y escarabajo (un Dynastes de verdad) son grabaciones de insectos; quokka, chinchilla, jerbo, aye-aye y fosa usan parientes o parecidos retocados porque no había grabación libre. Mariposa, mantis y caracol no tienen voz.
+- Probado en la nube: posarse en flor, color de la mantis, duelo, concha, pared, baño de polvo, tronco (aye-aye y fosa, también bajando), caza de la fosa. Sin probar: foto del quokka con un jugador real, posarse en la cabeza, ráfagas de la libélula a la vista, botes del jerbo andando, sonidos al oído.
+- Grupo 2 (propuesto, falta su visto bueno del 1): saiga, binturong, babirusa, lechuza, abubilla, grulla coronada, quetzal, caballito de mar, sepia, bogavante.
