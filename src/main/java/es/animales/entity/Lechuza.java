@@ -81,7 +81,7 @@ public class Lechuza extends AnimalBase {
 				this.lookAt(p, 360F, 30F);
 				this.yBodyRot = this.getYRot();
 				this.animacionEspecial(ESP_BUFAR);
-				this.playSound(SoundEvents.CAT_HISS, 0.8F, 0.8F);
+				this.playSound(SoundEvents.FOX_SPIT, 0.9F, 0.6F);
 			}
 		}
 	}

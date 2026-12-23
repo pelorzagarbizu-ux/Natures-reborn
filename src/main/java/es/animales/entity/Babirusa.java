@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * Babirusa: los colmillos de arriba le salen por encima del morro. Los machos no se embisten: se ponen de pie y boxean.
  */
 public class Babirusa extends AnimalBase {
-	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.PIG_AMBIENT, SoundEvents.PIG_HURT, SoundEvents.PIG_DEATH, null, 0.6F, 0.1F);
+	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.HOGLIN_AMBIENT, SoundEvents.HOGLIN_HURT, SoundEvents.HOGLIN_DEATH, null, 0.6F, 0.1F);
 	public static final int REVOLCARSE = 1, SIESTA = 2, ROZARSE = 3, HUSMEAR = 4, RASCARSE = 5, ESTIRARSE = 6;
 	public static final int ESP_HOZAR = 0, ESP_BOXEO = 1;
 	private @Nullable Babirusa rival;
