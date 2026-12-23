@@ -74,6 +74,8 @@ public abstract class AnimalBase extends TamableAnimal {
 	private static final EntityDataAccessor<Integer> DATA_VARIANTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> DATA_TINTE = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> DATA_ACCION = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
+	/** Los valores 1..3 de {@link #objetivoValor} (4 bits cada uno): los calcula el servidor, que es quien sabe a quién persigue cada uno. */
+	private static final EntityDataAccessor<Integer> DATA_ESTADO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> DATA_EN_DUENO = SynchedEntityData.defineId(AnimalBase.class, EntityDataSerializers.BOOLEAN);
 	private int ticksMontado;
 	private boolean duenoAgachado;
@@ -195,6 +197,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		entityData.define(DATA_TINTE, -1);
 		entityData.define(DATA_EN_DUENO, false);
 		entityData.define(DATA_ACCION, 0);
+		entityData.define(DATA_ESTADO, 0);
 	}
 
 	// ---- acciones propias: cosas que el animal hace cuando está tranquilo ----
@@ -593,7 +596,15 @@ public abstract class AnimalBase extends TamableAnimal {
 			this.acechoAnim += ((this.estaAcechando() ? 1.0F : 0.0F) - this.acechoAnim) * 0.2F;
 			for (int i = 1; i < 4; i++) {
 				this.valorAnimO[i] = this.valorAnim[i];
-				this.valorAnim[i] += (this.objetivoValor(i) - this.valorAnim[i]) * 0.15F;
+				this.valorAnim[i] += ((this.entityData.get(DATA_ESTADO) >> (4 * i) & 15) / 15F - this.valorAnim[i]) * 0.2F;
+			}
+		} else {
+			int estado = 0;
+			for (int i = 1; i < 4; i++) {
+				estado |= Math.round(Mth.clamp(this.objetivoValor(i), 0F, 1F) * 15F) << (4 * i);
+			}
+			if (this.entityData.get(DATA_ESTADO) != estado) {
+				this.entityData.set(DATA_ESTADO, estado);
 			}
 		}
 		// en pacífico los agresivos se calman
@@ -635,7 +646,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	/**
-	 * Valores sueltos que el modelo usa para animar (0..3). Se leen en el cliente.
+	 * Valores sueltos que el modelo usa para animar (0..3). Los calcula el servidor y llegan suavizados al cliente.
 	 * El 0 es lo agachado que va al acechar (0..1); los demás los usa cada animal.
 	 */
 	public float valorRender(final int i, final float partialTicks) {
@@ -645,7 +656,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		return this.valorAnimO[i] + (this.valorAnim[i] - this.valorAnimO[i]) * partialTicks;
 	}
 
-	/** Hacia dónde tiende cada valor de animación 1..3 (en el cliente se suaviza solo). */
+	/** Hacia dónde tiende cada valor de animación 1..3 (se calcula en el servidor). */
 	protected float objetivoValor(final int i) { return 0.0F; }
 
 	@SuppressWarnings("unchecked")

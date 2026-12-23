@@ -3,13 +3,13 @@ from animales.sencillo import *  # noqa: F401,F403
 from escultor import _h  # noqa: F401
 
 
-def alas(x, y, z, largo, alto, mat, punta=.9, grueso=.75, rot=(0, 0, 0), con_punta=True):
+def alas(x, y, z, largo, alto, mat, punta=.9, grueso=.75, rot=(0, 0, 0), con_punta=True, cuerda=1.0):
     """Las dos alas, plegadas contra el cuerpo. El segundo tramo va escondido por dentro y sale al abrirlas."""
     out = []
     for n, s in (('right', -1), ('left', 1)):
         tip = []
         if con_punta:
-            tip = [P(n + '_wing_tip', (0, alto - .1, 0), (0, 0, s * 178), cajas=[P_caja(s, .45, 0, .3, alto * punta, largo - .5, mat)])]
+            tip = [P(n + '_wing_tip', (0, alto - .1, 0), (0, 0, s * 178), cajas=[P_caja(s, .45, 0, .3, alto * punta, (largo - .5) * cuerda, mat)])]
         out.append(P(n + '_wing', (s * x, y, z), (rot[0], s * rot[1], s * -rot[2]), cajas=[P_caja(s, grueso, 0, 0, alto, largo, mat)], hijos=tip))
     return out
 

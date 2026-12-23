@@ -95,7 +95,7 @@ import es.animales.entity.ai.AccionQuietaGoal;
  * Murciélago orejudo: diminuto cazador de polillas con orejas larguísimas.
  */
 @SuppressWarnings("unused")
-public class MurcielagoOrejudo extends AnimalBase {
+public class MurcielagoOrejudo extends MurcielagoBase {
 	public MurcielagoOrejudo(final EntityType<? extends MurcielagoOrejudo> type, final Level level) {
 		super(type, level);
 	}
@@ -109,7 +109,6 @@ public class MurcielagoOrejudo extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean vuela() { return true; }
-	@Override protected float objetivoValor(final int i) { return i == 1 && !this.onGround() ? 1.0F : 0.0F; }
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
 	public static final int ORIENTAR_OREJAS = 1, HUSMEAR = 2, ENVOLVERSE = 3, ESTIRAR_ALA = 4, ASEARSE = 5, CHILLAR = 6;

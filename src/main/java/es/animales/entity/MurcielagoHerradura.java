@@ -95,7 +95,7 @@ import es.animales.entity.ai.AccionQuietaGoal;
  * Murciélago de herradura grande: cazador nocturno de insectos que duerme colgado en cuevas.
  */
 @SuppressWarnings("unused")
-public class MurcielagoHerradura extends AnimalBase {
+public class MurcielagoHerradura extends MurcielagoBase {
 	public MurcielagoHerradura(final EntityType<? extends MurcielagoHerradura> type, final Level level) {
 		super(type, level);
 	}
@@ -109,7 +109,6 @@ public class MurcielagoHerradura extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean vuela() { return true; }
-	@Override protected float objetivoValor(final int i) { return i == 1 && !this.onGround() ? 1.0F : 0.0F; }
 	@Override public boolean domesticable() { return true; }
 	@Override public boolean comidaDomesticar(final ItemStack s) { return s.is(ModItems.GRILLO); }
 

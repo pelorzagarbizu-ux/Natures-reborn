@@ -1,140 +1,27 @@
-"""Narval (Monodon monoceros): gris moteado de negro en el lomo y blanco en el vientre, cabeza redonda y abultada sin pico, boca
-pequeña, colmillo espiral larguísimo que sale del labio superior izquierdo, sin aleta dorsal (sólo una cresta baja) y cola con
-los lóbulos curvados. Variantes: típico moteado, anciano pálido, juvenil gris azulado y leucístico (blanco; raro)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
+"""Narval: un colmillo en espiral pegado a un torpedo con lunares."""
+from animales.marino import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(LOMO='6a6e72', LOMO2='8a8e92', MOTA='2a2e32', VIENTRE='e8e8e4', MARFIL='f0ead8', MARFIL2='c8bca0', OJO='0a0a0c', ANILLO='4a4e52', DENS='0.30')
-TIPOS = [None,
-         dict(LOMO='b4b6b8', LOMO2='cacccc', MOTA='6a6e72', VIENTRE='f4f4f0', DENS='0.14'),
-         dict(LOMO='4a5a6a', LOMO2='6a7a8a', MOTA='3a4a5a', VIENTRE='a8b4bc', DENS='0.06', MARFIL='e0dac8'),
-         dict(LOMO='e8e6e0', LOMO2='f4f2ee', MOTA='c4c0b8', VIENTRE='fcfaf6', DENS='0.07', OJO='3a2a2a', ANILLO='d4a8a8')]
-FLAGS = ('DENS',)
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = float(v) if k in FLAGS else hx(v)
-
-
-def restaurar():
-    globals().update({k: (float(v) if k in FLAGS else hx(v)) for k, v in BASE.items()})
-
-
-def frente_de(cara, x, u, w):
-    return (u + w - 1 - x) / max(1, w - 1) if cara == 'lado_a' else (x - u) / max(1, w - 1)
-
-
-def piel(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            if cara == 'abajo':
-                col = VIENTRE
-            elif cara == 'arriba':
-                col = LOMO if p.rng.random() > 0.2 else LOMO2
-                if p.rng.random() < DENS * 1.4:
-                    col = MOTA                                          # el moteado negro es más denso en el lomo
-            elif cara in ('lado_a', 'lado_b'):
-                corte = 0.62
-                col = LOMO if t < corte else VIENTRE
-                if abs(t - corte) < 0.06 and p.rng.random() < 0.5:
-                    col = mezcla(LOMO, VIENTRE, 0.5)
-                if col == LOMO and p.rng.random() < DENS * (1.2 - t):
-                    col = MOTA
-                elif col == LOMO and p.rng.random() < 0.2:
-                    col = LOMO2
-            else:
-                col = LOMO if t < 0.6 else VIENTRE
-            p.put(x, y, col)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    piel(p, cara, r)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            f = frente_de(cara, x, u, w)
-            if f < 0.7:
-                p.put(x, v + int(h * 0.7), oscurecer(LOMO, 0.35))        # boca pequeña
-        ox = (u + w - 1 - int(0.7 * (w - 1))) if cara == 'lado_a' else (u + int(0.7 * (w - 1)))
-        p.put(ox, v + int(h * 0.5), OJO); p.put(ox, v + int(h * 0.5) - 1, ANILLO)
-    if cara == 'arriba':
-        pass
-
-
-def colmillo(fase):
-    def f(p, cara, r):
-        u, v, w, h = r
-        ph = {'arriba': 0, 'lado_a': 1, 'abajo': 2, 'lado_b': 3}.get(cara, 0) + fase
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                if cara in ('arriba', 'abajo', 'lado_a', 'lado_b'):
-                    k = ((x - u) + ph * 2) // 2
-                else:
-                    k = 0
-                p.put(x, y, MARFIL if k % 4 < 2 else MARFIL2)         # estrías en espiral
-    return f
-
-
-def aleta_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VIENTRE if cara == 'abajo' else (LOMO if p.rng.random() > 0.2 else LOMO2))
-
-
-def caudal_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VIENTRE if cara == 'abajo' else (LOMO if p.rng.random() > 0.15 else MOTA))
-
-
-def cresta_l(p, cara, r):
-    p.liso(r, cara, LOMO)
+REDONDEAR = False
+BASE = dict(lomo='7e868c', cl='a4acb0', os='5c646a', mota='34393e', panza='f0efea', panza_os='cfcfca', marfil='f6eed8', marfil_os='c4b48c', ojo='1a1614', linea='14181c', boca='b87a80')
+TIPOS = [{}, dict(lomo='c0c4c6', cl='dcdfe0', os='a0a6aa', mota='767c82', panza='f8f8f4'),
+         dict(lomo='566a7c', cl='6e8496', os='3e5062', mota='42566a', panza='b4c2cc', panza_os='94a4b0', marfil='e8e0cc'),
+         dict(lomo='f0eee8', cl='fdfcf8', os='d4d0c8', mota='ccc6bc', panza='fffdf8', panza_os='e8e2da', ojo='8a4048', linea='b0a4a0')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 19, 0), cajas=[
-        C((-4.5, -4, -8), (9, 8, 16), piel, clave='torso'),
-        C((-3.5, -4.6, -6), (7, 1, 10), piel, clave='lomo'),
-        C((-3.5, 3.6, -6), (7, 1, 10), piel, clave='quilla'),
-        C((-0.5, -5.6, 2), (1, 1, 8), cresta_l, clave='cresta'),
-    ], hijos=[
-        P('head', (0, 0, -8), cajas=[
-            C((-4, -3.5, -6), (8, 7, 6), cabeza_l, clave='craneo'),
-            C((-3, -5, -5), (6, 2, 4), cabeza_l, clave='frente'),
-            C((-3, -2.5, -7), (6, 4, 1), piel, clave='morro'),
-            C((-3.5, -3, -1), (7, 6, 3), piel, clave='nuca'),
-        ], hijos=[P('tusk', (-1.5, 1, -6), cajas=[
-            C((-1, -1, -14), (2, 2, 14), colmillo(0), clave='colmillo1'),
-            C((-0.5, -0.5, -24), (1, 1, 10), colmillo(1), clave='colmillo2'),
-        ])]),
-        P('tail', (0, 0, 8), cajas=[
-            C((-3.5, -3, 0), (7, 6, 6), piel, clave='cola'),
-            C((-2.5, -2, 6), (5, 4, 3), piel, clave='cola2'),
-        ], hijos=[P('tail_fin', (0, 0, 9), cajas=[
-            C((-6, -0.5, 0), (5, 1, 5), caudal_l, clave='caudal'),
-            C((1, -0.5, 0), (5, 1, 5), caudal_l, clave='caudal'),
-            C((-1, -0.5, 0), (2, 1, 2), caudal_l, clave='caudal_c'),
-        ])]),
-        P('right_fin', (-4.5, 2, -4), (0, 0, 30), cajas=[
-            C((-4, 0, -2), (4, 1, 4), aleta_l, clave='pecho'),
-            C((-5, 0, -1), (1, 1, 2), aleta_l, clave='pecho_p'),
-        ]),
-        P('left_fin', (4.5, 2, -4), (0, 0, -30), cajas=[
-            C((0, 0, -2), (4, 1, 4), aleta_l, clave='pecho'),
-            C((4, 0, -1), (1, 1, 2), aleta_l, clave='pecho_p'),
-        ]),
-    ])
-    return P('root', hijos=[cuerpo])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0]); dens = (.62, .8, .9, .86)[SEMILLA[0] // 13]
+
+    def piel(q):
+        V, L, S = desplegar(q); r = mez(c['lomo'], c['cl'], suave(ruido(q.X * .3, q.Y * .3, q.Z * .3, 5), .5, .75) * .7); m = _h(q.i // 2, q.j // 2, 0 * q.i, 4) + suave(V, 14, 22) * .5; r = mez(r, c['mota'], (m < 1 - dens + .12 * suave(V, 15, 11)) * .9)
+        b = suave(V + .8 * np.sin(L * .6), 18, 19.4); return mez(r, mez(c['panza'], c['mota'], (_h(q.i // 2, q.j // 2, 0 * q.i, 8) > .94) * .5), b)
+    espiral = lambda q: mez(c['marfil'], c['marfil_os'], ((np.floor(-q.z * 2 + (q.i if q.cara in ('arriba', 'abajo') else q.j) * 1.0) % 4 == 0)) * .85)
+    aleta = lambda q: mez(mez(c['lomo'], c['os'], suave(np.abs(q.a), .5, 1) * .7), c['mota'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .8) * .6)
+    M, F, T = capa(piel, .03, tipo='liso'), capa(aleta, .03, tipo='liso'), capa(espiral, .02, tipo='liso')
+    sonrisa = capa(lambda q: mez(piel(q), c['mota'], ((q.cara in ('frente', 'lado_a', 'lado_b')) & (q.j == q.h - 2)) * .8), .03, tipo='liso')
+    colmillo = P('tusk', (-1, 1, -6.4), (-3, 1.5, 0), cajas=[BC(0, -.9, -8, 1.75, 1.75, 8.25, T), BC(0, -.65, -15.25, 1.25, 1.25, 7.5, T), BC(0, -.4, -20.5, .75, .75, 5.5, T)])
+    cabeza = P('head', (0, -.25, -6), cajas=[BC(0, -3.75, -5, 8.75, 7.75, 6, ojos_l(M, t['ojo'], t['linea'], 5, 6)), BC(0, -3.1, -6.75, 6.75, 5, 2.25, sonrisa)], hijos=[colmillo, P('jaw', (0, 2, -2), cajas=[BC(0, -.25, -4.4, 5, 1.6, 4.5, boca(c['panza']))])])
+    cresta = P('dorsal', (0, -4.5, 3), cajas=[BC(0, -.6, -3, 1, 1, 7.5, F)])
+    return P('root', hijos=[P('body', (0, 17.25, 0), cajas=[BC(0, -4.75, -6.75, 10.5, 9.75, 8.25, M), BC(0, -4.35, 1.25, 9.25, 8.75, 6.5, M)], hijos=[cabeza, cresta, cola(-.25, 7.5, (7, 6.75, 6), (4.25, 4.5, 5.5), (6.75, 4, 1), M, F, 12)] + aletas(4.75, 3.1, -4.75, 5.25, 3.75, 1, F, 26, 20))])

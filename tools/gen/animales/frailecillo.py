@@ -1,160 +1,35 @@
-"""Frailecillo atlántico (Fratercula arctica): pequeño y regordete, negro por arriba y blanco por debajo, cara blanca grisácea con
-el ojo rodeado de rojo y una placa gris, collar negro, pico triangular enorme a franjas gris azulado, amarillo y rojo, y patas
-naranjas palmeadas. Variantes: atlántico, cornudo (cuerno oscuro sobre el ojo, cara más blanca), moñudo (plumas amarillas y
-cuerpo todo negro) y joven (cara gris, pico pequeño y apagado; raro)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
-from pinceles2 import plumon
+"""Frailecillo: esmoquin, cara de payaso triste y un pico pintado a rayas."""
+from animales.ave import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(NEGRO='1a1818', NEGRO2='2a2828', BLANCO='f8f6f2', CARA='e8e6e2', CARA2='c8c8c8', PLACA='7a8a98', ANILLO='c84a2a', OJO='140c0c',
-            P_ROJO='e84a20', P_AMAR='f0c040', P_AZUL='6a7a8a', ROSETA='f0b830', PATA='f07a2a', PATA2='d05a1a', CEJA='1a1818', VIENTRE='f8f6f2',
-            PICO_LARGO='3')
-TIPOS = [None,
-         dict(CARA='f6f4f0', CARA2='dcdcdc', PLACA='8a98a4', ANILLO='d85a3a', P_ROJO='d83a28', P_AMAR='e8b838', CEJA='241c1a', ROSETA='e8b838'),
-         dict(CARA='f4f2ee', CARA2='dedcd8', NEGRO='1c1a1a', NEGRO2='2a2626', VIENTRE='2a2828', CEJA='f0d040', PLACA='5a6a78', P_ROJO='e03a20',
-              P_AMAR='f2c840', P_AZUL='5a6a7a', ROSETA='f2c840', PATA='e8501a', PATA2='c8401a', PICO_LARGO='3'),
-         dict(CARA='9a9a98', CARA2='7a7a7a', PLACA='6a7480', ANILLO='6a6a6a', P_ROJO='7a6a60', P_AMAR='8a8a70', P_AZUL='5a6068', ROSETA='7a7a64',
-              PATA='c89a7a', PATA2='a87a5a', CEJA='2a2828', VIENTRE='e4e2de', PICO_LARGO='2')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = v if k == 'PICO_LARGO' else hx(v)
-
-
-def restaurar():
-    globals().update({k: (v if k == 'PICO_LARGO' else hx(v)) for k, v in BASE.items()})
-
-
-def manto(p, cara, r):
-    plumon(p, r, cara, NEGRO, oscurecer(NEGRO, 0.4), NEGRO2)
-
-
-def vientre(p, cara, r):
-    plumon(p, r, cara, VIENTRE, oscurecer(VIENTRE, 0.08), aclarar(VIENTRE, 0.03))
-
-
-def cuerpo_l(p, cara, r):
-    u, v, w, h = r
-    if cara in ('arriba', 'detras'):
-        manto(p, cara, r)
-    elif cara in ('abajo', 'frente'):
-        vientre(p, cara, r)
-    else:
-        vientre(p, cara, r)
-        for x in range(u, u + w):
-            for y in range(v, v + 2):
-                p.put(x, y, NEGRO if p.rng.random() > 0.2 else NEGRO2)       # el manto baja por los lados
-
-
-def pecho_l(p, cara, r):
-    vientre(p, cara, r)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, CARA if p.rng.random() > 0.3 else CARA2)
-    if cara in ('arriba', 'detras'):
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                p.put(x, y, NEGRO if cara == 'detras' or p.rng.random() > 0.15 else NEGRO2)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v, NEGRO)                                             # gorro oscuro
-        xf = u + w - 2 if cara == 'lado_a' else u + 1
-        d = -1 if cara == 'lado_a' else 1                                  # hacia atrás de la cabeza
-        p.put(xf, v + 1, ANILLO); p.put(xf, v + 2, ANILLO); p.put(xf + d, v + 1, PLACA)    # ojo con adornos
-        p.put(xf, v + 1, OJO)
-        p.put(xf + d, v + 2, PLACA)
-    elif cara == 'frente':
-        p.put(u, v + 1, OJO); p.put(u + w - 1, v + 1, OJO)
-        p.put(u, v + 2, ANILLO); p.put(u + w - 1, v + 2, ANILLO)
-        for x in range(u, u + w):
-            p.put(x, v, NEGRO)
-
-
-def collar_l(p, cara, r):
-    manto(p, cara, r)
-
-
-def ceja_l(p, cara, r):
-    plumon(p, r, cara, CEJA, oscurecer(CEJA, 0.3), aclarar(CEJA, 0.1))
-
-
-def pico(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            k = (x - u) if cara in ('arriba', 'abajo', 'frente', 'detras') else 0
-            if cara in ('lado_a', 'lado_b'):
-                k = (u + w - 1 - x) if cara == 'lado_a' else (x - u)
-                k = w - 1 - k
-            p.put(x, y, P_ROJO if k <= 1 else (P_AMAR if k == 2 else P_AZUL))
-    if cara in ('lado_a', 'lado_b'):
-        for y in range(v, v + h):
-            p.put(u + w - 1 if cara == 'lado_a' else u, y, ROSETA)         # roseta amarilla en la comisura
-
-
-def pico_punta(p, cara, r):
-    p.liso(r, cara, P_ROJO)
-
-
-def ala_l(p, cara, r):
-    manto(p, cara, r)
-
-
-def cola_l(p, cara, r):
-    manto(p, cara, r)
-
-
-def pata_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PATA if p.rng.random() > 0.2 else PATA2)
-
-
-def pez(p, c, r):
-    p.liso(r, c, hx('b8c4cc')); p.put(r[0], r[1], hx('6a7a8a'))
+REDONDEAR = False
+BASE = dict(negro='26242a', cl='403c44', os='141218', blanco='faf8f4', blanco_os='d8d6d2', cara='eceae6', cara_os='c4c2c0', gris='6a7a8a', amar='f4d058', rojo='ee5a24', rojo_os='c03a14', pata='f47c28', pata_os='cc541a', ojo='4a2a1c', aro='d8432a', ceja='26242a', vientre='faf8f4')
+TIPOS = [{}, dict(cara='fbfaf6', cara_os='dcdad6', gris='e8b838', amar='f0c84a', rojo='d83a28', rojo_os='a82a1c', ceja='3a3438'),
+         dict(cara='f4f2ee', cara_os='dedcd8', negro='242226', cl='3a3638', vientre='2c2a2c', gris='d8782a', amar='f2a83c', rojo='ec4a1e', ceja='f6dc50', pata='f05a20', pata_os='c03c14', aro='e8501a'),
+         dict(cara='9c9c9a', cara_os='7a7a7a', gris='4e5660', amar='8a8670', rojo='7e6a5c', rojo_os='5e4e44', pata='cc9c7c', pata_os='a07454', aro='5a5a5a')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 19, 0), (-25, 0, 0), cajas=[
-        C((-2.5, -3, -3), (5, 6, 6), cuerpo_l, clave='tronco'),
-        C((-2, -2, -3.7), (4, 4, 1), pecho_l, clave='pecho'),
-        C((-2, -3.5, -2), (4, 1, 4), manto, clave='lomo'),
-    ], hijos=[
-        P('right_wing', (-2.5, -2, -2), cajas=[C((-1, 0, 0), (1, 4, 6), ala_l, clave='ala')]),
-        P('left_wing', (2.5, -2, -2), cajas=[C((0, 0, 0), (1, 4, 6), ala_l, clave='ala')]),
-        P('tail', (0, -2, 2), (-15, 0, 0), cajas=[C((-1.5, 0, 0), (3, 1, 2), cola_l, clave='cola')]),
-    ])
-    cabeza = P('head', (0, 17, -2), cajas=[
-        C((-2, -4, -2), (4, 4, 4), cabeza_l, clave='craneo'),
-        C((-2.5, -1, -2.5), (5, 1, 5), collar_l, clave='collar'),
-        C((-2.5, -3.5, -0.5), (1, 1, 3), ceja_l, clave='ceja_d'),
-        C((1.5, -3.5, -0.5), (1, 1, 3), ceja_l, clave='ceja_i'),
-        C((-1.5, -3, 1), (3, 2, 1), collar_l, clave='nuca'),
-    ], hijos=[
-        P('beak', (0, -2, -2), cajas=[
-            C((-1, -1.5, -3), (2, 3, 3), pico, clave='pico'),
-        ]),
-    ])
-    pata = lambda n, x: P(n, (x, 21, 0.5), cajas=[
-        C((-0.5, 0, -0.5), (1, 2, 1), pata_l, clave='tarso'),
-        C((-1.5, 2, -2.5), (3, 1, 3), pata_l, clave='pie'),
-    ])
-    return P('root', hijos=[cuerpo, cabeza, pata('right_leg', -1.75), pata('left_leg', 1.75)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+    dorso = lambda q: plumas(q, mez(c['negro'], c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 6) > .65) * .5), c['os'], c['cl'], 2, .4)
 
+    def pecho(q):
+        r = dorso(q); b = (q.cara == 'abajo') | ((q.cara in ('lado_a', 'lado_b')) & (q.b > .15)) | ((q.cara == 'frente') & (q.b > -.35)); w = mez(c['vientre'], c['blanco_os'] if SEMILLA[0] // 13 != 2 else c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .72) * .5); return mez(r, w, b * 1.0)
 
-# ojos bien visibles
-OJOS = dict(modo='lado', iris='c84a2a', desde=1, fila=0, brillo=True)
+    def rostro(q):
+        r = dorso(q); lado = q.cara in ('lado_a', 'lado_b'); m = ((q.cara == 'frente') & (q.j > 0)) | (lado & (q.c < .5) & (q.j > 0) & (q.b < .75)); r = mez(r, c['cara'], m * 1.0); r = mez(r, c['cara_os'], (m & (q.b > .4)) * .7); return mez(r, c['ceja'], (lado & (q.j == 1) & (q.c > -.5)) * .9)
+
+    def pico(q):
+        u = q.c; z = np.floor((q.z + 8) * 2) % 5; r = mez(c['rojo'], c['rojo_os'], (q.cara == 'abajo') * .6); r = mez(r, c['gris'], (q.z > -3.4) * 1.0); r = mez(r, c['amar'], ((q.z > -3.9) & (q.z <= -3.4)) * 1.0); return mez(r, c['amar'], ((q.z < -4.4) & (q.z > -4.9) & (q.cara != 'frente')) * .8)
+    ala = lambda q: mez(dorso(q), remeras(q, c['negro'] + 0 * q.X[..., None], c['os'], c['cl']), ((q.b > .2) | ('tip' in q.pieza)) * 1.0)
+    zanca = lambda q: mez(c['pata'], c['pata_os'], (q.j % 2 == 1) * .45)
+    M, A, X = capa(pecho, .05), capa(ala, .03, tipo='liso'), capa(pico, .02, tipo='liso')
+    cuerpo = P('body', (0, 18.25, 0), (-50, 0, 0), cajas=[BC(0, -2.4, -3.25, 4.5, 4.9, 3, M), BC(0, -2.6, -.75, 5, 5.25, 4, M), BC(0, -1.75, 2.75, 3.75, 3.5, 1.5, M)], hijos=[P('tail', (0, -1, 3.75), (12, 0, 0), cajas=[BC(0, -.5, -.25, 2.75, 1, 1.75, capa(dorso, .05))])] + alas(2.5, -2.5, -2.5, 6.25, 3.75, A, cuerda=.82, grueso=.75))
+    ceja = P('crest', (0, -3, .4), (-10, 0, 0), cajas=[BC(-1.75, 0, 0, .75, .75, 3.25, capa(c['ceja'], .1)), BC(1.75, 0, 0, .75, .75, 3.25, capa(c['ceja'], .1))])
+    if SEMILLA[0] // 13 != 2:
+        for b in ceja.cajas:
+            b.mat = lambda q: (np.zeros(q.X.shape + (3,)), np.zeros(q.X.shape))
+    cabeza = P('head', (0, 15, -1), cajas=[BC(0, -3.75, -2.25, 4, 4.25, 4.25, con_ojos(capa(rostro, .04), 'ave', t['ojo'], t['aro'], 1, 2)), BC(0, .2, -1.6, 4, 1.4, 3.5, capa(dorso, .05)), BC(0, -2.6, -4.6, 1.4, 1.75, 2.6, X), BC(0, -2.1, -5.4, 1.1, 1.5, 1, X)], hijos=[ceja, P('jaw', (0, -.75, -2), cajas=[BC(0, -.1, -3, 1.2, 1, 3, boca(c['rojo_os']))])])
+    return P('root', hijos=[cuerpo, cabeza] + patas_ave(1.25, 20.75, .4, (1.9, 1.25, 2.1), (1, 1), (2.4, 2.75, .6), M, zanca))

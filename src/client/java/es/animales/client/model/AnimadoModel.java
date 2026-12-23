@@ -15,6 +15,10 @@ public abstract class AnimadoModel extends AnimalModel {
 	/** Cuánto le queda libre la cabeza para mirar (0 si un movimiento la necesita entera). */
 	protected float libre;
 	protected float cria = 1.4F, miraArriba = 25F, miraLado = 45F;
+	/** Aves y murciélagos: ticks que dura un aletazo (0 si no vuela) y qué parte del tiempo planea. */
+	protected float aletazo = 0F, planea = 0F;
+	/** Cuánto está volando (0..1). */
+	protected float vuelo;
 	/** Los estados Vk se ven también andando (si no, solo parado). */
 	protected boolean estadoAndando = true;
 	private static final int N_GESTOS = 9;
@@ -28,9 +32,11 @@ public abstract class AnimadoModel extends AnimalModel {
 		ModelPart h = op("head");
 		h = h != null ? h : op("neck", "head");
 		h = h != null ? h : op("neck", "neck_up", "head");
-		this.head = h != null ? h : op("body", "neck", "neck_upper", "head");
+		h = h != null ? h : op("body", "neck", "neck_upper", "head");
+		h = h != null ? h : op("body", "head");   // cetáceos
+		this.head = h != null ? h : op("body", "n1", "n2", "n3", "head");   // serpientes
 		this.rf = op("right_front_leg"); this.lf = op("left_front_leg");   // las aves no tienen
-		this.rh = p("right_hind_leg"); this.lh = p("left_hind_leg");
+		this.rh = op("right_hind_leg"); this.lh = op("left_hind_leg");
 		this.movs = Movimientos.de(id, root);
 	}
 
@@ -56,23 +62,55 @@ public abstract class AnimadoModel extends AnimalModel {
 			this.head.xRot += arriba;
 			this.head.yRot += lado;
 		}
-		if (!s.nadando) {
-			andar(s.walkAnimationPos, s.walkAnimationSpeed, 1F - 0.45F * s.valor[0], 1F, this.rf, this.lf, this.rh, this.lh);
+		if (!s.nadando && this.rh != null && this.vuelo < 0.99F) {
+			andar(s.walkAnimationPos, s.walkAnimationSpeed, (1F - 0.45F * s.valor[0]) * (1F - this.vuelo), 1F, this.rf, this.lf, this.rh, this.lh);
+		}
+		if (this.vuelo > 0.01F) {   // se inclina al girar, sube con el pecho alto y baja con la cabeza por delante
+			girar(-Mth.clamp(s.velY * 1.6F, -0.55F, 0.45F) * this.vuelo, s.ladeo * 1.3F * this.vuelo, this.body.getInitialPose().y(), this.body.getInitialPose().z());
 		}
 		this.extra(s);
+	}
+
+	/** Inclina (x) y ladea (z) al animal entero alrededor de un punto. */
+	protected void girar(final float x, final float z, final float cy, final float cz) {
+		float y1 = cy * Mth.cos(x) - cz * Mth.sin(x), z1 = cy * Mth.sin(x) + cz * Mth.cos(x);
+		this.raiz.xRot += x;
+		this.raiz.zRot += z;
+		this.raiz.x += y1 * Mth.sin(z);
+		this.raiz.y += cy - y1 * Mth.cos(z);
+		this.raiz.z += cz - z1;
+	}
+
+	/** Con cuánta fuerza nada (los cetáceos dan golpes de cola pequeños cuando van despacio). */
+	protected float fuerzaNado(final AnimalRenderState s) { return 1F; }
+
+	private float volar(final AnimalRenderState s, final float t, final float sem) {
+		float v = this.aletazo > 0F && !s.subido && !s.sentado && !s.nadando ? s.valor[1] : 0F;
+		if (v <= 0.01F) {
+			return 0F;
+		}
+		float pica = this.movs.get("PICADO") != null ? s.valor[2] : 0F;
+		// planea a ratos, cada una con su reloj; si sube, aletea sin parar
+		float p = this.planea <= 0F ? 0F : Paso.suave(0.5F + (Mth.sin(t * 0.045F + sem * 6.28F) + this.planea * 2F - 1F) * 3F - Math.max(0F, s.velY) * 25F);
+		this.movs.poner("VOLAR", (t + sem * 40F) * 40F / this.aletazo, v * (1F - p) * (1F - pica));
+		this.movs.poner("PLANEAR", t + sem * 80F, v * p * (1F - pica));
+		this.movs.poner("PICADO", t, v * pica);
+		return v;
 	}
 
 	private void mover(final AnimalRenderState s) {
 		float t = s.ageInTicks, sem = (s.semilla * 0.618034F) % 1F;
 		float quieto = s.nadando ? 0F : 1F - Paso.suave(s.walkAnimationSpeed * 5F);
-		float ocupado = 0F;   // cuánto manda un movimiento de cuerpo entero
+		this.vuelo = this.volar(s, t, sem);
+		float ocupado = this.vuelo;   // cuánto manda un movimiento de cuerpo entero
+		float suelo = 1F - 0.75F * this.vuelo;   // en el aire, los demás gestos se quedan en un amago
 
 		if (s.nadando) {
 			float otro = 0F;   // si tiene un estado propio en el agua (la nutria boca arriba), ese manda
 			for (int i = 1; i < s.valor.length; i++) {
 				otro = this.movs.get("V" + i) != null ? Math.max(otro, s.valor[i]) : otro;
 			}
-			this.movs.poner("NADAR", t + sem * 20F, 1F - otro);
+			this.movs.poner("NADAR", t + sem * 20F, (1F - otro) * this.fuerzaNado(s));
 		}
 		if (s.sentado && this.movs.get("SENTADO") != null) {
 			Movimientos.Mov m = this.movs.get("SENTADO");
@@ -92,13 +130,13 @@ public abstract class AnimadoModel extends AnimalModel {
 			float fin = m.total > 0 ? m.total : m.dura;
 			if (x < fin) {
 				float w = m.total > 0 ? 1F - Paso.suave((x - (fin - 22F)) / 20F) : 1F;
-				m.poner(x, w);
+				m.poner(x, w * suelo);
 				ocupado = Math.max(ocupado, w * Paso.suave(Math.min(x, fin - x) / 6F));
 			}
 		}
 		if (s.accion != 0) {   // al empezar manda del todo (el propio movimiento arranca de pie); al acabar se desvanece
 			float w = s.accionViva ? 1F : s.pesoAccion;
-			this.movs.poner("A" + s.accion, s.edadAccion, w);
+			this.movs.poner("A" + s.accion, s.edadAccion, w * suelo);
 			ocupado = Math.max(ocupado, s.accionViva ? Paso.suave(s.edadAccion / 8F) : w);
 		}
 		if (s.valor[0] > 0F) {
@@ -125,7 +163,7 @@ public abstract class AnimadoModel extends AnimalModel {
 		}
 		quieto *= 1F - ocupado;
 		this.movs.poner("REPOSO", t + sem * 160F, quieto * (1F - s.valor[0]));
-		this.libre = 1F - ocupado;
+		this.libre = Math.max(1F - ocupado, 0.4F * this.vuelo);
 		this.gesto(s, t, sem, quieto);
 
 		this.body.yScale *= 1F + Mth.sin(t * 0.09F + sem * 6.28F) * 0.01F;   // el pecho se hincha al respirar

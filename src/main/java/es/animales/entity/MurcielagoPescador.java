@@ -95,7 +95,7 @@ import es.animales.entity.ai.AccionQuietaGoal;
  * Murciélago pescador: grande, anaranjado y con garras enormes para pescar al vuelo.
  */
 @SuppressWarnings("unused")
-public class MurcielagoPescador extends AnimalBase {
+public class MurcielagoPescador extends MurcielagoBase {
 	public MurcielagoPescador(final EntityType<? extends MurcielagoPescador> type, final Level level) {
 		super(type, level);
 	}
@@ -109,7 +109,6 @@ public class MurcielagoPescador extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean vuela() { return true; }
-	@Override protected float objetivoValor(final int i) { return i == 1 && !this.onGround() ? 1.0F : 0.0F; }
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
 	public static final int ORIENTAR_OREJAS = 1, HUSMEAR = 2, ENVOLVERSE = 3, ESTIRAR_ALA = 4, ASEARSE = 5, CHILLAR = 6;

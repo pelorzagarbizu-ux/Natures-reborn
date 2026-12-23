@@ -1,129 +1,33 @@
-"""Anaconda: gruesísima y larguísima. Dorso con grandes manchas ovaladas negras, costados con ocelos de centro claro,
-vientre con placas, cabeza ancha y plana con ojos y narinas arriba y franja naranja tras el ojo."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
+"""Anaconda: una tuberia con lunares y mucha paciencia."""
+from animales.ofidio import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-FLANCO = hx('4a5a2a'); VIENTRE = hx('c8b870'); MANCHA = hx('141a0a'); OCELO = hx('d8c060'); OJO = hx('e8a02a'); FRANJA = hx('d8782a')
-LENGUA = hx('c02a3a'); BOCA = hx('c08070'); DIENTE = hx('eee8cc')
+HD = True
 SEMILLA = [0]
-# Aspectos: 0 verde (la clásica), 1 amarilla (tonos dorados), 2 oscura de manchas amarillas, 3 leucística (casi blanca, rara)
-BASE0 = dict(FLANCO=FLANCO, VIENTRE=VIENTRE, MANCHA=MANCHA, OCELO=OCELO, OJO=OJO, FRANJA=FRANJA)
-TIPOS = [None,
-         dict(FLANCO='b49a42', VIENTRE='ece0a8', MANCHA='5a3c1a', OCELO='f0dc80', OJO='c88020', FRANJA='8a4a1a'),
-         dict(FLANCO='2a3320', VIENTRE='a89a60', MANCHA='0c100a', OCELO='e0c030', OJO='e8c040', FRANJA='e8b020'),
-         dict(FLANCO='e8e0c0', VIENTRE='faf6e6', MANCHA='c8b890', OCELO='fffaee', OJO='e06070', FRANJA='f0d8c0')]
-TRAMOS = 16; LARGO = 5; GROSOR = 7
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE0)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v) if isinstance(v, str) else v
-
-
-def restaurar():
-    globals().update(BASE0)
-
-
-def cuerpo(par):
-    def f(p, cara, r):
-        u, v, w, h = r
-        if cara == 'abajo':
-            for y in range(v, v + h):
-                for x in range(u, u + w):
-                    p.put(x, y, VIENTRE if (y - v) % 2 == 0 else oscurecer(VIENTRE, 0.12))
-            return
-        p.escamas(r, cara, FLANCO, oscurecer(FLANCO, 0.14), aclarar(FLANCO, 0.06))
-        if cara == 'arriba':
-            cx, cy = u + (w - 1) / 2, v + (h - 1) / 2
-            rx, ry = max(1.0, (w - 1) / 2 - (0.4 if par else 1.2)), max(1.0, h / 2)
-            for x in range(u, u + w):
-                for y in range(v, v + h):
-                    if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= (1.0 if par else 0.55):
-                        p.put(x, y, MANCHA)
-        elif cara in ('lado_a', 'lado_b'):
-            cx, cy = u + w // 2, v + h // 2 - 1
-            if par:   # ocelo: anillo oscuro con centro claro
-                for dx in (-1, 0, 1):
-                    for dy in (-1, 0, 1):
-                        p.put(cx + dx, cy + dy, MANCHA)
-                p.put(cx, cy, OCELO)
-            else:
-                p.put(cx, cy, MANCHA)
-            for x in range(u, u + w):
-                p.put(x, v + h - 1, mezcla(FLANCO, VIENTRE, 0.55))
-    return f
-
-
-def cabeza_p(p, cara, r):
-    u, v, w, h = r
-    p.escamas(r, cara, FLANCO, oscurecer(FLANCO, 0.14), aclarar(FLANCO, 0.06))
-    if cara == 'arriba':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                if (x - u) % 2 == 0 and (y - v) % 2 == 0:
-                    p.put(x, y, oscurecer(FLANCO, 0.2))   # escudos de la cabeza
-        for y in range(v, v + h):
-            p.put(u + w // 2, y, MANCHA) if y % 3 == 0 else None   # raya central discontinua
-    elif cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(FLANCO, DIENTE, 0.45))
-        if w >= 3:   # franja naranja que sale del ojo
-            for x in range(u, u + w):
-                p.put(x, v, FRANJA)
-
-
-def hocico(p, cara, r):
-    cabeza_p(p, cara, r)
-    u, v, w, h = r
-    if cara == 'frente':
-        p.put(u, v, oscurecer(FLANCO, 0.5)); p.put(u + w - 1, v, oscurecer(FLANCO, 0.5))
-    elif cara == 'arriba':
-        p.put(u, v, oscurecer(FLANCO, 0.5)); p.put(u + w - 1, v, oscurecer(FLANCO, 0.5))   # narinas
-
-
-def ojo(p, cara, r):
-    u, v, w, h = r
-    p.liso(r, cara, oscurecer(FLANCO, 0.2))
-    if cara in ('lado_a', 'lado_b', 'arriba', 'frente'):
-        p.put(u + w // 2, v, OJO)
-        p.put(u + w // 2, v + (1 if h > 1 else 0), hx('0c0a08'))
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    if cara == 'arriba':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                p.put(x, y, BOCA)
-    else:
-        p.liso(r, cara, mezcla(VIENTRE, FLANCO, 0.2))
-        if cara in ('lado_a', 'lado_b'):
-            for x in range(u, u + w, 2):
-                p.put(x, v, DIENTE)
+REDONDEAR = False
+BASE = dict(base='6e7a34', cl='8c9a48', os='485222', mancha='1e2414', aro='3e4a20', ocelo='d8b83c', vientre='e4d47c', ojo='e0a030', linea='10120a', franja='c87c2c', boca='d89a94')
+TIPOS = [{}, dict(base='ccac4c', cl='e4c868', os='947a2c', mancha='4a3018', aro='7a5a24', ocelo='f6e28c', vientre='f6eab4', franja='8a4c1c'),
+         dict(base='38462c', cl='4e5e3c', os='222c1a', mancha='0c100a', aro='1a2214', ocelo='f0d034', vientre='b8a868', ojo='f0d048', franja='f0c028'),
+         dict(base='f2ead0', cl='fffaea', os='d4c8a4', mancha='d8c496', aro='e8d8b0', ocelo='fffdf2', vientre='fffcf0', ojo='e06a78', linea='b09a90', franja='f4d4b4')]
 
 
 def modelo():
-    tipo()
-    cola = None
-    for i in reversed(range(TRAMOS)):
-        g = GROSOR if i < TRAMOS - 3 else max(1, GROSOR - (i - (TRAMOS - 4)))
-        par = i % 2 == 0
-        nodo = P('seg%d' % i, (0, 0, LARGO if i else 0),
-                 cajas=[C((-g / 2, -g, 0), (g, g, LARGO), cuerpo(par), clave='seg%d_%d' % (g, i % 2))], hijos=[cola] if cola else [])
-        cola = nodo
-    cabeza = P('head', (0, 0, 0.5), cajas=[
-        C((-4, -5, -4), (8, 5, 4), cabeza_p, clave='nuca'),
-        C((-3, -4, -7), (6, 4, 3), cabeza_p, clave='sien'),
-        C((-2, -3, -10), (4, 3, 3), hocico, clave='hocico'),
-        C((-3.5, -5.9, -6), (1, 1, 2), ojo, clave='ojo'), C((2.5, -5.9, -6), (1, 1, 2), ojo, clave='ojo'),
-    ], hijos=[
-        P('jaw', (0, 0, -1), cajas=[C((-2.5, -1, -9), (5, 1, 9), mandibula)]),
-        P('tongue', (0, -0.8, -10), cajas=[C((-0.5, 0, -2), (1, 0, 2), color(LENGUA)), C((-1, 0, -4), (1, 0, 2), color(LENGUA)), C((0, 0, -4), (1, 0, 2), color(LENGUA))]),
-    ])
-    return P('root', hijos=[P('body', (0, 24, 0), hijos=[cabeza, cola])])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def dib(q, l):
+        r = mez(c['base'], c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .6) * .6) + 0 * q.X[..., None]; r = mez(r, c['os'], (_h(q.i, q.j, 0 * q.i, 8) > .86) * .5)
+        if q.cara == 'arriba':
+            for s, f in ((-1, 0.0), (1, 2.6)):
+                d = np.sqrt(((q.x - s * 1.5) / 1.35) ** 2 + ((((l + f) % 5.5) - 2.75) / 1.6) ** 2); r = mez(r, c['aro'], (d < 1.25) * .7); r = mez(r, c['mancha'], (d < 1) * 1.0)
+        elif q.cara in ('lado_a', 'lado_b'):
+            d = np.sqrt((((l + 1.2) % 5.5 - 2.75) / 1.4) ** 2 + ((q.y + .1) / 1.3) ** 2); r = mez(r, c['mancha'], (d < 1.15) * 1.0); r = mez(r, c['ocelo'], (d < .7) * 1.0)
+        return r
+
+    def rostro(q):
+        r = mez(c['base'], c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .6) * .6) + 0 * q.X[..., None]; r = mez(r, c['mancha'], ((q.cara == 'arriba') & (np.abs(q.x) < .8 + .25 * (q.z + 4))) * .7)
+        lado = q.cara in ('lado_a', 'lado_b'); r = mez(r, c['franja'], (lado & (np.abs(q.b + .2) < .22)) * 1.0); r = mez(r, c['mancha'], (lado & (np.abs(q.b - .15) < .16)) * 1.0); return mez(r, c['vientre'], (lado & (q.b > .55)) * .8)
+    R = capa(rostro, .03, tipo='liso'); morro = capa(lambda q: mez(mez(rostro(q), c['vientre'], ((q.b > .4) & (q.cara != 'arriba')) * .8), c['linea'], ((q.cara == 'frente') & (np.abs(np.abs(q.x) - 1) < .3) & (q.j == 1)) * .9), .03, tipo='liso')
+    J = capa(lambda q: c['boca'] if q.cara == 'arriba' else c['vientre'], .03, tipo='liso')
+    cabeza = P('head', (0, -.3, -5), cajas=[BC(0, -2.4, -4.5, 6, 3.5, 5, con_ojos(R, 'ave', t['ojo'], t['linea'], 3, 1)), BC(0, -1.5, -7.5, 4.25, 2.6, 3.25, morro)], hijos=[P('jaw', (0, 1, -.5), cajas=[BC(0, -.1, -6.5, 5, 1.4, 6.75, J)]), lengua(.85, -6)])
+    g = lambda u: 1.6 + 5.9 * np.sin(np.pi * min(1, max(0, u * .93 + .09))) ** .7
+    return ofidio(c, t, 13, 5.25, g, lambda u: .88 * g(u), dib, cabeza, c['vientre'])

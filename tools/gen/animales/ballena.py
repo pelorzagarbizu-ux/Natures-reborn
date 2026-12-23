@@ -1,156 +1,36 @@
-"""Ballena jorobada (Megaptera novaeangliae): gris azulado muy oscuro con la garganta y el vientre blancos con surcos, bultos
-(tubérculos) en la cabeza y la mandíbula, aletas pectorales larguísimas con el borde ondulado, joroba baja con una aleta pequeña
-y cola con el borde dentado y la cara inferior blanca. Variantes: oscura, de aletas blancas, gris moteada (con percebes) y blanca
-(albina, rara)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
+"""Ballena jorobada: brazos larguisimos, papada a rayas y verrugas en la cara."""
+from animales.marino import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(LOMO='2a323a', VIENTRE='e8e8e4', SURCO='c8c8c4', ALETA_ARR='2a323a', ALETA_ABA='e8e8e4', MOTA='4a525a', CORTE='0.72', PMOTA='0.04',
-            OJO='0a0a0c', ANILLO='5a626a', BULTO='4a525a')
-TIPOS = [None,
-         dict(ALETA_ARR='e8ecee', CORTE='0.55', LOMO='303840', BULTO='505860'),
-         dict(LOMO='7a8088', VIENTRE='a8aeb4', SURCO='9aa0a6', ALETA_ARR='6a7078', ALETA_ABA='a8aeb4', MOTA='e4e4de', CORTE='0.85', PMOTA='0.07', BULTO='b4b8b4'),
-         dict(LOMO='ecece8', VIENTRE='fcfcf8', SURCO='dcdcd8', ALETA_ARR='f4f4f0', ALETA_ABA='fcfcf8', MOTA='d4d4d0', CORTE='0.8', OJO='3a2a2a', BULTO='dcdcd8', ANILLO='c4c4c0')]
-FLAGS = ('CORTE', 'PMOTA')
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = float(v) if k in FLAGS else hx(v)
-
-
-def restaurar():
-    globals().update({k: (float(v) if k in FLAGS else hx(v)) for k, v in BASE.items()})
-
-
-def frente_de(cara, x, u, w):
-    return (u + w - 1 - x) / max(1, w - 1) if cara == 'lado_a' else (x - u) / max(1, w - 1)
-
-
-def piel(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            if cara == 'abajo':
-                col = SURCO if (x - u) % 2 else VIENTRE                       # surcos de la garganta y el vientre
-            elif cara == 'arriba':
-                col = aclarar(LOMO, 0.05) if p.rng.random() < 0.15 else LOMO
-                if p.rng.random() < PMOTA:
-                    col = MOTA
-            elif cara in ('lado_a', 'lado_b'):
-                d = t - CORTE + (0.05 if p.rng.random() < 0.3 else 0)
-                col = LOMO if d < 0 else (VIENTRE if p.rng.random() > 0.08 else SURCO)
-                if col == LOMO and p.rng.random() < PMOTA:
-                    col = MOTA
-            else:
-                col = LOMO if t < 0.7 else VIENTRE
-            p.put(x, y, col)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    piel(p, cara, r)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            f = frente_de(cara, x, u, w)
-            if f < 0.8:
-                p.put(x, v + int(h * 0.62), oscurecer(LOMO, 0.3))               # línea de la boca
-        ox = (u + w - 1 - int(0.78 * (w - 1))) if cara == 'lado_a' else (u + int(0.78 * (w - 1)))
-        p.put(ox, v + int(h * 0.62) + 1, OJO); p.put(ox, v + int(h * 0.62), ANILLO)    # ojo pequeño junto a la comisura
-
-
-def bultos(p, cara, r):
-    u, v, w, h = r
-    p.liso(r, cara, LOMO)
-    for x in range(u, u + w, 2):
-        for y in range(v, v + h, 2):
-            p.put(x, y, BULTO)
-
-
-def surcos(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, SURCO if (x - u) % 2 else VIENTRE)
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, LOMO if cara == 'arriba' and p.rng.random() > 0.2 else (SURCO if (x - u) % 2 else VIENTRE))
-
-
-def dorsal_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, LOMO if p.rng.random() > 0.1 else aclarar(LOMO, 0.08))
-
-
-def aleta_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            col = ALETA_ABA if cara == 'abajo' else ALETA_ARR
-            if p.rng.random() < 0.1:
-                col = aclarar(col, 0.05) if col != ALETA_ARR or ALETA_ARR != LOMO else MOTA
-            if cara in ('frente', 'detras') or (cara in ('lado_a', 'lado_b') and (x - u) % 3 == 0):
-                col = oscurecer(col, 0.12)                                       # borde ondulado con bultitos
-            p.put(x, y, col)
-
-
-def caudal_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            col = VIENTRE if cara == 'abajo' else LOMO
-            if cara in ('arriba', 'abajo') and (y - v) == h - 1 and (x - u) % 2 == 0:
-                col = oscurecer(col, 0.2) if cara == 'abajo' else aclarar(col, 0.08)       # borde posterior dentado
-            if cara == 'abajo' and p.rng.random() < 0.15:
-                col = SURCO
-            p.put(x, y, col)
+REDONDEAR = False
+BASE = dict(lomo='38424e', cl='50606e', os='262e38', panza='eceae4', surco='b0b4b4', aleta='38424e', aleta_b='f2f0ea', bulto='5e6c78', barba='d8c89c', barba_os='a08c60', boca='a86a70', percebe='c8c8bc', ojo='1a1412', linea='12161c', mota='5a6874')
+TIPOS = [{}, dict(lomo='3e4a58', cl='586a7a', aleta='f2f4f4', panza='f6f6f2', bulto='6a7a88'),
+         dict(lomo='848c94', cl='a0a8ae', os='666e76', panza='b8bec2', surco='8a9298', aleta='767e86', aleta_b='b4babe', bulto='b0b4ae', mota='dcdcd4', percebe='f0ece0'),
+         dict(lomo='eeece8', cl='fdfcfa', os='d0ccc6', panza='fffefa', surco='dcd8d2', aleta='f4f2ee', aleta_b='ffffff', bulto='dcd8d4', mota='dcd6d0', percebe='e4ddd0', ojo='7a3a40', linea='a8a09c')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 14, 0), cajas=[
-        C((-10, -9, -16), (20, 18, 32), piel, clave='torso'),
-        C((-9, -10, -13), (18, 1, 24), piel, clave='lomo'),
-        C((-8, 9, -12), (16, 1, 22), surcos, clave='vientre'),
-        C((-1, -13, 6), (2, 3, 6), dorsal_l, clave='joroba1'),
-        C((-1, -15, 7), (2, 2, 3), dorsal_l, clave='joroba2'),
-    ], hijos=[
-        P('head', (0, 0, -16), cajas=[
-            C((-9, -7, -16), (18, 14, 16), cabeza_l, clave='craneo'),
-            C((-8, -6, -17), (16, 11, 1), piel, clave='morro'),
-            C((-6, -8, -15), (12, 1, 12), bultos, clave='bultos'),
-            C((-9, -6, -2), (18, 12, 4), piel, clave='nuca'),
-        ], hijos=[P('jaw', (0, 5, -2), cajas=[C((-8, 0, -15), (16, 2, 15), mandibula, clave='mandibula'),
-                                              C((-2, 2, -16), (4, 1, 2), bultos, clave='barbilla')])]),
-        P('tail', (0, 0, 16), cajas=[
-            C((-8, -7, 0), (16, 14, 10), piel, clave='cola'),
-            C((-6, -5, 10), (12, 10, 8), piel, clave='cola2'),
-        ], hijos=[P('tail_fin', (0, 0, 17), cajas=[
-            C((-15, -1, 0), (13, 2, 9), caudal_l, clave='caudal'),
-            C((2, -1, 0), (13, 2, 9), caudal_l, clave='caudal'),
-            C((-2, -1, 0), (4, 2, 5), caudal_l, clave='caudal_c'),
-        ])]),
-        P('right_fin', (-10, 7, -9), (0, 0, 30), cajas=[
-            C((-10, 0, -3), (10, 2, 7), aleta_l, clave='pecho'),
-            C((-20, 0, -2), (10, 2, 5), aleta_l, clave='pecho_p'),
-        ]),
-        P('left_fin', (10, 7, -9), (0, 0, -30), cajas=[
-            C((0, 0, -3), (10, 2, 7), aleta_l, clave='pecho'),
-            C((10, 0, -2), (10, 2, 5), aleta_l, clave='pecho_p'),
-        ]),
-    ])
-    return P('root', hijos=[cuerpo])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def piel(q):
+        V, L, S = desplegar(q); r = mez(c['lomo'], c['cl'], suave(ruido(q.X * .2, q.Y * .2, q.Z * .2, 5), .5, .75) * .7); r = mez(r, c['os'], suave(V, 6, 3) * .4); r = mez(r, c['mota'], (_h(q.i // 3, q.j // 3, 0 * q.i, 7) > .95) * .8)
+        b = suave(V + 1.4 * np.sin(L * .4), 19, 20.5); g = (np.floor(np.where(q.cara == 'abajo', q.X * 2, V * 2)) % 3 == 0) & (L < 7); r = mez(r, c['panza'], b); return mez(r, c['surco'], b * g * .9)
+
+    def rostro(q):
+        r = mez(c['lomo'], c['cl'], suave(ruido(q.X * .25, q.Y * .25, q.Z * .25, 6), .5, .75) * .6); return mez(r, c['os'], ((q.cara != 'arriba') & (q.j >= q.h - 2)) * .55)
+
+    def papada(q):
+        if q.cara == 'arriba':
+            return c['boca'] + 0 * q.X[..., None]
+        k = np.floor(q.x * 2) if q.cara in ('abajo', 'frente') else q.j; r = mez(c['panza'], c['surco'], (k % 3 == 0) * .95); return mez(r, c['lomo'], suave(q.b, -.7, -1) * (q.cara != 'abajo') * .9)
+    barbas = lambda q: mez(c['barba'], c['barba_os'], (q.i % 2 == 0) * .8)
+    aleta = lambda q: mez(mez(c['aleta'], c['aleta_b'], (q.cara == 'abajo') * 1.0 + ((q.cara == 'frente') & ('fin' in q.pieza)) * .5), c['os'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .9) * .35)
+    verruga = capa(c['bulto'], .1, tipo='cuero'); perc = capa(lambda q: mez(c['percebe'], c['os'], ((q.i + q.j) % 3 == 0) * .4), .08)
+    M, R, F, J = capa(piel, .04, tipo='cuero'), capa(rostro, .04, tipo='cuero'), capa(aleta, .04, tipo='cuero'), capa(papada, .02, tipo='liso')
+    nudos = [BC(x, -6.6, z, 1.5, 1, 1.5, verruga) for x, z in ((-5, -4), (5, -4.5), (-3, -8), (3, -8.5), (0, -6), (-6, -8.5), (6, -9), (0, -10.5))] + [BC(x, -5.4, z, 1.25, 1, 1.25, verruga) for x, z in ((-3, -13.5), (3, -13), (0, -14.8))]
+    jaw = P('jaw', (0, 2, -.5), cajas=[BC(0, -.25, -12.5, 17.25, 7, 13, J), BC(0, 0, -16, 13, 5.25, 4, J), BC(-3, 4.4, -16.5, 1.5, 1.5, 1.5, perc), BC(3.4, 3.4, -16.5, 1.25, 1.25, 1.25, perc)])
+    cabeza = P('head', (0, 0, -11.5), cajas=[BC(0, -5.75, -11.5, 16, 7.5, 12.25, ojos_l(R, t['ojo'], t['linea'], 9, 12)), BC(0, -4.6, -15.5, 11.5, 5.75, 4.5, R), BC(0, 1, -14, 12.5, 2.25, 12.5, capa(barbas, .02, tipo='liso'))] + nudos, hijos=[jaw])
+    dorsal = P('dorsal', (0, -6.25, 9), (-12, 0, 0), cajas=[BC(0, -1.75, -2, 2.5, 2.5, 5, M), BC(0, -2.75, 0, 1.75, 1.5, 3, F)])
+    return P('root', hijos=[P('body', (0, 14, 0), cajas=[BC(0, -7.5, -12, 19, 16.75, 13.5, M), BC(0, -6.75, 1.25, 16, 14, 10.5, M)], hijos=[cabeza, dorsal, cola(-.75, 11.5, (11.5, 10, 11), (6.5, 6.75, 10), (13, 6, 1.5), M, F, 22)] + aletas(8.75, 5, -9.5, 11, 7, 1.75, F, 24, 26, punta=(10, 5.5)))])

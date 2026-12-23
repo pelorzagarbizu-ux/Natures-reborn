@@ -57,7 +57,7 @@ public class Aguila extends AnimalBase {
 	protected float objetivoValor(final int i) {
 		return switch (i) {
 			case 1 -> this.onGround() ? 0.0F : 1.0F;                                     // volando
-			case 2 -> this.getDeltaMovement().y < -0.08 || this.getTarget() != null ? 1.0F : 0.0F; // en picado
+			case 2 -> !this.onGround() && this.getTarget() != null && this.getDeltaMovement().y < -0.05 ? 1.0F : 0.0F; // en picado
 			default -> 0.0F;
 		};
 	}

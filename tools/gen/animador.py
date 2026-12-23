@@ -119,6 +119,8 @@ class Bicho:
             out['body/neck'] = np.array([0, 0, 0] + [v * RAD for v in n])
             out['body/neck/neck_upper'] = np.array([0, 0, 0] + [v * RAD for v in n2])
             out[self.ruta['head']] = np.array([0, hd[0], hd[1]] + [v * RAD for v in h])
+        elif not self.suelta and 'head' in self.ruta:      # cetaceos y serpientes: la cabeza cuelga del cuerpo
+            out[self.ruta['head']] = np.array([0, hd[0], hd[1]] + [v * RAD for v in h])
         if jaw and 'jaw' in self.ruta:
             out[self.ruta['jaw']] = np.array([0, 0, 0, jaw * RAD, 0, 0])
         if 'tail' in self.ruta:

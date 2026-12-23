@@ -95,7 +95,7 @@ import es.animales.entity.ai.AccionQuietaGoal;
  * Murciélago vampiro común: pequeño murciélago que se alimenta de sangre y anda con soltura por el suelo.
  */
 @SuppressWarnings("unused")
-public class MurcielagoVampiro extends AnimalBase {
+public class MurcielagoVampiro extends MurcielagoBase {
 	public MurcielagoVampiro(final EntityType<? extends MurcielagoVampiro> type, final Level level) {
 		super(type, level);
 	}
@@ -109,7 +109,6 @@ public class MurcielagoVampiro extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected boolean vuela() { return true; }
-	@Override protected float objetivoValor(final int i) { return i == 1 && !this.onGround() ? 1.0F : 0.0F; }
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----
 	public static final int ORIENTAR_OREJAS = 1, HUSMEAR = 2, ENVOLVERSE = 3, ESTIRAR_ALA = 4, ASEARSE = 5, CHILLAR = 6;

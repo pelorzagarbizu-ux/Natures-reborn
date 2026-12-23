@@ -1,118 +1,28 @@
-"""Colibrí garganta rubí (Archilochus colubris): diminuto, verde esmeralda metalizado, garganta roja brillante, vientre blanco
-grisáceo, pico largo como una aguja y cola ahorquillada. Variantes: garganta rubí, de Anna (cabeza y garganta rosa magenta),
-violeta (orejas violetas y vientre azul verdoso) y abeja (diminuto, gris azulado con la cabeza roja; raro)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
-from pinceles2 import plumon
+"""Colibri: una joya con pico de aguja."""
+from animales.ave import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(VERDE='2a8a4a', VERDE2='3aaa62', VERDE3='1a6a3a', CORONA='2a9a5a', GOLA='e81a3a', GOLA2='ff5a6a', VIENTRE='e8ece6', ALA='5a7a62', ALA2='3a5a46',
-            COLA='1a5a3a', OREJA='2a9a5a', OJO='0a0a0a', PICO='1a1818', PATA='1a1818')
-TIPOS = [None,
-         dict(CORONA='d0206a', GOLA='d8207a', GOLA2='ff5aa8', OREJA='d0206a', VERDE='3a8a4a', VIENTRE='d4d8cc'),
-         dict(VERDE='2a8a6a', VERDE2='3aaa88', VERDE3='1a6a54', CORONA='2a9a7a', GOLA='3a5ad0', GOLA2='6a8aff', OREJA='7a2ad0', VIENTRE='2a7a9a', COLA='1a3a6a',
-              ALA='4a6a7a', ALA2='2a4a5a'),
-         dict(VERDE='5a8aa8', VERDE2='7aaac8', VERDE3='3a6a88', CORONA='e82a2a', GOLA='f03a3a', GOLA2='ff7a6a', OREJA='e82a2a', VIENTRE='d8dce0', COLA='2a4a6a',
-              ALA='5a6a7a', ALA2='3a4a5a')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def metal(p, r, cara, base, claro, oscuro):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            q = p.rng.random()
-            p.put(x, y, claro if q < 0.25 else (oscuro if q > 0.8 else base))   # destellos metálicos
-
-
-def cuerpo_l(p, cara, r):
-    u, v, w, h = r
-    if cara in ('abajo', 'frente'):
-        plumon(p, r, cara, VIENTRE, oscurecer(VIENTRE, 0.1), aclarar(VIENTRE, 0.04))
-    elif cara in ('lado_a', 'lado_b'):
-        metal(p, r, cara, VERDE, VERDE2, VERDE3)
-        for x in range(u, u + w):
-            for y in range(v + h - 1, v + h):
-                p.put(x, y, VIENTRE)
-    else:
-        metal(p, r, cara, VERDE, VERDE2, VERDE3)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    metal(p, r, cara, CORONA, aclarar(CORONA, 0.15), oscurecer(CORONA, 0.2))
-    if cara in ('lado_a', 'lado_b'):
-        xf = u + w - 2 if cara == 'lado_a' else u + 1
-        d = -1 if cara == 'lado_a' else 1
-        p.put(xf, v + 1, OJO); p.put(xf + d, v + 1, BLANCO_OJO)
-        p.put(xf + d, v + 2, OREJA); p.put(xf + 2 * d if 0 <= (xf + 2 * d - u) < w else xf + d, v + 2, OREJA)
-    elif cara == 'frente':
-        p.put(u, v + 1, OJO); p.put(u + w - 1, v + 1, OJO)
-
-
-BLANCO_OJO = hx('f4f4f0')
-
-
-def gola_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, GOLA if p.rng.random() > 0.3 else GOLA2)         # garganta iridiscente
-
-
-def pico_l(p, cara, r):
-    p.liso(r, cara, PICO)
-
-
-def ala_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, ALA if (x - u) % 2 == 0 or p.rng.random() > 0.4 else ALA2)    # plumas largas y finas
-
-
-def cola_l(p, cara, r):
-    metal(p, r, cara, COLA, mezcla(COLA, VERDE2, 0.4), oscurecer(COLA, 0.3))
-
-
-def pata_l(p, cara, r):
-    p.liso(r, cara, PATA)
+REDONDEAR = False
+BASE = dict(verde='2f9a54', cl='5cc878', os='1c6a3a', gola='e8203e', gola_cl='ff7484', vientre='ecefe8', vientre_os='c4ccc0', ala='5e7a68', ala_os='38503f', cola='1f5e3e', pico='242024', pata='3a3436', ojo='1a1212', linea='101010', corona='3aa860')
+TIPOS = [{}, dict(verde='4a8a4e', cl='7cb878', os='2c5a34', gola='d8207a', gola_cl='ff78bc', corona='d8207a', vientre='d8dcd0', vientre_os='a8b0a0'),
+         dict(verde='2a8f78', cl='4cc4a4', os='185e50', gola='4a4ad8', gola_cl='8a8aff', corona='2a9a84', vientre='3a86a4', vientre_os='286880', ala='4e6e7c', ala_os='2a4450', cola='1f427a'),
+         dict(verde='5290b0', cl='84bcd8', os='326480', gola='f03030', gola_cl='ff8a70', corona='ee3030', vientre='e0e4e8', vientre_os='b4bcc4', ala='60707e', ala_os='3a4854', cola='2c4e70')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 22.5, 0), (-30, 0, 0), cajas=[
-        C((-1.5, -1.5, -2.5), (3, 3, 5), cuerpo_l, clave='tronco'),
-        C((-1, -2, -2), (2, 1, 4), cuerpo_l, clave='lomo'),
-    ], hijos=[
-        P('right_wing', (-1.5, -0.5, -1.5), cajas=[C((-1, 0, 0), (1, 2, 6), ala_l, clave='ala')]),
-        P('left_wing', (1.5, -0.5, -1.5), cajas=[C((0, 0, 0), (1, 2, 6), ala_l, clave='ala')]),
-        P('tail', (0, -0.5, 1.5), (-15, 0, 0), cajas=[
-            C((-1.5, 0, 0), (3, 1, 2), cola_l, clave='cola'),
-            C((-1.5, 0, 2), (1, 1, 1), cola_l, clave='cola_i'),
-            C((0.5, 0, 2), (1, 1, 1), cola_l, clave='cola_i'),
-        ]),
-    ])
-    cabeza = P('head', (0, 22, -1.5), cajas=[
-        C((-1.5, -3, -1.5), (3, 3, 3), cabeza_l, clave='craneo'),
-        C((-1.5, -1.5, -2.1), (3, 2, 1), gola_l, clave='gola'),
-    ], hijos=[P('beak', (0, -1, -1.5), cajas=[C((-0.5, -0.5, -5), (1, 1, 5), pico_l, clave='pico')])])
-    pata = lambda n, x: P(n, (x, 23, 0.5), cajas=[
-        C((-0.5, 0, -0.5), (1, 1, 1), pata_l, clave='tarso'),
-        C((-1, 0, -2), (2, 1, 3), pata_l, clave='pie'),
-    ])
-    return P('root', hijos=[cuerpo, cabeza, pata('right_leg', -1.25), pata('left_leg', 1.25)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+    brillo = lambda q, a, b, o: plumas(q, mez(a, b, (_h(q.i, q.j, 0 * q.i, 6) > .62) * .8), o, b, 2, .6)
+
+    def pecho(q):
+        r = brillo(q, c['verde'], c['cl'], c['os']); b = (q.cara == 'abajo') | ((q.cara in ('lado_a', 'lado_b')) & (q.b > .2)) | (q.cara == 'frente'); return mez(r, mez(c['vientre'], c['vientre_os'], (_h(q.i, q.j, 0 * q.i, 2) > .7) * .6), b * 1.0)
+
+    def rostro(q):
+        r = brillo(q, c['corona'] if q.cara == 'arriba' else c['verde'], c['cl'] if q.cara != 'arriba' else mez(c['corona'], hx('ffffff'), .3), c['os']); g = ((q.cara in ('frente', 'lado_a', 'lado_b')) & (q.b > .35) & ((q.cara == 'frente') | (q.c < .3))) | (q.cara == 'abajo'); r = mez(r, mez(c['gola'], c['gola_cl'], ((q.i + q.j) % 2 == 0) * .7), g * 1.0)
+        return mez(r, hx('ffffff'), ((q.cara in ('lado_a', 'lado_b')) & (q.c > -.2) & (q.c < .25) & (np.abs(q.b + .1) < .25)) * .9)
+    ala = lambda q: remeras(q, c['ala'] + 0 * q.X[..., None], c['ala_os'], mez(c['ala'], hx('ffffff'), .3))
+    M, A = capa(pecho, .03, tipo='liso'), capa(ala, .02, tipo='liso'); aguja = capa(c['pico'], .02, tipo='liso')
+    cuerpo = P('body', (0, 20.25, 0), (-42, 0, 0), cajas=[BC(0, -1.4, -1.75, 2.6, 2.75, 2, M), BC(0, -1.25, 0, 2.25, 2.4, 2.25, M)], hijos=[P('tail', (0, -.4, 2), (4, 0, 0), cajas=[BC(-.6, -.3, -.25, 1, .6, 3, capa(lambda q: mez(c['cola'], c['cl'], (q.i % 2 == 0) * .4), .03, tipo='liso')), BC(.6, -.3, -.25, 1, .6, 3, capa(lambda q: mez(c['cola'], c['cl'], (q.i % 2 == 1) * .4), .03, tipo='liso'))])] + alas(1.35, -1.25, -1.2, 3.25, 2.5, A, cuerda=.82, grueso=.5, punta=1.2))
+    cabeza = P('head', (0, 18.4, -1), cajas=[BC(0, -2.6, -1.5, 3, 2.9, 2.75, con_ojos(capa(rostro, .03, tipo='liso'), 'ave', t['ojo'], t['linea'], 1, 1)), BC(0, -1.1, -5.5, .55, .55, 4.25, aguja)], hijos=[P('jaw', (0, -.55, -1.4), cajas=[BC(0, -.05, -3.9, .5, .5, 4, aguja)])])
+    return P('root', hijos=[cuerpo, cabeza] + patas_ave(.6, 21.75, .3, (.9, 1, 1), (.5, .5), (1, 1.25, .5), M, c['pata']))

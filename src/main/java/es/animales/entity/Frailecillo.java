@@ -144,7 +144,7 @@ public class Frailecillo extends AnimalBase {
 
 	@Override
 	protected float objetivoValor(final int i) {
-		return i == 2 ? this.peces / 3.0F : 0.0F;
+		return i == 1 && !this.onGround() && !this.isInWater() ? 1.0F : i == 2 ? this.peces / 3.0F : 0.0F;   // si cae, aletea
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----

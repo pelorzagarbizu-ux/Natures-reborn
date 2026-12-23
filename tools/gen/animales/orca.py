@@ -1,172 +1,35 @@
-"""Orca (Orcinus orca): negra brillante con el vientre blanco que sube por los costados detrás de la aleta, parche blanco
-ovalado tras el ojo, silla gris detrás de la aleta dorsal altísima (macho), cabeza redondeada con la mandíbula blanca, aletas
-pectorales anchas como remos y cola con muesca. Variantes: clásica, antártica (capa gris pizarra y tinte amarillento), de silla
-abierta (silla grande y parche grande) y leucística (casi blanca; rara)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
+"""Orca: esmoquin blanco y negro, aleta de tiburon y sonrisa de no fiarse."""
+from animales.marino import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(LOMO='0e0e10', VIENTRE='f4f4f2', SILLA='6a6a70', PARCHE='f4f4f2', OJO='1a1010', ANILLO='4a4a52', ENCIA='c86a7a', DIENTE='fffcf0', TINTE='f4f4f2')
-TIPOS = [None,
-         dict(LOMO='26282e', VIENTRE='f0ecdc', SILLA='4a4c54', PARCHE='f0ecdc', TINTE='ece4c0', ANILLO='5a5c64'),
-         dict(LOMO='101012', SILLA='a4a4aa', PARCHE='ffffff', ANILLO='54545c'),
-         dict(LOMO='b4b0ac', VIENTRE='fffaf4', SILLA='d8d4d0', PARCHE='fffaf4', TINTE='fff4e8', OJO='3a2a2a', ANILLO='9a8a8a')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def frente_de(cara, x, u, w):
-    """0 en el morro, 1 en la cola, para las caras laterales."""
-    return (u + w - 1 - x) / max(1, w - 1) if cara == 'lado_a' else (x - u) / max(1, w - 1)
-
-
-def piel(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            if cara == 'abajo':
-                col = VIENTRE if p.rng.random() > 0.1 else TINTE
-            elif cara == 'arriba':
-                col = aclarar(LOMO, 0.05) if p.rng.random() < 0.15 else LOMO
-                if (y - v) > h * 0.55:
-                    col = SILLA if p.rng.random() > 0.12 else LOMO     # silla gris tras la aleta
-            elif cara in ('lado_a', 'lado_b'):
-                f = frente_de(cara, x, u, w)
-                corte = 0.62
-                if 0.42 < f < 0.9:
-                    corte = 0.62 - 0.26 * min(1.0, (f - 0.42) / 0.12) * (1 if f < 0.8 else max(0.0, (0.9 - f) / 0.1))   # el blanco sube por el costado
-                col = LOMO if t < corte else (VIENTRE if p.rng.random() > 0.1 else TINTE)
-                if 0.5 < f < 0.78 and t < 0.3:
-                    col = SILLA if p.rng.random() > 0.15 else LOMO
-                elif col == LOMO and p.rng.random() < 0.12:
-                    col = aclarar(LOMO, 0.06)
-                if abs(t - corte) < 0.04 and p.rng.random() < 0.5:
-                    col = mezcla(LOMO, VIENTRE, 0.5)
-            else:
-                col = LOMO if t < 0.6 else VIENTRE
-            p.put(x, y, col)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            if cara == 'abajo':
-                col = VIENTRE
-            elif cara == 'arriba':
-                col = LOMO if p.rng.random() > 0.12 else aclarar(LOMO, 0.06)
-            else:
-                col = LOMO if t < 0.66 else VIENTRE                       # mandíbula blanca
-                if p.rng.random() < 0.1 and col == LOMO:
-                    col = aclarar(LOMO, 0.06)
-            p.put(x, y, col)
-    if cara in ('lado_a', 'lado_b'):
-        for dx in (3, 4, 5, 6):
-            for dy in (1, 2):
-                xx = (u + w - 1 - dx) if cara == 'lado_a' else (u + dx)
-                p.put(xx, v + dy, PARCHE)                                    # parche blanco tras el ojo
-        for dy in (1, 2):
-            xx = (u + w - 3) if cara == 'lado_a' else (u + 2)
-            p.put(xx, v + dy + 1, ANILLO)
-        ox = (u + w - 3) if cara == 'lado_a' else (u + 2)
-        p.put(ox, v + 2, OJO)                                                # ojo pequeño
-
-
-def melon_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, LOMO if (cara != 'abajo' and (y - v) / max(1, h - 1) < 0.7) else VIENTRE)
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VIENTRE if cara != 'arriba' else ENCIA)
-    if cara == 'arriba':
-        for x in range(u, u + w, 2):
-            p.put(x, v, DIENTE)                                              # dientes
-
-
-def silla_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, SILLA if p.rng.random() > 0.12 else LOMO)
-
-
-def aleta_oscura(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VIENTRE if cara == 'abajo' else (LOMO if p.rng.random() > 0.1 else aclarar(LOMO, 0.06)))
-
-
-def dorsal_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, LOMO if p.rng.random() > 0.08 else aclarar(LOMO, 0.08))
-
-
-def caudal_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VIENTRE if cara == 'abajo' else (LOMO if p.rng.random() > 0.1 else aclarar(LOMO, 0.06)))
-
-
-def cola_l(p, cara, r):
-    piel(p, cara, r)
+REDONDEAR = False
+BASE = dict(negro='1c1c22', cl='32323c', os='0e0e12', blanco='fbfaf6', blanco_os='d4d4d2', silla='7c7c86', ojo='3a2418', linea='000000', boca='c86a78', diente='fffcf0')
+TIPOS = [{}, dict(negro='3a3c46', cl='50525e', os='262830', blanco='f4ecce', blanco_os='d6ccaa', silla='5c5e6a'),
+         dict(negro='1a1a20', silla='b4b4bc'), dict(negro='c8c2bc', cl='e0dcd6', os='a49e98', blanco='fffdf8', blanco_os='ece4dc', silla='dedad4', ojo='7a3a3a', linea='8a7a78')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 17, 0), cajas=[
-        C((-6, -6, -9), (12, 12, 18), piel, clave='torso'),
-        C((-5, -7, -6), (10, 1, 8), piel, clave='lomo'),
-        C((-3, -7, 2), (6, 1, 6), silla_l, clave='silla'),
-        C((-5, 6, -6), (10, 1, 12), piel, clave='quilla'),
-        C((-0.5, -13, 0), (1, 6, 7), dorsal_l, clave='dorsal1'),
-        C((-0.5, -18, 1), (1, 5, 5), dorsal_l, clave='dorsal2'),
-        C((-0.5, -21, 2), (1, 3, 3), dorsal_l, clave='dorsal3'),
-    ], hijos=[
-        P('head', (0, 0, -9), cajas=[
-            C((-5, -4.5, -8), (10, 9, 8), cabeza_l, clave='craneo'),
-            C((-4, -3.5, -10), (8, 5, 2), melon_l, clave='melon'),
-            C((-4, -4, -1), (8, 8, 3), piel, clave='nuca'),
-        ], hijos=[P('jaw', (0, 3, -1), cajas=[C((-4, 0, -7), (8, 1, 7), mandibula, clave='mandibula')])]),
-        P('tail', (0, 0, 9), cajas=[
-            C((-4, -4, 0), (8, 8, 8), cola_l, clave='cola'),
-            C((-3, -3, 8), (6, 6, 3), cola_l, clave='cola2'),
-        ], hijos=[P('tail_fin', (0, 0, 11), cajas=[
-            C((-9, -0.5, 0), (8, 1, 6), caudal_l, clave='caudal'),
-            C((1, -0.5, 0), (8, 1, 6), caudal_l, clave='caudal'),
-            C((-1, -0.5, 0), (2, 1, 3), caudal_l, clave='caudal_c'),
-        ])]),
-        P('right_fin', (-6, 4, -4), (0, 0, 30), cajas=[
-            C((-6, 0, -3), (6, 1, 6), aleta_oscura, clave='pecho'),
-            C((-9, 0, -2), (3, 1, 4), aleta_oscura, clave='pecho_p'),
-        ]),
-        P('left_fin', (6, 4, -4), (0, 0, -30), cajas=[
-            C((0, 0, -3), (6, 1, 6), aleta_oscura, clave='pecho'),
-            C((6, 0, -2), (3, 1, 4), aleta_oscura, clave='pecho_p'),
-        ]),
-    ])
-    return P('root', hijos=[cuerpo])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def piel(q):
+        V, L, S = desplegar(q); r = mez(c['negro'], c['cl'], suave(ruido(q.X * .25, q.Y * .25, q.Z * .25, 5), .55, .75) * .5)
+        onda_ = 1.4 * np.sin(L * .32) + .5 * np.sin(L * .9); panza = suave(V - onda_, 17.6, 18.2); llama = ((V > 13 + np.abs(L - 9.5) * .9) & (L > 4) & (L < 15)) * 1.0      # la llama blanca que sube por el costado
+        r = mez(r, c['silla'], suave(V, 11.5, 9.5) * ((L > 1.5 + .8 * V * 0) & (L < 8)) * .8 * (np.abs(L - 4.8 + (V - 9) * .4) < 3)); r = mez(r, c['blanco'], np.maximum(panza, llama * (V > 12.5))); return mez(r, c['blanco_os'], (panza > .5) * (_h(q.i // 3, q.j // 3, 0 * q.i, 4) > .75) * .5)
+
+    def rostro(q):
+        V, L, S = desplegar(q); r = mez(c['negro'], c['cl'], suave(q.b, -.6, -1) * .5) + 0 * q.X[..., None]; r = mez(r, c['blanco'], suave(q.y, 2.6, 3.1))
+        lado = q.cara in ('lado_a', 'lado_b'); e = ((q.z + 1.8) / 2.6) ** 2 + ((q.y + 1.4 + .25 * (q.z + 1.8)) / 1.3) ** 2; return mez(r, c['blanco'], (lado & (e < 1)) * 1.0)
+    morro = lambda q: mez(mez(c['negro'], c['cl'], (q.cara == 'arriba') * .3), c['blanco'], (q.cara == 'abajo') * 1.0 + ((q.cara != 'arriba') & (q.j >= q.h - 1)) * .9)
+
+    def mandibula(q):
+        if q.cara == 'arriba':
+            return mez(c['boca'], c['diente'], ((np.abs(q.a) > .72) | (q.c < -.75)) * (q.i + q.j) % 2 * 1.0)
+        return mez(c['blanco'], c['diente'], .3) + 0 * q.X[..., None]
+    aleta = lambda q: mez(mez(c['negro'], c['cl'], suave(q.c, .4, 1) * .5), c['blanco'], ((q.cara == 'abajo') & ('fluke' in q.pieza) & (np.abs(q.a) < .8)) * .95)
+    M, R, F = capa(piel, .03, tipo='liso'), capa(rostro, .03, tipo='liso'), capa(aleta, .03, tipo='liso')
+    dorsal = P('dorsal', (0, -5.5, 1), (-22, 0, 0), cajas=[BC(0, -4, -2.5, 1.5, 4.75, 5.5, F), BC(0, -7.5, -1.25, 1.25, 3.75, 4, F), BC(0, -10, 0, 1, 2.75, 2.75, F)])
+    jaw = P('jaw', (0, 2.6, -1.5), cajas=[BC(0, -.25, -8.25, 7.25, 2.1, 8.5, capa(mandibula, .02, tipo='liso'))])
+    cabeza = P('head', (0, -.25, -7), cajas=[BC(0, -4.75, -7, 11, 7.5, 8, ojos_l(R, t['ojo'], t['linea'], 5, 8)), BC(0, 2.5, -3, 10, 2, 4, R), BC(0, -2.6, -9.75, 8, 5.25, 3, capa(morro, .03, tipo='liso'))], hijos=[jaw])
+    return P('root', hijos=[P('body', (0, 16, 0), cajas=[BC(0, -6, -7.75, 13, 12.25, 9.5, M), BC(0, -5.5, 1.5, 11.5, 11, 7.5, M)], hijos=[cabeza, dorsal, cola(-.25, 8.75, (8.75, 8.5, 7.5), (5.25, 5.5, 7), (8.5, 4.5, 1.2), M, F)] + aletas(5.75, 4, -5.5, 8, 5.5, 1.25, F, 30, 24))])
