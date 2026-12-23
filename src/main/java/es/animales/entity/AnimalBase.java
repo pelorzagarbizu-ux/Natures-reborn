@@ -569,7 +569,7 @@ public abstract class AnimalBase extends TamableAnimal {
 		if (this.caracter() == Caracter.PACIFICO && !this.acuatico()) {
 			// huyen de los cazadores del mod que sean bastante más grandes que ellos
 			this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(this, AnimalBase.class,
-				8.0F, 1.1, this.velocidadHuida(), o -> !this.isTame() && o instanceof AnimalBase cazador
+				8.0F, 1.1, this.velocidadHuida(), o -> !this.isTame() && o instanceof AnimalBase cazador && this.leTeme(cazador)
 					&& cazador.caracter() == Caracter.AGRESIVO && !cazador.isBaby() && !cazador.isTame()
 					&& cazador.getBbWidth() > this.getBbWidth() * 1.2F));
 		}
@@ -586,6 +586,9 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
 	}
+
+	/** Los pacíficos huyen de los cazadores grandes; aquí se quitan los que para él son la merienda. */
+	protected boolean leTeme(final AnimalBase cazador) { return true; }
 
 	/** Para añadir objetivos propios del animal (prioridad 1-6). */
 	protected void objetivosPropios() {}

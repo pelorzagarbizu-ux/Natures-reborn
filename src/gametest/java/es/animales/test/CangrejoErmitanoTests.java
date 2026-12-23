@@ -36,11 +36,11 @@ public class CangrejoErmitanoTests {
 		h.succeedWhen(() -> h.assertValueEqual(2, c.variante(), "concha nueva"));
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(maxTicks = 200)
 	public void seEscondeConUnGolpe(final GameTestHelper h) {
 		CangrejoErmitano c = h.spawn(ModEntities.CANGREJO_ERMITANO, POS);
 		c.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1F);
 		h.assertTrue(c.escondido(), "se mete en casa");
-		h.succeed();
+		h.succeedWhen(() -> h.assertTrue(!c.escondido(), "y vuelve a salir"));
 	}
 }

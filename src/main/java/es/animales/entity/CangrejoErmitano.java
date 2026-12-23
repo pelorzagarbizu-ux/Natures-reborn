@@ -56,6 +56,22 @@ public class CangrejoErmitano extends AnimalBase {
 		}
 	}
 
+	/** Aquí y no en la IA, que escondido la tiene parada. */
+	@Override
+	public void tick() {
+		super.tick();
+		if (this.level().isClientSide()) {
+			return;
+		}
+		if (this.escondido > 0) {
+			this.escondido--;
+		}
+		if (this.mudanza > 0 && --this.mudanza == 30) {
+			this.fijarVariante(this.conchaNueva);
+			this.playSound(SoundEvents.SHULKER_OPEN, 0.3F, 1.9F);
+		}
+	}
+
 	/** Suelta la concha que lleva y se mete en la otra. */
 	public void mudarse(final int concha) {
 		this.escondido = 0;
@@ -119,13 +135,6 @@ public class CangrejoErmitano extends AnimalBase {
 		AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
 			escala.setBaseValue(talla);
-		}
-		if (this.escondido > 0) {
-			this.escondido--;
-		}
-		if (this.mudanza > 0 && --this.mudanza == 30) {
-			this.fijarVariante(this.conchaNueva);
-			this.playSound(SoundEvents.SHULKER_OPEN, 0.3F, 1.9F);
 		}
 		if (this.tickCount % 10 == 0) {
 			for (LivingEntity e : Util.cerca(this, LivingEntity.class, 3)) {

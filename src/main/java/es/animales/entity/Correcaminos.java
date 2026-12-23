@@ -42,6 +42,7 @@ public class Correcaminos extends AnimalBase {
 	@Override public Caracter caracter() { return Caracter.PACIFICO; }
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected double velocidadHuida() { return 1.9; }
+	@Override protected boolean leTeme(final AnimalBase cazador) { return !(cazador instanceof Escorpion); }
 
 	@Override
 	public boolean canBeAffected(final MobEffectInstance efecto) {
