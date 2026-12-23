@@ -121,6 +121,9 @@ public class TroncoGoal extends Goal {
 	@Override
 	public void tick() {
 		this.ticks++;
+		if (this.sitio == null) {
+			return;   // acaba de soltarse; el objetivo se cierra en el siguiente repaso
+		}
 		Vec3 p = this.punto(this.sitio);
 		switch (this.fase) {
 			case ANDAR -> {
