@@ -28,6 +28,7 @@ jobs:
           name: mod-animales-jar
           path: build/libs/*[0-9].jar
       - name: publicar el .jar para descargarlo fácil
+        if: github.ref_name == 'main'   # las ramas de trabajo y de prueba no tocan la descarga pública
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

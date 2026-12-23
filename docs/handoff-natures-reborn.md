@@ -228,4 +228,5 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - `tools/gen/animales/reptil.py`: escamas, manchas, ojos salientes y patas abiertas. `Reptil`, `Lagarto`, `Rana` y `Foca` en movimientos.py. `ReptilModel.java`: el cuerpo se dobla en S al andar y saca la lengua.
 - Grabacion propia: oso_hormiguero (olfateo), puercoespin (americano), cocodrilo (aligator), geco_tokay, sapo_partero, rana_cueva (otra rana), foca, leon_marino. El resto, de parientes o parecidos:
   bufido de aligator en lagartos, pangolin y equidna; cobaya en ratas, topo, musarana, perezoso y ornitorrinco; elefante marino en la morsa; sapo de vientre de fuego en las salamandras y el olm (no hay salamandras libres; OJO: buscar 'Caudata' en iNaturalist devuelve un pajaro, comprobar siempre el `titulo`); otra tortuga en la gigante.
+- OJO: hasta el 23-12-2026 cualquier rama subida (tambien `aves`) republicaba la descarga `ultima`; ahora solo publica `main`.
 - Quedan por rehacer: aves, mamiferos marinos (delfines, ballenas, manati...), murcielagos, serpientes, insectos y demas; erizo aparte. Los peces no se tocan.
