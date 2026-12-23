@@ -6,12 +6,12 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -112,6 +112,6 @@ public class Mariposa extends AnimalBase {
 
 	@Override
 	public boolean isFood(final ItemStack s) {
-		return s.is(ItemTags.SMALL_FLOWERS);
+		return s.is(Items.DANDELION) || s.is(Items.POPPY) || s.is(Items.SUGAR);
 	}
 }
