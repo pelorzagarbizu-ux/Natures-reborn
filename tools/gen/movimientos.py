@@ -5644,7 +5644,7 @@ class Serpiente(Ofidio):
         esp = self.espiral()
 
         def f(t):
-            v = onda(t, 2.5); s = onda(t, 20); return self.S([(58, 26 + 3 * s), (26, 30), (-30, 30 + 2 * s), (-46 + 2 * s, 14)], esp, sube={-1: 40, 0: 34}, jaw=9 + 2 * s, mas=dict(rattle=(26, 24 * v, 0)))
+            v = onda(t, 2.5); s = onda(t, 20); return self.S([(56, 34 + 3 * s), (28, -52), (-28, 36 + 2 * s), (-48 + 2 * s, -18)], esp, sube={-1: 40, 0: 34}, jaw=9 + 2 * s, mas=dict(rattle=(26, 24 * v, 0)))
         return Anim(f, 20, 0)
 
     def A1(self):
@@ -5671,7 +5671,7 @@ class Anaconda(Ofidio):
 
     def V1(self):       # estruja: el rollo aprieta y afloja
         def f(t):
-            s = onda(t, 40); e = self.espiral(self.ancho * (.92 - .07 * s), self.ancho * (1.12 - .06 * s)); return self.S([(30, 24), (12, 36), (-20, 36 + 3 * s), (-20 + 3 * s, 12)], e, jaw=12 + 3 * s)
+            s = onda(t, 40); e = self.espiral(self.ancho * (.92 - .07 * s), self.ancho * (1.12 - .06 * s)); return self.S([(32, 30), (14, -44), (-20, 30 + 3 * s), (-22 + 3 * s, -16)], e, jaw=12 + 3 * s)
         return Anim(f, 40, 0)
 
     def NADAR(self):    # cabeza fuera del agua

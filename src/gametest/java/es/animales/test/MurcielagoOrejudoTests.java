@@ -27,4 +27,15 @@ public class MurcielagoOrejudoTests {
 			h.succeed();
 		});
 	}
+
+	@GameTest(maxTicks = 3000)
+	public void seCuelgaDelTecho(final GameTestHelper h) {
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
+				h.setBlock(new BlockPos(x, 6, z), net.minecraft.world.level.block.Blocks.STONE);
+			}
+		}
+		MurcielagoOrejudo a = h.spawn(ModEntities.MURCIELAGO_OREJUDO, new BlockPos(3, 2, 3));
+		h.succeedWhen(() -> h.assertTrue(a.colgado() && !a.onGround(), "acaba colgado del techo"));
+	}
 }

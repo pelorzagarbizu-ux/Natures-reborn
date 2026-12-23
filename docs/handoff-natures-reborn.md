@@ -237,7 +237,15 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Voz propia: flamenco, kiwi, casuario, pavo_real, pinguino (emperador y rey), cisne (cantor y trompetero), ciguena (crotoreo) y pelicano (con algun trozo de pinguino de Magallanes). De parientes: avestruz (emu), pinguino_macaroni (papua y Adelia).
 - Prueba en el juego: 51300636761. Sin ver en el juego: andar, nadar, el abanico del pavo real, el panzazo del pinguino y el avestruz con jinete.
 
-## Quedan por rehacer (los peces no se tocan)
-- Grupo 11: aguila, tucan, buho, condor, frailecillo, colibri, martin_pescador, salangana, guacharo, murcielago_orejudo.
+## Grupos 11 y 12 (en la rama `cuevas`; NO pasar a `main` hasta que Paul lo diga)
+- Grupo 11: aguila, tucan, buho (parpados que se cierran al dormir), condor, frailecillo, colibri, martin_pescador, salangana, guacharo, murcielago_orejudo.
 - Grupo 12: murcielago_pescador, murcielago_vampiro, murcielago_herradura, orca, ballena, narval, manati, serpiente, anaconda, cobra.
+- Vuelo: `VOLAR` (un aletazo de 40 ticks que el juego reproduce al ritmo `aletazo` de cada modelo), `PLANEAR` y `PICADO`; se mezclan en `AnimadoModel.volar`. `girar()` inclina el animal entero.
+- Murcielagos: molde `murcielago.py`, `MurcielagoBase` + `ColgarseGoal` (se cuelgan del techo) y `MurcielagoModel` (los pone boca abajo).
+- Cetaceos: `marino.py`, clase `Cetaceo`, `CetaceoModel`. Serpientes: `ofidio.py`, clase `Ofidio`, `OfidioModel` (la onda avanza a la vez que el animal).
+- ARREGLO IMPORTANTE: los estados de `objetivoValor` se calculaban en el cliente con datos que solo tiene el servidor (a quien persigue, etc.) y muchos no se veian nunca (cascabel, capucha...). Ahora los calcula el servidor (`DATA_ESTADO`).
+- Voz propia: aguila (real y pigargo), tucan, buho (con chillidos de lechuza), frailecillo, colibri, martin_pescador, salangana, guacharo (con lechuza), orca, ballena, serpiente (cascabel real). De parientes: condor (buitres), murcielagos (ribereno y zorro volador), narval (delfin y orca) y manati (delfin), anaconda y cobra (bufidos de otra serpiente y de aligator).
+- `RevisionTest` captura ahora tambien los estados (v1a, v1b, v1c, v2). Pruebas: 51308950111 y 51312498351. Sin ver en el juego: andar/reptar/nadar en marcha y el picado.
+
+## Quedan por rehacer (los peces no se tocan)
 - Grupo 13: erizo, cecilia, culebra_cuevas, calamar_gigante, pulpo, medusa, cangrejo, escorpion, ciempies_gigante, grillo_cueva, arana_ciega, gamba_ciega.
