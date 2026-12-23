@@ -38,6 +38,9 @@ public class Tarsio extends AnimalBase {
 		this.goalSelector.addGoal(5, new TroncoGoal(this, 4, 120, 6));
 	}
 
+	/** Para las pruebas: que busque tronco ya. */
+	public void impaciente() { this.goalSelector.addGoal(0, new TroncoGoal(this, 3, 1, 0)); }
+
 	@Override
 	protected float objetivoValor(final int i) {
 		return i == 1 && this.agarrado() || i == 2 && this.saltando() ? 1.0F : 0.0F;

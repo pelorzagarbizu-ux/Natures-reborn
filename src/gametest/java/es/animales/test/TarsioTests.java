@@ -39,7 +39,7 @@ public class TarsioTests {
 			}
 		}
 		Tarsio t = h.spawn(ModEntities.TARSIO, new BlockPos(1, 2, 1));
-		t.goalSelector.addGoal(0, new es.animales.entity.ai.TroncoGoal(t, 3, 1, 0));
+		t.impaciente();
 		h.succeedWhen(() -> h.assertTrue(t.agarrado() && t.getY() > h.absolutePos(new BlockPos(3, 3, 3)).getY() + 0.5, "sube por el tronco"));
 	}
 }
