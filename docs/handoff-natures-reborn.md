@@ -259,7 +259,7 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Sonidos: erizo y grillo, de verdad (iNaturalist). Cangrejo, escorpion, arana y ciempies: chasquidos de gamba pistola y siseos/cascabel de serpiente adaptados. Cecilia y culebra: siseos. Calamar, pulpo y medusa son mudos: siguen con los del calamar de Minecraft.
 - Sin ver en el juego: andar, reptar y nadar en marcha.
 
-## Objetos rehechos (23-12-2026): iconos, armaduras 3D y objetos con volumen (en `cuevas`, pendiente de su visto bueno)
+## Objetos rehechos (23-12-2026): iconos, armaduras 3D y objetos con volumen (publicado en `main` el 23-12-2026)
 - Pidio: "iconos estilo minecraft", "algo mas detalladas igual un 32x32" y via libre con las armaduras 3D "pero que esten chulas". Sustituye a los iconos de 16x16.
 - `pixel.py`: motor de pixel art 32x32 (se dibuja en coordenadas 0..16; el motor pone volumen y contorno). `iconos_mc.py` objetos, `peces_mc.py` pescados y cubos, `huevos_mc.py` huevos con la cara de cada animal.
 - `armaduras_hd.py`: modelo humanoide entero por juego (capa de fuera y piernas), mismas herramientas que los animales. Clases `Armadura<Juego>[Piernas]Layer`; `ArmaduraRenderer`. Vista previa: `armaduras_hd.py hoja.png polar ...`.
