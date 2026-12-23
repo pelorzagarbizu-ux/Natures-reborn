@@ -495,6 +495,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<es.animales.entity.Fosa> FOSA = animal("fosa", es.animales.entity.Fosa::new, MobCategory.CREATURE, 0.7F, 0.75F, es.animales.entity.Fosa::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Saiga> SAIGA = animal("saiga", es.animales.entity.Saiga::new, MobCategory.CREATURE, 0.8F, 1.25F, es.animales.entity.Saiga::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Binturong> BINTURONG = animal("binturong", es.animales.entity.Binturong::new, MobCategory.CREATURE, 0.75F, 0.75F, es.animales.entity.Binturong::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Babirusa> BABIRUSA = animal("babirusa", es.animales.entity.Babirusa::new, MobCategory.CREATURE, 0.9F, 0.95F, es.animales.entity.Babirusa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Lechuza> LECHUZA = animal("lechuza", es.animales.entity.Lechuza::new, MobCategory.CREATURE, 0.45F, 0.8F, es.animales.entity.Lechuza::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Abubilla> ABUBILLA = animal("abubilla", es.animales.entity.Abubilla::new, MobCategory.CREATURE, 0.35F, 0.45F, es.animales.entity.Abubilla::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.GrullaCoronada> GRULLA_CORONADA = animal("grulla_coronada", es.animales.entity.GrullaCoronada::new, MobCategory.CREATURE, 0.6F, 1.75F, es.animales.entity.GrullaCoronada::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Quetzal> QUETZAL = animal("quetzal", es.animales.entity.Quetzal::new, MobCategory.CREATURE, 0.4F, 0.6F, es.animales.entity.Quetzal::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.CaballitoMar> CABALLITO_MAR = animal("caballito_mar", es.animales.entity.CaballitoMar::new, MobCategory.WATER_CREATURE, 0.35F, 0.7F, es.animales.entity.CaballitoMar::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.Sepia> SEPIA = animal("sepia", es.animales.entity.Sepia::new, MobCategory.WATER_CREATURE, 0.6F, 0.4F, es.animales.entity.Sepia::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.Bogavante> BOGAVANTE = animal("bogavante", es.animales.entity.Bogavante::new, MobCategory.WATER_CREATURE, 0.7F, 0.35F, es.animales.entity.Bogavante::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -533,6 +553,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.OCEAN), BOGAVANTE, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.DEEP_OCEAN), SEPIA, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), CABALLITO_MAR, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), QUETZAL, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.SWAMP), GRULLA_CORONADA, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS), ABUBILLA, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FOREST), LECHUZA, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP), BABIRUSA, 4, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), BINTURONG, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS, Biomes.WINDSWEPT_SAVANNA), SAIGA, 5, 3, 6);
 		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), FOSA, 3, 1, 1);
 		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), AYE_AYE, 4, 1, 1);
 		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS), JERBO, 5, 1, 3);

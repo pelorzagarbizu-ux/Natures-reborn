@@ -24,7 +24,7 @@ def modelo():
     def cara(q):
         img, a = base_(q)
         if q.cara == 'frente':
-            img = img.copy(); pega(img, O, 0, 0) if q.x.mean() < 0 else pega(img, O, q.w, 0, espejo=True)
+            img = img.copy(); pega(img, O, 0, 0) if q.x.mean() < 0 else pega(img, O, q.w - 5, 0, espejo=True)
         return img, a
     brazos = []
     for k in range(8):       # la cara con ventosas mira siempre al centro

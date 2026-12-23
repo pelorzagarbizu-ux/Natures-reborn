@@ -71,6 +71,16 @@ ANIMALES = {
     'jerbo': ('Jerbo', 'Jerboa', 'd0a468', 'fdf8ec', []),
     'aye_aye': ('Aye-aye', 'Aye-aye', '3a302c', 'f0a024', []),
     'fosa': ('Fosa', 'Fossa', '8a4e2c', 'd8902a', []),
+    'saiga': ('Saiga', 'Saiga Antelope', 'c8a070', 'e0b070', [('minecraft:leather', 0, 2, 1)]),
+    'binturong': ('Binturong', 'Binturong', '2c2624', 'd8d0c8', []),
+    'babirusa': ('Babirusa', 'Babirusa', '8a7468', 'f0e2c0', [('minecraft:porkchop', 1, 2, 1)]),
+    'lechuza': ('Lechuza', 'Barn Owl', 'd8a458', 'fffaf2', [('minecraft:feather', 0, 2, 1)]),
+    'abubilla': ('Abubilla', 'Hoopoe', 'e09a5c', '221c1e', [('minecraft:feather', 0, 1, 1)]),
+    'grulla_coronada': ('Grulla coronada', 'Crowned Crane', '8a929c', 'e8b83c', [('minecraft:feather', 0, 2, 1)]),
+    'quetzal': ('Quetzal', 'Resplendent Quetzal', '1f9a5a', 'd8262e', [('minecraft:feather', 0, 2, 1)]),
+    'caballito_mar': ('Caballito de mar', 'Seahorse', 'f0b030', 'a8661a', []),
+    'sepia': ('Sepia', 'Cuttlefish', 'b88a5a', 'f8ecd4', [('minecraft:ink_sac', 1, 2, 1)]),
+    'bogavante': ('Bogavante', 'Lobster', '2c4a7a', 'e08a4a', [('carne_cangrejo', 1, 2, 0)]),
     # --ANIMALES--
 }
 
@@ -153,6 +163,16 @@ CUADERNO = {
     'jerbo': ('Desiertos y badlands', 'Semillas y flores de cactus', 'Pacífico, escurridizo', 'Bota en zigzag y no hay quien lo pille. De noche escarba en la arena y a veces deja algo a la vista.'),
     'aye_aye': ('Selvas', 'Gusanos, cacao y huevos', 'Pacífico', 'Golpea los troncos con su dedo larguísimo, escucha y saca el gusano. A veces se le escapa uno.'),
     'fosa': ('Selvas', 'Lémures, conejos y pollos', 'Neutral, cazadora', 'La reina de su selva. Acecha pegada al suelo, trepa a los árboles y baja cabeza abajo.'),
+    'saiga': ('Llanuras, nieve y sabanas altas', 'Hierba', 'Pacífica, en manada', 'Esa trompa filtra el polvo. Van en manada: si asustas a una, corren todas. Cuando el polvo le hace cosquillas, estornuda.'),
+    'binturong': ('Selvas', 'Fruta', 'Neutral, tranquilo', 'Huele a palomitas y eso atrae a gallinas, cerdos y loros. Duerme colgado de una rama por la cola.'),
+    'babirusa': ('Selvas y manglares', 'Fruta, raíces y setas', 'Neutral', 'Los colmillos de arriba le crecen por encima del morro. Los machos boxean de pie. Al hozar saca setas y raíces.'),
+    'lechuza': ('Llanuras y bosques', 'Ratas, jerbos y gazapos', 'Neutral, nocturna', 'Vuela sin hacer ruido y limpia la zona de ratas por la noche. De día duerme; si te acercas demasiado, te bufa.'),
+    'abubilla': ('Sabanas y llanuras', 'Gusanos y grillos', 'Pacífica', 'Abre la cresta en abanico al posarse. Clava el pico en la tierra para sacar gusanos, y a veces se le cae alguno.'),
+    'grulla_coronada': ('Sabanas y pantanos', 'Semillas y grillos', 'Neutral, bailona', 'Baila en pareja: reverencia, brinco y vuelta. Da saltos a su lado y bailará contigo.'),
+    'quetzal': ('Selvas', 'Bayas', 'Pacífico', 'La cola mide el doble que él. Come bayas y va dejando semillas: muy de vez en cuando planta un árbol de la selva.'),
+    'caballito_mar': ('Océanos cálidos y templados', 'Bichitos diminutos', 'Pacífico', 'Nada de pie y muy despacio. Se agarra a las algas y al coral con la cola para que no se lo lleve la corriente.'),
+    'sepia': ('Océanos', 'Pececitos y ermitaños', 'Pacífica, escurridiza', 'Toma el color del fondo y lanza destellos para hipnotizar. Si la atacas, te ciega con tinta y sale a chorro.'),
+    'bogavante': ('Fondos de océanos fríos', 'Cangrejos y pescado', 'Neutral, acorazado', 'Camina por el fondo. Una pinza corta y la otra machaca conchas. Si lo golpeas, huye hacia atrás a coletazos.'),
     # --CUADERNO--
 }
 
@@ -226,5 +246,15 @@ CUADERNO_EN = {
     'jerbo': ('Deserts and badlands', 'Seeds and cactus flowers', 'Passive, slippery', 'It bounces in zigzags and nobody can catch it. At night it digs in the sand and sometimes leaves something behind.'),
     'aye_aye': ('Jungles', 'Grubs, cocoa and eggs', 'Passive', 'It taps on trunks with its very long finger, listens and pulls out the grub. Sometimes one gets away.'),
     'fosa': ('Jungles', 'Lemurs, rabbits and chickens', 'Neutral hunter', 'Top hunter of its jungle. It stalks low to the ground, climbs trees and comes down head first.'),
+    'saiga': ('Plains, snowy plains and windswept savannas', 'Grass', 'Passive, in herds', 'That trunk filters dust. They live in herds: scare one and they all bolt. When dust tickles its nose, it sneezes.'),
+    'binturong': ('Jungles', 'Fruit', 'Neutral, laid-back', 'It smells of popcorn, which attracts chickens, pigs and parrots. It sleeps hanging from a branch by its tail.'),
+    'babirusa': ('Jungles and mangroves', 'Fruit, roots and mushrooms', 'Neutral', 'Its upper tusks grow over its snout. Males box standing up. Rooting around, it digs up mushrooms and roots.'),
+    'lechuza': ('Plains and forests', 'Rats, jerboas and baby rabbits', 'Neutral, nocturnal', 'It flies without a sound and clears the area of rats at night. It sleeps by day; get too close and it hisses.'),
+    'abubilla': ('Savannas and plains', 'Worms and crickets', 'Passive', 'It fans its crest open when it lands. It probes the ground for worms and sometimes drops one.'),
+    'grulla_coronada': ('Savannas and swamps', 'Seeds and crickets', 'Neutral, loves to dance', 'It dances in pairs: bow, leap and turn. Jump next to it and it will dance with you.'),
+    'quetzal': ('Jungles', 'Berries', 'Passive', 'Its tail is twice as long as its body. It eats berries and scatters seeds: once in a while it plants a jungle tree.'),
+    'caballito_mar': ('Warm and lukewarm oceans', 'Tiny critters', 'Passive', 'It swims upright and very slowly. It holds on to seagrass, kelp and coral with its tail so the current does not take it.'),
+    'sepia': ('Oceans', 'Small fish and hermit crabs', 'Passive, slippery', 'It takes on the colour of the sea floor and flashes to hypnotise. Attack it and it blinds you with ink and jets away.'),
+    'bogavante': ('Cold ocean floors', 'Crabs and fish', 'Neutral, armoured', 'It walks along the sea floor. One claw cuts and the other crushes shells. Hit it and it shoots backwards with its tail.'),
     # --CUADERNO_EN--
 }

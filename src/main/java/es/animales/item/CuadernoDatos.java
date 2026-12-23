@@ -216,6 +216,16 @@ public final class CuadernoDatos {
 		ORDEN.add("jerbo");
 		ORDEN.add("aye_aye");
 		ORDEN.add("fosa");
+		ORDEN.add("saiga");
+		ORDEN.add("binturong");
+		ORDEN.add("babirusa");
+		ORDEN.add("lechuza");
+		ORDEN.add("abubilla");
+		ORDEN.add("grulla_coronada");
+		ORDEN.add("quetzal");
+		ORDEN.add("caballito_mar");
+		ORDEN.add("sepia");
+		ORDEN.add("bogavante");
 		TOTAL = ORDEN.size();
 	}
 }

@@ -1622,5 +1622,54 @@
   "fuente": "https://www.inaturalist.org/observations/22394263",
   "lic": "CC BY 4.0",
   "titulo": "Dynastinae — sonido 34646"
+ },
+ "lechuza2_n884688": {
+  "archivo": "lechuza2_n884688.mp3",
+  "autor": "Christoph Moning",
+  "fuente": "https://www.inaturalist.org/observations/197676575",
+  "lic": "CC BY 4.0",
+  "titulo": "Tyto alba — sonido 884688"
+ },
+ "lechuza2_n1268995": {
+  "archivo": "lechuza2_n1268995.wav",
+  "autor": "Adam Jackson",
+  "fuente": "https://www.inaturalist.org/observations/255396785",
+  "lic": "CC0",
+  "titulo": "Tyto furcata punctatissima — sonido 1268995"
+ },
+ "abubilla_n2188271": {
+  "archivo": "abubilla_n2188271.m4a",
+  "autor": "i_c_riddell",
+  "fuente": "https://www.inaturalist.org/observations/406566774",
+  "lic": "CC BY 4.0",
+  "titulo": "Upupa epops africana — sonido 2188271"
+ },
+ "grulla_n1839463": {
+  "archivo": "grulla_n1839463.mp3",
+  "autor": "Andrejus Gaidamavičius",
+  "fuente": "https://www.inaturalist.org/observations/347245636",
+  "lic": "CC BY 4.0",
+  "titulo": "Grus grus — sonido 1839463"
+ },
+ "grulla_n1346320": {
+  "archivo": "grulla_n1346320.m4a",
+  "autor": "Simone Littledale",
+  "fuente": "https://www.inaturalist.org/observations/258010379",
+  "lic": "CC BY 4.0",
+  "titulo": "Grus japonensis — sonido 1346320"
+ },
+ "quetzal_n922681": {
+  "archivo": "quetzal_n922681.wav",
+  "autor": "Kalvin Chan",
+  "fuente": "https://www.inaturalist.org/observations/201760916",
+  "lic": "CC0",
+  "titulo": "Pharomachrus mocinno — sonido 922681"
+ },
+ "quetzal_n378650": {
+  "archivo": "quetzal_n378650.m4a",
+  "autor": "anasacuta",
+  "fuente": "https://www.inaturalist.org/observations/109486616",
+  "lic": "CC BY 4.0",
+  "titulo": "Pharomachrus mocinno — sonido 378650"
  }
 }
