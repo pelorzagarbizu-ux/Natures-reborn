@@ -1440,5 +1440,61 @@
   "fuente": "https://www.inaturalist.org/observations/360761247",
   "lic": "CC BY 4.0",
   "titulo": "Pituophis catenifer sayi — sonido 1945073"
+ },
+ "erizo_n1566128": {
+  "archivo": "erizo_n1566128.wav",
+  "autor": "Mathew Robinson",
+  "fuente": "https://www.inaturalist.org/observations/297413268",
+  "lic": "CC0",
+  "titulo": "Erinaceus europaeus — sonido 1566128"
+ },
+ "erizo_n496601": {
+  "archivo": "erizo_n496601.mp3",
+  "autor": "Tony L. Price",
+  "fuente": "https://www.inaturalist.org/observations/125755330",
+  "lic": "CC0",
+  "titulo": "Erinaceus europaeus — sonido 496601"
+ },
+ "erizo_n1985633": {
+  "archivo": "erizo_n1985633.wav",
+  "autor": "j_bur",
+  "fuente": "https://www.inaturalist.org/observations/366082636",
+  "lic": "CC0",
+  "titulo": "Erinaceus europaeus — sonido 1985633"
+ },
+ "gamba_n657700": {
+  "archivo": "gamba_n657700.mp3",
+  "autor": "Malaika Mathew Chawla",
+  "fuente": "https://www.inaturalist.org/observations/156839631",
+  "lic": "CC BY 4.0",
+  "titulo": "Alpheidae — sonido 657700"
+ },
+ "gamba_n665281": {
+  "archivo": "gamba_n665281.m4a",
+  "autor": "Jade Fortnash",
+  "fuente": "https://www.inaturalist.org/observations/157691288",
+  "lic": "CC0",
+  "titulo": "Alpheidae — sonido 665281"
+ },
+ "grillo_n172855": {
+  "archivo": "grillo_n172855.mp3",
+  "autor": "Stuart Fisher",
+  "fuente": "https://www.inaturalist.org/observations/71325017",
+  "lic": "CC BY 4.0",
+  "titulo": "Gryllus bimaculatus — sonido 172855"
+ },
+ "grillo_n1068422": {
+  "archivo": "grillo_n1068422.mp3",
+  "autor": "Marino Linić",
+  "fuente": "https://www.inaturalist.org/observations/219272343",
+  "lic": "CC0",
+  "titulo": "Gryllus campestris — sonido 1068422"
+ },
+ "grillo_n495926": {
+  "archivo": "grillo_n495926.m4a",
+  "autor": "Dilrukshan Priyantha Wijesinghe",
+  "fuente": "https://www.inaturalist.org/observations/125614986",
+  "lic": "CC BY 4.0",
+  "titulo": "Gryllus — sonido 495926"
  }
 }

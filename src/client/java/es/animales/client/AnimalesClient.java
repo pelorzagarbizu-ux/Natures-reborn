@@ -3,7 +3,7 @@ package es.animales.client;
 import es.animales.AnimalesMod;
 import es.animales.ModEntities;
 import es.animales.client.model.AnimalModel;
-import es.animales.client.model.ErizoLayer;
+import es.animales.client.model.capas.ErizoLayer;
 import es.animales.client.model.JabaliModel;
 import es.animales.client.model.capas.JabaliLayer;
 import es.animales.client.model.capas.TigreLayer;
