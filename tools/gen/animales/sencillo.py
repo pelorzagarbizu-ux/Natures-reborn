@@ -68,6 +68,7 @@ OJO = {
     'fiera': ["KKKK", "IWNK", "iiNK"],
     'dulce': ["KKK", "WNN", "NNN", "NNi"],
     'manso': ["KKKK", "NWNN", "NNNN", ".ii."],
+    'sereno': ["www", "KKK", "WNN"],      # parpado caido (w) y medio ojo
     'chico': ["KKK", "WNN", "iNN"],
 }
 

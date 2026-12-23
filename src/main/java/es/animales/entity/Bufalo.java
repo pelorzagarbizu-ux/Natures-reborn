@@ -103,7 +103,7 @@ public class Bufalo extends AnimalBase {
 
 	public static final int ESP_PASTAR = 0;
 	// acciones propias
-	public static final int BARRO = 1, RUMIAR = 2, PICABUEYES = 3, AMENAZAR = 4;
+	public static final int BARRO = 1, RUMIAR = 2, REPOSAR = 3, AMENAZAR = 4;
 	// especies
 	public static final int CAFRE = 0, BOSQUE = 1, SABANA = 2;
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.RAVAGER_DEATH, SoundEvents.RAVAGER_STEP, 1.5F, 0.1F);
@@ -137,7 +137,7 @@ public class Bufalo extends AnimalBase {
 		} else if (dado < 48) {
 			this.empezarAccion(RUMIAR, 260);
 		} else if (dado < 68 && !this.isBaby()) {
-			this.empezarAccion(PICABUEYES, 160);
+			this.empezarAccion(REPOSAR, 160);
 		} else if (dado < 80 && !this.isBaby() && level.getNearestPlayer(this, 8.0) != null) {   // aviso: no carga, solo advierte
 			this.getLookControl().setLookAt(level.getNearestPlayer(this, 8.0));
 			this.empezarAccion(AMENAZAR, 60);
@@ -154,8 +154,6 @@ public class Bufalo extends AnimalBase {
 			}
 		} else if (accion == RUMIAR && pasados % 45 == 20) {
 			this.playSound(SoundEvents.HORSE_EAT, 0.5F, 0.6F);
-		} else if (accion == PICABUEYES && pasados % 60 == 10) {
-			this.playSound(SoundEvents.PARROT_AMBIENT, 0.5F, 0.7F);
 		} else if (accion == AMENAZAR) {
 			if (pasados == 4 || pasados == 40) {
 				this.playSound(SoundEvents.RAVAGER_ROAR, 0.6F, 1.5F);

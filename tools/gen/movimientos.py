@@ -1884,7 +1884,7 @@ class Bufalo(Rinoceronte):
             return self.echado(t, h=((3 + 1.5 * onda(p, 12)) * w, 12 * onda(p, 160) * w, 3.5 * onda(p, 12, .25) * w), jaw=(5 + 4 * onda(p, 12)) * w, ore=(0, 18 * tramo(p % 80, 24, 26, 28, 31) * w), cola=(0, 24 * tramo(p % 40, 8, 12, 22, 30) * onda(p, 9)))
         return Anim(f, 204, 44)
 
-    def A3(self):       # quieto, con la garza encima: solo orejas y cola
+    def A3(self):       # descansa de pie: solo orejas y cola
         def f(t):
             w = suave(t, 0, 12); p = max(0, t - 12)
             return self.P(rol=.8 * onda(p, 74) * w, h=(3 * w, 7 * onda(p, 148) * w, 0), ore=(0, (16 * tramo(p % 37, 6, 8, 9, 12) + 14 * tramo(p % 37, 14, 16, 17, 20)) * w), cola=(4 * w, 26 * tramo(p % 74, 20, 26, 40, 50) * onda(p, 11) * w), rh=dict(z=-1.0 * self.q * w, pie=18 * w))

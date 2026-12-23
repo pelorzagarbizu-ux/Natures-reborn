@@ -27,7 +27,7 @@ def modelo():
     pc, pp, R, M = capa(pelaje, .16, dientes=.9), capa(pierna, .07), capa(rostro, .07), capa(bezo, .05)
     cuerpo = P('body', (0, 15, 0), cajas=[BC(0, -5, -7.5, 9.5, 9.5, 7.5, pc), BC(0, -5.5, 0, 10.5, 10.25, 8, pc), BC(0, -6, 1, 7, 1, 5.5, pc)])
     ore = oreja(c['lomo'], c['morro'], c['lomo'])
-    cabeza = P('head', (0, 12, -7), cajas=[BC(0, -4.5, -5, 7, 8, 6.5, con_ojos(R, 'manso', t['ojo'], t['linea'], 2, 1)), BC(0, -1.75, -9.25, 5.75, 5.5, 5, M)],
+    cabeza = P('head', (0, 12, -7), cajas=[BC(0, -4.5, -5, 7, 8, 6.5, con_ojos(R, 'sereno', t['ojo'], t['linea'], 3, 1, t['claro'])), BC(0, -1.75, -9.25, 5.75, 5.5, 5, M)],
                hijos=orejas(2.7, -4.2, -.6, lambda l: [BC(0, -1.25, -.5, 1.75, 1.75, 1, ore)], 18))
     del_ = lambda n, x: P(n, (x, 18, -4.5), cajas=[BC(0, -2.5, -1.75, 3.25, 4.5, 3.5, pc), BC(0, 2, -1.25, 2.5, 2.75, 2.5, pp), pie(6, 3, 3.5, -2, 1.25, c['pata'], c['pata'] * .5, 3)])
     tras = lambda n, x: P(n, (x, 18, 5), cajas=[BC(0, -3, -2.25, 3.5, 5, 4.5, pc), BC(0, 2, -1, 2.5, 2.75, 2.5, pp), pie(6, 3, 3.75, -1.75, 1.25, c['pata'], c['pata'] * .5, 3)])

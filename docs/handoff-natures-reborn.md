@@ -213,3 +213,4 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Grupo 4: tejon, lobo_crin, nu, bufalo, gacela, tapir, okapi, mofeta, suricata, gorila (sus brazos son `right/left_front_leg`; el codo dobla con angulo negativo).
 - Con sonido de un pariente cambiado de tono: leopardo, oso_negro, parte del castor; bufalo (bisonte y nu), gacela (nu y alce), tapir (nutria), okapi (ciervo, nu y alce),
   mofeta (mapache y tejon), suricata (nutria, mapache y chimpance), gorila (chimpance y oso), parte del tejon (mapache).
+- Paul (23-12-2026): los modelos son SOLO el animal: sin pez en la nutria ni garcilla en el bufalo (quitados). Ojos de la capibara: tipo 'sereno' (parpado caido).

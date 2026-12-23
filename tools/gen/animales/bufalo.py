@@ -31,11 +31,8 @@ def modelo():
 
     def cuerno(n, s):       # baja junto a la oreja y se riza hacia arriba
         return P(n, (s * 3.6, -4.6, -2.5), (0, 0, s * 112), cajas=[BC(0, -5, -1.25, 2.5, 5.5, 2.5, asta)], hijos=[P(n + '_mid', (0, -4.6, 0), (0, 0, -s * 78), cajas=[BC(0, -4, -.9, 1.75, 4.5, 1.75, asta)], hijos=[P(n + '_tip', (0, -3.7, 0), (0, 0, -s * 52), cajas=[BC(0, -3, -.5, 1, 3.25, 1, punta)])])])
-    ga, gr = capa('f4f2ec', .1), capa('8a7a5c', .05, tipo='liso')
-    ga, gr = capa(hx('f4f2ec'), .1), capa(hx('d89a3c'), .04, tipo='liso')
-    garza = P('bird', (1.5, -8, -3), cajas=[BC(0, -4, -2, 2.5, 2.5, 4, ga), BC(0, -3.75, 1.75, 1.75, 1.25, 1.5, ga), BC(0, -6.5, -2.5, 1.25, 3.25, 1.25, ga), BC(0, -8, -3, 1.75, 1.75, 2, ga), BC(0, -7.5, -5, .75, .75, 2.25, gr), BC(-.6, -1.75, -.25, .5, 2, .5, gr), BC(.6, -1.75, -.25, .5, 2, .5, gr)])
     cuerpo = P('body', (0, 10, 0), cajas=[BC(0, -6.5, -9.5, 13, 13.5, 9.5, pc), BC(0, -5.75, 0, 12.25, 12.5, 12, pc), BC(0, -8, -8, 8, 1.75, 9, pc)], hijos=[
-        P('tail', (0, -4, 12), (14, 0, 0), cajas=[BC(0, 0, -.5, 1.25, 8.5, 1.25, pc), BC(0, 8, -.75, 2, 3.5, 2, capa(c['lomo'] * .6, .16))]), garza])
+        P('tail', (0, -4, 12), (14, 0, 0), cajas=[BC(0, 0, -.5, 1.25, 8.5, 1.25, pc), BC(0, 8, -.75, 2, 3.5, 2, capa(c['lomo'] * .6, .16))])])
     ore = oreja(c['lomo'], c['claro'], c['lomo'])
     cabeza = P('head', (0, 9.5, -10.5), (16, 0, 0), cajas=[BC(0, -4.25, -6, 8, 8, 7.5, con_ojos(R, 'chico', t['ojo'], t['linea'], 4, 3)), BC(0, -.75, -11.5, 6.5, 4.75, 6, M), BC(0, -5.75, -6.5, 8.5, 2.5, 5.5, B1)],
                hijos=[P('jaw', (0, 3.5, -4), cajas=[BC(0, 0, -7, 5, 1.25, 7.5, boca(c['morro']))]), cuerno('right_horn', -1), cuerno('left_horn', 1)] + orejas(3.8, -1, 0, lambda l: [BC(0, -4, -.5, 2.75, 4.25, 1, ore)], 108))
