@@ -24,6 +24,16 @@ import net.minecraft.util.Mth;
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
 		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.ofEntries(
+		Map.entry("Morsa", new Paso(7F, 0.26F, 0.7F, 0.35F, 0.5F, 0.07F, 0.04F, 0.03F, 0.4F, false, true)),
+		Map.entry("LeonMarino", new Paso(6.5F, 0.32F, 0.66F, 0.4F, 0.45F, 0.09F, 0.06F, 0.05F, 0.5F, false, true)),
+		Map.entry("Foca", new Paso(2.5F, 0.4F, 0.6F, 0.4F, 0.2F, 0.05F, 0.04F, 0.02F, 0.5F, false, true)),
+		Map.entry("MusaranaCueva", new Paso(2.5F, 0.55F, 0.55F, 0.7F, 0.16F, 0.05F, 0.05F, 0.16F, 0.9F, false, true)),
+		Map.entry("RanaCueva", new Paso(3.5F, 0.46F, 0.56F, 0.6F, 0.5F, 0.04F, 0.04F, 0F, 0.9F, false, false)),
+		Map.entry("SapoPartero", new Paso(3.25F, 0.42F, 0.6F, 0.6F, 0.35F, 0.05F, 0.04F, 0F, 0.8F, false, false)),
+		Map.entry("Olm", new Paso(2.25F, 0.42F, 0.68F, 0.45F, 0.1F, 0.04F, 0.02F, 0.05F, 0.55F, false, true)),
+		Map.entry("SalamandraCueva", new Paso(2.75F, 0.46F, 0.64F, 0.5F, 0.14F, 0.05F, 0.02F, 0.06F, 0.65F, false, true)),
+		Map.entry("SalamandraChina", new Paso(2.75F, 0.4F, 0.7F, 0.4F, 0.12F, 0.05F, 0.02F, 0.05F, 0.5F, false, true)),
+		Map.entry("GecoCueva", new Paso(4F, 0.46F, 0.6F, 0.55F, 0.18F, 0.04F, 0.02F, 0.06F, 0.75F, false, true)),
 		Map.entry("GecoTokay", new Paso(3.5F, 0.5F, 0.6F, 0.5F, 0.15F, 0.04F, 0.02F, 0.06F, 0.8F, false, true)),
 		Map.entry("GecoLeopardo", new Paso(3.75F, 0.44F, 0.62F, 0.55F, 0.18F, 0.05F, 0.02F, 0.05F, 0.7F, false, true)),
 		Map.entry("Chuckwalla", new Paso(3.5F, 0.42F, 0.66F, 0.45F, 0.18F, 0.06F, 0.02F, 0.05F, 0.6F, false, true)),

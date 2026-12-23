@@ -1,142 +1,43 @@
-"""Foca común (v2): cuerpo rechoncho en forma de huso con manchitas oscuras en anillo, vientre claro,
-cabeza redonda de ojos enormes, bigotes y narinas en V, aletas delanteras con uñas y aletas traseras en abanico."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, rosetas, franja_vientre, oscurecer, aclarar
+"""Foca: salchicha moteada con ojos de luna llena, bigotes y aletas de guante."""
+from animales.reptil import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-LOMO = hx('5f646d'); GRIS = hx('80858e'); GRIS_CL = hx('a3a7ae'); VIENTRE = hx('cfd1d3'); VIENTRE_OS = hx('b7babe')
-MOTA = hx('3c3f45'); MOTA_CL = hx('6c7078'); OJO = hx('08080a'); BRILLO = hx('c8ccd2'); NARIZ = hx('2a2b30')
-UNA = hx('2e2a28'); BIGOTE = hx('efeee8')
-ARPA = None; DENS = 7
-
+HD = True
 SEMILLA = [0]
-# Aspectos: 0 común (gris moteada), 1 de Groenlandia (plateada con 'arpa' oscura), 2 monje (parda, vientre claro, grande),
-# 3 de Weddell (oscura con motitas claras, grande)
-BASE = dict(LOMO='5f646d', GRIS='80858e', GRIS_CL='a3a7ae', VIENTRE='cfd1d3', VIENTRE_OS='b7babe', MOTA='3c3f45', MOTA_CL='6c7078', ARPA=None, DENS=7)
-TIPOS = [None,
-         dict(LOMO='b9b8b0', GRIS='d2d1ca', GRIS_CL='e8e7e0', VIENTRE='f4f3ee', VIENTRE_OS='dedcd4', MOTA='2a2a2c', MOTA_CL='58585c', ARPA='2c2c30', DENS=40),
-         dict(LOMO='4a3a30', GRIS='5e4a3c', GRIS_CL='7a6250', VIENTRE='e4dccc', VIENTRE_OS='c8bca8', MOTA='382a22', MOTA_CL='5a4838', DENS=60),
-         dict(LOMO='3c3a42', GRIS='5a5a66', GRIS_CL='a8a8b4', VIENTRE='c0c0c8', VIENTRE_OS='9a9aa6', MOTA='cfd0d8', MOTA_CL='8a8a96', DENS=4)]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v) if isinstance(v, str) else v
-
-
-def restaurar():
-    globals().update({k: (hx(v) if isinstance(v, str) else v) for k, v in BASE.items()})
-
-
-def motas(p, r, cara, densidad=7):
-    """Moteado de foca común: puntitos sueltos de 1-2 px y algún anillito pequeño, más densos en el lomo."""
-    u, v, w, h = r
-    n = max(1, (w * h) // max(1, densidad * DENS // 7))
-    for _ in range(n):
-        x, y = u + p.rng.randrange(w), v + p.rng.randrange(h)
-        if cara != 'arriba' and (y - v) > h * 0.7:
-            continue
-        t = p.rng.random()
-        if t < 0.55:
-            p.put(x, y, MOTA)
-        elif t < 0.85:
-            p.put(x, y, MOTA); p.put(min(u + w - 1, x + 1), y, MOTA_CL)
-        else:
-            for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
-                if u <= x + dx < u + w and v <= y + dy < v + h:
-                    p.put(x + dx, y + dy, MOTA)
-
-
-def moteado(vientre=2, sem=0):
-    def f(p, cara, r):
-        if cara == 'abajo':
-            pelaje(p, r, cara, VIENTRE, VIENTRE_OS, mechon=0.04)
-            return
-        pelaje(p, r, cara, LOMO if cara == 'arriba' else GRIS, GRIS_CL, mechon=0.05, densidad=0.12)
-        motas(p, r, cara)
-        if ARPA and sem in (2, 3) and cara in ('arriba', 'lado_a', 'lado_b'):
-            # la 'arpa': silla oscura que cubre el lomo y baja por los costados
-            u, v, w, h = r
-            for x in range(u, u + w):
-                for y in range(v, v + h):
-                    lim = h if cara == 'arriba' else h * 0.4
-                    if (y - v) < lim and (cara != 'arriba' or 1 <= (x - u) < w - 1):
-                        p.put(x, y, ARPA)
-        if vientre:
-            franja_vientre(p, r, cara, VIENTRE, vientre)
-    return f
-
-
-def cabeza_pinta(p, cara, r):
-    u, v, w, h = r
-    if cara == 'abajo':
-        pelaje(p, r, cara, VIENTRE, VIENTRE)
-        return
-    pelaje(p, r, cara, GRIS if cara != 'arriba' else LOMO, GRIS_CL, mechon=0.04, densidad=0.1)
-    motas(p, r, cara, densidad=10)
-    if cara == 'frente':
-        # ojos grandes, negros y brillantes
-        for x0 in (u, u + w - 2):
-            for dx in range(2):
-                for dy in range(2):
-                    p.put(x0 + dx, v + 1 + dy, OJO)
-            p.put(x0 + (1 if x0 == u else 0), v + 1, BRILLO)
-        for x in range(u + 1, u + w - 1):
-            p.put(x, v + h - 1, VIENTRE)
-
-
-def morro(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, GRIS_CL, VIENTRE, mechon=0.04)
-    if cara == 'frente':
-        p.put(u + w // 2 - 1, v, NARIZ); p.put(u + w // 2, v, NARIZ)
-        p.put(u + w // 2 - 1, v + 1, NARIZ)
-        for x in (u, u + w - 1):
-            p.put(x, v + 1, MOTA)
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, VIENTRE_OS)
-
-
-def aleta(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, LOMO, GRIS, mechon=0.05)
-    if cara in ('frente', 'lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, UNA if (x - u) % 2 == 0 else LOMO)
-
-
-def abanico(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, LOMO if (x - u) % 2 else oscurecer(LOMO, 0.15))
+REDONDEAR = False
+BASE = dict(piel='80858e', lomo='5f646d', claro='a3a7ae', vientre='d4d6d8', mota='3c3f45', arpa='5f646d', ojo='1a1212', linea='16161a', nariz='1c1c20', garra='2c2e34')
+TIPOS = [{}, dict(piel='d2d1ca', lomo='b9b8b0', claro='e8e7e0', vientre='f6f5f0', mota='8a8a86', arpa='2c2c30', nariz='201e20'), dict(piel='5e4a3c', lomo='4a3a30', claro='7a6250', vientre='e4dccc', mota='382a22', arpa='4a3a30'), dict(piel='5a5a66', lomo='3c3a42', claro='a8a8b4', vientre='c0c0c8', mota='cfd0d8', arpa='3c3a42')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 19.5, 0), cajas=[
-        C((-3.2, -3, -6), (7, 6, 5), moteado(2, 1)),          # pecho
-        C((-3.7, -3.8, -1.5), (8, 7, 6), moteado(2, 2)),      # barriga, lo más gordo
-        C((-1.5, 2.6, -5), (3, 1, 8), lambda p, c, r: pelaje(p, r, c, VIENTRE, VIENTRE_OS)),
-    ], hijos=[
-        P('rear', (0, 0.5, 4.5), cajas=[C((-2.7, -2.7, 0), (6, 5, 5), moteado(1, 3))], hijos=[
-            P('tail', (0, 0.8, 5), cajas=[
-                C((-3.5, 0, 0), (3, 1, 4), abanico), C((0.5, 0, 0), (3, 1, 4), abanico),
-                C((-1.5, -0.5, -0.5), (3, 2, 2), moteado(0, 4)),
-            ]),
-        ]),
-        P('right_flipper', (-3.5, 1.5, -3.5), (0, 0, 30), cajas=[C((-1, 0, -1.5), (1, 4, 3), aleta, clave='aleta')]),
-        P('left_flipper', (3.5, 1.5, -3.5), (0, 0, -30), cajas=[C((0, 0, -1.5), (1, 4, 3), aleta, clave='aleta')]),
-    ])
-    cabeza = P('head', (0, 17.3, -6), cajas=[
-        C((-2, -1.5, -1), (4, 4, 2), moteado(1, 5)),                        # cuello grueso
-        C((-2.7, -2.7, -5.5), (5, 5, 5), cabeza_pinta),
-        C((-1.5, -0.2, -7), (3, 2.5, 2), morro),
-        C((-4, 0.5, -6.5), (8, 2, 0), plano_recortado(BIGOTE, None, 0.35)),
-    ])
-    return P('root', hijos=[cuerpo, cabeza])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0]); v = SEMILLA[0] // 13
+
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V + ruido(q.X * .4, 0, q.Z * .4, 3), 16.5, 19)); r = mez(r, c['claro'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 3, S * 0, 6) > .82) * .35)
+        if v == 1:       # silla de montar de la foca arpa
+            r = mez(r, c['arpa'], ((np.abs(L - 2 - (V - 17) * .8) < 1.4) & (V < 21.5) & (q.pieza == 'body')) * .95); r = mez(r, c['mota'], manchas(q, 3, .2, 5) * .5)
+        elif v != 2:
+            r = mez(r, c['mota'], manchas(q, 1.7, .27, 5, .9) * (V < 21.4) * .85); r = mez(r, c['claro'], manchas(q, 2.1, .22, 9, .9) * (V < 21.6) * .6)
+        return mez(r, c['vientre'], suave(V, 21, 22.2) * .9)
+
+    def rostro(q):
+        r = mez(c['lomo'], c['piel'], suave(q.y, -3, -1)); r = mez(r, c['arpa'], (v == 1) * ((q.cara != 'arriba') | True) * .85); r = mez(r, c['claro'], ((q.cara == 'frente') & (q.y > .3)) * .4); return mez(r, c['vientre'], ((q.y > 1.3) & (q.cara != 'arriba')) * .7)
+
+    def morro(q):
+        x = np.abs(q.x); r = mez(c['claro'], c['vientre'], .5)
+        if q.cara == 'frente':
+            r = mez(r, c['nariz'], ((x < .8) & (q.j < 2)) * 1.0); r = mez(r, c['linea'], ((x < .3) & (q.j >= 2)) * .8 + ((q.j == q.h - 1) & (x < 1.6)) * .6); r = mez(r, c['linea'], ((x > .9) & (q.i % 2 == 0) & (q.j == 2)) * .6)
+        return r
+    aleta = lambda q: mez(mez(c['lomo'], c['piel'], .4), c['garra'], (((q.i % 2 == 0) & (q.cara in ('arriba', 'frente')) & (q.c < -.6)) | (q.cara == 'frente') & (q.i % 2 == 0)) * .8)
+    F2 = lambda q: mez(mez(c['lomo'], c['piel'], .4), c['garra'], ((q.i % 2 == 0) & (q.c > .4)) * .6)
+    pc, R, A = capa(pelaje, .07), capa(rostro, .05), capa(aleta, .05); W = capa(hx('e8e8e4'), .01, tipo='liso')
+    cuerpo = P('body', (0, 20, 0), cajas=[BC(0, -3, -6, 6.75, 6.5, 4, pc), BC(0, -3.5, -2.5, 8, 7.5, 6.5, pc)], hijos=[
+        P('tail', (0, .75, 3.5), (0, 0, 0), cajas=[BC(0, -3, 0, 6.5, 6, 4.25, pc)], hijos=[P('tail_tip', (0, .9, 3.75), (0, 0, 0), cajas=[BC(0, -2, 0, 4.5, 4, 3, pc),
+            BC(-1.5, .25, 2.5, 2.4, .9, 4, capa(F2, .05)), BC(1.5, .25, 2.5, 2.4, .9, 4, capa(F2, .05)), BC(-2.4, .4, 5, 1.6, .75, 2.1, capa(F2, .05)), BC(2.4, .4, 5, 1.6, .75, 2.1, capa(F2, .05))])])])
+    bigote = lambda s: [BC(s * 2.5, .1 + .6 * k, -4.9, 1.9, .2, .2, W) for k in range(2)]
+    cabeza = P('head', (0, 17.75, -5.25), cajas=[BC(0, -1.6, -1.75, 5.9, 4.75, 3, pc), BC(0, -3, -4.25, 5.5, 5, 4, con_ojos(R, 'dulce', t['ojo'], t['linea'], 1, 2)), BC(0, -.25, -5.25, 3.75, 2.2, 1.5, capa(morro, .02))] + bigote(1) + bigote(-1),
+               hijos=[P('jaw', (0, 1.6, -1), cajas=[BC(0, -.05, -3.9, 3, .9, 3.75, boca(c['vientre']))])])
+    del_ = lambda n, x: P(n, (x, 20.75, -3.5), cajas=[BC(np.sign(x) * .4, -1, -1, 1.4, 1.75, 2.25, pc), BC(np.sign(x) * .7, .5, -1, 1.25, 1.6, 2.3, A), BC(np.sign(x) * 1.4, 2.25, -1.9, 2.75, 1, 3, A)])
+    tras = lambda n, x: P(n, (x, 21, 1.5), cajas=[BC(0, -.5, -.5, 1, 1, 1, pc), BC(0, .5, -.5, 1, 1, 1, pc), BC(0, 1.5, -.5, 1, 1, 1, pc)])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 3.4, 1.5))

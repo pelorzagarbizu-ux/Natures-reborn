@@ -1,90 +1,46 @@
-"""Morsa: mole de grasa de piel canela rosada, arrugada y con pelo ralo, cabeza pequeña con gran almohadilla de
-bigotes rígidos, colmillos largos de marfil, ojos pequeños, aletas delanteras anchas y aletas traseras abiertas."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
-from pinceles2 import arrugas
+"""Morsa: tonel de arrugas con bigotón de cepillo y dos sables de marfil."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-PIEL = hx('b48469'); PIEL_OS = hx('8a604a'); PIEL_CL = hx('cfa085'); BIGOTE = hx('e8dcc0'); MARFIL = hx('efe5cc')
-MARFIL_OS = hx('cbbb98'); OJO = hx('1a0f0a'); ALETA = hx('6e4c3c')
-
+HD = True
 SEMILLA = [0]
-# Aspectos: 0 del Pacífico (canela), 1 macho viejo (rosada, grande), 2 del Atlántico (parda oscura, algo menor), 3 joven ceniza (clara, pequeña)
-BASE = dict(PIEL='b48469', PIEL_OS='8a604a', PIEL_CL='cfa085', BIGOTE='e8dcc0', MARFIL='efe5cc', MARFIL_OS='cbbb98', ALETA='6e4c3c')
-TIPOS = [None,
-         dict(PIEL='c89a86', PIEL_OS='a4705e', PIEL_CL='e4b8a2', BIGOTE='f0e4cc', MARFIL='f4ecd4', MARFIL_OS='d4c4a0', ALETA='8a5a4a'),
-         dict(PIEL='8a6448', PIEL_OS='64442e', PIEL_CL='a88060', BIGOTE='d8caa8', MARFIL='e4d8b8', MARFIL_OS='bcab88', ALETA='503426'),
-         dict(PIEL='a89484', PIEL_OS='80705e', PIEL_CL='c8b8a6', BIGOTE='ece4d4', MARFIL='f0eada', MARFIL_OS='d0c8b0', ALETA='6a5c50')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def piel(p, cara, r):
-    arrugas(p, r, cara, PIEL if cara != 'abajo' else PIEL_OS, PIEL_OS, PIEL_CL, densidad=0.45, semilla=r[0] + r[1], ruido=0.15)
-
-
-def cabeza(p, cara, r):
-    piel(p, cara, r)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b'):
-        x = u + w - 3 if cara == 'lado_a' else u + 2
-        p.put(x, v + 2, OJO)
-
-
-def bigotera(p, cara, r):
-    arrugas(p, r, cara, PIEL_CL, PIEL_OS, None, densidad=0.2, semilla=9, ruido=0.1)
-    u, v, w, h = r
-    if cara in ('frente', 'lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            for y in range(v + 1, v + h):
-                if (x + y) % 2 == 0:
-                    p.put(x, y, BIGOTE)
-
-
-def colmillo(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, MARFIL if (y - v) < h - 2 else MARFIL_OS)
-
-
-def aleta(p, cara, r):
-    arrugas(p, r, cara, ALETA, oscurecer(ALETA, 0.2), None, densidad=0.3, semilla=r[0], ruido=0.1)
+REDONDEAR = False
+BASE = dict(piel='b48469', lomo='96694f', arruga='7a5240', claro='cfa085', bigote='ecdfc2', marfil='f2e8d0', marfil_os='cbbb98', aleta='6e4c3c', ojo='2a1812', linea='1a0e0a', nariz='4a3028')
+TIPOS = [{}, dict(piel='c89a86', lomo='ac7a68', arruga='905e4e', claro='e4b8a2', bigote='f0e4cc', marfil='f4ecd4', marfil_os='d4c4a0', aleta='8a5a4a'), dict(piel='8a6448', lomo='6c4a32', arruga='523624', claro='a88060', bigote='d8caa8', marfil='e4d8b8', marfil_os='bcab88', aleta='503426'),
+         dict(piel='a89484', lomo='8a7868', arruga='6c5c4e', claro='c8b8a6', bigote='ece4d4', marfil='f0eada', marfil_os='d0c8b0', aleta='6a5c50')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 15, 0), cajas=[
-        C((-6, -6, -8), (12, 12, 13), piel),
-        C((-5, -7, -6), (10, 1, 9), piel, clave='lomo'),
-        C((-6.5, -2, -7), (13, 2, 11), piel, clave='rollo'),
-        C((-5, -6, -9.5), (10, 11, 2), piel, clave='papada'),
-    ], hijos=[
-        P('rear', (0, 1, 5), cajas=[C((-4.5, -4, 0), (9, 8, 6), piel)], hijos=[
-            P('right_hind_flipper', (-2, 3, 6), (0, 25, 0), cajas=[C((-2, 0, 0), (3, 1, 5), aleta, clave='aleta_t')]),
-            P('left_hind_flipper', (2, 3, 6), (0, -25, 0), cajas=[C((-1, 0, 0), (3, 1, 5), aleta, clave='aleta_t')]),
-        ]),
-    ])
-    cab = P('head', (0, 11, -9), cajas=[
-        C((-4.5, -4, -6), (9, 8, 7), cabeza),
-        C((-4, 0, -9), (8, 5, 3), bigotera),
-        C((-2, -1.5, -9.6), (4, 1, 1), cabeza, clave='nariz'),
-        C((-5, -2, -3), (10, 7, 4), cabeza, clave='nuca'),
-    ], hijos=[
-        P('right_tusk', (-2, 4.5, -8), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
-        P('left_tusk', (2, 4.5, -8), (-10, 0, 0), cajas=[C((-0.5, 0, -0.5), (1, 8, 1), colmillo, clave='colmillo')]),
-    ])
-    aleta_d = lambda n, x, sgn: P(n, (x, 17, -5), (0, 0, 20 * sgn), cajas=[C((-1.5, 0, -2), (3, 7, 5), aleta, clave='aleta_d')])
-    return P('root', hijos=[cuerpo, cab, aleta_d('right_front_leg', -5.5, 1), aleta_d('left_front_leg', 5.5, -1)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def cuero(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V + 2 * ruido(q.X * .3, 0, q.Z * .3, 3), 11, 15)); n = ruido(q.X * .3, q.Y * .3, q.Z * .3, 12); r = mez(r, c['claro'], suave(n, .55, .75) * .6)
+        o = 1.1 * np.sin(V * .55 + S * 2) + .6 * np.sin(V * 1.4); g = (L + o + 60) % 3.0
+        r = mez(r, c['arruga'], ((g < .5) & (_h(np.floor((L + o + 60) / 3), np.floor(V / 2.5), S, 4) > .25)) * .7); r = mez(r, c['claro'], ((g > .5) & (g < 1)) * .3)
+        return mez(r, c['claro'], (_h(q.i // 2, q.j // 2, 0 * q.i, 8) > .93) * .7)
+
+    def rostro(q):
+        r = mez(c['lomo'], c['piel'], suave(q.y, -4, -1.5)); r = mez(r, c['arruga'], ((q.cara == 'arriba') & (q.j % 4 == 0)) * .5 + ((q.cara in ('lado_a', 'lado_b')) & ((q.i + q.j // 2) % 5 == 0)) * .4); return mez(r, c['claro'], (_h(q.i // 2, q.j // 2, 0 * q.i, 8) > .85) * .4)
+
+    def cepillo(q):
+        if q.cara == 'arriba':
+            return c['piel'] + 0 * q.X[..., None]
+        r = mez(c['claro'], c['piel'], .4); r = mez(r, c['bigote'], ((q.i % 2 == 0) & (q.j % 3 != 2)) * .95); return mez(r, c['arruga'], ((q.i % 2 == 1) & (q.j % 3 == 1)) * .5)
+
+    def nar(q):
+        return mez(c['piel'], c['nariz'], ((q.cara == 'frente') & (np.abs(np.abs(q.x) - .6) < .3) & (q.j > 0)) * 1.0)
+    sable = lambda q: mez(c['marfil'], c['marfil_os'], (q.i % 2 == 0) * .35 + suave(q.b, -.4, -1) * .5)
+    aleta = lambda q: mez(c['aleta'], c['piel'], suave(q.Y, 21, 17) * .7 + ((q.i % 4 == 0) & (q.cara in ('arriba', 'frente'))) * .3)
+    pc, R, A, K_, X_ = capa(cuero, .06, tipo='cuero'), capa(rostro, .05, tipo='cuero'), capa(aleta, .05, tipo='cuero'), capa(cepillo, .03, tipo='liso'), capa(sable, .02, tipo='liso')
+    cuerpo = P('body', (0, 16, 0), cajas=[BC(0, -5, -7.5, 11.5, 11.5, 6.5, pc), BC(0, -5.75, -1.5, 13, 13.25, 7, pc), BC(0, -3.75, 5, 11, 11.25, 4.5, pc), BC(0, -1, 9, 8, 8, 2.75, pc)], hijos=[P('tail', (0, 5.25, 11.25), cajas=[BC(0, -.6, -.5, 2, 1.25, 1.5, pc)])])
+    col = lambda n, s: P(n, (s * 1.75, 3.25, -5.1), (6, 0, s * -4), cajas=[BC(0, -.75, -.6, 1.25, 4.5, 1.25, X_), BC(0, 3.5, -.45, .9, 4, .9, X_)])
+    cabeza = P('head', (0, 12.75, -7), cajas=[BC(0, -3.25, -2.5, 8.5, 8, 4, pc), BC(0, -4, -4.5, 7, 6.25, 5, con_ojos(R, 'manso', t['ojo'], t['linea'], 1, 2)), BC(-1.75, .4, -6.25, 3.4, 3.4, 2.75, K_), BC(1.75, .4, -6.25, 3.4, 3.4, 2.75, K_), BC(0, -.4, -6, 2.75, 1.4, 2, capa(nar, .03, tipo='cuero'))],
+               hijos=[col('right_tusk', -1), col('left_tusk', 1), P('jaw', (0, 3, -1.5), cajas=[BC(0, -.25, -3.4, 3.4, 1.5, 3.5, boca(c['piel']))])])
+
+    def del_(n, x):
+        s = np.sign(x); return P(n, (x, 17, -4), cajas=[BC(s * .5, -2.5, -2.25, 2.75, 5.25, 4.5, pc), BC(s * 1.1, 2.25, -1.9, 2.1, 3.75, 3.75, A), BC(s * 2.25, 5.75, -2.75, 4.75, 1.25, 5, A)])
+
+    def tras(n, x):
+        s = np.sign(x); return P(n, (x, 20.5, 8.25), cajas=[BC(s * .2, -2, -2, 2.75, 3.25, 4, pc), BC(s * .6, 1, -1.4, 2.25, 1.6, 3, A), BC(s * 1.5, 2.4, -3.5, 4, 1.1, 6, A)])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 5, 3.75))
