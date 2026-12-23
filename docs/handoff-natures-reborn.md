@@ -229,4 +229,15 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Grabacion propia: oso_hormiguero (olfateo), puercoespin (americano), cocodrilo (aligator), geco_tokay, sapo_partero, rana_cueva (otra rana), foca, leon_marino. El resto, de parientes o parecidos:
   bufido de aligator en lagartos, pangolin y equidna; cobaya en ratas, topo, musarana, perezoso y ornitorrinco; elefante marino en la morsa; sapo de vientre de fuego en las salamandras y el olm (no hay salamandras libres; OJO: buscar 'Caudata' en iNaturalist devuelve un pajaro, comprobar siempre el `titulo`); otra tortuga en la gigante.
 - OJO: hasta el 23-12-2026 cualquier rama subida (tambien `aves`) republicaba la descarga `ultima`; ahora solo publica `main`.
-- Quedan por rehacer: aves, mamiferos marinos (delfines, ballenas, manati...), murcielagos, serpientes, insectos y demas; erizo aparte. Los peces no se tocan.
+
+## Grupo 10 (en la rama `cuevas`; NO pasar a `main` hasta que Paul lo diga)
+- flamenco, avestruz, kiwi, casuario, pavo_real (variante 1 = hembra, sin cola larga), pinguino, pinguino_macaroni, cisne, ciguena, pelicano.
+- `tools/gen/animales/ave.py`: alas de dos tramos y patas de ave. En movimientos.py: `Ave`, `Zancuda`, `Corredora`, `Pinguino`, `PavoReal`. `Paso.moverAve`: andar a dos patas (se usa si el modelo no tiene patas delanteras).
+- `AnimalBase.llamar("voz", volumen)`: suena con la voz grabada sin pisar la anterior (como mucho una cada 30 ticks).
+- Voz propia: flamenco, kiwi, casuario, pavo_real, pinguino (emperador y rey), cisne (cantor y trompetero), ciguena (crotoreo) y pelicano (con algun trozo de pinguino de Magallanes). De parientes: avestruz (emu), pinguino_macaroni (papua y Adelia).
+- Prueba en el juego: 51300636761. Sin ver en el juego: andar, nadar, el abanico del pavo real, el panzazo del pinguino y el avestruz con jinete.
+
+## Quedan por rehacer (los peces no se tocan)
+- Grupo 11: aguila, tucan, buho, condor, frailecillo, colibri, martin_pescador, salangana, guacharo, murcielago_orejudo.
+- Grupo 12: murcielago_pescador, murcielago_vampiro, murcielago_herradura, orca, ballena, narval, manati, serpiente, anaconda, cobra.
+- Grupo 13: erizo, cecilia, culebra_cuevas, calamar_gigante, pulpo, medusa, cangrejo, escorpion, ciempies_gigante, grillo_cueva, arana_ciega, gamba_ciega.
