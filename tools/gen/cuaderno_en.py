@@ -62,7 +62,7 @@ EN = {
  'okapi': ('Jungle', 'Fruit and berries', 'Passive, very shy', 'A giraffe relative; only males have little horns. It browses with its tongue, listens, grooms itself and sleeps with its head on its back.'),
  'tapir': ('Jungle and mangroves', 'Melon and fruit', 'Passive', "Malayan, South American, Baird's or mountain tapir. It wallows in mud, browses with its trunk, sniffs the air and sleeps lying down. Loves water."),
  'nu': ('Savannas', 'Wheat', 'Passive', 'Blue, white-bearded or black white-tailed wildebeest. It bucks, drinks with legs apart, kneels to horn the ground and rolls. Travels in huge herds.'),
- 'bufalo': ('Savannas', 'Wheat', 'Neutral', 'Cape, forest or savanna buffalo. It wallows in mud, chews the cud lying down, sometimes carries an egret and paws the ground as a warning. Attack one and the whole herd charges.'),
+ 'bufalo': ('Savannas', 'Wheat', 'Neutral', 'Cape, forest or savanna buffalo. It wallows in mud, chews the cud lying down, rests on its feet and paws the ground as a warning. Attack one and the whole herd charges.'),
  'gacela': ('Savannas', 'Wheat', 'Passive', 'Thomson, Grant or dorcas gazelle. It pronks stiff-legged, stands alert, scratches with a hind leg and lies down to rest.'),
  'ciervo': ('Forests', 'Wheat and apples', 'Neutral', 'Stags carry antlers and roar; hinds have none. They rub their antlers, lie down to rest and shake themselves.'),
  'cabra_montes': ('Hills and peaks', 'Wheat', 'Neutral', 'Iberian, Alpine or Siberian ibex. It browses standing on its hind legs, scans from above, scratches with its horns and lies down. Climbs almost vertical walls.'),
