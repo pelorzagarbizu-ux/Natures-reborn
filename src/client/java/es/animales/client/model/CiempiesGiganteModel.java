@@ -1,75 +1,40 @@
 package es.animales.client.model;
 
 import es.animales.client.render.AnimalRenderState;
-import es.animales.entity.CiempiesGigante;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Ciempiés gigante: cuerpo segmentado, patas amarillas, antenas, mandíbulas y cola con dos pinzas. */
-public class CiempiesGiganteModel extends Cuadrupedo4Model {
-	protected final ModelPart rca, rcb, rcc, rcd, lca, lcb, lcc, lcd, ar, al;
+/** Ciempiés gigante: las patas van en ola de la cola a la cabeza. Sus movimientos están en tools/gen/movimientos.py. */
+public class CiempiesGiganteModel extends OfidioModel {
+	private final List<ArtropodoModel.Zanca> zancas = new ArrayList<>();
+	private final ModelPart antenaR, antenaL;
 
 	public CiempiesGiganteModel(final ModelPart root) {
-		super(root);
-		ritmo = 1.6F; cria = 1.6F;
-		rca = p("right_leg_a");
-		rcb = p("right_leg_b");
-		rcc = p("right_leg_c");
-		rcd = p("right_leg_d");
-		lca = p("left_leg_a");
-		lcb = p("left_leg_b");
-		lcc = p("left_leg_c");
-		lcd = p("left_leg_d");
-		ar = p("head", "right_antenna");
-		al = p("head", "left_antenna");
+		super(root, "ciempies_gigante", 3F);
+		curva = 0.3F;
+		for (int j = 0; j < this.tramos.size(); j++) {
+			String n = j == 0 ? "n3" : j == 1 ? "n2" : j == 2 ? "n1" : j == 3 ? "body" : "s" + (j - 3);
+			this.zancas.add(ArtropodoModel.zanca(this.tramos.get(j), "l_" + n, 1F, -0.14F * j));
+			this.zancas.add(ArtropodoModel.zanca(this.tramos.get(j), "r_" + n, -1F, -0.14F * j + 0.5F));
+		}
+		this.antenaR = this.head.getChild("right_antenna");
+		this.antenaL = this.head.getChild("left_antenna");
 	}
 
 	@Override
-	protected void extra(final AnimalRenderState s, final float t) {
-		float pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
-		ar.yRot += Mth.sin(t * 0.08F) * 0.2F; al.yRot -= Mth.sin(t * 0.09F + 1F) * 0.2F;
-		ModelPart[] medios = {rca, rcb, rcc, rcd, lca, lcb, lcc, lcd};
-		for (int k = 0; k < 8; k++) {
-			medios[k].xRot += Mth.cos(pos * ritmo + k * 0.9F) * vel;
-		}
-		body.yRot += Mth.sin(pos * ritmo) * 0.1F * vel;
-		if (s.accion != 0) {
-			this.accion(s);
-		}
-	}
-
-	/** Las posturas propias (generadas por tools/gen/acciones.py). */
-	private void accion(final AnimalRenderState s) {
-		float e = s.pesoAccion, t = s.edadAccion;
-		head.yRot *= 1 - e;
-		switch (s.accion) {
-			case CiempiesGigante.MOVER_ANTENAS -> {
-				head.xRot += (0.1F + 0.1F * Mth.sin(t * 1.8F)) * e;
-				head.yRot += (0.2F * Mth.sin(t * 1F)) * e;
+	protected void extra(final AnimalRenderState s) {
+		super.extra(s);
+		float t = s.ageInTicks + s.semilla % 97, k = Paso.suave(s.walkAnimationSpeed / 0.2F);
+		this.antenaR.xRot += Mth.sin(t * 0.23F) * (0.12F + 0.1F * k);
+		this.antenaR.yRot += Mth.sin(t * 0.17F) * 0.15F;
+		this.antenaL.xRot += Mth.sin(t * 0.19F + 2F) * (0.12F + 0.1F * k);
+		this.antenaL.yRot -= Mth.sin(t * 0.21F + 1F) * 0.15F;
+		if (k > 0.001F) {
+			for (ArtropodoModel.Zanca z : this.zancas) {
+				ArtropodoModel.paso(z, s.walkAnimationPos * 4F / 3.5F, 0.5F, k);
 			}
-			case CiempiesGigante.ONDULAR -> {
-				body.yRot += (0.25F * Mth.sin(t * 1.6F)) * e;
-				tail.yRot += (0.5F * Mth.sin(t * 1.6F)) * e;
-			}
-			case CiempiesGigante.ENROSCARSE -> {
-				body.yRot += (0.5F) * e;
-				tail.yRot += (0.9F) * e;
-				head.yRot += (0.3F) * e;
-			}
-			case CiempiesGigante.LIMPIAR_PATAS -> {
-				rf.xRot += (-0.9F + 0.3F * Mth.sin(t * 2F)) * e;
-				lf.xRot += (-0.9F + 0.3F * Mth.sin(t * 2F + 1.5F)) * e;
-				head.xRot += (0.2F) * e;
-			}
-			case CiempiesGigante.OTEAR -> {
-				head.xRot += (-0.35F) * e;
-				head.yRot += (0.5F * Mth.sin(t * 0.4F)) * e;
-			}
-			case CiempiesGigante.DESCANSAR -> {
-				body.y += (0.8F) * e;
-				head.xRot += (0.2F) * e;
-			}
-			default -> {}
 		}
 	}
 }

@@ -131,6 +131,10 @@ public class RevisionTest implements FabricClientGameTest {
 		ctx.waitTicks(6);
 		ctx.takeScreenshot(id + "-0c-atras");
 		camara(server, w, h, 35, d, al, objetivo);
+		if (m instanceof es.animales.entity.Erizo) {
+			erizo(ctx, server, caja, id);
+			return;
+		}
 		int maxAcc = 0;
 		for (java.lang.reflect.Field f : m.getClass().getDeclaredFields()) {
 			if (f.getType() == int.class && java.lang.reflect.Modifier.isStatic(f.getModifiers()) && java.lang.reflect.Modifier.isFinal(f.getModifiers())
@@ -200,6 +204,35 @@ public class RevisionTest implements FabricClientGameTest {
 		});
 	}
 
+	/** El erizo va por libre: sus cuatro cosas, la bola, dormido, sentado y la cría. */
+	private static void erizo(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
+		es.animales.entity.Erizo e = (es.animales.entity.Erizo) caja[0];
+		es.animales.entity.Erizo.Accion[] todas = es.animales.entity.Erizo.Accion.values();
+		for (int k = 1; k < todas.length; k++) {
+			final int kk = k;
+			server.runOnServer(s -> e.empezar(todas[kk], 400));
+			ctx.waitTicks(28);
+			ctx.takeScreenshot(id + (k == 5 ? "-v2" : "-a" + k));
+			server.runOnServer(s -> e.terminarAccion());
+			ctx.waitTicks(12);
+		}
+		server.runOnServer(s -> e.hacerseBola());
+		ctx.waitTicks(4);
+		ctx.takeScreenshot(id + "-v1a");
+		ctx.waitTicks(16);
+		ctx.takeScreenshot(id + "-v1b");
+		ctx.waitTicks(60);
+		server.runOnServer(s -> e.setInSittingPose(true));
+		ctx.waitTicks(40);
+		ctx.takeScreenshot(id + "-a5");
+		server.runOnServer(s -> {
+			e.setInSittingPose(false);
+			e.setBaby(true);
+		});
+		ctx.waitTicks(12);
+		ctx.takeScreenshot(id + "-cria");
+	}
+
 	/** Los estados propios que no son acciones: volar, colgarse, enroscarse, alzarse... (sin IA hay que ponerlos a mano). */
 	private static void estados(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
 		final boolean[] hay = new boolean[2];
@@ -213,6 +246,10 @@ public class RevisionTest implements FabricClientGameTest {
 				} catch (ReflectiveOperationException e) {
 					// este animal no lo tiene
 				}
+			}
+			if (caja[0] instanceof es.animales.entity.Escorpion e) {
+				e.enterrarse(true);
+				hay[0] = true;
 			}
 			if (!hay[0] && !caja[0].isInWater()) {
 				caja[0].setNoGravity(true);

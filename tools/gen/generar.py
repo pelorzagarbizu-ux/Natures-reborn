@@ -184,6 +184,7 @@ ANIMALES = {
     'geco_leopardo': ('GecoLeopardoLayer', {'variantes': 4}),
     'rata_topo_desnuda': ('RataTopoDesnudaLayer', {'variantes': 4}),
     'topo_nariz_estrellada': ('TopoNarizEstrelladaLayer', {'variantes': 4}),
+    'erizo': ('ErizoLayer', {'variantes': 3}),
 }
 
 

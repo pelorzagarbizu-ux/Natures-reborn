@@ -4,7 +4,7 @@ from animales.sencillo import *  # noqa: F401,F403
 from escultor import _h  # noqa: F401
 
 
-def ofidio(c, t, N, L, grosor, alto, dibujo_, cabeza, panza, nf=3, extra=None, fin=None):
+def ofidio(c, t, N, L, grosor, alto, dibujo_, cabeza, panza, nf=3, extra=None, fin=None, lados=None):
     """grosor(u) y alto(u) en pixeles segun u (0 cuello, 1 punta). dibujo_(q, l): color del lomo con l = pixeles desde la nuca."""
     T = nf + 1 + N
 
@@ -16,7 +16,7 @@ def ofidio(c, t, N, L, grosor, alto, dibujo_, cabeza, panza, nf=3, extra=None, f
         return capa(f, .02, tipo='liso', vol=.8)
     G = lambda i: (grosor((i + .5) / T), alto((i + .5) / T)); y0 = 24 - alto((nf + .5) / T) / 2.0
     cy = lambda i: 24 - G(i)[1] / 2.0      # centro de cada tramo: la panza siempre a ras de suelo
-    pieza = lambda n, i, piv, z, hijos: P(n, piv, cajas=[BC(0, -G(i)[1] / 2.0, z, G(i)[0], G(i)[1], L + .8, mat((i) * L if z >= 0 else (i + 1) * L))], hijos=hijos)
+    pieza = lambda n, i, piv, z, hijos: P(n, piv, cajas=[BC(0, -G(i)[1] / 2.0, z, G(i)[0], G(i)[1], L + .8, mat((i) * L if z >= 0 else (i + 1) * L))], hijos=hijos + (lados(n, i, z + L / 2.0, *G(i)) if lados else []))
     hijo = [fin] if fin else []
     for k in range(N, 0, -1):
         i = nf + k; hijo = [pieza('s%d' % k, i, (0, cy(i) - cy(i - 1), L), -.4 + .4, hijo)]

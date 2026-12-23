@@ -15,7 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -67,12 +66,9 @@ public class Erizo extends TamableAnimal {
 	private int esperaAccion = 100;
 	private int esperaResoplido;
 
-	public final AnimationState enrollarAnimationState = new AnimationState();
-	public final AnimationState olfatearAnimationState = new AnimationState();
-	public final AnimationState escarbarAnimationState = new AnimationState();
-	public final AnimationState untarseAnimationState = new AnimationState();
-	public final AnimationState resoplarAnimationState = new AnimationState();
-	public final AnimationState dormirAnimationState = new AnimationState();
+	// lo que ve el cliente: qué hace, desde cuándo y cuánto pesa la postura (para entrar y salir con suavidad)
+	private int ultimaAccion, inicioAccion;
+	private float peso, pesoO, bola, bolaO, sueno, suenoO;
 
 	public Erizo(final EntityType<? extends Erizo> type, final Level level) {
 		super(type, level);
@@ -198,7 +194,7 @@ public class Erizo extends TamableAnimal {
 		if (accion != Accion.RESOPLAR && this.esperaResoplido == 0 && this.onGround() && this.leMolestan()) {
 			this.empezar(Accion.RESOPLAR, 40);
 			this.esperaResoplido = 200;
-			this.playSound(SoundEvents.FOX_SPIT, 0.7F, 1.5F);
+			this.playSound(propio("grito", SoundEvents.FOX_SPIT), 0.8F, 1.0F);
 			return;
 		}
 		if (accion == Accion.NINGUNA) {
@@ -219,7 +215,7 @@ public class Erizo extends TamableAnimal {
 		switch (accion) {
 			case OLFATEAR -> {
 				if (this.ticksAccion % 16 == 8) {
-					this.playSound(SoundEvents.FOX_SNIFF, 0.4F, 1.7F);
+					this.playSound(propio("bajo", SoundEvents.FOX_SNIFF), 0.5F, 0.95F + this.random.nextFloat() * 0.15F);
 				}
 			}
 			case ESCARBAR -> {
@@ -240,12 +236,27 @@ public class Erizo extends TamableAnimal {
 				if (p != null && p.isSprinting()) {
 					this.terminarAccion();
 				} else if (this.ticksAccion % 80 == 0) {
-					this.playSound(SoundEvents.FOX_SLEEP, 0.25F, 1.8F);
+					this.playSound(propio("bajo", SoundEvents.FOX_SLEEP), 0.2F, 0.75F);
 				}
 			}
 			default -> {}
 		}
 	}
+
+	// ---- Para pintarlo ----
+
+	/** Haciendo algo que tiene postura propia (dormir va aparte, como estado). */
+	public boolean accionViva() { return this.accion() != Accion.NINGUNA && this.accion() != Accion.DORMIR; }
+
+	public int ultimaAccion() { return this.ultimaAccion; }
+
+	public float edadAccion(final float pt) { return this.tickCount - this.inicioAccion + pt; }
+
+	public float pesoAccion(final float pt) { return this.pesoO + (this.peso - this.pesoO) * pt; }
+
+	public float bolaAnim(final float pt) { return this.bolaO + (this.bola - this.bolaO) * pt; }
+
+	public float suenoAnim(final float pt) { return this.suenoO + (this.sueno - this.suenoO) * pt; }
 
 	// ---- Bola ----
 
@@ -283,13 +294,17 @@ public class Erizo extends TamableAnimal {
 				this.tickAccion(level);
 			}
 		} else {
-			Accion accion = this.accion();
-			this.enrollarAnimationState.animateWhen(this.estaHechoBola(), this.tickCount);
-			this.olfatearAnimationState.animateWhen(accion == Accion.OLFATEAR, this.tickCount);
-			this.escarbarAnimationState.animateWhen(accion == Accion.ESCARBAR, this.tickCount);
-			this.untarseAnimationState.animateWhen(accion == Accion.UNTARSE, this.tickCount);
-			this.resoplarAnimationState.animateWhen(accion == Accion.RESOPLAR, this.tickCount);
-			this.dormirAnimationState.animateWhen(accion == Accion.DORMIR, this.tickCount);
+			this.pesoO = this.peso;
+			this.bolaO = this.bola;
+			this.suenoO = this.sueno;
+			int a = this.accionViva() ? this.accion().ordinal() : 0;
+			if (a != 0 && (a != this.ultimaAccion || this.peso <= 0F)) {
+				this.ultimaAccion = a;
+				this.inicioAccion = this.tickCount;
+			}
+			this.peso = Math.clamp(this.peso + (a != 0 ? 0.2F : -0.12F), 0F, 1F);
+			this.bola += ((this.estaHechoBola() ? 1F : 0F) - this.bola) * 0.45F;
+			this.sueno += ((this.accion() == Accion.DORMIR ? 1F : 0F) - this.sueno) * 0.15F;
 		}
 	}
 
@@ -391,26 +406,26 @@ public class Erizo extends TamableAnimal {
 		return other instanceof Erizo otro && this.isTame() && otro.isTame() && super.canMate(other);
 	}
 
-	// ---- Sonidos (de momento, los del armadillo) ----
+	// ---- Sonidos (grabaciones de verdad; si faltaran, los prestados) ----
+
+	private static SoundEvent propio(final String tipo, final SoundEvent prestado) {
+		SoundEvent s = es.animales.ModSonidos.de("erizo", tipo);
+		return s != null ? s : prestado;
+	}
 
 	@Override
 	protected @Nullable SoundEvent getAmbientSound() {
-		return this.estaHechoBola() || this.accion() == Accion.DORMIR ? null : SoundEvents.ARMADILLO_AMBIENT;
+		return this.estaHechoBola() || this.accion() == Accion.DORMIR ? null : propio("voz", SoundEvents.ARMADILLO_AMBIENT);
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(final DamageSource source) {
-		return this.estaHechoBola() ? SoundEvents.ARMADILLO_HURT_REDUCED : SoundEvents.ARMADILLO_HURT;
+		return this.estaHechoBola() ? SoundEvents.ARMADILLO_HURT_REDUCED : propio("dano", SoundEvents.ARMADILLO_HURT);
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ARMADILLO_DEATH;
-	}
-
-	@Override
-	public float getVoicePitch() {
-		return super.getVoicePitch() * 1.4F;
+		return propio("muerte", SoundEvents.ARMADILLO_DEATH);
 	}
 
 	@Override

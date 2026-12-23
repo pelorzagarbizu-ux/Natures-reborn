@@ -1,120 +1,32 @@
-"""Ciempiés gigante: cuerpo largo y segmentado, rojizo con patas amarillas, antenas, mandíbulas venenosas y cola con dos pinzas."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
+"""Ciempies gigante: placas brillantes, patas para dar y regalar y muy malas pulgas."""
+from animales.ofidio import *  # noqa: F401,F403
+from animales.artropodo import pata_art
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = {'LOMO': 'a8442c', 'LOMO2': '8a3622', 'VIENTRE': 'd8a058', 'JUNTA': '3a1a10', 'PATA': 'e0b45c', 'MANDI': '1c1008', 'DENS': '0.0'}
-TIPOS = [None] + [{'LOMO': '4a3a2c', 'LOMO2': '382a1e', 'VIENTRE': '8a7050', 'JUNTA': '1a120a', 'PATA': 'b89a5a'},
-                  {'LOMO': '4c6a38', 'LOMO2': '3a5228', 'VIENTRE': 'c8c070', 'JUNTA': '1a2810', 'PATA': 'e8d868'},
-                  {'LOMO': 'd8d0b8', 'LOMO2': 'c0b89c', 'VIENTRE': 'f0ecd8', 'JUNTA': '6a6048', 'PATA': 'fff8e0', 'MANDI': '6a2a1a'}]
-FLAGS = ('DENS',)
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = float(v) if k in FLAGS else hx(v)
-
-
-def restaurar():
-    globals().update({k: (float(v) if k in FLAGS else hx(v)) for k, v in BASE.items()})
-
-
-def segmento(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            col = LOMO if p.rng.random() > 0.3 else LOMO2
-            if cara == 'abajo':
-                col = VIENTRE
-            else:
-                if cara in ('arriba', 'lado_a', 'lado_b') and (x - u) % w in (0, w - 1) and cara != 'arriba':
-                    col = JUNTA
-                if cara == 'arriba' and (y - v) in (0, h - 1):
-                    col = JUNTA                                        # junta entre segmentos
-                if cara == 'arriba' and (x - u) == w // 2:
-                    col = oscurecer(col, 0.12)
-                if cara in ('lado_a', 'lado_b') and y > v + h * 0.65:
-                    col = mezcla(col, VIENTRE, 0.5)
-            p.put(x, y, col)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    segmento(p, cara, r)
-    if cara == 'arriba':
-        for x in range(u, u + w):
-            p.put(x, v, oscurecer(LOMO, 0.3))
-    if cara == 'frente':
-        p.put(u, v + 1, MANDI)
-        p.put(u + w - 1, v + 1, MANDI)
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(MANDI, LOMO, 0.3 * (1 - (y - v) / max(1, h))))
-
-
-def antena(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PATA if (x + y) % 3 else mezcla(PATA, JUNTA, 0.4))
-
-
-def pata(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PATA if (x + y) % 2 else mezcla(PATA, LOMO2, 0.3))
-
-
-def cerco(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(PATA, LOMO, 0.3) if (x + y) % 2 else LOMO2)
+REDONDEAR = False
+BASE = dict(placa='8a3a24', cl='c0603a', os='4e1c12', junta='2a100a', pata='e8a838', pata_os='b06a1c', cabeza='c8502c', antena='e8a04a', tenaza='2a1410', vientre='b8784a', ojo='120806', linea='120806')
+TIPOS = [{}, dict(placa='4a5a34', cl='728a4c', os='283218', junta='141a0c', pata='f0c840', pata_os='b88a20', cabeza='e07a2c', antena='f0a040', vientre='96a068'), dict(placa='3c2c44', cl='604a6c', os='20162a', junta='100a16', pata='e0502c', pata_os='9a2c18', cabeza='e0502c', antena='f07a4a', vientre='7a6484'),
+         dict(placa='e8dcc4', cl='fffaea', os='c0ae90', junta='a08c6e', pata='f6e4c8', pata_os='d0b48c', cabeza='f0c8a4', antena='f8e4cc', tenaza='9a6a4c', vientre='fff8ea')]
 
 
 def modelo():
-    tipo()
-    cabeza = P('head', (0, 21.6, -9), cajas=[
-        C((-2, -1.5, -3), (4, 3, 3), cabeza_l, clave='cabeza'),
-        C((-1.5, 0.5, -4.5), (1, 2, 1.5 if False else 2), mandibula, clave='mandD'),
-        C((0.5, 0.5, -4.5), (1, 2, 2), mandibula, clave='mandI'),
-    ], hijos=[
-        P('right_antenna', (-1, -1, -2.8), (-8, -22, 0), cajas=[C((-0.25, -0.25, -5), (1, 1, 5), antena, clave='ant')]),
-        P('left_antenna', (1, -1, -2.8), (-8, 22, 0), cajas=[C((-0.25, -0.25, -5), (1, 1, 5), antena, clave='ant')])])
-    seg = lambda z, ancho=4: C((-ancho / 2, -1.5, z), (ancho, 3, 3), segmento, clave='seg%d' % ancho)
-    body = P('body', (0, 21.5, 0), cajas=[
-        C((-2, -1.5, -9), (4, 3, 3), segmento, clave='seg4'),
-        C((-2, -1.5, -6), (4, 3, 3), segmento, clave='seg4'),
-        C((-2, -1.5, -3), (4, 3, 3), segmento, clave='seg4'),
-        C((-2, -1.5, 0), (4, 3, 3), segmento, clave='seg4'),
-        C((-2, -1.5, 3), (4, 3, 3), segmento, clave='seg4'),
-        C((-2, -1.5, 6), (4, 3, 3), segmento, clave='seg4'),
-    ], hijos=[
-        P('tail', (0, 0, 9), cajas=[
-            C((-1.5, -1, 0), (3, 2, 3), segmento, clave='seg3'),
-            C((-1.5, -1, 3), (3, 2, 3), segmento, clave='seg3'),
-            C((-1.5, -0.5, 6), (1, 1, 3), cerco, clave='cercoD'),
-            C((0.5, -0.5, 6), (1, 1, 3), cerco, clave='cercoI')])])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
 
-    def pata_ci(n, x, z, lado):
-        return P(n, (x, 22.2, z), (0, 0, 0), cajas=[], hijos=[P(n + '_s', (0, 0, 0), (0, 12 * lado, -25 * lado), cajas=[
-            C((0, -0.5, -0.5) if lado > 0 else (-4, -0.5, -0.5), (4, 1, 1), pata, clave='pata4'),
-            C((3.5, 0, -0.5) if lado > 0 else (-4.5, 0, -0.5), (1, 2, 1), pata, clave='pie1')])])
-    patas = []
-    zs = [('front', -7.5), ('a', -4.5), ('b', -1.5), ('c', 1.5), ('d', 4.5), ('hind', 7.5)]
-    for nom, z in zs:
-        for lado, ln in ((-1, 'right'), (1, 'left')):
-            n = '%s_%s_leg' % (ln, nom) if nom in ('front', 'hind') else '%s_leg_%s' % (ln, nom)
-            patas.append(pata_ci(n, 2.0 * lado, z, lado))
-    return P('root', hijos=[body, cabeza] + patas)
+    def dib(q, l):
+        g = q.z / 3.0; r = mez(c['placa'], c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 3) > .7) * .45) + 0 * q.X[..., None]
+        z = q.z - q.z.min(); r = mez(r, c['junta'], (z < .5) * 1.0); r = mez(r, c['cl'], ((z >= .5) & (z < 1)) * .75); return mez(r, c['cl'], ((q.cara == 'arriba') & (np.abs(np.abs(q.x) - 1.1) < .3)) * .5)
+    zanca = capa(lambda q: mez(c['pata'], c['pata_os'], suave(np.abs(q.x), 1.6, .3) * .8), .03, tipo='liso'); puas = capa(lambda q: mez(c['pata_os'], c['tenaza'], suave(np.abs(q.x), .8, 2.4)), .03, tipo='liso')
+    cab = capa(lambda q: mez(c['cabeza'], c['os'], (_h(q.i, q.j, 0 * q.i, 4) > .82) * .5), .03, tipo='liso'); T = capa(c['tenaza'], .03, tipo='liso')
+
+    def ant(n, s):
+        A = capa(lambda q: mez(c['antena'], c['pata_os'], (np.floor(q.z * 2) % 2 == 0) * .5), .02, tipo='liso'); return P(n, (s * .9, -.8, -2.4), (-14, -s * 24, 0), cajas=[BC(0, -.3, -3.5, .6, .6, 3.5, A)], hijos=[P(n + '_tip', (0, 0, -3.3), (20, -s * 14, 0), cajas=[BC(0, -.25, -3.75, .5, .5, 3.75, A)])])
+    ten = lambda n, s: P(n, (s * 1.5, .4, -1.6), (0, s * 22, 0), cajas=[BC(0, -.4, -2, .9, .9, 2.25, T), BC(-s * .35, -.35, -2.9, .6, .7, 1.1, T)])
+    cabeza = P('head', (0, 0, -3.1), cajas=[BC(0, -1.25, -2.6, 3.75, 2, 3, con_ojos(cab, 'ave', t['ojo'], t['linea'], 1, 0))], hijos=[ant('right_antenna', -1), ant('left_antenna', 1), ten('right_fang', -1), ten('left_fang', 1)])
+    g = lambda u: 3.25 + 1.1 * np.sin(np.pi * min(1, u * .8 + .2)) - .9 * max(0, u - .8) / .2
+
+    def lados(n, i, zc, an, al):
+        giro = (-24, -16, -8, -4, 0, 4, 8, 12, 16, 20, 26, 34, 40, 46, 50)[min(14, i)]; return [pata_art('%s_%s' % (l, n), s, an / 2.0 - .2, .2, zc, giro, 1.9, 24, 58, (.75, .6), zanca, puas, 24 - al / 2.0) for l, s in (('r', -1), ('l', 1))]
+    fin = P('rattle', (0, 0, 3), cajas=[BC(0, -.8, 0, 2.25, 1.5, 1.5, cab)], hijos=[P(n, (s * .7, 0, 1.2), (0, s * 16, 0), cajas=[BC(0, -.35, 0, .75, .75, 4.25, puas)]) for n, s in (('right_cercus', -1), ('left_cercus', 1))])
+    return ofidio(c, t, 8, 3, g, lambda u: .62 * g(u), dib, cabeza, c['vientre'], fin=fin, lados=lados)

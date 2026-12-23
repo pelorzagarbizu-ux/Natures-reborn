@@ -47,6 +47,8 @@ public class Escorpion extends AnimalBase {
 
 	public boolean enterrado() { return this.entityData.get(DATA_ENTERRADO); }
 
+	public void enterrarse(final boolean si) { this.entityData.set(DATA_ENTERRADO, si); }
+
 	@Override
 	protected boolean quiereCazar(final LivingEntity objetivo, final ServerLevel level) {
 		return this.distanceTo(objetivo) < (this.enterrado() ? 3.0 : 8.0);

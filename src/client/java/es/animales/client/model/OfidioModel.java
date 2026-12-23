@@ -15,7 +15,9 @@ public abstract class OfidioModel extends AnimadoModel {
 	private static final int CUERPO = 4;   // la cabeza es el 0; n3, n2 y n1 van detrás
 	private final ModelPart n1, n2, n3, tongue;
 	private final ModelPart[] cola;
-	private final float largo;
+	protected final float largo;
+	/** Todos los tramos, de la nuca a la punta: n3, n2, n1, body, s1... */
+	protected final List<ModelPart> tramos;
 	private final List<ModelPart> capucha = new ArrayList<>();
 	/** Cuánto se curva al reptar (radianes). */
 	protected float curva = 0.6F;
@@ -27,7 +29,7 @@ public abstract class OfidioModel extends AnimadoModel {
 		this.n1 = p("body", "n1");
 		this.n2 = this.n1.getChild("n2");
 		this.n3 = this.n2.getChild("n3");
-		this.tongue = this.head.getChild("tongue");
+		this.tongue = this.head.hasChild("tongue") ? this.head.getChild("tongue") : null;   // la cecilia y el ciempiés no tienen
 		List<ModelPart> l = new ArrayList<>();
 		ModelPart m = this.body;
 		for (int i = 1; m.hasChild("s" + i); i++) {
@@ -35,6 +37,8 @@ public abstract class OfidioModel extends AnimadoModel {
 			l.add(m);
 		}
 		this.cola = l.toArray(new ModelPart[0]);
+		l.addAll(0, List.of(this.n3, this.n2, this.n1, this.body));
+		this.tramos = List.copyOf(l);
 		for (String lado : new String[] {"right_hood", "left_hood"}) {
 			if (this.n2.hasChild(lado + 2)) {
 				this.capucha.add(this.n2.getChild(lado + 2));
@@ -74,6 +78,9 @@ public abstract class OfidioModel extends AnimadoModel {
 			p.xScale = Mth.clamp(Mth.abs(p.zRot - p.getInitialPose().zRot()) / 1.1F, 0.1F, 1F);
 		}
 		float l = t + s.semilla % 97;
+		if (this.tongue == null) {
+			return;
+		}
 		this.tongue.visible = Mth.sin(l * (s.agresivo ? 0.35F : 0.13F)) > 0.6F;
 		this.tongue.zScale = 0.45F + Mth.abs(Mth.sin(l * 0.9F)) * 0.7F;
 		this.tongue.xRot += Mth.sin(l * 1.8F) * 0.3F;

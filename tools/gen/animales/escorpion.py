@@ -1,133 +1,27 @@
-"""Escorpión del desierto: caparazón ámbar con placas segmentadas más oscuras, pinzas gruesas,
-ocho patas articuladas y cola de cinco segmentos curvada sobre el lomo con aguijón negro brillante."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
+"""Escorpion: pinzas de boxeador y un signo de interrogacion con veneno."""
+from animales.artropodo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(AMBAR='c99b4c', AMBAR_OS='8e6528', AMBAR_CL='e3bd72', JUNTA='5e4219', NEGRO='1a120a', AGUIJON='2a1c10', BRILLO='f2d898',
-            OJO='0a0603', BULBO='d38a2c')
-# 0 del desierto (ámbar), 1 emperador (negro azulado), 2 amarillo pálido (cola fina), 3 asiático verdoso (raro)
-TIPOS = [None,
-         dict(AMBAR='2c2c36', AMBAR_OS='14141a', AMBAR_CL='484a5c', JUNTA='0a0a0e', NEGRO='050508', AGUIJON='0e0e12', BRILLO='6a6e86', BULBO='1e1e28'),
-         dict(AMBAR='e0cc72', AMBAR_OS='b09a42', AMBAR_CL='f2e6a0', JUNTA='7a6828', NEGRO='3a2e10', AGUIJON='5a4418', BRILLO='fff2b8', BULBO='d8b848'),
-         dict(AMBAR='4c5a30', AMBAR_OS='2a3418', AMBAR_CL='6a7a48', JUNTA='161c0c', NEGRO='0c1006', AGUIJON='1a1208', BRILLO='a8b878', BULBO='5a6a38')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-
-def placa(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            c = mezcla(AMBAR_CL, AMBAR_OS, t) if cara not in ('arriba', 'abajo') else (AMBAR if cara == 'arriba' else AMBAR_OS)
-            p.put(x, y, c if p.rng.random() > 0.12 else oscurecer(c, 0.1))
-    if cara == 'arriba':
-        for y in range(v, v + h, 2):   # juntas entre segmentos
-            for x in range(u, u + w):
-                p.put(x, y, JUNTA)
-        for y in range(v + 1, v + h, 2):
-            p.put(u + w // 2, y, BRILLO)
-
-
-def cabeza(p, cara, r):
-    placa(p, cara, r)
-    u, v, w, h = r
-    if cara == 'arriba':
-        p.put(u + w // 2 - 1, v + 1, OJO); p.put(u + w // 2, v + 1, OJO)
-        p.put(u + 1, v, OJO); p.put(u + w - 2, v, OJO)
-
-
-def segmento(p, cara, r):
-    placa(p, cara, r)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b', 'frente', 'detras'):
-        for x in range(u, u + w):
-            p.put(x, v, JUNTA)
-
-
-def aguijon(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, AGUIJON if p.rng.random() > 0.2 else hx('4a3420'))
-    p.put(u, v, hx('8a6a40'))
-
-
-def bulbo(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(AMBAR, BULBO, 0.5))
-    p.put(u, v, BRILLO)
-
-
-def pinza(p, cara, r):
-    placa(p, cara, r)
-    u, v, w, h = r
-    if cara == 'frente':
-        for y in range(v, v + h):
-            p.put(u + w // 2, y, NEGRO)
-
-
-def pata(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, AMBAR_CL if (x - u) % 2 == 0 else AMBAR)
+REDONDEAR = False
+BASE = dict(base='d09c48', cl='eec478', os='946628', junta='6a4418', pinza='dca850', pata='e4b868', aguijon='3a2410', bulbo='e08a30', ojo='140c06', linea='140c06', tenaza='7a4c1c')
+TIPOS = [{}, dict(base='34343f', cl='565a70', os='1c1c24', junta='101014', pinza='2c2c38', pata='4a4a58', aguijon='7a3018', bulbo='4a3a34', tenaza='16161c', ojo='8a8aa0'), dict(base='ead47a', cl='fdf0ac', os='b89c44', junta='8e7630', pinza='f2de8a', pata='fbeaa8', aguijon='6a4a1c', bulbo='e0b840', tenaza='a88a3a'),
+         dict(base='52663a', cl='7a9054', os='323f20', junta='1e2712', pinza='4a6034', pata='7a8c54', aguijon='2a1c0c', bulbo='8a7a34', tenaza='28341a')]
 
 
 def modelo():
-    tipo()
-    tramo = lambda n, rot, tam, hijos=(), pintar=segmento, z0=0: P(n, (0, 0, z0), (rot, 0, 0), cajas=[
-        C((-tam[0] / 2, -tam[1] / 2, 0), tam, pintar)], hijos=hijos)
-    cola = P('tail', (0, -1, 5), (45, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 2), segmento, clave='seg')], hijos=[
-        tramo('tail2', 40, (2, 2, 2), z0=2, hijos=[
-            tramo('tail3', 40, (2, 2, 2), z0=2, hijos=[
-                tramo('tail4', 40, (2, 2, 2), z0=2, hijos=[
-                    P('stinger', (0, 0, 2), (35, 0, 0), cajas=[
-                        C((-1, -1, 0), (2, 2, 2), bulbo),
-                        C((-0.5, 0, 1.5), (1, 1, 2), aguijon),
-                    ]),
-                ]),
-            ]),
-        ]),
-    ])
-    brazo = lambda lado: P(('right' if lado < 0 else 'left') + '_claw', (2 * lado, 0, -4), (0, -35 * lado, 0), cajas=[
-        C((-0.5, -0.5, -3), (1, 1, 3), pata, clave='brazo'),
-    ], hijos=[
-        P(('right' if lado < 0 else 'left') + '_pincer', (0, 0, -3), (0, 35 * lado, 0), cajas=[
-            C((-1.5, -1, -3), (3, 2, 3), pinza, clave='pinza'),
-            C((-1.5 if lado < 0 else 0.5, -0.5, -5), (1, 1, 2), pinza, clave='dedo'),
-            C((-0.5, -0.5, -5), (1, 1, 2), pinza, clave='dedo2'),
-        ]),
-    ])
-    patas = []
-    for k, z in enumerate((-2.5, -1, 0.5, 2)):
-        for lado, nombre in ((-1, 'right'), (1, 'left')):
-            patas.append(P('%s_leg%d' % (nombre, k), (2.2 * lado, 0.5, z), (0, (25 - k * 15) * lado * -1, -40 * lado),
-                           cajas=[C((0, -0.5, -0.5) if lado > 0 else (-4, -0.5, -0.5), (4, 1, 1), pata, clave='pata'),
-                                  C((3.5, -0.5, -0.5) if lado > 0 else (-4.5, -0.5, -0.5), (1, 2, 1), pata, clave='tarso')]))
-    cuerpo = P('body', (0, 21.5, 0), cajas=[
-        C((-2.5, -1.5, -4), (5, 2, 4), cabeza),
-        C((-2, -1.5, 0), (4, 2, 5), segmento, clave='abdomen'),
-        C((-2.5, -1, -4.4), (5, 1, 1), segmento, clave='frente_c'),
-        C((-1.5, 0.5, -4.8), (1, 1, 1), pinza, clave='quelicero'),
-        C((0.5, 0.5, -4.8), (1, 1, 1), pinza, clave='quelicero'),
-        C((-1.5, 0.4, -1), (3, 1, 6), segmento, clave='vientre'),
-    ], hijos=[cola, brazo(-1), brazo(1)] + patas)
+    t, c = paleta(BASE, TIPOS, SEMILLA[0]); Q = quitina(c, 'base', 'cl', 'os')
+    placas = lambda q: mez(Q(q), c['junta'], ((q.cara in ('arriba', 'lado_a', 'lado_b')) & ((q.z + 20) % 1.75 < .5)) * .9)
+    M, S, N, T_ = capa(placas, .03, tipo='liso'), capa(Q, .03, tipo='liso'), capa(quitina(c, 'pinza', 'cl', 'os'), .03, tipo='liso'), capa(lambda q: mez(c['pata'], c['os'], suave(np.abs(q.x), 1.2, .2) * .7), .03, tipo='liso'); G = capa(c['tenaza'], .03, tipo='liso')
+
+    def pinza(l, s):
+        mov = P(l + '_pincer', (s * .9, -.1, -3.1), (0, 0, 0), cajas=[BC(s * .25, -.6, -3, .9, 1.25, 3.25, N), BC(-s * .05, -.45, -3.5, .75, .9, .9, G)])
+        mano = P(l + '_hand', (0, 0, -3.4), (0, s * 62, 0), cajas=[BC(0, -1.4, -3.5, 3.25, 2.75, 3.75, N), BC(-s * .9, -.75, -6.25, 1, 1.4, 3, N), BC(-s * .6, -.5, -6.75, .75, 1, .9, G)], hijos=[mov])
+        return P(l + '_claw', (s * 1.9, .1, -2.75), (0, -s * 52, 0), cajas=[BC(0, -.75, -3.75, 1.4, 1.4, 4, S)], hijos=[mano])
+    cab = P('head', (0, -.1, -2.75), cajas=[BC(0, -1.4, -1.75, 4, 2.4, 2, con_ojos(S, 'ave', t['ojo'], t['linea'], 1, 0)), BC(-.75, .2, -2.6, .9, .9, 1.1, G), BC(.75, .2, -2.6, .9, .9, 1.1, G)])
+    u = lambda n, y, z, r, a, l, h: P(n, (0, y, z), (r, 0, 0), cajas=[BC(0, -a * .45, -.3, a, a * .9, l + .3, S)], hijos=h)
+    agu = P('stinger', (0, 0, 2.9), (62, 0, 0), cajas=[BC(0, -1.1, -.2, 2, 2, 2.4, capa(quitina(dict(c, b=c['bulbo']), 'b', 'cl', 'os'), .03, tipo='liso')), BC(0, -.1, 1.9, .9, .9, 1.4, capa(c['aguijon'], .02, tipo='liso')), BC(0, .5, 2.9, .6, .75, .75, capa(c['aguijon'], .02, tipo='liso'))])
+    rabo = u('tail', -.4, 6.4, 34, 2.4, 2.75, [u('tail2', 0, 2.6, 34, 2.2, 2.75, [u('tail3', 0, 2.6, 40, 2.1, 2.9, [u('tail4', 0, 2.7, 44, 2, 3.1, [agu])])])])
+    cuerpo = P('body', (0, 20.25, 0), cajas=[BC(0, -1.6, -3, 5, 2.9, 4, S), BC(0, -1.75, .75, 5.5, 3.1, 4, M), BC(0, -1.4, 4.5, 4, 2.5, 2.25, M)], hijos=[cab, rabo, pinza('right', -1), pinza('left', 1)] + patas_art(4, 2.2, .3, -1.9, 1.35, [-34, -8, 16, 40], [3, 3.1, 3.3, 3.5], 34, 62, (.95, .75), T_, None, 20.25))
     return P('root', hijos=[cuerpo])

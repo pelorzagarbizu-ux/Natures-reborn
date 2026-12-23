@@ -24,6 +24,7 @@ import net.minecraft.util.Mth;
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
 		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.ofEntries(
+		Map.entry("Erizo", new Paso(3.5F, 0.5F, 0.58F, 0.6F, 0.25F, 0.07F, 0.05F, 0.05F, 0.8F, false, true)),
 		Map.entry("MurcielagoHerradura", new Paso(1.5F, 0.4F, 0.62F, 0.4F, 0.25F, 0.18F, 0.05F, 0.08F, 0.6F, false, true)),
 		Map.entry("MurcielagoVampiro", new Paso(1.5F, 0.4F, 0.62F, 0.4F, 0.25F, 0.18F, 0.05F, 0.08F, 0.6F, false, true)),
 		Map.entry("MurcielagoPescador", new Paso(1.5F, 0.4F, 0.62F, 0.4F, 0.25F, 0.18F, 0.05F, 0.08F, 0.6F, false, true)),
