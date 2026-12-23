@@ -269,3 +269,8 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Prueba: rama `objetos` (lote "armaduras" de CapturasTest: armaduras, inventario entero, marcos, suelo y mano). Ultima: 51328548182.
 - Sin tocar: los bloques (mesa de curtido, farol, pecera, nasa, comedero).
 
+## Tanda nueva de 20 animales (23-12-2026)
+- **Grupo 1, tierra (hecho, en `cuevas`; falta que el usuario lo apruebe para `main`)**: buey almizclero (corro `CirculoGoal`), facóquero (come de rodillas, V1 cola tiesa), glotón (contra grandes pega 9 y recibe la mitad), manul (`EsconderseGoal`), gineta (domesticable con conejo, `TroncoGoal`), órix (pincha a quien le pega), tarsio (`TroncoGoal` con saltos de noche), lagarto de gorguera (`SustoGoal`; la gorguera se encoge en `LagartoGorgueraModel`), dragón barbudo (saluda, domesticable con grillos, al hombro) y tortuga caimán (`PescaGoal`).
+- `entity/ai/TroncoGoal.java`: subir, quedarse, saltar y bajar de troncos (server, `AnimalBase.trepar`). `AnimalBase.forzarValor(i)` es solo para las capturas.
+- Movimientos: "grupo 14" de `movimientos.py`. Datos, cuaderno: `quinta.py`; huevos: `huevos_mc.py`. No había grabaciones libres de estas especies (salvo gato montés, usada en manul y gineta): el resto son adaptadas.
+- **Grupo 2, aves y mar (pendiente)**: picozapato, secretario, correcaminos, pájaro carpintero, gaviota, cuervo, elefante marino, beluga, tiburón martillo, cangrejo ermitaño.
