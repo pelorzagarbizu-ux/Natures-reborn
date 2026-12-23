@@ -154,7 +154,8 @@ public abstract class AnimadoModel extends AnimalModel {
 			quieto *= 0.3F;
 		}
 		if (s.ataque.isStarted()) {
-			Movimientos.Mov m = this.movs.get("ATAQUE");
+			Movimientos.Mov alto = s.valor[1] > 0.5F ? this.movs.get("ATAQUE1") : null;   // desde su postura propia (la cobra, alzada)
+			Movimientos.Mov m = alto != null ? alto : this.movs.get("ATAQUE");
 			float x = s.ataque.getTimeInMillis(t) / 50F;
 			if (m != null && x < m.dura) {
 				m.poner(x, 1F);

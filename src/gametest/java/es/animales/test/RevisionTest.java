@@ -93,6 +93,7 @@ public class RevisionTest implements FabricClientGameTest {
 		for (int by = 150; by < 176; by += 7) {
 			server.runCommand("fill -30 " + by + " -30 30 " + (by + 6) + " 30 minecraft:air");
 		}
+		server.runCommand("fill -30 149 -30 30 149 30 minecraft:grass_block");   // el estanque del anterior se come el suelo
 		double y = ALTO_SUELO;
 		if (agua) {
 			int r = (int) Math.ceil(tam * 3) + 4;
@@ -166,6 +167,7 @@ public class RevisionTest implements FabricClientGameTest {
 			});
 			ctx.waitTicks(4);
 		}
+		estados(ctx, server, caja, id);
 		if ("1".equals(System.getenv("REVISION_AVES"))) {   // además: animaciones especiales, ataque y cría
 			for (int k = 0; k < 4; k++) {
 				final int kk = k;
@@ -196,5 +198,43 @@ public class RevisionTest implements FabricClientGameTest {
 				System.out.printf(Locale.ROOT, "REVISION fin %s y=%.3f%n", id, caja[0].getY());
 			}
 		});
+	}
+
+	/** Los estados propios que no son acciones: volar, colgarse, enroscarse, alzarse... (sin IA hay que ponerlos a mano). */
+	private static void estados(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
+		final boolean[] hay = new boolean[2];
+		server.runOnServer(s -> {
+			for (String campo : new String[] {"cascabel", "aprieta", "alzada"}) {
+				try {
+					java.lang.reflect.Field f = caja[0].getClass().getDeclaredField(campo);
+					f.setAccessible(true);
+					f.setInt(caja[0], 60);
+					hay[0] = true;
+				} catch (ReflectiveOperationException e) {
+					// este animal no lo tiene
+				}
+			}
+			if (!hay[0] && !caja[0].isInWater()) {
+				caja[0].setNoGravity(true);
+				caja[0].setOnGround(false);
+				hay[0] = true;
+			}
+			hay[1] = caja[0] instanceof es.animales.entity.MurcielagoBase;
+		});
+		if (hay[0]) {
+			ctx.waitTicks(24);
+			ctx.takeScreenshot(id + "-v1a");
+			ctx.waitTicks(3);
+			ctx.takeScreenshot(id + "-v1b");
+			ctx.waitTicks(40);
+			ctx.takeScreenshot(id + "-v1c");
+		}
+		if (hay[1]) {
+			server.runOnServer(s -> ((es.animales.entity.MurcielagoBase) caja[0]).colgar(true));
+			ctx.waitTicks(34);
+			ctx.takeScreenshot(id + "-v2");
+			server.runOnServer(s -> ((es.animales.entity.MurcielagoBase) caja[0]).colgar(false));
+		}
+		server.runOnServer(s -> caja[0].setOnGround(true));
 	}
 }

@@ -16,6 +16,7 @@ public abstract class OfidioModel extends AnimadoModel {
 	private final ModelPart n1, n2, n3, tongue;
 	private final ModelPart[] cola;
 	private final float largo;
+	private final List<ModelPart> capucha = new ArrayList<>();
 	/** Cuánto se curva al reptar (radianes). */
 	protected float curva = 0.6F;
 
@@ -34,6 +35,12 @@ public abstract class OfidioModel extends AnimadoModel {
 			l.add(m);
 		}
 		this.cola = l.toArray(new ModelPart[0]);
+		for (String lado : new String[] {"right_hood", "left_hood"}) {
+			if (this.n2.hasChild(lado + 2)) {
+				this.capucha.add(this.n2.getChild(lado + 2));
+				this.capucha.add(this.n3.getChild(lado + 3));
+			}
+		}
 		cria = 1.35F; miraArriba = 20F; miraLado = 40F;
 	}
 
@@ -61,6 +68,10 @@ public abstract class OfidioModel extends AnimadoModel {
 			this.n2.yRot += (r2 - r3) * k;
 			this.n3.yRot += (r1 - r2) * k;
 			this.head.yRot -= r1 * 0.85F * k;
+		}
+		for (ModelPart p : this.capucha) {   // plegada no se ve: queda dentro del cuello
+			p.visible = Mth.abs(p.zRot - p.getInitialPose().zRot()) > 0.12F;
+			p.xScale = Mth.clamp(Mth.abs(p.zRot - p.getInitialPose().zRot()) / 1.1F, 0.1F, 1F);
 		}
 		float l = t + s.semilla % 97;
 		this.tongue.visible = Mth.sin(l * (s.agresivo ? 0.35F : 0.13F)) > 0.6F;

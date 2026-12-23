@@ -251,7 +251,7 @@ class Base:
     def todo(self):
         out = {}
         for n in dir(self):
-            if n in ('REPOSO', 'NADAR', 'VOLAR', 'PLANEAR', 'PICADO', 'ATAQUE', 'ACECHO', 'SENTADO', 'AGRESIVO') or (len(n) == 2 and n[0] in 'AEGV' and n[1].isdigit()):
+            if n in ('REPOSO', 'NADAR', 'VOLAR', 'PLANEAR', 'PICADO', 'ATAQUE', 'ATAQUE1', 'ACECHO', 'SENTADO', 'AGRESIVO') or (len(n) == 2 and n[0] in 'AEGV' and n[1].isdigit()):
                 if getattr(self, n) is not None:
                     out[n] = getattr(self, n)()
         return out
@@ -5726,7 +5726,7 @@ class Cobra(Ofidio):
     def A5(self):
         return self.ondula(100)
 
-    def ATAQUE(self):   # desde lo alto, cae hacia delante como un latigo
+    def ATAQUE1(self):  # desde lo alto, cae hacia delante como un latigo
         def f(t):
             c = curva(t, (0, 0), (4, 1), (6, 0)); g = curva(t, (4, 0), (6.5, 1), (9, .8), (14, 0)); return self.S([(14 * c - 30 * g, 0), (12 * c - 24 * g, 0), (4 * c - 10 * g, 0), (-22 * c + 62 * g, 0)], None, z=-3 * g, jaw=70 * curva(t, (3, 0), (6, 1), (8, .9), (10, .1), (14, 0)))
         return Anim(f, 14)
