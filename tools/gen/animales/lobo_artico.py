@@ -36,7 +36,7 @@ def modelo():
         BC(0, -4, -4.5, 7.5, 6.5, 5.5, con_ojos(R, 'fiera', t['ojo'], t['linea'], 1, 3)),
         BC(-4, -1, -3, 1.75, 4.5, 3.5, G), BC(4, -1, -3, 1.75, 4.5, 3.5, G),
         BC(0, -.5, -8.75, 3.25, 3, 5, hocico(lambda q: mez(c['piel'], c['lomo'], .5) if q.cara == 'arriba' else c['crema'], c['nariz'], c['linea'], 1, 1)),
-    ], hijos=[P('jaw', (0, 3, -5), cajas=[BC(0, -.75, -3.25, 2.5, 1.25, 4.5, boca(c['crema']))])] + orejas(2.4, -3.7, -1.6, lambda l: [BC(0, -1.75, -.5, 2.5, 2.25, 1, ore), BC(0, -2.5, -.5, 1.5, 1, 1, capa(c['oreja']))], 10))
+    ], hijos=[P('jaw', (0, 3, -5), cajas=[BC(0, -.75, -3.25, 2.5, 1.25, 4.5, boca(c['crema']))])] + orejas(2.4, -3.7, -1.6, lambda l: [BC(0, -1.75, -.5, 2.5, 2.25, 1, ore), BC(0, -2.5, -.5, 1.5, .75, 1, capa(c['oreja']))], 10))
     del_ = lambda n, x: P(n, (x, 16, -5.5), cajas=[BC(0, -2.5, -1.75, 3.25, 5, 3.5, pc), BC(0, 2.5, -1.25, 2.25, 4.25, 2.25, capa(pierna, .07)), pie(8, 3, 3.5, -2, 1.5, c['claro'], c['garra'], 2)])
     tras = lambda n, x: P(n, (x, 16, 6.5), cajas=[BC(0, -3, -2, 3.25, 6, 4, pc), BC(0, 2.5, -.25, 2.25, 4.25, 2.25, capa(pierna, .07)), pie(8, 3, 3.5, -1.25, 1.5, c['claro'], c['garra'], 2)])
     return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 2.2, 2.1))

@@ -197,3 +197,14 @@ Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detallada
   - Andar y correr: Paso.java / pasos.py. Patas: muslo, shin (caña) y foot (pie), las crea sencillo.articular.
   - Animal nuevo: clase en movimientos.ANIMALES, línea en Paso.TODOS y pasos.PASO, y su XModel extiende AnimadoModel.
 - [ ] Seguir rehaciendo los animales en grupos de 10 con este mismo estilo.
+
+## Sonidos propios (23-12-2026)
+- Paul quiere sonidos de animales de verdad en todos los grupos: buscar, descargar, recortar y anadir al hacer cada grupo.
+- `tools/sonidos/recortes.py` (que trozo usa cada animal), `fuentes.json` (origen, autor, licencia) y `hacer.py /carpeta/originales [ids]`, que escribe los .ogg, `sounds.json`, `ListaSonidos.java` y `CREDITOS_SONIDOS.md` (tambien dentro del jar).
+- Java: `ModSonidos` y los ganchos en `AnimalBase` (voz, grito, dano, muerte, bajo). Las voces prestadas de Minecraft que usan las acciones se cambian solas por las propias.
+- Solo licencias libres (dominio publico, CC0, CC BY; CC BY-SA con aviso). Fuentes que permiten programas: iNaturalist, Wikimedia Commons (despacio, limita las descargas), SoundBible (pausa de 2 s), PLOS ONE, parques nacionales de EE. UU. No usar Freesound, OpenGameArt ni Openverse: sus normas lo prohiben.
+- Sin grabacion propia y con la de un pariente cambiada de tono: tigre (rugido), leopardo de las nieves, panda rojo, jaguar, oso polar, reno, rinoceronte.
+
+## Grupo 2 (publicado)
+guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopotamo, mapache. `Vk` en movimientos.py = estado propio k (valor[k]).
+
