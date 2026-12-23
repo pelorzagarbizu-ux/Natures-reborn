@@ -17,7 +17,7 @@ public class OkapiModel extends AnimadoModel {
 
 	@Override
 	protected void extra(final AnimalRenderState s) {
-		float l = s.ageInTicks - s.especial[1];
-		tongue.visible = s.accion == Okapi.RAMONEAR || s.accion == Okapi.ACICALAR || (l >= 0F && l < 50F);
+		float l = progreso(s.especial[1], s.ageInTicks, 50);
+		tongue.visible = s.accion == Okapi.RAMONEAR || s.accion == Okapi.ACICALAR || l >= 0F;
 	}
 }

@@ -208,3 +208,8 @@ Grupo 1: Paul dio la forma por perfecta y pidió texturas un poco más detallada
 ## Grupo 2 (publicado)
 guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopotamo, mapache. `Vk` en movimientos.py = estado propio k (valor[k]).
 
+## Grupos 3 y 4 (hechos en la rama `cuevas`; NO publicar hasta que Paul los vea)
+- Grupo 3: jabali (crias rayadas), bisonte, hiena, leopardo, puma, oso_negro, capibara, castor, nutria, koala.
+- Grupo 4: tejon, lobo_crin, nu, bufalo, gacela, tapir, okapi, mofeta, suricata, gorila (sus brazos son `right/left_front_leg`; el codo dobla con angulo negativo).
+- Con sonido de un pariente cambiado de tono: leopardo, oso_negro, parte del castor; bufalo (bisonte y nu), gacela (nu y alce), tapir (nutria), okapi (ciervo, nu y alce),
+  mofeta (mapache y tejon), suricata (nutria, mapache y chimpance), gorila (chimpance y oso), parte del tejon (mapache).
