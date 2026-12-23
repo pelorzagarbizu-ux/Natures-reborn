@@ -1,127 +1,36 @@
-"""Equidna (Tachyglossus aculeatus): monotrema con el lomo cubierto de púas cortas y gruesas, crema con la punta oscura,
-sobre pelo pardo; cabeza pequeña sin orejas visibles, hocico largo y fino como un tubo con la lengua pegajosa, patas
-cortas con grandes garras para cavar. Variantes: australiano crema, tasmano peludo pardo, de Nueva Guinea negro y albino (raro)."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, mezcla, oscurecer, aclarar, TRANSP
+"""Equidna: cojín de púas crema con punta oscura, pico de tubo y uñas de cavador."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(PELO='4a3a2a', CLARO='5e4c38', VIENTRE='4e3e2e', PUA='e8d8a0', PUNTA='241a12', PUA2='c8b070', HOCICO='3a302a', NARIZ='141010',
-            OJO='0a0808', UNA='2a2018', PUAS_MAX='0.26')
-TIPOS = [None,
-         dict(PELO='5a4430', CLARO='6e5640', VIENTRE='5e4a36', PUA='b89a62', PUNTA='3a2a1a', PUA2='9a7e4c', PUAS_MAX='0.16'),
-         dict(PELO='1e1814', CLARO='2e261e', VIENTRE='26201a', PUA='8a7e6a', PUNTA='100c0a', PUA2='6a604e', HOCICO='2a2420', UNA='3a342c', PUAS_MAX='0.18'),
-         dict(PELO='d0c4b0', CLARO='e0d6c4', VIENTRE='e0d6c4', PUA='fff4d8', PUNTA='e8b8a8', PUA2='f0e4c4', HOCICO='e0b8b0', NARIZ='d08088',
-              OJO='7a1c24', UNA='e8dccb')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = float(v) if k == 'PUAS_MAX' else hx(v)
-
-
-def restaurar():
-    globals().update({k: (float(v) if k == 'PUAS_MAX' else hx(v)) for k, v in BASE.items()})
-
-
-def puas_cuerpo(p, cara, r):
-    """Piel con púas: casi todo el lomo y los costados son púas cremas con la punta oscura."""
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.1)
-    if cara == 'abajo':
-        return
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = p.rng.random()
-            if t < PUAS_MAX * 2.1:
-                p.put(x, y, PUA)
-                if y > v and p.rng.random() < 0.5:
-                    p.put(x, y - 1, PUNTA)
-            elif t < PUAS_MAX * 2.9:
-                p.put(x, y, PUA2)
-
-
-def puas_plano(p, cara, r):
-    """Hilera de púas cortas que sobresalen del lomo."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        largo = h if p.rng.random() < 0.6 else max(1, h - 1)
-        for y in range(v, v + h):
-            k = v + h - 1 - y
-            if k >= largo:
-                p.put(x, y, TRANSP)
-            elif k >= largo - 1 and p.rng.random() < 0.4:
-                p.put(x, y, PUNTA)
-            else:
-                p.put(x, y, PUA if p.rng.random() > 0.2 else PUA2)
-
-
-def barriga(p, cara, r):
-    pelaje(p, r, cara, VIENTRE, PELO, mechon=0.06)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.08)
-    if cara == 'frente':
-        p.put(u, v + 1, OJO); p.put(u + w - 1, v + 1, OJO)
-        p.put(u, v, oscurecer(PELO, 0.3)); p.put(u + w - 1, v, oscurecer(PELO, 0.3))
-    elif cara in ('lado_a', 'lado_b'):
-        xf = u + w - 1 if cara == 'lado_a' else u
-        d = -1 if cara == 'lado_a' else 1
-        p.put(xf + d, v + 1, OJO); p.put(xf + d * 2, v + 1, OJO)
-        p.put(xf + d, v, mezcla(OJO, PELO, 0.5))
-
-
-def hocico(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, HOCICO, PELO, mechon=0.03)
-    if cara == 'frente':
-        p.put(u, v, NARIZ)
-
-
-def pata(p, cara, r):
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.06)
-
-
-def una(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, UNA if (x + y) % 2 else mezcla(UNA, hx('ffffff'), 0.12))
-
-
-def huevo(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, hx('f0e8d4') if (x + y) % 3 else hx('d8ccb0'))
+REDONDEAR = False
+BASE = dict(piel='4a3a2a', lomo='34281c', claro='66523c', pua='e8d8a0', pua_os='c8b070', punta='241a12', pico='3a302a', nariz='141010', ojo='3a2414', linea='0e0a08', garra='a8987c')
+TIPOS = [{}, dict(piel='5a4430', lomo='423020', claro='7a6048', pua='c0a26a', pua_os='9a7e4c', punta='3a2a1a'), dict(piel='241d18', lomo='16110e', claro='362c24', pua='948872', pua_os='6a604e', punta='100c0a', pico='2a2420', garra='6a6050'),
+         dict(piel='d0c4b0', lomo='b4a690', claro='e4dccc', pua='fff4d8', pua_os='f0e0bc', punta='e0b0a0', pico='e0b8b0', nariz='d08088', ojo='9a1c24', linea='8a5a54', garra='c4b69e')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 18.5, 0), cajas=[
-        C((-3.5, -2.5, -5), (7, 5, 10), puas_cuerpo, clave='tronco'),
-        C((-4, -3.5, -4.5), (8, 3, 9), puas_cuerpo, clave='domo'),
-        C((-3, 2.5, -4.5), (6, 1, 9), barriga, clave='panza'),
-        C((0, -5.5, -5), (0, 2.5, 10), puas_plano, clave='cresta'),
-        C((-4, -5.5, -3), (8, 2.5, 0), puas_plano, clave='p1'), C((-4, -5.5, 0), (8, 2.5, 0), puas_plano, clave='p1'),
-        C((-4, -5.5, 3), (8, 2.5, 0), puas_plano, clave='p1'),
-    ], hijos=[P('egg', (0, 2, 0), cajas=[C((-1, 0, -1.5), (2, 1.5, 3), huevo, clave='huevo')])])
-    cabeza = P('head', (0, 18.5, -5.5), cajas=[
-        C((-1.5, -1.5, -3), (3, 3, 3), cabeza_l, clave='craneo'),
-        C((-0.5, -0.5, -8.5), (1, 1, 6), hocico, clave='hocico'),
-        C((-1.5, -1.2, -0.5), (3, 3, 2), pata, clave='nuca'),
-    ], hijos=[P('tongue', (0, 0.5, -8.5), cajas=[C((-0.5, 0, -3), (1, 0, 3), liso(hx('d86a7a')), clave='lengua')])])
-    pt = lambda n, x, z, d: P(n, (x, 21.5, z), cajas=[
-        C((-1.5, -1, -1.5), (3, 2, 3), pata, clave='pata'),
-        C((-1.5, 1, -2.5 + d), (3, 1, 4), una, clave='garra'),
-    ])
-    return P('root', hijos=[cuerpo, cabeza,
-                            pt('right_front_leg', -3, -3.5, 0), pt('left_front_leg', 3, -3.5, 0),
-                            pt('right_hind_leg', -3, 4, 2), pt('left_hind_leg', 3, 4, 2)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+    pelaje = lambda q: mez(mez(c['lomo'], c['piel'], suave(q.Y, 15, 18)), c['claro'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 3, 0 * q.i, 6) > .72) * .6)
+
+    def pua(q):
+        z = q.z if q.cara in ('arriba', 'abajo', 'lado_a', 'lado_b') else np.where(q.cara == 'detras', 9, 0) + 0 * q.x
+        return mez(mez(c['pua_os'], c['pua'], suave(z, 0, 1.2)), c['punta'], (z > 2.6) * 1.0)
+    U = capa(pua, .03, tipo='liso'); pc, R, N = capa(pelaje, .16, dientes=.5), capa(pelaje, .07), capa(lambda q: mez(c['lomo'], c['piel'], .5), .07)
+    H = []
+    for k, (z, y, an) in enumerate(((-3.6, -2.6, 40), (-1.4, -3.4, 34), (1, -3.4, 26), (3.2, -2.6, 14))):
+        n = 5 if k in (1, 2) else 4; w = 5.2 if k in (1, 2) else 4.4
+        H.append(P('quills%d' % k, (0, y, z), (an, 0, 0), cajas=[BC(-w / 2 + w * i / (n - 1), .5 * abs(i - (n - 1) / 2.0), 0, .75, .75, 3.6 + .5 * ((i + k) % 2), U) for i in range(n)]))
+    for n, s in (('right', -1), ('left', 1)):
+        H.append(P(n + '_quills', (s * 2.9, -1.2, -2.2), (14, s * 38, 0), cajas=[BC(0, y, z, .75, .75, 3.6, U) for y, z in ((-.6, 0), (.6, .4), (1.7, 0))]))
+        H.append(P(n + '_quills2', (s * 3, -1.2, .8), (10, s * 34, 0), cajas=[BC(0, y, z, .75, .75, 3.6, U) for y, z in ((-.7, .2), (.5, 0), (1.6, .3))]))
+    cuerpo = P('body', (0, 18.5, 0), cajas=[BC(0, -2.75, -4.5, 5.5, 5.5, 4.75, pc), BC(0, -3.25, 0, 6.25, 6.25, 4.5, pc)], hijos=H)
+
+    def pico(q):
+        return mez(c['pico'], c['nariz'], (q.cara == 'frente') * .8 + ((q.cara == 'arriba') & (q.z < -6.2)) * .6)
+    cabeza = P('head', (0, 18.25, -4.25), (6, 0, 0), cajas=[BC(0, -2, -3, 4, 3.75, 3.5, con_ojos(R, 'chico', t['ojo'], t['linea'], 1, 1)), BC(0, -.25, -4.5, 2, 1.75, 2, capa(pico, .04)), BC(0, .1, -7.25, 1.25, 1.1, 3.25, capa(pico, .03, tipo='liso'))],
+               hijos=[P('tongue', (0, .7, -7), cajas=[BC(0, 0, -3, .4, .3, 3.5, capa(hx('d88a90'), .02, tipo='liso'))])])
+    del_ = lambda n, x: P(n, (x, 20.25, -2.75), cajas=[BC(0, -1.25, -1, 2.2, 2.75, 2.25, N), BC(0, 1.25, -.8, 1.9, 1.5, 1.9, N), pie(3.75, 2.4, 3.1, -1.9, 1.25, c['piel'], c['garra'], 3, c['garra'])])
+    tras = lambda n, x: P(n, (x, 20.25, 2.75), cajas=[BC(0, -1.5, -1.25, 2.4, 3, 2.75, N), BC(0, 1.25, -.8, 1.9, 1.5, 1.9, N), pie(3.75, 2.4, 3.1, -1, 1.25, c['piel'], c['garra'], 3, c['garra'])])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 2.3, 2.5))

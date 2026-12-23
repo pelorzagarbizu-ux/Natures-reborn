@@ -24,6 +24,16 @@ import net.minecraft.util.Mth;
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
 		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.ofEntries(
+		Map.entry("TopoNarizEstrellada", new Paso(3F, 0.46F, 0.62F, 0.5F, 0.18F, 0.09F, 0.04F, 0.12F, 0.7F, false, true)),
+		Map.entry("RataTopoDesnuda", new Paso(2.6F, 0.46F, 0.62F, 0.5F, 0.15F, 0.08F, 0.04F, 0.12F, 0.7F, false, true)),
+		Map.entry("RataMonte", new Paso(3F, 0.55F, 0.55F, 0.7F, 0.2F, 0.04F, 0.04F, 0.18F, 0.9F, false, true)),
+		Map.entry("CerdoHormiguero", new Paso(8.5F, 0.38F, 0.63F, 0.6F, 0.35F, 0.04F, 0.06F, 0.12F, 0.72F, false, true)),
+		Map.entry("Ornitorrinco", new Paso(3.2F, 0.44F, 0.66F, 0.5F, 0.2F, 0.1F, 0.04F, 0.16F, 0.65F, false, true)),
+		Map.entry("Equidna", new Paso(3.6F, 0.44F, 0.66F, 0.5F, 0.22F, 0.1F, 0.05F, 0F, 0.6F, false, false)),
+		Map.entry("Puercoespin", new Paso(5F, 0.42F, 0.66F, 0.5F, 0.25F, 0.08F, 0.05F, 0.1F, 0.65F, false, true)),
+		Map.entry("Pangolin", new Paso(5F, 0.44F, 0.64F, 0.6F, 0.25F, 0.08F, 0.05F, 0.14F, 0.68F, false, true)),
+		Map.entry("OsoHormiguero", new Paso(9F, 0.36F, 0.66F, 0.55F, 0.35F, 0.05F, 0.05F, 0.12F, 0.62F, false, true)),
+		Map.entry("Perezoso", new Paso(8F, 0.34F, 0.74F, 0.45F, 0.2F, 0.09F, 0.05F, 0F, 0.4F, false, false)),
 		Map.entry("Leon", new Paso(10F, 0.40F, 0.64F, 0.75F, 0.35F, 0.045F, 0.05F, 0.16F, 0.72F, false, true)),
 		Map.entry("Tigre", new Paso(11F, 0.42F, 0.64F, 0.80F, 0.30F, 0.055F, 0.045F, 0.16F, 0.78F, false, false)),
 		Map.entry("LeopardoNieves", new Paso(8F, 0.46F, 0.62F, 0.85F, 0.28F, 0.055F, 0.045F, 0.18F, 0.85F, false, false)),
