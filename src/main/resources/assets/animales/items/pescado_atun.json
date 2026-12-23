@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pescado_atun"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/pescado_atun"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/pescado_atun"},{"type":"minecraft:model","model":"animales:item/relieve/pescado_atun"}]}}}

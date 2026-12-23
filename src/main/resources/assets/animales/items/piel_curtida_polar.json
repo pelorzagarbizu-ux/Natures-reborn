@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/piel_curtida_polar"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/piel_curtida_polar"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/piel_curtida_polar"},{"type":"minecraft:model","model":"animales:item/relieve/piel_curtida_polar"}]}}}

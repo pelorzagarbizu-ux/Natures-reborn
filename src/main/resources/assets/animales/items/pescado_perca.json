@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pescado_perca"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/pescado_perca"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/pescado_perca"},{"type":"minecraft:model","model":"animales:item/relieve/pescado_perca"}]}}}

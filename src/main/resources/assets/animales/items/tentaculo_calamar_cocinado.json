@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/tentaculo_calamar_cocinado"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/tentaculo_calamar_cocinado"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/tentaculo_calamar_cocinado"},{"type":"minecraft:model","model":"animales:item/relieve/tentaculo_calamar_cocinado"}]}}}

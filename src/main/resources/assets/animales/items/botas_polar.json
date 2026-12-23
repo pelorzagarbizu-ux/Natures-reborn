@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/botas_polar"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/botas_polar"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/botas_polar"},{"type":"minecraft:model","model":"animales:item/relieve/botas_polar"}]}}}

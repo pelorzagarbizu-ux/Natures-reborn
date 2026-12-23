@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/lucio_spawn_egg"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/lucio_spawn_egg"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/lucio_spawn_egg"},{"type":"minecraft:model","model":"animales:item/relieve/lucio_spawn_egg"}]}}}

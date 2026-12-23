@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/piel_guepardo"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/piel_guepardo"}}

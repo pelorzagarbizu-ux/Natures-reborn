@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animales:item/pluma_pavo_real"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"animales:item/pluma_pavo_real"}}

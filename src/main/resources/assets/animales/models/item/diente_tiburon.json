@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animales:item/diente_tiburon"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"animales:item/diente_tiburon"}}

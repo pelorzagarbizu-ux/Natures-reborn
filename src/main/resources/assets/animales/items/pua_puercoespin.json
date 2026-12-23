@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pua_puercoespin"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/pua_puercoespin"}}

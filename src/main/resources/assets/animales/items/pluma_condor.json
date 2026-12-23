@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pluma_condor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/pluma_condor"}}

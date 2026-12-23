@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/piel_cebra"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/piel_cebra"}}

@@ -99,6 +99,72 @@ public class CapturasTest implements FabricClientGameTest {
 			server.runCommand("tp @a 4.5 151.6 5.0 facing 4.5 151.2 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-detras");
+			server.runCommand("tp @a 7.0 151.4 -1.4 facing 8.5 150.5 0.5");
+			ctx.waitTicks(20);
+			ctx.takeScreenshot("armaduras-plumas");
+			objetos(ctx, sp, server);
+		}
+	}
+
+	/** Todos los objetos: en el inventario, en marcos, en el suelo y en la mano. */
+	private static void objetos(final ClientGameTestContext ctx, final TestSingleplayerContext sp, final TestServerContext server) {
+		java.util.List<net.minecraft.world.item.Item> todos = new java.util.ArrayList<>();
+		for (net.minecraft.world.item.Item it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+			if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).getNamespace().equals("animales")) {
+				todos.add(it);
+			}
+		}
+		for (int p = 0; p * 54 < todos.size(); p++) {
+			final int pag = p;
+			server.runOnServer(s -> {
+				net.minecraft.world.SimpleContainer c = new net.minecraft.world.SimpleContainer(54);
+				for (int i = 0; i < 54 && pag * 54 + i < todos.size(); i++) {
+					c.setItem(i, new net.minecraft.world.item.ItemStack(todos.get(pag * 54 + i)));
+				}
+				s.getPlayerList().getPlayers().getFirst().openMenu(new net.minecraft.world.SimpleMenuProvider(
+					(id, inv, pl) -> net.minecraft.world.inventory.ChestMenu.sixRows(id, inv, c), net.minecraft.network.chat.Component.literal("Objetos")));
+			});
+			ctx.waitTicks(10);
+			ctx.takeScreenshot("inventario-" + p);
+			server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().closeContainer());
+			ctx.waitTicks(4);
+		}
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("fill -2 150 1 18 158 1 minecraft:smooth_stone");
+		String[] marcos = { "hacha_castor", "daga_tiburon", "arpon_morsa", "cana_nutria", "escudo_caparazon", "jaula", "prismaticos", "silbato", "collar", "cuaderno", "guante_cetreria", "caca_wombat",
+			"bellota", "carne_bisonte", "carne_avestruz", "carne_jabali", "huevo_avestruz", "tortilla_avestruz", "pescado_atun", "pescado_pez_leon", "cubo_pez_payaso", "cubo_koi", "asta_alce", "pinza_cangrejo",
+			"leon_spawn_egg", "elefante_spawn_egg", "buho_spawn_egg", "tigre_spawn_egg", "cubo_pez_leon", "piel_tigre", "pluma_pavo_real", "tinta_pulpo", "casco_escamas", "peto_coloso", "botas_plumas", "gelatina_medusa" };
+		for (int i = 0; i < marcos.length; i++) {
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon item_frame %d %d 0 {Facing:2b,Invisible:1b,Item:{id:\"animales:%s\",count:1}}", 11 - i % 12, 153 - i / 12, marcos[i]));
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon item %.2f 150.1 %.2f {NoGravity:1b,PickupDelay:32767,Motion:[0.0,0.0,0.0],Item:{id:\"animales:%s\",count:1}}", 11.5 - i % 12, -4.0 + i / 12 * 1.2, marcos[i]));
+		}
+		for (int k = 0; k < 3; k++) {
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f 152.4 -2.6 facing %.1f 152.4 1", 2.0 + k * 4, 2.0 + k * 4));
+			ctx.waitTicks(16);
+			ctx.takeScreenshot("marcos-" + k);
+		}
+		server.runCommand("tp @a 6 151.6 -7.4 facing 6 150 -3");
+		ctx.waitTicks(16);
+		ctx.takeScreenshot("suelo");
+		server.runCommand("kill @e[type=!player]");
+		String[] mano = { "hacha_castor", "daga_tiburon", "arpon_morsa", "cana_nutria", "escudo_caparazon", "jaula", "prismaticos", "silbato", "cuaderno", "cubo_pez_payaso", "leon_spawn_egg", "carne_bisonte", "pescado_atun", "caca_wombat", "asta_alce" };
+		for (int i = 0; i < mano.length; i++) {
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon armor_stand %.2f %d 0.2 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[150f,0f],Pose:{RightArm:[-20f,0f,0f],LeftArm:[-20f,0f,0f]},"
+				+ "equipment:{mainhand:{id:\"animales:%s\"},offhand:{id:\"animales:%s\"}}}", 11.0 - (i % 8) * 1.4, i < 8 ? 150 : 153, mano[i], mano[i]));
+		}
+		server.runCommand("tp @a 6.2 151.3 -5.2 facing 6.2 151.3 0");
+		ctx.waitTicks(20);
+		ctx.takeScreenshot("mano-soportes-0");
+		server.runCommand("tp @a 6.2 154.3 -5.2 facing 6.2 154.3 0");
+		ctx.waitTicks(20);
+		ctx.takeScreenshot("mano-soportes-1");
+		server.runCommand("kill @e[type=!player]");
+		server.runCommand("gamemode creative @a");
+		server.runCommand("tp @a 6 150 -4 facing 6 151 1");
+		for (String m : mano) {
+			server.runCommand("item replace entity @a weapon.mainhand with animales:" + m);
+			ctx.waitTicks(14);
+			ctx.takeScreenshot("mano-" + m);
 		}
 	}
 

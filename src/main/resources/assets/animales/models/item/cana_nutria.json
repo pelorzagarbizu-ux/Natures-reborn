@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "animales:item/cana_nutria"
-  }
-}
+{"parent":"minecraft:item/handheld","textures":{"layer0":"animales:item/cana_nutria"}}

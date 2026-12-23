@@ -359,22 +359,14 @@ def main(solo=None):
         en['entity.animales.%s' % i] = n_en
         es['item.animales.%s_spawn_egg' % i] = 'Huevo generador de %s' % (n_es[0].lower() + n_es[1:]) if not n_es.startswith('Dragón') else 'Huevo generador de dragón de Komodo'
         en['item.animales.%s_spawn_egg' % i] = '%s Spawn Egg' % n_en
-        import iconos16
-        iconos16.huevo(i, c1, c2).save(os.path.join(A, 'textures/item/%s_spawn_egg.png' % i))
-        modelo_objeto('%s_spawn_egg' % i)
         t = tabla_botin(botin)
         t['random_sequence'] = 'animales:entities/%s' % i
         escribir(os.path.join(D, 'loot_table/entities/%s.json' % i), t)
     for o, (n_es, n_en, plantilla, colores, _comida) in OBJETOS.items():
         es['item.animales.%s' % o] = n_es
         en['item.animales.%s' % o] = n_en
-        import iconos16
-        img = iconos16.icono(o)   # iconos nuevos estilo Minecraft (16x16), dibujados por plantillas
-        if img is None:
-            import iconos
-            img = iconos.icono(o, hash(o) % 991) if o in iconos.OBJ else icono(plantilla, colores, hash(o) % 997)
-        img.save(os.path.join(A, 'textures/item/%s.png' % o))
-        modelo_objeto(o)
+    import objetos3d      # iconos de 32x32 y modelos 3D
+    objetos3d.main(objetos3d.todos())
     import extras
     extras.generar(es, en, escribir, A, D)
     # nombres de las etiquetas de objetos (los usan los visores de recetas)

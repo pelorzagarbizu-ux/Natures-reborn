@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animales:item/cubo_gamba_ciega"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"animales:item/cubo_gamba_ciega"}}

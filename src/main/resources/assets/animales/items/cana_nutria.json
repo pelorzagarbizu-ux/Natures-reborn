@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/cana_nutria"
-  }
-}
+{"model":{"type":"minecraft:condition","property":"minecraft:fishing_rod/cast","on_false":{"type":"minecraft:model","model":"animales:item/cana_nutria"},"on_true":{"type":"minecraft:model","model":"animales:item/cana_nutria_lanzada"}}}

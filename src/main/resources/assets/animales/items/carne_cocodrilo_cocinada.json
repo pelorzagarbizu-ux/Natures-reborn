@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/carne_cocodrilo_cocinada"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"animales:item/carne_cocodrilo_cocinada"}}],"fallback":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"animales:item/carne_cocodrilo_cocinada"},{"type":"minecraft:model","model":"animales:item/relieve/carne_cocodrilo_cocinada"}]}}}

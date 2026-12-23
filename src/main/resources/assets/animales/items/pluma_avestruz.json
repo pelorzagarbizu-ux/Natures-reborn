@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pluma_avestruz"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/pluma_avestruz"}}

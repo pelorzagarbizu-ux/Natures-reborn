@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pantalon_polar"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/pantalon_polar"}}

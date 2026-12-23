@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animales:item/piel_lince"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"animales:item/piel_lince"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/pluma_tucan"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/pluma_tucan"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "animales:item/piel_puma"
-  }
-}
+{"model":{"type":"minecraft:model","model":"animales:item/piel_puma"}}
