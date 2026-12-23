@@ -249,7 +249,7 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 
 ## Quedan por rehacer (los peces no se tocan)
 - Grupo 13: erizo, cecilia, culebra_cuevas, calamar_gigante, pulpo, medusa, cangrejo, escorpion, ciempies_gigante, grillo_cueva, arana_ciega, gamba_ciega.
-  HECHO (en `cuevas`, pendiente de su visto bueno para `main`). Con este quedan rehechos TODOS los animales.
+  HECHO y publicado en `main` (23-12-2026). Con este quedan rehechos TODOS los animales.
 
 ### Grupo 13 (23-12-2026)
 - Formas: modulo nuevo `artropodo.py` (patas de tres piezas leg_/fem_/tib_); `ofidio.py` admite `lados` (patas del ciempies). Ojos nuevos tipo 'cuenta' (erizo).
