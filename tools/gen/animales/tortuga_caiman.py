@@ -25,7 +25,7 @@ def modelo():
 
     def pico(q):
         r = mez(c['pico'], c['piel'], ((q.cara == 'arriba') | (q.b < -.5)) * .6); return mez(r, c['linea'], ((q.cara == 'frente') & (np.abs(np.abs(q.x) - .5) < .27) & (q.j == 1)) * .9 + ((q.j == q.h - 1) & (q.cara != 'arriba')) * .5)
-    pin = lambda x, y, z, w, h, l: P('k%d_%d' % (int(x * 4) + 40, int(z * 4) + 80), (x, y, z), (-14, 0, 0), cajas=[BC(0, -h * .55, -l / 2.0, w, h * .55 + .5, l, cono), BC(0, -h, -l * .1, w * .55, h * .5, l * .5, cono)])
+    pin = lambda x, y, z, w, h, l: P('k%d_%d' % (int(x * 4) + 40, int(z * 4) + 80), (x, y, z), (-14, 0, 0), cajas=[BC(0, -h * .55, -l / 2.0, w, h * .55 + 1.25, l, cono), BC(0, -h, -l * .1, w * .55, h * .5, l * .5, cono)])
     crestas = [pin(x, y - .3 * abs(k - 1.2), -4.6 + k * 3.1, 2.4, 1.9 if x else 2.3, 2.75) for x, y in ((-3.6, -3.4), (0, -4.5), (3.6, -3.4)) for k in range(4)]
     cuerpo = P('body', (0, 18.5, 0), cajas=[BC(0, -1, -7.25, 13, 2.25, 14.5, capa(lambda q: borde(q)[0], .04, tipo='liso')), BC(0, -3.4, -6.25, 11, 2.75, 12.5, S_), BC(0, -4.5, -5, 6.5, 1.25, 10, S_), BC(0, 1, -5.5, 8.5, 1.6, 11, capa(c['barriga'], .05, tipo='cuero'))],
                hijos=crestas + [P('tail', (0, .3, 6.75), (-8, 0, 0), cajas=[BC(0, -1.25, -.4, 3, 2.5, 4.5, A), BC(0, -2, .5, 1, 1, 1.25, cono), BC(0, -2, 2.5, 1, 1, 1.25, cono)], hijos=[P('tail_mid', (0, .1, 3.75), cajas=[BC(0, -.9, -.25, 2, 1.9, 4, A), BC(0, -1.6, .75, .75, .9, 1, cono), BC(0, -1.6, 2.5, .75, .9, 1, cono)], hijos=[P('tail_tip', (0, .1, 3.4), cajas=[BC(0, -.5, -.25, 1.1, 1.1, 4, A)])])])])

@@ -6329,7 +6329,7 @@ class BueyAlmizclero(Bufalo):
         return Anim(f, 56)
 
     def A6(self):
-        return Rinoceronte.A2(self)
+        return self.siesta()
     E0 = None
 
     def V1(self):       # en el circulo: patas abiertas, testuz por delante, resoplando
@@ -6578,6 +6578,12 @@ class TortugaCaiman(TortugaGigante):
             c = curva(t, (0, 0), (3, 1), (5, 0)); g = curva(t, (3, 0), (5.5, 1), (9, .8), (14, 0))
             return self.P(n=(-6 * c, 0, 0), h=(-16 * c - 6 * g, 0, 0), hd=(-.3 * g, 1.6 * c - 4.2 * g), z=.6 * c - 1.6 * g, alza=2 * g, jaw=curva(t, (0, 0), (4, 56), (5.5, 50), (6.5, 0), (14, 0)), cola=(8 * g, 0))
         return Anim(f, 14)
+
+    def A3(self):       # al sol: se deja caer sobre la panza y estira cuello y patas
+        def f(t):
+            w = suave(t, 4, 40); p = max(0, t - 46); r = onda(p, 80); a = lambda x: dict(ang=(x * w, 4 * w, 26 * w), y=-1.6 * w, x=.5 * w)
+            return self.P(y=(2.4 + .1 * r) * w, n=((8 + r) * w, 5 * w, 0), h=(-6 * w, 12 * w * onda(p, 160), 0), hd=(.8 * w, -1.0 * w), rf=a(-34), lf=a(-28), rh=a(36), lh=a(30), cola=(-4 * w, 14 * w + 4 * onda(p, 80) * w))
+        return Anim(f, 206, 46)
 
     def A5(self):       # sacude la cabeza con la boca cerrada, como partiendo una rama
         def f(t):
