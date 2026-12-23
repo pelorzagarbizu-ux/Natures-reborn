@@ -455,6 +455,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<es.animales.entity.TortugaCaiman> TORTUGA_CAIMAN = animal("tortuga_caiman", es.animales.entity.TortugaCaiman::new, MobCategory.CREATURE, 1F, 0.6F, es.animales.entity.TortugaCaiman::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Picozapato> PICOZAPATO = animal("picozapato", es.animales.entity.Picozapato::new, MobCategory.CREATURE, 0.8F, 1.95F, es.animales.entity.Picozapato::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Secretario> SECRETARIO = animal("secretario", es.animales.entity.Secretario::new, MobCategory.CREATURE, 0.7F, 1.8F, es.animales.entity.Secretario::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Correcaminos> CORRECAMINOS = animal("correcaminos", es.animales.entity.Correcaminos::new, MobCategory.CREATURE, 0.45F, 0.65F, es.animales.entity.Correcaminos::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.PajaroCarpintero> PAJARO_CARPINTERO = animal("pajaro_carpintero", es.animales.entity.PajaroCarpintero::new, MobCategory.CREATURE, 0.4F, 0.5F, es.animales.entity.PajaroCarpintero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Gaviota> GAVIOTA = animal("gaviota", es.animales.entity.Gaviota::new, MobCategory.CREATURE, 0.5F, 0.62F, es.animales.entity.Gaviota::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Cuervo> CUERVO = animal("cuervo", es.animales.entity.Cuervo::new, MobCategory.CREATURE, 0.5F, 0.62F, es.animales.entity.Cuervo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.ElefanteMarino> ELEFANTE_MARINO = animal("elefante_marino", es.animales.entity.ElefanteMarino::new, MobCategory.CREATURE, 1.95F, 1.45F, es.animales.entity.ElefanteMarino::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Beluga> BELUGA = animal("beluga", es.animales.entity.Beluga::new, MobCategory.WATER_CREATURE, 1.4F, 1.05F, es.animales.entity.Beluga::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.TiburonMartillo> TIBURON_MARTILLO = animal("tiburon_martillo", es.animales.entity.TiburonMartillo::new, MobCategory.WATER_CREATURE, 1.3F, 0.8F, es.animales.entity.TiburonMartillo::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.CangrejoErmitano> CANGREJO_ERMITANO = animal("cangrejo_ermitano", es.animales.entity.CangrejoErmitano::new, MobCategory.CREATURE, 0.45F, 0.42F, es.animales.entity.CangrejoErmitano::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -493,6 +513,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.MANGROVE_SWAMP), CANGREJO_ERMITANO, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), TIBURON_MARTILLO, 2, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.COLD_OCEAN), BELUGA, 2, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH), ELEFANTE_MARINO, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.TAIGA, Biomes.DARK_FOREST), CUERVO, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.SNOWY_BEACH), GAVIOTA, 8, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.TAIGA, Biomes.DARK_FOREST), PAJARO_CARPINTERO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS), CORRECAMINOS, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), SECRETARIO, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), PICOZAPATO, 3, 1, 1);
 		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), TORTUGA_CAIMAN, 4, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS), DRAGON_BARBUDO, 4, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), LAGARTO_GORGUERA, 4, 1, 2);

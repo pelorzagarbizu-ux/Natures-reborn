@@ -214,6 +214,9 @@ public abstract class AnimalBase extends TamableAnimal {
 	/** Efectos de la acción en curso: partículas y sonidos. "pasados" son los ticks desde que empezó. */
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {}
 
+	/** Puede ponerse con sus cosas: con los pies en el suelo o, los de mar, en el agua. */
+	public boolean enSuSitio() { return this.onGround() || this.acuatico() && this.isInWater(); }
+
 	public int accion() { return this.entityData.get(DATA_ACCION); }
 
 	public void empezarAccion(final int accion, final int ticks) {
@@ -230,7 +233,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	}
 
 	private void tickAccion(final ServerLevel level) {
-		boolean interrumpe = this.getTarget() != null || this.hurtTime > 0 || this.isUnderWater() || this.isPassenger()
+		boolean interrumpe = this.getTarget() != null || this.hurtTime > 0 || this.isUnderWater() && !this.acuatico() || this.isPassenger()
 			|| this.isOrderedToSit() || this.isInLove();
 		int accion = this.accion();
 		if (accion != 0) {
@@ -239,7 +242,7 @@ public abstract class AnimalBase extends TamableAnimal {
 			} else {
 				this.durante(level, accion, this.duracionAccion - this.ticksAccion);
 			}
-		} else if (!interrumpe && this.onGround() && this.getNavigation().isDone() && --this.esperaAccion <= 0) {
+		} else if (!interrumpe && this.enSuSitio() && (this.acuatico() || this.getNavigation().isDone()) && --this.esperaAccion <= 0) {
 			this.esperaAccion = 120 + this.random.nextInt(240);
 			this.buscarAccion(level);
 		}
@@ -327,6 +330,9 @@ public abstract class AnimalBase extends TamableAnimal {
 		this.agarrado = agarrado;
 		this.saltando = saltando;
 	}
+
+	/** Cada tick que pasa quieto agarrado al tronco. */
+	public void enTronco(final ServerLevel level, final int ticks) {}
 
 	/** Está sujeto a un tronco. */
 	public boolean agarrado() { return this.agarrado; }

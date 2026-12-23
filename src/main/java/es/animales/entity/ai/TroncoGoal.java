@@ -161,6 +161,7 @@ public class TroncoGoal extends Goal {
 			case QUIETO -> {
 				this.mirar(this.sitio.tronco);
 				this.poner(p);
+				this.bicho.enTronco((net.minecraft.server.level.ServerLevel) this.bicho.level(), this.ticks);
 				if (!this.sirve(this.sitio)) {
 					this.sitio = null;   // han talado el árbol
 				} else if (this.ticks > this.espera) {

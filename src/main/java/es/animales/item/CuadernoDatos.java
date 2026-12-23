@@ -196,6 +196,16 @@ public final class CuadernoDatos {
 		ORDEN.add("lagarto_gorguera");
 		ORDEN.add("dragon_barbudo");
 		ORDEN.add("tortuga_caiman");
+		ORDEN.add("picozapato");
+		ORDEN.add("secretario");
+		ORDEN.add("correcaminos");
+		ORDEN.add("pajaro_carpintero");
+		ORDEN.add("gaviota");
+		ORDEN.add("cuervo");
+		ORDEN.add("elefante_marino");
+		ORDEN.add("beluga");
+		ORDEN.add("tiburon_martillo");
+		ORDEN.add("cangrejo_ermitano");
 		TOTAL = ORDEN.size();
 	}
 }

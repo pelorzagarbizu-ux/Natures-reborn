@@ -1496,5 +1496,117 @@
   "fuente": "https://www.inaturalist.org/observations/342887103",
   "lic": "CC0",
   "titulo": "Felis catus — sonido 1805243"
+ },
+ "correcaminos_n1586372": {
+  "archivo": "correcaminos_n1586372.m4a",
+  "autor": "saltyhiker",
+  "fuente": "https://www.inaturalist.org/observations/302149283",
+  "lic": "CC BY 4.0",
+  "titulo": "Geococcyx californianus — sonido 1586372"
+ },
+ "correcaminos_n18982": {
+  "archivo": "correcaminos_n18982.mp3",
+  "autor": "Jaxon Rickel",
+  "fuente": "https://www.inaturalist.org/observations/10521072",
+  "lic": "CC BY 4.0",
+  "titulo": "Geococcyx californianus — sonido 18982"
+ },
+ "carpintero_n2185160": {
+  "archivo": "carpintero_n2185160.mp3",
+  "autor": "Mitrey",
+  "fuente": "https://www.inaturalist.org/observations/405968152",
+  "lic": "CC BY 4.0",
+  "titulo": "Dryocopus martius — sonido 2185160"
+ },
+ "carpintero_n1863293": {
+  "archivo": "carpintero_n1863293.mp3",
+  "autor": "Chase Harris",
+  "fuente": "https://www.inaturalist.org/observations/350338979",
+  "lic": "CC0",
+  "titulo": "Dryocopus pileatus — sonido 1863293"
+ },
+ "carpintero_n870400": {
+  "archivo": "carpintero_n870400.mp3",
+  "autor": "Brenda Black",
+  "fuente": "https://www.inaturalist.org/observations/195676898",
+  "lic": "CC BY 4.0",
+  "titulo": "Dryocopus martius — sonido 870400"
+ },
+ "gaviota_n1103692": {
+  "archivo": "gaviota_n1103692.wav",
+  "autor": "Benjámin Gábor Balog",
+  "fuente": "https://www.inaturalist.org/observations/224129176",
+  "lic": "CC BY 4.0",
+  "titulo": "Larus michahellis — sonido 1103692"
+ },
+ "gaviota_n1908374": {
+  "archivo": "gaviota_n1908374.wav",
+  "autor": "S.R.",
+  "fuente": "https://www.inaturalist.org/observations/355990441",
+  "lic": "CC BY 4.0",
+  "titulo": "Larus michahellis — sonido 1908374"
+ },
+ "gaviota2_n950088": {
+  "archivo": "gaviota2_n950088.wav",
+  "autor": "Cole Wolf",
+  "fuente": "https://www.inaturalist.org/observations/205028638",
+  "lic": "CC BY 4.0",
+  "titulo": "Larus smithsonianus — sonido 950088"
+ },
+ "gaviota_n499080": {
+  "archivo": "gaviota_n499080.wav",
+  "autor": "Codrin Bucur",
+  "fuente": "https://www.inaturalist.org/observations/126231399",
+  "lic": "CC BY 4.0",
+  "titulo": "Larus michahellis michahellis — sonido 499080"
+ },
+ "cuervo_n1738397": {
+  "archivo": "cuervo_n1738397.mp3",
+  "autor": "Andrejus Gaidamavičius",
+  "fuente": "https://www.inaturalist.org/observations/334325951",
+  "lic": "CC BY 4.0",
+  "titulo": "Corvus corax — sonido 1738397"
+ },
+ "cuervo_n14128": {
+  "archivo": "cuervo_n14128.mp3",
+  "autor": "Wouter Koch",
+  "fuente": "https://www.inaturalist.org/observations/6040422",
+  "lic": "CC0",
+  "titulo": "Corvus corax — sonido 14128"
+ },
+ "cuervo_n24961": {
+  "archivo": "cuervo_n24961.m4a",
+  "autor": "siznax",
+  "fuente": "https://www.inaturalist.org/observations/15337150",
+  "lic": "CC0",
+  "titulo": "Corvus corax — sonido 24961"
+ },
+ "elefantem_n1705590": {
+  "archivo": "elefantem_n1705590.m4a",
+  "autor": "Chris (CP) and Pamela (PP) Pipes",
+  "fuente": "https://www.inaturalist.org/observations/328858513",
+  "lic": "CC0",
+  "titulo": "Mirounga angustirostris — sonido 1705590"
+ },
+ "elefantem_n903940": {
+  "archivo": "elefantem_n903940.m4a",
+  "autor": "Daryl Nolan",
+  "fuente": "https://www.inaturalist.org/observations/199975817",
+  "lic": "CC0",
+  "titulo": "Mirounga angustirostris — sonido 903940"
+ },
+ "elefantem2_n1752898": {
+  "archivo": "elefantem2_n1752898.m4a",
+  "autor": "Georgina Ngametua",
+  "fuente": "https://www.inaturalist.org/observations/336552827",
+  "lic": "CC0",
+  "titulo": "Mirounga leonina — sonido 1752898"
+ },
+ "ermitano_n2239021": {
+  "archivo": "ermitano_n2239021.m4a",
+  "autor": "chelseabequia",
+  "fuente": "https://www.inaturalist.org/observations/416598065",
+  "lic": "CC0",
+  "titulo": "Coenobita clypeatus — sonido 2239021"
  }
 }

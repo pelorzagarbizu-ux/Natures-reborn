@@ -51,6 +51,16 @@ ANIMALES = {
     'lagarto_gorguera': ('Lagarto de gorguera', 'Frilled Lizard', '9a8468', 'c85a2a', []),
     'dragon_barbudo': ('Dragón barbudo', 'Bearded Dragon', 'c49a64', '5a4a3c', []),
     'tortuga_caiman': ('Tortuga caimán', 'Alligator Snapping Turtle', '4e4430', 'f07a88', [('trozo_caparazon', 1, 2, 1)]),
+    'picozapato': ('Picozapato', 'Shoebill', '7c8a98', 'd4b088', [('minecraft:feather', 0, 2, 1)]),
+    'secretario': ('Secretario', 'Secretarybird', 'b4bcc4', 'f08a2c', [('minecraft:feather', 0, 2, 1)]),
+    'correcaminos': ('Correcaminos', 'Greater Roadrunner', '6a5238', '4a8ad0', [('minecraft:feather', 0, 1, 1)]),
+    'pajaro_carpintero': ('Pájaro carpintero', 'Woodpecker', '1e1e24', 'd8281e', [('minecraft:feather', 0, 1, 1)]),
+    'gaviota': ('Gaviota', 'Seagull', 'f8f8f6', '98a4b0', [('minecraft:feather', 0, 2, 1)]),
+    'cuervo': ('Cuervo', 'Raven', '1c1c26', '4a4a8a', [('minecraft:feather', 0, 2, 1)]),
+    'elefante_marino': ('Elefante marino', 'Elephant Seal', '8a7668', 'd0a898', [('piel_morsa', 0, 1, 1)]),
+    'beluga': ('Beluga', 'Beluga Whale', 'f0f2f2', 'a4b0b4', [('minecraft:cod', 0, 2, 1)]),
+    'tiburon_martillo': ('Tiburón martillo', 'Hammerhead Shark', '7a7e78', 'e8d890', [('diente_tiburon', 0, 2, 1)]),
+    'cangrejo_ermitano': ('Cangrejo ermitaño', 'Hermit Crab', 'd8683a', 'e8d4b0', [('carne_cangrejo', 0, 1, 0)]),
     # --ANIMALES--
 }
 
@@ -113,6 +123,16 @@ CUADERNO = {
     'lagarto_gorguera': ('Sabanas', 'Grillos y gusanos', 'Pacífico, teatrero', 'Si lo asustas abre el paraguas del cuello y sisea; si no te lo crees, huye a dos patas.'),
     'dragon_barbudo': ('Desiertos y badlands', 'Grillos, gusanos y dientes de león', 'Pacífico, domesticable', 'Saluda con la mano a quien se acerca. Domestícalo con grillos y se subirá a tu hombro (agáchate con la mano vacía).'),
     'tortuga_caiman': ('Pantanos y manglares', 'Peces', 'Neutral, muy paciente', 'Se tumba en el fondo con la boca abierta y mueve el gusanito rosa de su lengua. El pez que pica no vuelve.'),
+    'picozapato': ('Pantanos y manglares', 'Peces y ranas', 'Pacífico, muy serio', 'Pasa minutos quieto como una estatua junto al agua hasta que cae sobre un pez. Agáchate delante y te devolverá la reverencia.'),
+    'secretario': ('Sabanas', 'Serpientes, conejos y grillos', 'Neutral', 'Mata serpientes a pisotones y el veneno no le hace nada. Abre el penacho cuando algo le interesa.'),
+    'correcaminos': ('Desiertos y badlands', 'Escorpiones, grillos y gusanos', 'Pacífico, competitivo', 'Rapidísimo. Caza escorpiones y, si te ve esprintar, te echa una carrera.'),
+    'pajaro_carpintero': ('Bosques y taigas', 'Gusanos y grillos', 'Pacífico', 'Se agarra a los troncos y los taladra a cabezazos. A veces se le cae un gusano.'),
+    'gaviota': ('Playas y costas', 'Pescado, pan y lo que pilles', 'Pacífica, ladrona', 'Te quita la comida de la mano. Agáchate y no te robará; si ya lo ha hecho, un golpe y la suelta.'),
+    'cuervo': ('Llanuras, taigas y bosques oscuros', 'Gusanos, bayas y pollo', 'Pacífico, domesticable', 'Muy listo. Domestícalo con gusanos o bayas dulces: se sube al hombro y de vez en cuando te trae algo que brilla.'),
+    'elefante_marino': ('Playas nevadas', 'Pescado', 'Neutral, enorme', 'Ronca por la trompa y se echa arena por encima. Los machos arreglan sus asuntos a golpes de pecho.'),
+    'beluga': ('Océanos helados y fríos', 'Pescado', 'Pacífica, cantarina', 'Dice que sí y que no con la cabeza y sopla anillos de burbujas que dan aire a quien bucea cerca.'),
+    'tiburon_martillo': ('Océanos cálidos', 'Rayas, peces y pulpos', 'Neutral, en grupo', 'Barre el fondo con la cabeza como un detector de metales y a ratos nada de lado. Si atacas a uno, vienen todos.'),
+    'cangrejo_ermitano': ('Playas y manglares', 'Algas', 'Pacífico, tímido', 'Se mete en su concha si te acercas. Cuando dos se encuentran, se las cambian; con una concha de nautilo también se muda.'),
     # --CUADERNO--
 }
 
@@ -166,5 +186,15 @@ CUADERNO_EN = {
     'lagarto_gorguera': ('Savannas', 'Crickets and worms', 'Passive, dramatic', 'Startle it and it pops open its neck umbrella and hisses; if you do not buy it, it runs off on two legs.'),
     'dragon_barbudo': ('Deserts and badlands', 'Crickets, worms and dandelions', 'Passive, tameable', 'It waves at anyone who comes close. Tame it with crickets and it will ride on your shoulder (sneak with an empty hand).'),
     'tortuga_caiman': ('Swamps and mangroves', 'Fish', 'Neutral, very patient', 'It lies on the bottom with its mouth open, wiggling the pink worm on its tongue. The fish that bites never comes back.'),
+    'picozapato': ('Swamps and mangroves', 'Fish and frogs', 'Passive, very serious', 'It stands still as a statue by the water for minutes until it drops on a fish. Crouch in front of it and it will bow back.'),
+    'secretario': ('Savannas', 'Snakes, rabbits and crickets', 'Neutral', 'It stomps snakes to death and venom does nothing to it. It fans its crest when something catches its eye.'),
+    'correcaminos': ('Deserts and badlands', 'Scorpions, crickets and worms', 'Passive, competitive', 'Incredibly fast. It hunts scorpions and, if it sees you sprint, it races you.'),
+    'pajaro_carpintero': ('Forests and taigas', 'Worms and crickets', 'Passive', 'It clings to trunks and drills them with its head. Now and then it drops a worm.'),
+    'gaviota': ('Beaches and shores', 'Fish, bread and your lunch', 'Passive thief', 'It snatches food from your hand. Crouch and it will leave you alone; too late? One hit and it drops it.'),
+    'cuervo': ('Plains, taigas and dark forests', 'Worms, berries and chicken', 'Passive, tameable', 'Very clever. Tame it with worms or sweet berries: it rides on your shoulder and sometimes brings you something shiny.'),
+    'elefante_marino': ('Snowy beaches', 'Fish', 'Neutral, huge', 'It snores through its trunk and flips sand over its back. Males settle matters by slamming chests.'),
+    'beluga': ('Frozen and cold oceans', 'Fish', 'Passive, a singer', 'It nods and shakes its head, and blows bubble rings that refill the air of nearby divers.'),
+    'tiburon_martillo': ('Warm oceans', 'Rays, fish and octopuses', 'Neutral, in schools', 'It sweeps the sea floor with its head like a metal detector and sometimes swims on its side. Hit one and they all come.'),
+    'cangrejo_ermitano': ('Beaches and mangroves', 'Kelp and seagrass', 'Passive, shy', 'It hides in its shell if you get close. When two meet they swap shells; give it a nautilus shell and it moves house too.'),
     # --CUADERNO_EN--
 }

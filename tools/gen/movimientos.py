@@ -6592,10 +6592,418 @@ class TortugaCaiman(TortugaGigante):
         return Anim(f, 70)
 
 
+# ---- grupo 15: aves y mar, tanda nueva
+class Picozapato(Zancuda):
+    abajo = dict(alza=-40, n=84, u=0, h=-10, y=2.4)
+    peina = dict(n=(2, 44, 0), u=(0, 0, 0), h=(60, 66, 20))
+    calma = .4
+
+    def REPOSO(self):   # apenas respira; de vez en cuando, un giro de cabeza de robot
+        def f(t):
+            s = onda(t, 160); g = 30 * curva(t, (0, 0), (60, 0), (68, 1), (118, 1), (126, 0), (160, 0)); return self.P(y=.1 * s, n=(s, g * .2, 0), h=(2 - s, g * .8, 0), ala=dict(a=1 + s))
+        return Anim(f, 160, 0)
+
+    def A1(self):
+        return self.atusa(120)
+
+    def A2(self):       # estatua: ni pestanea
+        def f(t):
+            w = suave(t, 0, 20); s = onda(max(0, t - 20), 160); return self.P(alza=3 * w, n=((6 + .4 * s) * w, 0, 0), h=((14 - .4 * s) * w, 0, 0))
+        return Anim(f, 340, 20)
+
+    def reverencia(self, dur):
+        def f(t):
+            k = curva(t, (0, 0), (14, 1), (dur - 18, 1), (dur, 0)); c = tramo(t, 12, 16, dur - 24, dur - 18); v = onda(t, 5) * c
+            return self.P(alza=-20 * k, y=1.0 * k, n=((54 + 2 * v) * k, 0, 0), h=(20 * k, 0, 9 * onda(t, 10) * c), jaw=(3 + 9 * max(0, v)) * k, ala=dict(a=18 * k, p=.1 * k), cola=(-12 * k, 10 * onda(t, 10) * c))
+        return Anim(f, dur)
+
+    def A3(self):
+        return self.reverencia(80)
+
+    def E0(self):
+        return self.reverencia(60)
+
+    def A4(self):
+        return self.estira_alas(110)
+
+    def A5(self):
+        def f(t):
+            w = suave(t, 0, 16); p = max(0, t - 20); s = onda(p, 80); return self.coja(w, y=(.3 + .1 * s) * w, n=((-10 + s) * w, 0, 0), h=(24 * w, 16 * onda(p, 160) * w, 0))
+        return Anim(f, 180, 20)
+
+    def A6(self):
+        return self.sacude(70)
+
+    def V1(self):       # de pesca: pico apuntando al agua, sin mover una pluma
+        def f(t):
+            s = onda(t, 160); return self.P(alza=-10, n=(34 + .5 * s, 0, 0), h=(-6 + .8 * s, 4 * onda(t, 160, .3), 0), jaw=2)
+        return Anim(f, 160, 0)
+
+    def ATAQUE(self):   # se deja caer entero, pico por delante (toca en el 6)
+        def f(t):
+            c = curva(t, (0, 0), (3, 1), (4, .8), (6, 0)); g = curva(t, (3, 0), (6, 1), (9, .9), (14, 0))
+            return self.P(alza=6 * c - 44 * g, y=2.4 * g, z=1.0 * c - 2.6 * g, n=(-20 * c + 64 * g, 0, 0), h=(-10 * c - 20 * g, 0, 0), jaw=curva(t, (1, 0), (5, 34), (7, 0)), ala=dict(a=70 * g, p=.6 * g), cola=(-20 * g, 0))
+        return Anim(f, 14)
+
+
+class Secretario(Corredora):
+    abajo = dict(alza=-46, n=110, u=0, h=-10, y=3.0)
+    peina = dict(n=(2, 44, 0), u=(0, 0, 0), h=(64, 60, 20))
+    SENTADO = None
+
+    def P(self, pluma=0.0, **k):
+        """pluma: cuanto abre el penacho (0..1)."""
+        if pluma:
+            m = dict(k.pop('mas', None) or {}); a = pluma
+            m.update({'quill_0': (22 * a, -24 * a, 0), 'quill_1': (22 * a, 24 * a, 0), 'quill_2': (28 * a, 0, 0), 'quill_3': (18 * a, -30 * a, 0), 'quill_4': (18 * a, 30 * a, 0)}); k['mas'] = m
+        return Corredora.P(self, **k)
+
+    def A1(self):
+        return self.picotea(110, 16.0)
+
+    def A2(self):       # otea con el penacho en abanico
+        a = self.otea(110)
+
+        def f(t):
+            m = a.f(t); r = self.P(pluma=tramo(t, 4, 12, 92, 106))
+            for n in ('quill_0', 'quill_1', 'quill_2', 'quill_3', 'quill_4'):
+                if self.b.ruta[n] in r:
+                    m[self.b.ruta[n]] = r[self.b.ruta[n]]
+            return m
+        return Anim(f, 110)
+
+    def A3(self):
+        return self.atusa(110)
+
+    def A4(self):
+        return self.sacude(70)
+
+    def A5(self):
+        return self.estira_alas(100)
+
+    def A6(self):
+        return self.rasca_(100)
+
+    def E0(self):       # pisotones: uno en el 8, otro en el 18 y otro en el 28
+        def f(t):
+            K = tramo(t, 0, 4, 32, 40); p = (t - 3) % 10.0 if 3 <= t < 33 else 0; u = curva(p, (0, 0), (3, 1), (5, 0), (10, 0)); d = int((t - 3) // 10) % 2 if t >= 3 else 0
+            pa = dict(ang=(-60 * u, 74 * u, -8 * u), y=-1.6 * u); return self.P(pluma=K, alza=(8 + 6 * u) * K, y=(-.6 * u) * K, n=(20 * K, 0, 0), h=(26 * K, 6 * onda(t, 20) * K, 0), ala=dict(a=(56 + 20 * u) * K, p=.5 * K), cola=(10 * K, 0), **{('rh', 'lh')[d]: pa})
+        return Anim(f, 40)
+
+    def AGRESIVO(self):
+        def f(t):
+            return self.P(pluma=1, alza=6, n=(10 + 2 * onda(t, 24), 0, 0), h=(6, 10 * onda(t, 48), 0), ala=dict(a=20 + 4 * onda(t, 24)), jaw=6)
+        return Anim(f, 48, 0)
+
+
+class Correcaminos(Corredora):
+    abajo = dict(alza=-22, n=74, u=0, h=-20, y=.8)
+    peina = dict(n=(-4, 40, 0), u=(0, 0, 0), h=(60, 60, 20))
+    SENTADO = Ave.SENTADO
+
+    def A1(self):
+        return self.otea(100)
+
+    def A2(self):       # sube la cola de golpe, la baja despacio, y la cresta con ella
+        def f(t):
+            K = tramo(t, 0, 6, 82, 92); g = curva(t % 30, (0, 0), (4, 1), (10, .9), (30, 0)) * K; return self.P(alza=-4 * g, n=(-8 * g, 0, 0), h=(4 * g, 14 * onda(t, 60) * K, 0), cola=(58 * g, 0), cola2=(10 * g, 0), mas={'crest': (-40 * g, 0, 0)})
+        return Anim(f, 92)
+
+    def A3(self):
+        return self.picotea(90, 10.0)
+
+    def A4(self):       # de espaldas al sol, con las plumas levantadas
+        def f(t):
+            K = tramo(t, 0, 20, 136, 156); s = onda(t, 60); return self.P(alza=(-6) * K, y=.5 * K, n=(10 * K, 0, 0), h=((-10 + 2 * s) * K, 18 * onda(t, 120) * K, 0), ala=dict(a=(34 + 2 * s) * K, p=.12 * K, y=-6 * K), cola=(-16 * K, 0), mas={'crest': (20 * K, 0, 0)})
+        return Anim(f, 156)
+
+    def A5(self):
+        return self.atusa(100)
+
+    def A6(self):
+        return self.sacude(60)
+
+    def V1(self):       # a toda pastilla: todo en linea recta
+        def f(t):
+            return self.P(alza=-6, y=.7, n=(44, 0, 0), h=(-32, 0, 0), cola=(-8, 5 * onda(t, 8)), cola2=(-4, 0), ala=dict(a=12 + 3 * onda(t, 4)), mas={'crest': (22, 0, 0)})
+        return Anim(f, 8, 0)
+    ATAQUE = Ave.ATAQUE
+
+    def E0(self):       # sacude a la presa contra el suelo (golpes en el 6, 14 y 22)
+        def f(t):
+            K = tramo(t, 0, 3, 26, 34); g = curva((t - 2) % 8.0, (0, 0), (4, 1), (8, 0)) * tramo(t, 1, 2, 24, 26); return self.P(**self.baja(K * (.35 + .6 * g), jaw=6 * K, cola=(30 * (1 - g) * K, 0), mas={'crest': (-30 * K, 0, 0)}))
+        return Anim(f, 34)
+
+
+class PajaroCarpintero(Voladora):
+    tumba = 6
+    bate = 58
+    abajo = dict(alza=-18, n=40, h=10, y=1.0)
+    peina = dict(n=(0, 0, 0), h=(36, 100, 14))
+
+    def A1(self):
+        return self.atusa(100)
+
+    def A2(self):       # cresta arriba y chillido (en el 6 de cada 20)
+        def f(t):
+            K = tramo(t, 0, 5, 58, 66); g = curva(t % 20.0, (2, 0), (6, 1), (12, .5), (20, 0)) * K; return self.P(alza=(8 + 4 * g) * K, h=((-10 - 12 * g) * K, 0, 0), jaw=30 * g, ala=dict(a=8 * K + 10 * g), mas={'crest': (-34 * K, 0, 0)})
+        return Anim(f, 66)
+
+    def A3(self):
+        return self.picotea(80, 8.0)
+
+    def A4(self):
+        return self.estira_ala(70)
+
+    def A5(self):       # a saltitos en el sitio
+        def f(t):
+            K = tramo(t, 0, 4, 56, 62); u = t % 10.0; v = max(0, math.sin(math.pi * u / 10.0)) * K; return self.P(y=-2.4 * v, alza=6 * v, h=(0, 26 * onda(t, 40) * K, 0), ala=dict(a=12 * v), cola=(-10 * v, 0))
+        return Anim(f, 62)
+
+    def _tronco(self, **o):
+        d = dict(alza=38, y=.4, z=-.4, rh=dict(ang=(-74, 40, 0), y=-1.4, z=-.6), lh=dict(ang=(-66, 40, 0), y=-1.4, z=-.6), cola=(-20, 0)); d.update(o); return self.P(**d)
+
+    def V2(self):       # agarrado al tronco: taladra dos rafagas (del 10 al 34 y del 70 al 94) y escucha
+        def f(t):
+            k = tramo(t, 8, 10, 34, 36) + tramo(t, 72, 74, 98, 100); g = (.5 - .5 * math.cos(math.pi * t)) * k; e = tramo(t, 42, 46, 58, 62) + tramo(t, 104, 108, 120, 126)
+            return self._tronco(alza=38 + 6 * g, h=((2 - 14 * g) * k + 2, 34 * e, 22 * e), hd=(0, (1.8 * g - .8) * k), z=-.4 + .5 * g, mas={'crest': (-14 * k, 0, 0)})
+        return Anim(f, 128, 0)
+
+
+class Gaviota(Voladora):
+    tumba = 10
+    bate = 40
+    arriba = 10
+    cuello_v = 30
+    abajo = dict(alza=-22, n=74, h=-14, y=1.0)
+    peina = dict(n=(-8, 44, 0), h=(64, 56, 20))
+
+    def A1(self):
+        return self.atusa(110)
+
+    def A2(self):
+        return self.picotea(90, 12.0)
+
+    def A3(self):       # la gran carcajada: cabeza abajo, y de golpe al cielo
+        def f(t):
+            K = tramo(t, 0, 6, 86, 96); b = curva(t, (0, 0), (10, 1), (20, 1), (28, 0), (96, 0)); a = curva(t, (20, 0), (30, 1), (76, 1), (90, 0)); g = curva(t % 8.0, (0, 0), (3, 1), (8, 0)) * K
+            return self.P(alza=(-8 * b + 6 * a), n=(46 * b - 18 * a - 3 * g * a, 0, 0), h=(-6 * b - 44 * a, 0, 0), jaw=(10 + 26 * g) * (a + .5 * b), ala=dict(a=12 * a + 3 * g), cola=(6 * a, 0))
+        return Anim(f, 96)
+
+    def A4(self):       # baile de la lluvia: pataleo para que salgan las lombrices
+        def f(t):
+            K = tramo(t, 0, 8, 86, 96); a, b = max(0, onda(t, 6)) * K, max(0, onda(t, 6, .5)) * K; return self.P(y=-.2 * K, rol=2.5 * onda(t, 6) * K, n=(20 * K, 0, 0), h=(24 * K, 16 * onda(t, 48) * K, 0), rh=dict(ang=(-24 * a, 40 * a, -16 * a), y=-.8 * a), lh=dict(ang=(-24 * b, 40 * b, -16 * b), y=-.8 * b))
+        return Anim(f, 96)
+
+    def A5(self):
+        return self.sacude(60)
+
+    def A6(self):       # duerme con el pico en la espalda
+        def f(t):
+            w = suave(t, 0, 24); p = max(0, t - 28); return self.acurruca(w, p, n=(-6 * w, 60 * w, 0), h=(16 * w, 104 * w, 0), hd=(0, 0), lh=dict(ang=(-46 * w, 118 * w, 18 * w), y=-.6 * w), x=-.5 * w)
+        return Anim(f, 188, 28)
+
+    def V2(self):       # con la comida robada: cuello encogido y a tragar
+        def f(t):
+            g = curva(t % 24.0, (0, 0), (5, 1), (10, 0), (24, 0)); return self.P(n=(-10 * g, 0, 0), h=(-34 * g, 0, 0), jaw=18 + 12 * g)
+        return Anim(f, 24, 0)
+
+
+class Cuervo(Voladora):
+    tumba = 16
+    bate = 44
+    cuello_v = 24
+    abajo = dict(alza=-22, n=74, h=-14, y=1.0)
+    peina = dict(n=(-4, 44, 0), h=(62, 58, 20))
+
+    def A1(self):
+        return self.atusa(110)
+
+    def A2(self):       # grazna inclinandose (en el 6 de cada 18)
+        def f(t):
+            K = tramo(t, 0, 5, 64, 74); g = curva(t % 18.0, (1, 0), (6, 1), (11, .6), (18, 0)) * K; return self.P(alza=-10 * g, n=(8 * K + 22 * g, 0, 0), h=(-20 * g, 0, 0), jaw=36 * g, ala=dict(a=6 * K + 14 * g), cola=(16 * g, 0))
+        return Anim(f, 74)
+
+    def A3(self):       # ladea la cabeza: ¿y eso que brilla?
+        def f(t):
+            K = tramo(t, 0, 6, 92, 102); l = curva(t, (6, 0), (10, 1), (34, 1), (38, -1), (62, -1), (66, .6), (90, .6), (100, 0)); return self.P(alza=-4 * K, n=(14 * K, 18 * l, 0), h=(6 * K, 16 * l, 34 * l), hd=(0, -.6 * abs(l)))
+        return Anim(f, 102)
+
+    def A4(self):       # brincos de lado
+        def f(t):
+            K = tramo(t, 0, 4, 64, 70); u = t % 12.0; v = max(0, math.sin(math.pi * u / 12.0)) * K; x = 2.2 * math.sin(math.pi * t / 24.0) * K; return self.P(x=x, y=-2.6 * v, rol=8 * onda(t, 24) * v, alza=6 * v, ala=dict(a=26 * v, p=.2 * v), cola=(-8 * v, 0))
+        return Anim(f, 72)
+
+    def A5(self):
+        return self.sacude(60)
+
+    def A6(self):
+        return self.picotea(90, 12.0)
+
+    def E0(self):       # deja el regalo en el suelo y saluda (suelta en el 14)
+        def f(t):
+            k = curva(t, (0, 0), (10, 1), (18, 1), (30, 0), (50, 0)); b = curva(t, (28, 0), (34, 1), (40, 1), (50, 0)); d = self.baja(k); d['jaw'] = 24 * curva(t, (10, 0), (14, 1), (22, 0)); d['ala'] = dict(a=40 * b, p=.2 * b); d['h'] = (d['h'][0] - 14 * b, 0, 10 * b); return self.P(**d)
+        return Anim(f, 50)
+
+
+class ElefanteMarino(Morsa):
+    def _t(self, a=0.0, b=0.0, l=0.0):
+        """La trompa: a levanta, b la punta, l de lado."""
+        return {'trunk': (-a, l, 0), 'trunk_tip': (-b, l * .7, 0)}
+
+    def REPOSO(self):
+        def f(t):
+            s = onda(t, 160); r = onda(t, 53.333); return self.P(y=-.3 * r, rol=1.0 * s, alza=.8 * r, h=(2 * onda(t, 53.333, .2), 9 * onda(t, 160, .2), -2 * s), mas=self._t(3 * r + 14 * tramo(t, 96, 100, 104, 110), 4 * onda(t, 53.333, -.15) + 24 * tramo(t, 97, 101, 105, 112), 5 * s))
+        return Anim(f, 160, 0)
+
+    def alza_(self, K, **o):
+        """Pecho en alto como una torre, apoyado en las aletas."""
+        d = dict(alza=30 * K, y=-3.4 * K, z=2.4 * K, h=(-12 * K, 0, 0), rf=dict(ang=(-14 * K, 0, 0)), lf=dict(ang=(-14 * K, 0, 0))); d.update(o); return d
+
+    def A1(self):       # bramido con la trompa inflada (cada 18)
+        def f(t):
+            K = tramo(t, 0, 6, 68, 80); g = curva(t % 18.0, (1, 0), (5, 1), (11, .8), (16, 0)) * K; v = onda(t, 3) * g
+            return self.P(**self.alza_(.6 * K, h=((-18 - 14 * g + v) * K, 0, 2 * v), jaw=40 * g, mas=self._t(28 * g + 3 * v, 20 * g + 5 * v)))
+        return Anim(f, 80)
+
+    def A4(self):       # se echa arena por encima con una aleta (en el 12 de cada 24)
+        def f(t):
+            K = tramo(t, 0, 10, 98, 112); g = curva(t % 24.0, (4, 0), (9, -.3), (12, 1), (18, .3), (24, 0)) * K; return self.P(rol=-5 * K, h=(4 * K, 12 * K, 6 * K), lf=dict(ang=((20 + 50 * g) * K, 0, 20 * K), ab=(-20 - 50 * g) * K, y=-2.0 * max(0, g)), mas=self._t(6 * K, 0))
+        return Anim(f, 112)
+
+    def E0(self):       # siesta en la playa: se desparrama y ronca por la trompa
+        def f(t):
+            w = suave(t, 0, 30); p = max(0, t - 40); r = onda(p, 80); return self.P(y=(.5 - .5 * r) * w, rol=4 * w, h=((9 + 1.2 * r) * w, 12 * w, 8 * w), hd=(2.4 * w, -.4 * w), mas=self._t((-6 + 6 * r) * w, 10 * max(0, r) * w, 0))
+        a = Anim(f, 200, 40); a.total = 600; return a
+
+    def E1(self):       # pelea: se yergue y se deja caer de pecho (golpes en el 14 y en el 34)
+        def f(t):
+            K = tramo(t, 0, 5, 40, 50); u = (t - 2) % 20.0 if 2 <= t < 42 else 0; a = curva(u, (0, .2), (7, 1), (12, -.5), (16, 0), (20, .2)) * K; l = 14 * (1 if (t - 2) // 20 % 2 == 0 else -1) * tramo(u, 6, 10, 13, 18) * K
+            return self.P(**self.alza_(max(0, a) + .25 * K, z=2.4 * max(0, a) + 4 * min(0, a) * 1.6, h=((-24 * max(0, a) - 34 * min(0, a)) * K, l, l * .8), jaw=34 * K * (.5 + .5 * max(0, a)), mas=self._t(24 * K, 16 * K, l)))
+        return Anim(f, 50)
+
+    def ATAQUE(self):
+        def f(t):
+            c = curva(t, (0, 0), (4, 1), (6, 0)); g = curva(t, (4, 0), (7, 1), (10, .7), (14, 0)); return self.P(**self.alza_(.9 * c, z=2 * c - 3 * g, h=(-24 * c + 22 * g, 0, 0), jaw=34 * c, mas=self._t(20 * c, 10 * c)))
+        return Anim(f, 14)
+
+
+class Beluga(Cetaceo):
+    golpe = .8
+
+    def P(self, m=0.0, **k):
+        """m: cuanto se deforma la frente."""
+        r = Cetaceo.P(self, **k)
+        if m:
+            r[self.b.ruta['melon']] = np.array([0, -.5 * m, -.7 * m, -10 * m * RAD, 0, 0])
+        return r
+
+    def A1(self):
+        return self.planea(150)
+
+    def A2(self):       # canta: la frente bota como un flan
+        def f(t):
+            K = tramo(t, 0, 12, 96, 110); v = onda(t, 6) * K; return self.P(m=v, gui=6 * onda(t, 88) * K, h=(4 * K, 18 * onda(t, 88, -.06) * K, 0), jaw=(8 + 7 * onda(t, 11)) * K, ale=((10 * K, 6 * K), (10 * K, 6 * K)))
+        return Anim(f, 110)
+
+    def A3(self):       # dice que si y dice que no: es la unica que puede
+        def f(t):
+            K = tramo(t, 0, 8, 88, 100); s = tramo(t, 6, 10, 40, 46); n = tramo(t, 48, 52, 84, 90); return self.P(h=(16 * onda(t, 14) * s, 30 * onda(t, 16) * n, 0), jaw=5 * K, ale=((8 * K, 0), (8 * K, 0)))
+        return Anim(f, 100)
+
+    def A4(self):
+        return self.estira(110)
+
+    def A5(self):
+        return self.balancea(140, 40)
+
+    def anillo(self, dur):   # frunce la boca y sopla un aro (en el 16)
+        def f(t):
+            c = curva(t, (0, 0), (10, 1), (15, 1), (18, -.8), (30, 0)); K = tramo(t, 0, 8, dur - 14, dur); return self.P(m=c, alza=(6 + 3 * c) * K, z=(1.0 * c) * K, h=(-8 * c, 0, 0), jaw=curva(t, (12, 0), (16, 20), (22, 4), (30, 0)), ale=((16 * K, -10 * K), (16 * K, -10 * K)), cola=(4 * K, 0))
+        return Anim(f, dur)
+
+    def A6(self):
+        return self.anillo(60)
+
+    def E0(self):
+        return self.salto(40, 40)
+
+
+class TiburonMartillo(Cetaceo):
+    def P(self, fl=0.0, **k):
+        """fl: giro lateral de la aleta de la cola."""
+        m = dict(k.pop('mas', None) or {}); r = Cetaceo.P(self, mas=m, **k); r[self.b.ruta['tail_fin']] = np.array([0, 0, 0, 0, fl * RAD, 0]); return r
+
+    def _onda(self, t, per, g, K=1.0):
+        s = lambda a: onda(t, per, a) * K; return dict(gui=4 * g * s(.3), h=(0, -6 * g * s(.42), 0), cola=(0, 11 * g * s(0)), cola2=(0, 15 * g * s(-.15)), fl=20 * g * s(-.3))
+
+    def REPOSO(self):
+        def f(t):
+            return self.P(y=.3 * onda(t, 80), ale=((4 * onda(t, 80), 0), (4 * onda(t, 80), 0)), **self._onda(t, 80, .7))
+        return Anim(f, 160, 0)
+
+    def NADAR(self):
+        def f(t):
+            return self.P(rol=2 * onda(t, 40, .2), ale=((3 * onda(t, 40), 0), (-3 * onda(t, 40), 0)), **self._onda(t, 40, 1.2))
+        return Anim(f, 40, 0)
+
+    def ATAQUE(self):
+        def f(t):
+            c = curva(t, (0, 0), (3, 1), (5, 0)); g = curva(t, (3, 0), (6, 1), (9, .8), (14, 0)); s = onda(t, 5) * tramo(t, 5, 6, 10, 13); return self.P(z=1.5 * c - 4 * g, alza=4 * c - 5 * g, gui=6 * s, h=(-14 * c, 26 * s, 0), jaw=curva(t, (1, 0), (4, 44), (6, 6), (10, 12), (14, 0)), cola=(0, -14 * s), cola2=(0, -18 * s), fl=-20 * s, ale=((16 * g, -12 * g), (16 * g, -12 * g)))
+        return Anim(f, 14)
+
+    def A1(self):
+        return self.planea(150)
+
+    def A2(self):       # detector de metales: barre el fondo con el martillo
+        def f(t):
+            K = tramo(t, 0, 16, 134, 150); s = onda(t, 36) * K; return self.P(alza=-12 * K, y=1.0 * K, gui=6 * s, h=(10 * K, 30 * s, 6 * s), cola=(8 * K, -10 * s), cola2=(4 * K, -12 * s), fl=-14 * onda(t, 36, -.2) * K, ale=((14 * K, 0), (14 * K, 0)))
+        return Anim(f, 150)
+
+    def A3(self):       # nada de lado, como hacen de verdad
+        def f(t):
+            K = tramo(t, 0, 24, 116, 140); return self.P(rol=64 * K, ale=((20 * K, 0), (-10 * K, 0)), **self._onda(t, 40, 1.0))
+        return Anim(f, 140)
+
+    def A4(self):
+        def f(t):
+            k = curva(t, (0, 0), (16, .6), (30, 1), (46, 1), (56, .1), (66, 0)); return self.P(h=(-16 * k, 0, 0), jaw=46 * k, alza=5 * k, ale=((-10 * k, -14 * k), (-10 * k, -14 * k)), **{a: v for a, v in self._onda(t, 66, .6).items() if a != 'h'})
+        return Anim(f, 66)
+
+    def A5(self):
+        return self.balancea(140, 26)
+
+
+class CangrejoErmitano(Cangrejo):
+    def adorno(self, t, k=1.0):
+        m = Cangrejo.adorno(self, t, k); m.update({'right_antenna': (8 * onda(t, 40), 8 * onda(t, 53.333), 0), 'left_antenna': (8 * onda(t, 40, .4), -8 * onda(t, 53.333, .3), 0)}); return m
+
+    def dentro(self, K, t=0.0):
+        """K=1: metido en casa, con la pinza grande de puerta."""
+        p = {n: ('ang', 0, 0, 0) for n in ()}; p = {n: (-.62 * (abs(z['f'][0]) - abs(z['h'][0])) * K, -1.2 * K, -.75 * z['f'][2] * K) for n, z in self.zancas.items()}
+        m = {'right_eye': (0, 2.6 * K, 1.4 * K, 40 * K, 0, 0), 'left_eye': (0, 2.6 * K, 1.4 * K, 40 * K, 0, 0), 'right_antenna': (0, .6 * K, 1.6 * K, 30 * K, 0, 0), 'left_antenna': (0, .6 * K, 1.6 * K, 30 * K, 0, 0)}
+        b = self.brazos((-30 * K, -6 * K, 24 * K), (-34 * K, -10 * K, 22 * K), True); b['right_claw'] = (.9 * K, .2 * K, 2.6 * K) + b['right_claw']; b['left_claw'] = (-.9 * K, -1.2 * K, 2.2 * K) + b['left_claw']; m.update(b); m['shell'] = (0, .9 * K, -2.4 * K, -8 * K, 0, 0); return dict(y=1.1 * K, pies=p, mas=m)
+
+    def V1(self):
+        def f(t):
+            d = self.dentro(1); a = .9 * tramo(t % 160, 90, 96, 116, 122); d['mas']['right_eye'] = (0, 2.6 - 1.6 * a, 1.4 - .8 * a, 40 - 34 * a, 0, 0); return self.P(**d)
+        return Anim(f, 160, 0)
+
+    def A5(self):       # se mete en casa un momento y se asoma
+        def f(t):
+            return self.P(**self.dentro(curva(t, (0, 0), (8, 1), (62, 1), (78, .35), (92, .35), (108, 0)), t))
+        return Anim(f, 110)
+
+    def E0(self):       # mudanza: suelta la concha, se escurre fuera y se mete en la otra (cambio en el 30)
+        def f(t):
+            K = curva(t, (0, 0), (14, 1), (26, 1), (30, 1), (46, 0), (60, 0)); w = onda(t, 6) * tramo(t, 4, 8, 48, 56); m = self.adorno(t); m['shell'] = (0, 1.5 * K, 6.5 * K, -12 * K, 8 * w, 0); return self.P(z=-1.2 * K, rol=4 * w, gui=8 * w, mas=m)
+        return Anim(f, 60)
+
+
 ANIMALES = {'leon': Leon, 'tigre': Tigre, 'leopardo_nieves': LeopardoNieves, 'lobo_iberico': LoboIberico, 'oso_pardo': OsoPardo, 'ciervo': Ciervo,
             'elefante': Elefante, 'jirafa': Jirafa, 'cebra': Cebra, 'panda_rojo': PandaRojo,
             'guepardo': Guepardo, 'jaguar': Jaguar, 'lince': Lince, 'oso_polar': OsoPolar, 'lobo_artico': LoboArtico, 'reno': Reno, 'alce': Alce,
             'rinoceronte': Rinoceronte, 'hipopotamo': Hipopotamo, 'mapache': Mapache, 'jabali': Jabali, 'bisonte': Bisonte, 'hiena': Hiena, 'leopardo': Leopardo, 'puma': Puma, 'oso_negro': OsoNegro,
             'capibara': Capibara, 'castor': Castor, 'nutria': Nutria, 'koala': Koala, 'tejon': Tejon, 'lobo_crin': LoboCrin, 'nu': Nu, 'bufalo': Bufalo, 'gacela': Gacela, 'tapir': Tapir,
             'okapi': Okapi, 'mofeta': Mofeta, 'suricata': Suricata, 'gorila': Gorila,
-            'orangutan': Orangutan, 'chimpance': Chimpance, 'gibon': Gibon, 'mandril': Mandril, 'lemur': Lemur, 'cabra_montes': CabraMontes, 'yak': Yak, 'caracal': Caracal, 'serval': Serval, 'fenec': Fenec, 'perro_salvaje': PerroSalvaje, 'coati': Coati, 'huron': Huron, 'tejon_miel': TejonMiel, 'demonio_tasmania': DemonioTasmania, 'wombat': Wombat, 'marmota': Marmota, 'liebre_artica': LiebreArtica, 'ardilla': Ardilla, 'numbat': Numbat, 'perezoso': Perezoso, 'oso_hormiguero': OsoHormiguero, 'pangolin': Pangolin, 'puercoespin': Puercoespin, 'equidna': Equidna, 'ornitorrinco': Ornitorrinco, 'cerdo_hormiguero': CerdoHormiguero, 'rata_monte': RataMonte, 'rata_topo_desnuda': RataTopoDesnuda, 'topo_nariz_estrellada': TopoNariz, 'tortuga_gigante': TortugaGigante, 'komodo': Komodo, 'cocodrilo': Cocodrilo, 'camaleon': Camaleon, 'iguana_marina': IguanaMarina, 'varano_roca': VaranoRoca, 'monstruo_gila': Lagarto, 'chuckwalla': Chuckwalla, 'geco_leopardo': GecoLeopardo, 'geco_tokay': GecoTokay, 'geco_cueva': GecoCueva, 'salamandra_china': SalamandraChina, 'salamandra_cueva': GecoCueva, 'olm': Olm, 'sapo_partero': SapoPartero, 'rana_cueva': RanaCueva, 'musarana_cueva': RataMonte, 'foca': Foca, 'leon_marino': LeonMarino, 'morsa': Morsa, 'flamenco': Flamenco, 'avestruz': Avestruz, 'kiwi': Kiwi, 'casuario': Casuario, 'pavo_real': PavoReal, 'pinguino': Pinguino, 'pinguino_macaroni': PinguinoMacaroni, 'cisne': Cisne, 'ciguena': Ciguena, 'pelicano': Pelicano, 'aguila': Aguila, 'condor': Condor, 'tucan': Tucan, 'buho': Buho, 'frailecillo': Frailecillo, 'colibri': Colibri, 'martin_pescador': MartinPescador, 'salangana': Salangana, 'guacharo': Guacharo, 'murcielago_orejudo': Murcielago, 'murcielago_pescador': Murcielago, 'murcielago_vampiro': Murcielago, 'murcielago_herradura': Murcielago, 'orca': Orca, 'ballena': Ballena, 'narval': Narval, 'manati': Manati, 'serpiente': Serpiente, 'anaconda': Anaconda, 'cobra': Cobra, 'erizo': Erizo, 'cecilia': Cecilia, 'culebra_cuevas': CulebraCuevas, 'ciempies_gigante': CiempiesGigante, 'escorpion': Escorpion, 'cangrejo': Cangrejo, 'grillo_cueva': GrilloCueva, 'arana_ciega': AranaCiega, 'calamar_gigante': CalamarGigante, 'pulpo': Pulpo, 'medusa': Medusa, 'buey_almizclero': BueyAlmizclero, 'facoquero': Facoquero, 'gloton': Gloton, 'manul': Manul, 'gineta': Gineta, 'orix': Orix, 'tarsio': Tarsio, 'lagarto_gorguera': LagartoGorguera, 'dragon_barbudo': DragonBarbudo, 'tortuga_caiman': TortugaCaiman}
+            'orangutan': Orangutan, 'chimpance': Chimpance, 'gibon': Gibon, 'mandril': Mandril, 'lemur': Lemur, 'cabra_montes': CabraMontes, 'yak': Yak, 'caracal': Caracal, 'serval': Serval, 'fenec': Fenec, 'perro_salvaje': PerroSalvaje, 'coati': Coati, 'huron': Huron, 'tejon_miel': TejonMiel, 'demonio_tasmania': DemonioTasmania, 'wombat': Wombat, 'marmota': Marmota, 'liebre_artica': LiebreArtica, 'ardilla': Ardilla, 'numbat': Numbat, 'perezoso': Perezoso, 'oso_hormiguero': OsoHormiguero, 'pangolin': Pangolin, 'puercoespin': Puercoespin, 'equidna': Equidna, 'ornitorrinco': Ornitorrinco, 'cerdo_hormiguero': CerdoHormiguero, 'rata_monte': RataMonte, 'rata_topo_desnuda': RataTopoDesnuda, 'topo_nariz_estrellada': TopoNariz, 'tortuga_gigante': TortugaGigante, 'komodo': Komodo, 'cocodrilo': Cocodrilo, 'camaleon': Camaleon, 'iguana_marina': IguanaMarina, 'varano_roca': VaranoRoca, 'monstruo_gila': Lagarto, 'chuckwalla': Chuckwalla, 'geco_leopardo': GecoLeopardo, 'geco_tokay': GecoTokay, 'geco_cueva': GecoCueva, 'salamandra_china': SalamandraChina, 'salamandra_cueva': GecoCueva, 'olm': Olm, 'sapo_partero': SapoPartero, 'rana_cueva': RanaCueva, 'musarana_cueva': RataMonte, 'foca': Foca, 'leon_marino': LeonMarino, 'morsa': Morsa, 'flamenco': Flamenco, 'avestruz': Avestruz, 'kiwi': Kiwi, 'casuario': Casuario, 'pavo_real': PavoReal, 'pinguino': Pinguino, 'pinguino_macaroni': PinguinoMacaroni, 'cisne': Cisne, 'ciguena': Ciguena, 'pelicano': Pelicano, 'aguila': Aguila, 'condor': Condor, 'tucan': Tucan, 'buho': Buho, 'frailecillo': Frailecillo, 'colibri': Colibri, 'martin_pescador': MartinPescador, 'salangana': Salangana, 'guacharo': Guacharo, 'murcielago_orejudo': Murcielago, 'murcielago_pescador': Murcielago, 'murcielago_vampiro': Murcielago, 'murcielago_herradura': Murcielago, 'orca': Orca, 'ballena': Ballena, 'narval': Narval, 'manati': Manati, 'serpiente': Serpiente, 'anaconda': Anaconda, 'cobra': Cobra, 'erizo': Erizo, 'cecilia': Cecilia, 'culebra_cuevas': CulebraCuevas, 'ciempies_gigante': CiempiesGigante, 'escorpion': Escorpion, 'cangrejo': Cangrejo, 'grillo_cueva': GrilloCueva, 'arana_ciega': AranaCiega, 'calamar_gigante': CalamarGigante, 'pulpo': Pulpo, 'medusa': Medusa, 'buey_almizclero': BueyAlmizclero, 'facoquero': Facoquero, 'gloton': Gloton, 'manul': Manul, 'gineta': Gineta, 'orix': Orix, 'tarsio': Tarsio, 'lagarto_gorguera': LagartoGorguera, 'dragon_barbudo': DragonBarbudo, 'tortuga_caiman': TortugaCaiman, 'picozapato': Picozapato, 'secretario': Secretario, 'correcaminos': Correcaminos, 'pajaro_carpintero': PajaroCarpintero, 'gaviota': Gaviota, 'cuervo': Cuervo, 'elefante_marino': ElefanteMarino, 'beluga': Beluga, 'tiburon_martillo': TiburonMartillo, 'cangrejo_ermitano': CangrejoErmitano}
