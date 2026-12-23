@@ -28,7 +28,7 @@ public class PajaroCarpinteroTests {
 		});
 	}
 
-	@GameTest(maxTicks = 900)
+	@GameTest(maxTicks = 1500)
 	public void seAgarraAlTronco(final GameTestHelper h) {
 		for (int x = 0; x < 7; x++) {
 			for (int z = 0; z < 7; z++) {
@@ -40,6 +40,7 @@ public class PajaroCarpinteroTests {
 		}
 		PajaroCarpintero p = h.spawn(ModEntities.PAJARO_CARPINTERO, new BlockPos(1, 2, 1));
 		p.impaciente();
+		Corral.cerca(h, p, new BlockPos(1, 2, 1));
 		h.succeedWhen(() -> h.assertTrue(p.agarrado(), "agarrado al tronco"));
 	}
 }

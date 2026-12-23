@@ -40,6 +40,7 @@ public class FosaTests {
 		}
 		Fosa p = h.spawn(ModEntities.FOSA, new BlockPos(1, 2, 1));
 		p.impaciente();
+		Corral.cerca(h, p, new BlockPos(1, 2, 1));
 		h.succeedWhen(() -> h.assertTrue(p.agarrado() && p.bajando(), "agarrado al tronco"));
 	}
 

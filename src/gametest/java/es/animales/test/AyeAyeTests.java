@@ -40,6 +40,7 @@ public class AyeAyeTests {
 		}
 		AyeAye p = h.spawn(ModEntities.AYE_AYE, new BlockPos(1, 2, 1));
 		p.impaciente();
+		Corral.cerca(h, p, new BlockPos(1, 2, 1));
 		h.succeedWhen(() -> h.assertTrue(p.agarrado(), "agarrado al tronco"));
 	}
 }

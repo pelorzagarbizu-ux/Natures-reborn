@@ -42,6 +42,7 @@ public class BinturongTests {
 		}
 		Binturong b = h.spawn(ModEntities.BINTURONG, new BlockPos(3, 2, 3));
 		b.impaciente();
+		Corral.cerca(h, b, new BlockPos(3, 2, 3));
 		h.succeedWhen(() -> h.assertTrue(b.colgado(), "colgado de la rama"));
 	}
 

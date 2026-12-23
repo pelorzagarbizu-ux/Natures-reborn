@@ -41,6 +41,7 @@ public class MariposaTests {
 		}
 		Mariposa m = h.spawn(ModEntities.MARIPOSA, new BlockPos(1, 3, 1));
 		m.impaciente();
+		Corral.cerca(h, m, new BlockPos(1, 3, 1));
 		h.succeedWhen(() -> h.assertTrue(m.posado(), "posada en una flor"));
 	}
 }
