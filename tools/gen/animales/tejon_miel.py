@@ -1,139 +1,37 @@
-"""Tejón melero o ratel (Mellivora capensis): cuerpo largo y bajo, muy musculoso, negro por debajo y en las patas con un
-manto gris plateado que va de la frente a la cola, piel gruesa y suelta, cabeza plana y pequeña, orejas casi invisibles, ojos
-diminutos y feroces, cola corta y uñas largas y pálidas en las patas delanteras. Variantes: gris plateado, blanco crema, ocre
-del Cabo y melánico (raro)."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, mezcla, oscurecer, aclarar
+"""Tejón de la miel: negro por abajo, manto plateado por arriba y uñas de excavadora."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(NEGRO='1a1818', NEGRO2='262424', MANTO='d0ccc4', MANTO2='b8b4ac', NARIZ='0c0a0a', OJO='0a0808', IRIS='8a5a2a', UNA='d0c8b6')
-TIPOS = [None,
-         dict(MANTO='ece8e0', MANTO2='d4d0c6'),
-         dict(MANTO='c8b48a', MANTO2='ac9870', NEGRO='2a2220', NEGRO2='382e2a', IRIS='7a4a20'),
-         dict(MANTO='2e2a28', MANTO2='3e3836', NEGRO='141212', NEGRO2='1e1c1c', UNA='a89c88')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def negro(p, cara, r):
-    pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.08, densidad=0.3)
-
-
-def manto(p, cara, r):
-    """Manto claro: el borde inferior se deshace en pelo negro (límite irregular entre manto y costados)."""
-    u, v, w, h = r
-    pelaje(p, r, cara, MANTO, MANTO2, mechon=0.1, densidad=0.35)
-    if cara in ('lado_a', 'lado_b', 'frente', 'detras'):
-        for x in range(u, u + w):
-            if p.rng.random() < 0.6:
-                p.put(x, v + h - 1, mezcla(MANTO, NEGRO, 0.6))
-
-
-def cuerpo_l(p, cara, r):
-    u, v, w, h = r
-    if cara == 'arriba':
-        pelaje(p, r, cara, MANTO, MANTO2, mechon=0.1, densidad=0.35)
-    elif cara == 'abajo':
-        pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.05)
-    else:
-        pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.08, densidad=0.3)
-        for x in range(u, u + w):                       # el manto baja un poco por el costado
-            p.put(x, v, MANTO if p.rng.random() < 0.9 else mezcla(MANTO, NEGRO, 0.5))
-            p.put(x, v + 1, MANTO if p.rng.random() < 0.8 else mezcla(MANTO, NEGRO, 0.5))
-            if p.rng.random() < 0.55:
-                p.put(x, v + 2, mezcla(MANTO, NEGRO, 0.5))
-
-
-def craneo(p, cara, r):
-    u, v, w, h = r
-    if cara == 'arriba':
-        pelaje(p, r, cara, MANTO, MANTO2, mechon=0.08, densidad=0.3)
-        return
-    pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.06)
-    if cara in ('frente', 'lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v, MANTO if p.rng.random() < 0.85 else mezcla(MANTO, NEGRO, 0.5))       # el manto baja a la frente
-    if cara == 'frente':
-        for x0, x1 in ((u, u + 1), (u + w - 1, u + w - 2)):
-            p.put(x0, v + 2, oscurecer(NEGRO, 0.4)); p.put(x1, v + 2, IRIS)
-            p.put(x1, v + 1, mezcla(IRIS, hx('ffffff'), 0.5))
-    elif cara in ('lado_a', 'lado_b'):
-        xf = u + w - 1 if cara == 'lado_a' else u
-        d = -1 if cara == 'lado_a' else 1
-        p.put(xf + d, v + 2, IRIS); p.put(xf + d * 2, v + 2, OJO)
-        p.put(xf + d, v + 1, mezcla(IRIS, hx('ffffff'), 0.5))
-
-
-def hocico(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.04)
-    if cara == 'frente':
-        for x in range(u, u + w):
-            p.put(x, v, NARIZ)
-        p.put(u + w // 2, v + 1, oscurecer(NEGRO, 0.3))
-
-
-def oreja(p, cara, r):
-    pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.04)
-
-
-def pata(p, cara, r):
-    pelaje(p, r, cara, NEGRO, NEGRO2, mechon=0.06)
-
-
-def una(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, UNA if (x + y) % 2 else mezcla(UNA, hx('ffffff'), 0.2))
-
-
-def cola(p, cara, r):
-    u, v, w, h = r
-    if cara == 'arriba':
-        pelaje(p, r, cara, MANTO, MANTO2, mechon=0.1)
-    else:
-        pelaje(p, r, cara, mezcla(NEGRO, MANTO, 0.15), NEGRO2, mechon=0.1, densidad=0.4)
+REDONDEAR = False
+BASE = dict(negro='1e1b1b', negro_cl='302c2c', manto='cac6be', manto_os='a29e96', borde='f2f0ea', nariz='0c0a0a', ojo='8a5a2a', linea='060404', garra='d0c8b6')
+TIPOS = [{}, dict(manto='ece8e0', manto_os='cfcabf', borde='ffffff'), dict(manto='c8b48a', manto_os='a08c62', borde='e8dcb8', negro='2c2320', negro_cl='403530'),
+         dict(manto='3a3533', manto_os='2a2625', borde='4a4441', negro='171414', negro_cl='242020', garra='a89c88')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 18, 0), cajas=[
-        C((-3.5, -3, -7), (7, 6, 5), cuerpo_l, clave='pecho'),
-        C((-3.2, -3, -2), (6, 5, 5), cuerpo_l, clave='cintura'),
-        C((-3.5, -3, 3), (7, 6, 5), cuerpo_l, clave='grupa'),
-        C((-3, 2.5, -6), (6, 1, 12), negro, clave='panza'),
-    ], hijos=[
-        P('tail', (0, -2, 8), (35, 0, 0), cajas=[C((-1, 0, -1), (2, 4, 2), cola, clave='cola')]),
-    ])
-    cabeza = P('head', (0, 17.5, -7), cajas=[
-        C((-2.5, -2.5, -4), (5, 4, 4), craneo, clave='craneo'),
-        C((-1.5, -0.5, -6), (3, 2, 2), hocico, clave='hocico'),
-        C((-2.5, -2, -0.5), (5, 4, 3), negro, clave='nuca'),
-        C((-3, -2.5, -2.5), (1, 1, 1), oreja, clave='oreja'), C((2, -2.5, -2.5), (1, 1, 1), oreja, clave='oreja'),
-    ])
-    delantera = lambda n, x: P(n, (x, 20, -5), cajas=[
-        C((-2, -1.5, -2), (4, 3, 4), pata, clave='brazo'),
-        C((-1.5, 1.5, -2), (3, 2, 3), pata, clave='mano'),
-        C((-1.5, 3, -3.5), (1, 1, 2), una, clave='garra'), C((-0.5, 3, -3.5), (1, 1, 2), una, clave='garra'), C((0.5, 3, -3.5), (1, 1, 2), una, clave='garra'),
-    ])
-    trasera = lambda n, x: P(n, (x, 20.5, 5), cajas=[
-        C((-1.5, -1.5, -2), (3, 3, 4), pata, clave='muslo'),
-        C((-1.5, 1.5, -2), (3, 2, 3), pata, clave='pie'),
-        C((-1, 3, -3), (2, 1, 1), una, clave='garra'),
-    ])
-    return P('root', hijos=[cuerpo, cabeza, delantera('right_front_leg', -3.2), delantera('left_front_leg', 3.2),
-                            trasera('right_hind_leg', -3), trasera('left_hind_leg', 3)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def pelaje(q):
+        V, L, S = desplegar(q); lim = 17.2 + .7 * ruido(L * .7, S * 3, 0 * V, 3)
+        r = mez(c['negro'], c['negro_cl'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 6) > .78) * .7)
+        m = mez(c['manto_os'], c['manto'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 9) > .4) * .8)
+        if q.pieza != 'body':
+            return r
+        r = mez(r, m, (V < lim) * 1.0)
+        return mez(r, c['borde'], ((V >= lim - .5) & (V < lim + .1)) * .9)
+
+    def rostro(q):
+        r = mez(c['negro'], c['negro_cl'], (_h(q.i, q.j // 3, 0 * q.i, 6) > .8) * .6)
+        r = mez(r, c['manto'], ((q.cara == 'arriba') | (q.y < -1.7)) * 1.0)
+        return mez(r, c['borde'], ((q.cara != 'arriba') & (q.y >= -1.7) & (q.y < -1.2)) * .9)
+    pc, R, N = capa(pelaje, .11, dientes=.3), capa(rostro, .05), capa(lambda q: mez(c['negro'], c['negro_cl'], (_h(q.i, q.j // 3, 0 * q.i, 6) > .78) * .7), .09)
+    cuerpo = P('body', (0, 18, 0), cajas=[BC(0, -3, -6.5, 6.25, 5.75, 6.75, pc), BC(0, -3.25, 0, 6.75, 6.25, 7, pc)], hijos=[
+        P('tail', (0, -2, 6.75), (38, 0, 0), cajas=[BC(0, -1, -.25, 2.1, 2.1, 3, capa(c['manto_os'], .13, dientes=.4))], hijos=[P('tail_tip', (0, 0, 2.5), (8, 0, 0), cajas=[BC(0, -.9, -.25, 1.9, 1.9, 3, capa(c['negro'], .16, dientes=.4))])])])
+    cabeza = P('head', (0, 17, -6), cajas=[BC(0, -2.6, -4, 5.25, 4.75, 4.5, con_ojos(R, 'chico', t['ojo'], t['linea'], 1, 3)), BC(0, -.4, -6, 3.25, 2.5, 2.5, hocico(c['negro_cl'], c['nariz'], c['linea'], 1, .75, False)),
+                                           BC(-2.8, -.75, -1.75, .5, 1.25, 1.25, N), BC(2.8, -.75, -1.75, .5, 1.25, 1.25, N)],
+               hijos=[P('jaw', (0, 1.75, -3.25), cajas=[BC(0, .4, -2.4, 2.75, 1, 3, boca(c['negro']))])])
+    del_ = lambda n, x: P(n, (x, 19.5, -4), cajas=[BC(0, -1.75, -1.25, 2.6, 3.5, 2.75, N), BC(0, 1.5, -1, 2.1, 2, 2.1, N), pie(4.5, 2.6, 3.4, -2.25, 1.25, c['negro'], c['negro'] * .5, 3, c['garra'])])
+    tras = lambda n, x: P(n, (x, 19.5, 4.5), cajas=[BC(0, -2, -1.75, 2.8, 3.9, 3.5, N), BC(0, 1.5, -.9, 2.1, 2, 2.1, N), pie(4.5, 2.4, 3.25, -1.75, 1.25, c['negro'], c['negro'] * .5, 3, c['garra'])])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 2.3, 2.3))

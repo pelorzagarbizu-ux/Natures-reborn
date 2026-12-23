@@ -129,7 +129,7 @@ public class Orangutan extends AnimalBase {
 	@Override
 	protected float objetivoValor(final int i) {
 		return switch (i) {
-			case 1 -> this.level().isRainingAt(this.blockPosition().above()) ? 1.0F : 0.0F;
+			case 1 -> this.getDeltaMovement().horizontalDistanceSqr() < 0.001 && this.level().isRainingAt(this.blockPosition().above()) ? 1.0F : 0.0F;
 			case 2 -> this.onClimbable() && !this.onGround() ? 1.0F : 0.0F;
 			default -> 0.0F;
 		};

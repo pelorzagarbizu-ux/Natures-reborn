@@ -1,157 +1,36 @@
-"""Fénec (Vulpes zerda): el zorro más pequeño, pelaje crema arena, orejas gigantes con el interior rosado y franja de pelo,
-ojos enormes y oscuros, hocico fino con nariz negra, patas finas con pies peludos y una cola tupida con la punta negra.
-Variantes: arena clara, dorado rojizo, blanco pálido y tostado oscuro (raro)."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, mezcla, oscurecer, aclarar
+"""Fénec: zorrito de arena con dos orejas como velas, ojos negros y cola de punta oscura."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(ARENA='e8cc9c', ARENA_OS='d0aa72', ARENA_CL='f4e2bc', BLANCO='fbf4e8', NEGRO='1a1410', NARIZ='141010', ROSA='eab4a4', OJO='1a120c', PUNTA='2a1e16')
-TIPOS = [None,
-         dict(ARENA='dcae72', ARENA_OS='bc8a4e', ARENA_CL='ecc890', BLANCO='f6e8d0', ROSA='e4a090', PUNTA='3a2418'),
-         dict(ARENA='f2e8d6', ARENA_OS='dccdb2', ARENA_CL='faf4e8', BLANCO='fffaf0', ROSA='f0c4bc', PUNTA='4a3a30'),
-         dict(ARENA='b08a5c', ARENA_OS='8c6a40', ARENA_CL='c8a478', BLANCO='e4d4b8', ROSA='cc8c7c', PUNTA='1a1008')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def cuerpo_l(p, cara, r):
-    u, v, w, h = r
-    if cara == 'arriba':
-        pelaje(p, r, cara, ARENA_OS, ARENA, mechon=0.08, densidad=0.3)
-    elif cara == 'abajo':
-        pelaje(p, r, cara, BLANCO, ARENA_CL, mechon=0.05)
-    else:
-        pelaje(p, r, cara, ARENA, mezcla(ARENA, ARENA_CL, 0.5), mechon=0.08, densidad=0.3)
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(ARENA_CL, BLANCO, 0.6))
-
-
-def pecho_l(p, cara, r):
-    pelaje(p, r, cara, BLANCO, ARENA_CL, mechon=0.06)
-
-
-def craneo(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, ARENA if cara != 'arriba' else ARENA_OS, ARENA_CL, mechon=0.06)
-    if cara == 'frente':
-        for x0, x1 in ((u, u + 1), (u + w - 2, u + w - 1)):       # ojos enormes: 2x2 oscuros con un brillo
-            for y in (v + 1, v + 2):
-                p.put(x0, y, OJO); p.put(x1, y, OJO)
-        p.put(u, v + 1, BLANCO) if False else None
-        p.put(u + 1, v + 1, mezcla(OJO, BLANCO, 0.55)); p.put(u + w - 2, v + 1, mezcla(OJO, BLANCO, 0.55))   # brillo
-        p.put(u + 2, v + 3, ARENA_OS)                                  # mancha de la trufa
-        p.put(u + 1, v + 3, NEGRO); p.put(u + w - 2, v + 3, NEGRO)    # lagrimal oscuro
-    elif cara in ('lado_a', 'lado_b'):
-        xf = u + w - 1 if cara == 'lado_a' else u
-        d = -1 if cara == 'lado_a' else 1
-        for k in (0, 1):
-            for y in (v + 1, v + 2):
-                p.put(xf + d * k, y, OJO)
-        p.put(xf + d, v + 1, mezcla(OJO, BLANCO, 0.55))
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, BLANCO)
-
-
-def hocico(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, mezcla(ARENA_CL, BLANCO, 0.5), BLANCO, mechon=0.03)
-    if cara == 'frente':
-        for x in range(u, u + w):
-            p.put(x, v, NARIZ)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, BLANCO)
-
-
-def mejilla(p, cara, r):
-    pelaje(p, r, cara, mezcla(ARENA_CL, BLANCO, 0.6), BLANCO, mechon=0.08)
-
-
-def oreja(p, cara, r):
-    u, v, w, h = r
-    if cara == 'frente':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                borde = x in (u, u + w - 1) or y == v
-                p.put(x, y, mezcla(BLANCO, ARENA_CL, 0.4) if borde else (ROSA if p.rng.random() > 0.12 else mezcla(ROSA, BLANCO, 0.4)))
-    else:
-        pelaje(p, r, cara, ARENA, ARENA_OS, mechon=0.08)
-        if cara in ('detras', 'arriba', 'lado_a', 'lado_b'):
-            for x in range(u, u + w):
-                p.put(x, v, mezcla(ARENA_OS, NEGRO, 0.2))       # punta algo más oscura
-
-
-def muslo(p, cara, r):
-    pelaje(p, r, cara, ARENA, mezcla(ARENA, ARENA_CL, 0.5), mechon=0.08, densidad=0.3)
-
-
-def pata(p, cara, r):
-    pelaje(p, r, cara, mezcla(ARENA, ARENA_CL, 0.6), ARENA_CL, mechon=0.05)
-
-
-def pie(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, ARENA_CL, mezcla(ARENA_CL, BLANCO, 0.5), mechon=0.12, densidad=0.45)    # pies peludos
-    if cara == 'frente':
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(ARENA, NEGRO, 0.25))
-
-
-def cola(parte):
-    def f(p, cara, r):
-        u, v, w, h = r
-        pelaje(p, r, cara, ARENA if parte == 'base' else mezcla(ARENA, ARENA_OS, 0.5), mezcla(ARENA, ARENA_CL, 0.5), mechon=0.1, densidad=0.45)
-        if cara == 'abajo':
-            pelaje(p, r, cara, ARENA_CL, BLANCO, mechon=0.06)
-        if parte == 'punta' and cara != 'arriba':
-            for x in range(u, u + w):
-                for y in range(v + h // 2, v + h):
-                    p.put(x, y, PUNTA if p.rng.random() > 0.1 else oscurecer(PUNTA, 0.2))
-    return f
+REDONDEAR = False
+BASE = dict(piel='e8cc9c', lomo='d0aa72', claro='f4e2bc', blanco='fbf4e8', nariz='141010', rosa='eab4a4', ojo='3a2010', linea='241812', punta='2a1e16', garra='a88a60')
+TIPOS = [{}, dict(piel='dcae72', lomo='bc8a4e', claro='ecc890', blanco='f6e8d0', rosa='e4a090', punta='3a2418'), dict(piel='f2e8d6', lomo='dccdb2', claro='faf4e8', blanco='fffaf0', rosa='f0c4bc', punta='4a3a30'),
+         dict(piel='b08a5c', lomo='8c6a40', claro='c8a478', blanco='e4d4b8', rosa='cc8c7c', punta='1a1008')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 16.5, 0), cajas=[
-        C((-2, -2, -4), (4, 4, 6), cuerpo_l, clave='tronco'),
-        C((-2, -1.8, 2), (4, 4, 2), cuerpo_l, clave='grupa'),
-        C((-1.5, 1.5, -4.5), (3, 1, 3), pecho_l, clave='pechera'),
-        C((-2.5, -0.5, 1.5), (1, 3, 3), muslo, clave='anca'), C((1.5, -0.5, 1.5), (1, 3, 3), muslo, clave='anca'),
-    ], hijos=[
-        P('tail', (0, -1, 4), (35, 0, 0), cajas=[C((-1.5, 0, -1.5), (3, 4, 3), cola('base'), clave='cola1')], hijos=[
-            P('tail_tip', (0, 3.5, 0), (15, 0, 0), cajas=[C((-1.5, 0, -1.5), (3, 4, 3), cola('punta'), clave='cola2')])]),
-    ])
-    cabeza = P('head', (0, 14.5, -4), cajas=[
-        C((-2.5, -2.5, -3.5), (5, 4, 4), craneo, clave='craneo'),
-        C((-3, -1, -3), (1, 3, 3), mejilla, clave='mejilla'), C((2, -1, -3), (1, 3, 3), mejilla, clave='mejilla'),
-        C((-1, 0, -5.5), (2, 1, 2), hocico, clave='hocico'),
-        C((-0.5, -0.2, -5.8), (1, 1, 1), color(NARIZ), clave='trufa'),
-        C((-1.5, -1.5, 0), (3, 3, 2), mejilla, clave='nuca'),
-    ], hijos=[
-        P('jaw', (0, 1.2, -3), cajas=[C((-1, 0, -2.5), (2, 1, 2), liso(BLANCO), clave='mandibula')]),
-        P('right_ear', (-1.8, -2.4, -1), (0, 0, -26), cajas=[C((-2, -6, -0.5), (4, 6, 1), oreja, clave='oreja')]),
-        P('left_ear', (1.8, -2.4, -1), (0, 0, 26), cajas=[C((-2, -6, -0.5), (4, 6, 1), oreja, clave='oreja')]),
-    ])
-    pt = lambda n, x, z: P(n, (x, 18.5, z), cajas=[
-        C((-1, -0.5, -1), (2, 3, 2), muslo, clave='muslo'),
-        C((-0.5, 2.5, -0.5), (1, 2, 1), pata, clave='pata'),
-        C((-1, 4.5, -1.5), (2, 1, 3), pie, clave='pie'),
-    ])
-    return P('root', hijos=[
-        cuerpo, cabeza,
-        pt('right_front_leg', -1.2, -3), pt('left_front_leg', 1.2, -3),
-        pt('right_hind_leg', -1.4, 3), pt('left_hind_leg', 1.4, 3),
-    ])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V, 15, 17.5)); r = mez(r, c['claro'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 6) > .78) * .5)
+        return mez(r, c['blanco'], ((V > 19) & (q.pieza == 'body')) * .95)
+    pierna = lambda q: mez(c['piel'], c['blanco'], suave(q.Y, 19, 21.5) * .8)
+
+    def rostro(q):
+        r = mez(c['lomo'], c['piel'], suave(q.y, -3, -1.5)); x = np.abs(q.x)
+        if q.cara == 'frente':
+            r = mez(r, c['blanco'], ((q.y > .3) | ((x > 1.7) & (q.y > -.8)) | ((x > .8) & (q.y < -1.7) & (q.y > -2.3))) * .95); return mez(r, c['lomo'], ((np.abs(x - 1) < .3) & (q.y > .3) & (q.y < 1)) * .8)
+        return mez(r, c['blanco'], ((q.y > .3) & (q.cara != 'arriba')) * .95)
+    cola = lambda q: mez(mez(c['lomo'], c['piel'], suave(q.b, -.6, .3)), c['punta'], ((q.pieza == 'tail_tip') & (q.z > 2.6)) * 1.0)
+    pc, pp, R, T = capa(pelaje, .12, dientes=.5), capa(pierna, .05), capa(rostro, .05), capa(cola, .17, dientes=.5)
+    cuerpo = P('body', (0, 17, 0), (-3, 0, 0), cajas=[BC(0, -2.25, -4.5, 4, 4.5, 4.75, pc), BC(0, -2.1, 0, 3.9, 4.25, 4.5, pc), BC(0, -1.5, -5, 3, 3.25, 1, capa(c['blanco'], .16, dientes=.6))], hijos=[
+        P('tail', (0, -1, 4), (-32, 0, 0), cajas=[BC(0, -1, -.25, 2, 2, 3.5, T)], hijos=[P('tail_tip', (0, 0, 3), (22, 0, 0), cajas=[BC(0, -1.4, -.25, 2.75, 2.75, 5, T)])])])
+    ore = capa(lambda q: mez(c['blanco'], c['rosa'], ((np.abs(q.a) < .5) & (q.b > -.6) & (q.b < .7)) * 1.0) if q.cara == 'frente' else mez(c['lomo'], c['piel'], .5), .04)
+    cabeza = P('head', (0, 15, -4.5), cajas=[BC(0, -2.75, -3.25, 5.25, 4.25, 4, con_ojos(R, 'chico', t['ojo'], t['linea'], 2, 2)), BC(0, -.4, -5, 1.9, 1.6, 2.25, hocico(lambda q: c['blanco'] if q.cara != 'arriba' else c['piel'], c['nariz'], c['linea'], .5, .5))],
+               hijos=orejas(1.9, -2.3, -.8, lambda l: [BC(0, -4.75, -.5, 3, 5, 1, ore), BC(0, -5.75, -.5, 1.9, 1, 1, capa(lambda q: c['blanco'] if q.cara == 'frente' else mez(c['lomo'], c['piel'], .5), .04))], 24))
+    del_ = lambda n, x: P(n, (x, 18, -3.25), cajas=[BC(0, -1.5, -1, 1.75, 3.75, 2.1, pc), BC(0, 2, -.7, 1.4, 3, 1.4, pp), pie(6, 1.75, 2.25, -1.4, 1, c['blanco'], c['garra'], 3)])
+    tras = lambda n, x: P(n, (x, 17.75, 3), cajas=[BC(0, -1.5, -1.4, 1.9, 4, 3, pc), BC(0, 2.25, -.4, 1.4, 3, 1.4, pp), pie(6.25, 1.75, 2.25, -1.1, 1, c['blanco'], c['garra'], 3)])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 1.25, 1.2))

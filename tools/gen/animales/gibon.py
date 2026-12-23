@@ -1,143 +1,36 @@
-"""Gibón (Hylobates lar): simio pequeño y ágil de brazos larguísimos, sin cola, pelaje denso con un aro blanco alrededor de la cara y manos y pies claros.
-Variantes: negro de manos blancas, pardo canela, plateado y blanco crema (raro)."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, mezcla, oscurecer, aclarar, TRANSP
+"""Gibón: menudo, de brazos interminables, manos blancas y cerco blanco en la cara."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(PELO='22201e', PELO_OS='121010', PELO_CL='3a3632', VIENTRE='2a2826', CARA='1e1a18', CARA_OS='100c0c', LABIO='4a3a38',
-            MANO='ece6d8', OJO='2a1608', BARBA='22201e', ARO='f0ece0')
-TIPOS = [None,
-         dict(PELO='8a6a42', PELO_OS='5e4428', PELO_CL='b08a58', VIENTRE='a08258', MANO='d8c8a0', BARBA='8a6a42', ARO='f4ead0', CARA='2a2018'),
-         dict(PELO='8a8c92', PELO_OS='5a5c64', PELO_CL='b8bac0', VIENTRE='a0a2a8', MANO='e8eaee', BARBA='8a8c92', ARO='f4f4f6', CARA='26262a'),
-         dict(PELO='eadcc0', PELO_OS='c8b898', PELO_CL='f6ecd8', VIENTRE='e0d2b4', MANO='faf2e0', BARBA='eadcc0', ARO='ffffff', CARA='4a3c34', OJO='3a2010')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def pelo(p, cara, r):
-    pelaje(p, r, cara, PELO, PELO_CL, mechon=0.12, densidad=0.3)
-
-
-def lomo_c(p, cara, r):
-    pelaje(p, r, cara, PELO_OS, PELO, mechon=0.14, densidad=0.3)
-
-
-def vientre_c(p, cara, r):
-    pelaje(p, r, cara, VIENTRE, PELO_CL, mechon=0.1, densidad=0.3)
-
-
-def cara_c(p, cara, r):
-    u, v, w, h = r
-    if cara == 'frente':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                p.put(x, y, ARO if (y - v < 1 or x in (u, u + w - 1)) else CARA)
-        for x, fuera in ((u + 1, u), (u + w - 2, u + w - 1)):
-            p.put(x, v + 1, OJO)
-            p.put(fuera, v + 1, hx('e8dccc'))
-            p.put(x, v + 2, CARA_OS)
-    elif cara == 'arriba':
-        pelaje(p, r, cara, PELO, PELO_CL, mechon=0.14, densidad=0.35)
-    else:
-        pelaje(p, r, cara, PELO, PELO_CL, mechon=0.14, densidad=0.35)
-        if cara in ('lado_a', 'lado_b'):
-            for y in range(v, v + 2):
-                p.put(u + (w - 1 if cara == 'lado_a' else 0), y, ARO)
-            x = u if cara == 'lado_a' else u + w - 1
-            for y in range(v + 2, v + h):
-                p.put(x, y, CARA_OS)
-
-
-def hocico_c(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, CARA if p.rng.random() > 0.12 else CARA_OS)
-    if cara == 'frente':
-        p.put(u + 1, v, CARA_OS); p.put(u + w - 2, v, CARA_OS)     # fosas
-        for x in range(u + 1, u + w - 1):
-            p.put(x, v + h - 1, LABIO)
-
-
-def ceja_c(p, cara, r):
-    p.liso(r, cara, CARA_OS)
-
-
-def labio_c(p, cara, r):
-    p.liso(r, cara, LABIO)
-
-
-def oreja_c(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, CARA if (cara == 'frente' and 0 < y - v < h - 1) else mezcla(CARA, PELO, 0.4))
-
-
-def barba_c(p, cara, r):
-    pelaje(p, r, cara, BARBA, mezcla(BARBA, CARA, 0.3), mechon=0.15, densidad=0.4)
-
-
-def mano_c(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, MANO if p.rng.random() > 0.15 else oscurecer(MANO, 0.15))
-
-
-def dedo_c(p, cara, r):
-    p.liso(r, cara, oscurecer(MANO, 0.1))
+REDONDEAR = False
+BASE = dict(piel='2a2624', lomo='191615', claro='423c38', cara='241e1c', labio='4a3a38', mano='ece6d8', aro='f0ece0', nariz='0c0909', ojo='8a4a1e', linea='0c0808')
+TIPOS = [{}, dict(piel='8a6a42', lomo='68492c', claro='b08a58', mano='e0d2ac', aro='f4ead0', cara='2a2018'), dict(piel='8a8c92', lomo='686a72', claro='b0b2b8', mano='e8eaee', aro='f4f4f6', cara='2e2e32'),
+         dict(piel='eadcc0', lomo='d0c0a0', claro='f8f0de', mano='faf2e0', aro='ffffff', cara='4a3c34', nariz='241a16')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 17, 0), (20, 0, 0), cajas=[
-        C((-3, -8, -2), (6, 8, 4), pelo, clave='tronco'),
-        C((-3.5, -8.8, -2), (7, 2, 4), pelo, clave='hombros'),
-        C((-2, -4, -2.9), (4, 4, 1), vientre_c, clave='barriga'),
-        C((-2.5, -8.8, -1.5), (5, 1, 3), lomo_c, clave='lomo'),
-    ])
-    cabeza = P('head', (0, 9.2, -1), cajas=[
-        C((-2, -4, -2), (4, 4, 4), cara_c, clave='craneo'),
-        C((-2, -4, -2.9), (4, 1, 1), ceja_c, clave='ceja'),
-        C((-1.5, -2, -3.4), (3, 2, 1), hocico_c, clave='hocico'),
-        C((-1, -0.4, -3.2), (2, 1, 1), labio_c, clave='labio'),
-        C((-1, 0, -2.5), (2, 1, 2), barba_c, clave='barbilla'),
-        C((-2.5, -4.6, -2), (5, 1, 4), pelo, clave='copete'),
-        C((-2.5, -3, -1), (1, 3, 3), pelo, clave='patilla'), C((1.5, -3, -1), (1, 3, 3), pelo, clave='patilla'),
-    ], hijos=[
-        P('right_ear', (-2, -2, 0), cajas=[C((-1, -1, -0.5), (1, 2, 1), oreja_c, clave='oreja')]),
-        P('left_ear', (2, -2, 0), cajas=[C((0, -1, -0.5), (1, 2, 1), oreja_c, clave='oreja')]),
-    ])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
 
-    def brazo(n, x, lado):
-        return P(n, (x, 9.6, -1), cajas=[
-            C((-1, -1, -1), (2, 7, 2), pelo, clave='brazo'),
-            C((-1, 6, -1), (2, 7, 2), pelo, clave='antebrazo'),
-            C((-1.5, 12, -1.5), (3, 2, 3), mano_c, clave='palma'),
-            C((-1.5, 14, -1), (1, 2, 1), dedo_c, clave='dedo'),
-            C((-0.5, 14, -1), (1, 2, 1), dedo_c, clave='dedo'),
-            C((0.5, 14, -1), (1, 2, 1), dedo_c, clave='dedo'),
-        ])
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(ruido(q.X * .6, q.Y * .2, q.Z * .6, 3), .25, .6))
+        return mez(r, c['claro'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 6) > .78) * .7)
 
-    def pierna(n, x):
-        return P(n, (x, 17.5, 1), cajas=[
-            C((-1.5, 0, -1.5), (3, 3, 3), pelo, clave='muslo'),
-            C((-1, 3, -1), (2, 2, 2), pelo, clave='pierna'),
-            C((-1.5, 5, -2), (3, 1, 3), mano_c, clave='pie'),
-        ])
-    return P('root', hijos=[cuerpo, cabeza, brazo('right_arm', -4, -1), brazo('left_arm', 4, 1),
-                            pierna('right_leg', -2), pierna('left_leg', 2)])
+    def rostro(q):
+        r = mez(c['lomo'], c['piel'], .7); x = np.abs(q.x)
+        if q.cara == 'frente':
+            r = mez(r, c['aro'], ((x < 2.4) & (q.y > -2)) * 1.0); r = mez(r, c['cara'], ((x < 1.95) & (q.y > -1.4)) * 1.0)
+        return mez(r, c['aro'], ((q.cara in ('lado_a', 'lado_b')) & (q.z < -2.9) & (q.y > -1.5)) * .8)
+
+    def jeta(q):
+        r = mez(c['cara'], c['labio'], ((q.cara == 'frente') & (q.b > .2)) * .8); x = np.abs(q.x)
+        return mez(r, c['nariz'], ((q.cara == 'frente') & (x < .8) & (q.b < -.35)) * 1.0)
+    pc, R = capa(pelaje, .15, dientes=.7), capa(rostro, .06)
+    cuerpo = P('body', (0, 14, 1.75), (-40, 0, 0), cajas=[BC(0, -3.25, -6.25, 5.75, 6.25, 6.25, pc), BC(0, -2.75, -.5, 5.25, 5.25, 4.25, pc)])
+    cabeza = P('head', (0, 9, -2.75), cajas=[BC(0, -3.75, -3.5, 5, 5.25, 4.75, con_ojos(R, 'chico', t['ojo'], t['linea'], 0, 4)), BC(0, .1, -4.5, 2.5, 1.5, 1.5, capa(jeta, .03, tipo='cuero')), BC(0, -4.25, -2.75, 3.5, .75, 3.5, pc)])
+    H = capa(lambda q: mez(c['mano'], c['cara'], ((q.cara == 'frente') & (q.i % 2 == 0) & (q.b > 0)) * .3), .05)
+    del_ = lambda n, x: P(n, (x, 9.75, -2), cajas=[BC(0, -1, -1.25, 2.25, 7.5, 2.5, pc), BC(0, 6.25, -1, 1.9, 5.75, 2, pc), BC(0, 11.75, -1.25, 2.25, 2.5, 2.5, H)])
+    tras = lambda n, x: P(n, (x, 16, 3.25), cajas=[BC(0, -1.5, -1.5, 2.5, 5.5, 3, pc), BC(0, 3.5, -1, 1.9, 3.25, 2, pc), BC(0, 6.5, -1.75, 2.25, 1.5, 3.25, H)])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 3.4, 1.75))

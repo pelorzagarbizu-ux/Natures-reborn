@@ -831,5 +831,138 @@
   "fuente": "https://www.inaturalist.org/observations/219972298",
   "lic": "CC BY 4.0",
   "titulo": "Pan troglodytes — sonido 1073686"
+ },
+ "gibon_n1741338": {
+  "archivo": "gibon_n1741338.wav",
+  "autor": "abotto",
+  "fuente": "https://www.inaturalist.org/observations/334750821",
+  "lic": "CC BY 4.0",
+  "titulo": "Hylobatidae — sonido 1741338"
+ },
+ "papion_n657726": {
+  "archivo": "papion_n657726.m4a",
+  "autor": "Christiaan Viljoen",
+  "fuente": "https://www.inaturalist.org/observations/156843772",
+  "lic": "CC BY 4.0",
+  "titulo": "Papio ursinus — sonido 657726"
+ },
+ "papion_n657727": {
+  "archivo": "papion_n657727.m4a",
+  "autor": "jordaan",
+  "fuente": "https://www.inaturalist.org/observations/156843805",
+  "lic": "CC0 1.0",
+  "titulo": "Papio ursinus — sonido 657727"
+ },
+ "papion_n155595": {
+  "archivo": "papion_n155595.m4a",
+  "autor": "Matthew Fainman",
+  "fuente": "https://www.inaturalist.org/observations/67144266",
+  "lic": "CC BY 4.0",
+  "titulo": "Papio ursinus — sonido 155595"
+ },
+ "ibice_n1130820": {
+  "archivo": "ibice_n1130820.wav",
+  "autor": "Valentin Moser",
+  "fuente": "https://www.inaturalist.org/observations/229027580",
+  "lic": "CC BY 4.0",
+  "titulo": "Capra ibex — sonido 1130820"
+ },
+ "rebeco_n842341": {
+  "archivo": "rebeco_n842341.mp3",
+  "autor": "Lucy Milan Neuhaus",
+  "fuente": "https://www.inaturalist.org/observations/190197357",
+  "lic": "CC BY 4.0",
+  "titulo": "Rupicapra rupicapra — sonido 842341"
+ },
+ "rebeco_n25134": {
+  "archivo": "rebeco_n25134.mp3",
+  "autor": "Philipp Pavelka",
+  "fuente": "https://www.inaturalist.org/observations/15486090",
+  "lic": "CC BY 4.0",
+  "titulo": "Rupicapra rupicapra — sonido 25134"
+ },
+ "zorro_n1323421": {
+  "archivo": "zorro_n1323421.mp3",
+  "autor": "Ghostomelon",
+  "fuente": "https://www.inaturalist.org/observations/263952120",
+  "lic": "CC BY 4.0",
+  "titulo": "Vulpes vulpes — sonido 1323421"
+ },
+ "zorro_n133868": {
+  "archivo": "zorro_n133868.wav",
+  "autor": "Claudia Schipp",
+  "fuente": "https://www.inaturalist.org/observations/58209632",
+  "lic": "CC0 1.0",
+  "titulo": "Vulpes vulpes — sonido 133868"
+ },
+ "coati_n73444": {
+  "archivo": "coati_n73444.m4a",
+  "autor": "Donají Graham",
+  "fuente": "https://www.inaturalist.org/observations/6434549",
+  "lic": "CC0 1.0",
+  "titulo": "Nasua narica — sonido 73444"
+ },
+ "turon_n981570": {
+  "archivo": "turon_n981570.m4a",
+  "autor": "Juan Cruzado Cortés",
+  "fuente": "https://www.inaturalist.org/observations/209159542",
+  "lic": "CC BY 4.0",
+  "titulo": "Mustela nigripes — sonido 981570"
+ },
+ "turon_n981571": {
+  "archivo": "turon_n981571.m4a",
+  "autor": "Juan Cruzado Cortés",
+  "fuente": "https://www.inaturalist.org/observations/209159542",
+  "lic": "CC BY 4.0",
+  "titulo": "Mustela nigripes — sonido 981571"
+ },
+ "vison_n335666": {
+  "archivo": "vison_n335666.m4a",
+  "autor": "Will Kuhn",
+  "fuente": "https://www.inaturalist.org/observations/102600483",
+  "lic": "CC BY 4.0",
+  "titulo": "Neogale vison — sonido 335666"
+ },
+ "vison_n2205762": {
+  "archivo": "vison_n2205762.mp3",
+  "autor": "Cam Mackinnon",
+  "fuente": "https://www.inaturalist.org/observations/410169853",
+  "lic": "CC BY 4.0",
+  "titulo": "Neogale vison — sonido 2205762"
+ },
+ "marmota_n2150192": {
+  "archivo": "marmota_n2150192.mp3",
+  "autor": "squirrel759",
+  "fuente": "https://www.inaturalist.org/observations/398156808",
+  "lic": "CC BY-SA 4.0",
+  "titulo": "Marmota flaviventris — sonido 2150192"
+ },
+ "marmota_n517457": {
+  "archivo": "marmota_n517457.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/130152349",
+  "lic": "CC BY 4.0",
+  "titulo": "Marmota marmota — sonido 517457"
+ },
+ "marmota_n517508": {
+  "archivo": "marmota_n517508.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/130154870",
+  "lic": "CC BY 4.0",
+  "titulo": "Marmota marmota — sonido 517508"
+ },
+ "ardilla_n1741686": {
+  "archivo": "ardilla_n1741686.m4a",
+  "autor": "Slaven Kljucanin",
+  "fuente": "https://www.inaturalist.org/observations/334825241",
+  "lic": "CC BY 4.0",
+  "titulo": "Sciurus vulgaris — sonido 1741686"
+ },
+ "ardilla_n1737685": {
+  "archivo": "ardilla_n1737685.wav",
+  "autor": "Elena Obradović",
+  "fuente": "https://www.inaturalist.org/observations/334209495",
+  "lic": "CC BY 4.0",
+  "titulo": "Sciurus carolinensis — sonido 1737685"
  }
 }

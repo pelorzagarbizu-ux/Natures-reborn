@@ -297,7 +297,7 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<Puma> PUMA = animal("puma", Puma::new, MobCategory.CREATURE, 0.9F, 0.9F, Puma::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
-	public static final EntityType<Caracal> CARACAL = animal("caracal", Caracal::new, MobCategory.CREATURE, 0.59F, 0.68F, Caracal::createAttributes,
+	public static final EntityType<Caracal> CARACAL = animal("caracal", Caracal::new, MobCategory.CREATURE, 0.7F, 0.95F, Caracal::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<Fenec> FENEC = animal("fenec", Fenec::new, MobCategory.CREATURE, 0.4F, 0.5F, Fenec::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
@@ -305,15 +305,15 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Puercoespin> PUERCOESPIN = animal("puercoespin", Puercoespin::new, MobCategory.CREATURE, 0.7F, 0.7F, Puercoespin::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<DemonioTasmania> DEMONIO_TASMANIA = animal("demonio_tasmania", DemonioTasmania::new, MobCategory.CREATURE, 0.6F, 0.6F, DemonioTasmania::createAttributes,
+	public static final EntityType<DemonioTasmania> DEMONIO_TASMANIA = animal("demonio_tasmania", DemonioTasmania::new, MobCategory.CREATURE, 0.65F, 0.7F, DemonioTasmania::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Wombat> WOMBAT = animal("wombat", Wombat::new, MobCategory.CREATURE, 0.8F, 0.6F, Wombat::createAttributes,
+	public static final EntityType<Wombat> WOMBAT = animal("wombat", Wombat::new, MobCategory.CREATURE, 0.85F, 0.8F, Wombat::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<Equidna> EQUIDNA = animal("equidna", Equidna::new, MobCategory.CREATURE, 0.6F, 0.4F, Equidna::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<TejonMiel> TEJON_MIEL = animal("tejon_miel", TejonMiel::new, MobCategory.CREATURE, 0.7F, 0.6F, TejonMiel::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Marmota> MARMOTA = animal("marmota", Marmota::new, MobCategory.CREATURE, 0.6F, 0.6F, Marmota::createAttributes,
+	public static final EntityType<Marmota> MARMOTA = animal("marmota", Marmota::new, MobCategory.CREATURE, 0.6F, 0.7F, Marmota::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<LiebreArtica> LIEBRE_ARTICA = animal("liebre_artica", LiebreArtica::new, MobCategory.CREATURE, 0.5F, 0.7F, LiebreArtica::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
@@ -355,19 +355,19 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Manati> MANATI = animal("manati", Manati::new, MobCategory.WATER_CREATURE, 1.5F, 0.9F, Manati::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
-	public static final EntityType<Gibon> GIBON = animal("gibon", Gibon::new, MobCategory.AMBIENT, 0.6F, 0.9F, Gibon::createAttributes,
+	public static final EntityType<Gibon> GIBON = animal("gibon", Gibon::new, MobCategory.AMBIENT, 0.65F, 1.1F, Gibon::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Mandril> MANDRIL = animal("mandril", Mandril::new, MobCategory.AMBIENT, 0.8F, 1.0F, Mandril::createAttributes,
+	public static final EntityType<Mandril> MANDRIL = animal("mandril", Mandril::new, MobCategory.AMBIENT, 0.8F, 1.1F, Mandril::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Numbat> NUMBAT = animal("numbat", Numbat::new, MobCategory.AMBIENT, 0.4F, 0.4F, Numbat::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<PerroSalvaje> PERRO_SALVAJE = animal("perro_salvaje", PerroSalvaje::new, MobCategory.AMBIENT, 0.7F, 0.85F, PerroSalvaje::createAttributes,
+	public static final EntityType<PerroSalvaje> PERRO_SALVAJE = animal("perro_salvaje", PerroSalvaje::new, MobCategory.AMBIENT, 0.7F, 1.05F, PerroSalvaje::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<LoboCrin> LOBO_CRIN = animal("lobo_crin", LoboCrin::new, MobCategory.AMBIENT, 0.7F, 1.2F, LoboCrin::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Serval> SERVAL = animal("serval", Serval::new, MobCategory.AMBIENT, 0.7F, 0.9F, Serval::createAttributes,
+	public static final EntityType<Serval> SERVAL = animal("serval", Serval::new, MobCategory.AMBIENT, 0.7F, 1.1F, Serval::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
-	public static final EntityType<Coati> COATI = animal("coati", Coati::new, MobCategory.AMBIENT, 0.6F, 0.6F, Coati::createAttributes,
+	public static final EntityType<Coati> COATI = animal("coati", Coati::new, MobCategory.AMBIENT, 0.6F, 0.7F, Coati::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	public static final EntityType<Huron> HURON = animal("huron", Huron::new, MobCategory.AMBIENT, 0.5F, 0.4F, Huron::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);

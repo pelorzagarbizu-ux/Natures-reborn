@@ -63,7 +63,27 @@ record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote,
 		Map.entry("Okapi", new Paso(12F, 0.36F, 0.63F, 0.72F, 0.42F, 0.03F, 0.07F, 0.14F, 0.66F, true, false)),
 		Map.entry("Mofeta", new Paso(2.5F, 0.5F, 0.62F, 0.6F, 0.28F, 0.09F, 0.05F, 0.12F, 0.64F, false, true)),
 		Map.entry("Suricata", new Paso(3F, 0.52F, 0.58F, 0.65F, 0.32F, 0.05F, 0.06F, 0.14F, 0.86F, false, true)),
-		Map.entry("Gorila", new Paso(10F, 0.34F, 0.64F, 0.45F, 0.42F, 0.06F, 0.05F, 0F, 0.56F, false, false)));
+		Map.entry("Gorila", new Paso(10F, 0.34F, 0.64F, 0.45F, 0.42F, 0.06F, 0.05F, 0F, 0.56F, false, false)),
+		Map.entry("Orangutan", new Paso(10F, 0.34F, 0.65F, 0.45F, 0.42F, 0.07F, 0.05F, 0F, 0.55F, false, false)),
+		Map.entry("Chimpance", new Paso(9F, 0.38F, 0.62F, 0.45F, 0.42F, 0.06F, 0.05F, 0F, 0.66F, false, false)),
+		Map.entry("Gibon", new Paso(8F, 0.42F, 0.6F, 0.45F, 0.4F, 0.07F, 0.05F, 0F, 0.72F, false, false)),
+		Map.entry("Mandril", new Paso(10F, 0.42F, 0.62F, 0.7F, 0.32F, 0.045F, 0.05F, 0.12F, 0.76F, false, true)),
+		Map.entry("Lemur", new Paso(6F, 0.48F, 0.58F, 0.72F, 0.3F, 0.05F, 0.05F, 0.16F, 0.84F, false, true)),
+		Map.entry("CabraMontes", new Paso(10F, 0.4F, 0.6F, 0.72F, 0.36F, 0.025F, 0.06F, 0.1F, 0.8F, false, false)),
+		Map.entry("Yak", new Paso(8F, 0.34F, 0.67F, 0.55F, 0.45F, 0.05F, 0.06F, 0.12F, 0.6F, false, false)),
+		Map.entry("Caracal", new Paso(9.5F, 0.43F, 0.62F, 0.8F, 0.28F, 0.05F, 0.045F, 0.14F, 0.86F, false, true)),
+		Map.entry("Serval", new Paso(12F, 0.42F, 0.61F, 0.85F, 0.28F, 0.04F, 0.045F, 0.14F, 0.9F, false, true)),
+		Map.entry("Fenec", new Paso(6F, 0.5F, 0.56F, 0.8F, 0.3F, 0.03F, 0.05F, 0.16F, 0.88F, false, true)),
+		Map.entry("PerroSalvaje", new Paso(11.5F, 0.42F, 0.57F, 0.82F, 0.34F, 0.03F, 0.05F, 0.14F, 0.9F, false, false)),
+		Map.entry("Coati", new Paso(6.5F, 0.48F, 0.6F, 0.7F, 0.28F, 0.06F, 0.05F, 0.14F, 0.74F, false, true)),
+		Map.entry("Huron", new Paso(3F, 0.56F, 0.58F, 0.6F, 0.3F, 0.06F, 0.06F, 0.18F, 0.8F, false, true)),
+		Map.entry("TejonMiel", new Paso(4.5F, 0.48F, 0.61F, 0.62F, 0.3F, 0.08F, 0.05F, 0.12F, 0.68F, false, true)),
+		Map.entry("DemonioTasmania", new Paso(5F, 0.48F, 0.6F, 0.65F, 0.34F, 0.08F, 0.06F, 0.12F, 0.72F, false, true)),
+		Map.entry("Wombat", new Paso(5.5F, 0.42F, 0.64F, 0.58F, 0.34F, 0.07F, 0.05F, 0F, 0.62F, false, true)),
+		Map.entry("Marmota", new Paso(4.25F, 0.48F, 0.61F, 0.6F, 0.3F, 0.08F, 0.05F, 0.12F, 0.68F, false, true)),
+		Map.entry("LiebreArtica", new Paso(6.5F, 0.46F, 0.54F, 0.8F, 0.55F, 0.02F, 0.05F, 0F, 0.98F, false, true)),
+		Map.entry("Ardilla", new Paso(3.5F, 0.54F, 0.55F, 0.72F, 0.4F, 0.03F, 0.05F, 0.12F, 0.92F, false, true)),
+		Map.entry("Numbat", new Paso(5F, 0.5F, 0.59F, 0.7F, 0.28F, 0.05F, 0.05F, 0.14F, 0.78F, false, true)));
 
 	// en qué momento del ciclo pisa cada pata: trasera izq., delantera izq., trasera der., delantera der.
 	private static final float[] ANDAR = {0F, 0.25F, 0.5F, 0.75F};

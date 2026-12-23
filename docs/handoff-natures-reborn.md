@@ -214,3 +214,10 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Con sonido de un pariente cambiado de tono: leopardo, oso_negro, parte del castor; bufalo (bisonte y nu), gacela (nu y alce), tapir (nutria), okapi (ciervo, nu y alce),
   mofeta (mapache y tejon), suricata (nutria, mapache y chimpance), gorila (chimpance y oso), parte del tejon (mapache).
 - Paul (23-12-2026): los modelos son SOLO el animal: sin pez en la nutria ni garcilla en el bufalo (quitados). Ojos de la capibara: tipo 'sereno' (parpado caido).
+
+## Grupos 5 y 6 (en la rama `cuevas`; NO publicar hasta que Paul los vea)
+- Grupo 5: orangutan (sin hoja: se tapa con las manos cuando llueve), chimpance, gibon, mandril, lemur, cabra_montes, yak (alforjas solo con cofre), caracal, serval, fenec.
+- Grupo 6: perro_salvaje, coati, huron, tejon_miel, demonio_tasmania, wombat, marmota, liebre_artica, ardilla, numbat.
+- `Simio` en movimientos.py: posturas del gorila ajustadas a otros monos. `ovillo()`: dormir enroscado.
+- Con voz de un pariente (sin grabacion propia libre): orangutan, mandril (papion), lemur, yak, caracal, serval, fenec (zorro), perro_salvaje, huron (turon americano), tejon_miel, demonio_tasmania, wombat, liebre_artica, numbat.
+- Quedan por rehacer mamiferos: perezoso, oso_hormiguero, pangolin, puercoespin, equidna, ornitorrinco, cerdo_hormiguero, foca, morsa, leon_marino, manati...; despues aves, reptiles, etc. (los peces no se tocan).

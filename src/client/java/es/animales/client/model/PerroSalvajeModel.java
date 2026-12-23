@@ -1,70 +1,11 @@
 package es.animales.client.model;
 
-import es.animales.client.render.AnimalRenderState;
-import es.animales.entity.PerroSalvaje;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.util.Mth;
 
-/** Perro salvaje africano: pelaje a parches negros, naranjas y blancos, orejas grandes y redondas y cola de punta blanca. */
-public class PerroSalvajeModel extends Cuadrupedo4Model {
-
+/** Perro salvaje africano: rastrea, otea y llama a la manada. Sus movimientos están en tools/gen/movimientos.py. */
+public class PerroSalvajeModel extends AnimadoModel {
 	public PerroSalvajeModel(final ModelPart root) {
-		super(root);
-		ritmo = 1.2F; cria = 1.6F;
-	}
-
-	@Override
-	protected void extra(final AnimalRenderState s, final float t) {
-		if (s.accion != 0) {
-			this.accion(s);
-		}
-	}
-
-	/** Las posturas propias (generadas por tools/gen/acciones.py). */
-	private void accion(final AnimalRenderState s) {
-		float e = s.pesoAccion, t = s.edadAccion;
-		head.yRot *= 1 - e;
-		switch (s.accion) {
-			case PerroSalvaje.OLFATEAR -> {
-				head.xRot += (0.35F + 0.12F * Mth.sin(t * 3F)) * e;
-				head.yRot += (0.3F * Mth.sin(t * 0.8F)) * e;
-			}
-			case PerroSalvaje.OTEAR -> {
-				head.xRot += (-0.35F) * e;
-				head.yRot += (0.6F * Mth.sin(t * 0.35F)) * e;
-				re.xRot += (0.2F * Mth.sin(t * 1.2F)) * e;
-			}
-			case PerroSalvaje.RASCARSE -> {
-				lh.xRot += (-0.9F + 0.5F * Mth.sin(t * 6F)) * e;
-				body.zRot += (0.05F * Mth.sin(t * 6F)) * e;
-				head.zRot += (0.2F) * e;
-			}
-			case PerroSalvaje.SACUDIRSE -> {
-				body.zRot += (0.12F * Mth.sin(t * 9F)) * e;
-				head.zRot += (0.2F * Mth.sin(t * 9F)) * e;
-				tail.yRot += (0.4F * Mth.sin(t * 9F)) * e;
-			}
-			case PerroSalvaje.ESTIRARSE -> {
-				body.xRot += (0.12F) * e;
-				rf.xRot += (-0.8F) * e;
-				lf.xRot += (-0.8F) * e;
-				rf.y += (2F) * e;
-				lf.y += (2F) * e;
-				head.xRot += (-0.3F) * e;
-				tail.xRot += (-0.35F) * e;
-			}
-			case PerroSalvaje.AULLAR -> {
-				head.xRot += (-0.9F) * e;
-				head.y += (-1F) * e;
-				body.xRot += (-0.08F) * e;
-				tail.xRot += (0.4F) * e;
-			}
-			case PerroSalvaje.DESCANSAR -> {
-				body.y += (2F) * e;
-				head.xRot += (0.3F) * e;
-				tail.yRot += (0.3F + 0.12F * Mth.sin(t * 0.8F)) * e;
-			}
-			default -> {}
-		}
+		super(root, "perro_salvaje");
+		cria = 1.35F; miraArriba = 30F; miraLado = 45F;
 	}
 }

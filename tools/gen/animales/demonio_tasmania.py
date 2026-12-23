@@ -1,169 +1,38 @@
-"""Demonio de Tasmania (Sarcophilus harrisii): marsupial robusto y bajo, negro con una franja blanca en el pecho y a menudo
-manchas blancas en el anca, cabeza enorme y ancha con mandíbula potente, orejas rosadas casi sin pelo que se enrojecen,
-bigotes claros, cola gruesa y corta donde guarda grasa. Variantes: negro con franja, doble mancha blanca, pardo grisáceo y albino (raro)."""
-from modelo import C, P
-from comun import *
-from pintura import pelaje, mezcla, oscurecer, aclarar
+"""Demonio de Tasmania: cabezón negro, collar blanco, orejas rosas y colmillos."""
+from animales.sencillo import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(PELO='1c1818', LOMO='141010', CLARO='2a2424', VIENTRE='221e1e', HOCICO='2e2626', NARIZ='d08080', BLANCO='f0ece4',
-            OREJA='d07878', OJO='0a0808', UNA='8a8078', BOCA='8a2a2a', DIENTE='f0ece0', MANCHA_ANCA='0')
-TIPOS = [None,
-         dict(MANCHA_ANCA='1'),
-         dict(PELO='3a3028', LOMO='2a221c', CLARO='4e4238', VIENTRE='44382e', HOCICO='54483c', BLANCO='e4dccc', OREJA='c08070', MANCHA_ANCA='1'),
-         dict(PELO='d8d0c4', LOMO='cac2b4', CLARO='e6dfd4', VIENTRE='eee8de', HOCICO='e0d4c8', BLANCO='fffaf2', NARIZ='e49a9a', OREJA='e8a0a0',
-              OJO='7a1c24', UNA='d8cfc0', MANCHA_ANCA='0')]
-G = {}
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = v if k == 'MANCHA_ANCA' else hx(v)
-
-
-def restaurar():
-    globals().update({k: (v if k == 'MANCHA_ANCA' else hx(v)) for k, v in BASE.items()})
-
-
-def cuerpo_l(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO if cara != 'arriba' else LOMO, CLARO, mechon=0.07, densidad=0.3)
-    if cara == 'abajo':
-        pelaje(p, r, cara, VIENTRE, PELO, mechon=0.05)
-
-
-def pecho_l(p, cara, r):
-    """Pecho: franja blanca ancha que cruza de lado a lado por delante (la marca del demonio)."""
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO if cara != 'arriba' else LOMO, CLARO, mechon=0.07, densidad=0.3)
-    if cara in ('frente', 'lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            for y in range(v + 1, v + h - 1):
-                if p.rng.random() < 0.88:
-                    p.put(x, y, BLANCO if p.rng.random() > 0.15 else mezcla(BLANCO, PELO, 0.3))
-
-
-def grupa_l(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO if cara != 'arriba' else LOMO, CLARO, mechon=0.07, densidad=0.3)
-    if MANCHA_ANCA == '1' and cara in ('lado_a', 'lado_b', 'arriba'):
-        for x in range(u + 1, u + w - 1):
-            for y in range(v + 1, v + max(2, h - 1)):
-                if p.rng.random() < 0.85:
-                    p.put(x, y, BLANCO)
-
-
-def craneo(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.05)
-    if cara == 'frente':
-        for x0, x1 in ((u, u + 1), (u + w - 1, u + w - 2)):
-            p.put(x0, v + 2, oscurecer(PELO, 0.5)); p.put(x1, v + 2, OJO)
-            p.put(x1, v + 1, mezcla(OJO, hx('ffffff'), 0.45))
-            p.put(x0, v + 1, PELO)
-        for x in (u + 2, u + w - 3):                   # bigotes claros sobre el ojo
-            p.put(x, v, mezcla(PELO, BLANCO, 0.45))
-    elif cara in ('lado_a', 'lado_b'):
-        xf = u + w - 1 if cara == 'lado_a' else u
-        d = -1 if cara == 'lado_a' else 1
-        for k in (1, 2):
-            p.put(xf + d * k, v + 2, OJO)
-        p.put(xf + d * 2, v + 1, mezcla(OJO, hx('ffffff'), 0.45))
-        for y in range(v + 3, v + h):
-            p.put(xf + d * 3, y, mezcla(PELO, BLANCO, 0.2))          # bigotes
-
-
-def hocico(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, HOCICO, PELO, mechon=0.04)
-    if cara == 'frente':
-        for x in range(u + 1, u + w - 1):
-            p.put(x, v, NARIZ)                                       # nariz rosada ancha
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(HOCICO, BLANCO, 0.3))
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(HOCICO, BLANCO, 0.25))
-
-
-def mejilla(p, cara, r):
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.07)
-
-
-def mandibula(p, cara, r):
-    u, v, w, h = r
-    p.liso(r, cara, HOCICO)
-    if cara in ('frente', 'lado_a', 'lado_b', 'arriba'):
-        for x in range(u, u + w):
-            p.put(x, v, DIENTE if (x - u) % 2 == 0 else BOCA)
-
-
-def oreja(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, OREJA, mezcla(OREJA, PELO, 0.3), mechon=0.05)
-    if cara in ('frente',):
-        for x in range(u, u + w):
-            p.put(x, v, mezcla(OREJA, PELO, 0.5))
-    if cara in ('detras', 'lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                if y == v or p.rng.random() < 0.45:
-                    p.put(x, y, mezcla(PELO, OREJA, 0.35))
-
-
-def pata(p, cara, r):
-    pelaje(p, r, cara, PELO, CLARO, mechon=0.06)
-
-
-def pie(p, cara, r):
-    u, v, w, h = r
-    pelaje(p, r, cara, mezcla(PELO, UNA, 0.15), PELO, mechon=0.04)
-    if cara == 'frente':
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, UNA if (x - u) % 2 == 0 else PELO)
-
-
-def cola(parte):
-    def f(p, cara, r):
-        pelaje(p, r, cara, PELO if parte == 'base' else mezcla(PELO, CLARO, 0.3), LOMO, mechon=0.1, densidad=0.4)
-    return f
+REDONDEAR = False
+BASE = dict(piel='262020', lomo='181414', claro='383030', hocico='3a3030', blanco='f0ece4', nariz='1a1212', ojo='7a3020', linea='080606', oreja='d07878', garra='b0a698', colmillo='f4eee0', anca=0)
+TIPOS = [{}, dict(anca=1), dict(piel='4a3e34', lomo='33291f', claro='605246', hocico='64564a', blanco='e8e0d0', oreja='c08070', anca=1),
+         dict(piel='dcd4c8', lomo='cac2b4', claro='ece6dc', hocico='e6dace', blanco='fffaf2', nariz='e49a9a', oreja='e8a0a0', ojo='9a1c24', linea='6a3a3a', garra='c0b6a6', anca=0)]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 17, 0), cajas=[
-        C((-3.5, -3.5, -7), (7, 7, 5), pecho_l, clave='pecho'),
-        C((-3, -3.2, -2), (6, 6, 5), cuerpo_l, clave='cintura'),
-        C((-3.5, -3.7, 3), (7, 7, 4), grupa_l, clave='grupa'),
-        C((-2.5, 3, -6), (5, 1, 10), cuerpo_l, clave='panza'),
-    ], hijos=[
-        P('tail', (0, -2, 7), (30, 0, 0), cajas=[
-            C((-1.5, 0, -1.5), (3, 3, 3), cola('base'), clave='cola1'),
-            C((-1.5, 2.5, -1.5), (3, 3, 3), cola('media'), clave='cola2'),
-        ]),
-    ])
-    cabeza = P('head', (0, 16.5, -7.5), cajas=[
-        C((-3.5, -3, -5), (7, 6, 5), craneo, clave='craneo'),
-        C((-4, -1, -4), (1, 3, 3), mejilla, clave='mejilla'), C((3, -1, -4), (1, 3, 3), mejilla, clave='mejilla'),
-        C((-2, -0.5, -8), (4, 2, 3), hocico, clave='hocico'),
-        C((-3, -2, -0.5), (6, 5, 4), mejilla, clave='nuca'),
-    ], hijos=[
-        P('jaw', (0, 1.5, -5), cajas=[C((-1.5, 0, -3.3), (3, 1, 4), mandibula, clave='mandibula')]),
-        P('right_ear', (-2.8, -3, -1.8), (0, 0, -22), cajas=[C((-1.5, -3, -0.5), (3, 3, 1), oreja, clave='oreja')]),
-        P('left_ear', (2.8, -3, -1.8), (0, 0, 22), cajas=[C((-1.5, -3, -0.5), (3, 3, 1), oreja, clave='oreja')]),
-    ])
-    pt = lambda n, x, z, y: P(n, (x, y, z), cajas=[
-        C((-1.5, -1, -1.5), (3, 4, 3), pata, clave='muslo'),
-        C((-1.5, 2.5, -1.5), (3, 2, 3), pata, clave='pata'),
-        C((-1.5, 4, -2.5), (3, 1, 4), pie, clave='pie'),
-    ])
-    return P('root', hijos=[
-        cuerpo, cabeza,
-        pt('right_front_leg', -2.5, -5, 19.5), pt('left_front_leg', 2.5, -5, 19.5),
-        pt('right_hind_leg', -2.5, 5, 19.5), pt('left_hind_leg', 2.5, 5, 19.5),
-    ])
+    t = dict(BASE, **TIPOS[SEMILLA[0] // 13]); c = {k: hx(v) for k, v in t.items() if k != 'anca'}
+
+    def pelaje(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['piel'], suave(V, 15.5, 18)); r = mez(r, c['claro'], (_h(q.i, (q.j + 2 * (q.i % 3)) // 4, S * 0, 6) > .76) * .6)
+        if q.pieza == 'body':
+            o = .5 * ruido(V * .7, S * 5, 0 * V, 4)
+            r = mez(r, c['blanco'], ((V > 15.7) & (L < -3 + o) & (L > -5 + o)) * 1.0 + ((q.cara == 'frente') & (V > 17.5) & (np.abs(q.X) < 3)) * 1.0)
+            if t['anca']:
+                r = mez(r, c['blanco'], ((V > 15.6) & (V < 17.4) & (L > 3) & (L < 5.4)) * 1.0)
+        return r
+
+    def rostro(q):
+        r = mez(c['lomo'], c['piel'], suave(q.y, -3, -1)); x = np.abs(q.x)
+        return mez(r, c['hocico'], ((q.cara == 'frente') & (q.y > .4)) * .8)
+    pc, R, N = capa(pelaje, .11, dientes=.4), capa(rostro, .06), capa(lambda q: mez(c['lomo'], c['piel'], .6), .07)
+    cuerpo = P('body', (0, 17.5, 0), cajas=[BC(0, -3.25, -6, 6.5, 6.5, 6.25, pc), BC(0, -3, 0, 6, 6, 5.75, pc)], hijos=[
+        P('tail', (0, -1.5, 5.5), (-14, 0, 0), cajas=[BC(0, -1.1, -.25, 2.25, 2.25, 3.25, pc)], hijos=[P('tail_tip', (0, 0, 2.75), (-4, 0, 0), cajas=[BC(0, -.8, -.25, 1.6, 1.6, 3.25, N)])])])
+    ore = oreja(c['oreja'], mez(c['oreja'], hx('ffffff'), .25), c['oreja'] * .8, .5, -.5); co = capa(c['colmillo'], .03, tipo='liso')
+    cabeza = P('head', (0, 16, -5.25), cajas=[BC(0, -3.4, -4.5, 6.4, 5.6, 5, con_ojos(R, 'chico', t['ojo'], t['linea'], 2, 4)), BC(0, -.6, -6.9, 3.75, 2.5, 3, hocico(c['hocico'], c['nariz'], c['linea'], .75, .75, False)),
+                                              BC(-1.4, 1.75, -6.7, .5, 1, .5, co), BC(1.4, 1.75, -6.7, .5, 1, .5, co)],
+               hijos=[P('jaw', (0, 1.75, -3.75), cajas=[BC(0, .4, -2.7, 3, 1.1, 3.4, boca(c['hocico']))])] + orejas(2.4, -3, -1.6, lambda l: [BC(0, -2.1, -.5, 2.4, 2.4, .9, ore)], 24))
+    del_ = lambda n, x: P(n, (x, 19, -3.75), cajas=[BC(0, -1.75, -1.25, 2.5, 3.75, 2.75, capa(lambda q: mez(c['piel'], c['blanco'], ((q.Y < 18.4) & (q.Z < -3.4)) * 1.0), .07)), BC(0, 1.75, -.9, 2, 2.25, 2, N), pie(5, 2.5, 3, -1.9, 1.25, c['piel'], c['lomo'], 3, c['garra'])])
+    tras = lambda n, x: P(n, (x, 19, 3.75), cajas=[BC(0, -2, -1.75, 2.75, 4, 3.5, pc), BC(0, 1.75, -.75, 2, 2.25, 2, N), pie(5, 2.4, 3, -1.6, 1.25, c['piel'], c['lomo'], 3, c['garra'])])
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(del_, tras, 2.3, 2))
