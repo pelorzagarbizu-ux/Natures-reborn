@@ -40,6 +40,7 @@ public class PicozapatoTests {
 		Picozapato p = h.spawn(ModEntities.PICOZAPATO, new BlockPos(2, 3, 2));
 		p.saltarEspera();
 		h.onEachTick(p::saltarEspera);
+		Corral.cerca(h, p, new BlockPos(2, 3, 2), new net.minecraft.world.phys.Vec3(2.5, 3, 2.5), 1.0);
 		var pez = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.COD, new BlockPos(3, 2, 2));
 		h.succeedWhen(() -> h.assertTrue(!pez.isAlive(), "el pez ha caído"));
 	}
