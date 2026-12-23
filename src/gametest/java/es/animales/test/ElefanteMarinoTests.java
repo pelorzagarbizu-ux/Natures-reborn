@@ -33,7 +33,7 @@ public class ElefanteMarinoTests {
 		ElefanteMarino a = h.spawn(ModEntities.ELEFANTE_MARINO, new BlockPos(1, 2, 1)), b = h.spawn(ModEntities.ELEFANTE_MARINO, new BlockPos(5, 2, 5));
 		a.retar(b);
 		h.assertTrue(a.enDuelo() && b.enDuelo(), "los dos se plantan");
-		h.runAfterDelay(200, () -> {
+		h.runAfterDelay(150, () -> {
 			h.assertTrue(!a.enDuelo() && !b.enDuelo() && a.isAlive() && b.isAlive(), "y nadie sale herido");
 			h.succeed();
 		});
