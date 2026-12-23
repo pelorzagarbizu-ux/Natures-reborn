@@ -1,226 +1,42 @@
-"""Pavo real (macho): cuello y pecho azul cobalto metálico, cara blanca con línea azul, cresta en abanico de plumitas
-con la punta azul, dorso verde bronce escamado, alas listadas pardo y crema con primarias canela, y una cola
-(tren) larguísima de plumas verde bronce con ocelos azules que despliega en abanico. Patas gris claro.
-La hembra (textura _1) es parda grisácea con el cuello verde y sin tren vistoso."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
-from pinceles2 import plumon
+"""Pavo real: pecho azul electrico, coronita de alfileres y una cola con cien ojos."""
+from animales.ave import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-AZUL = hx('1a4fb0'); AZUL_CL = hx('2f78d8'); AZUL_OS = hx('0f2e72'); VERDE = hx('3a7a3a'); BRONCE = hx('8a7a2a')
-BRONCE_CL = hx('b0a040'); CREMA = hx('e8dcc0'); PARDO = hx('7a5a3a'); CANELA = hx('c07a3a'); BLANCO = hx('f4f4f0')
-OJO = hx('0a0a0a'); PATA = hx('a8a49a'); PICO = hx('b8b0a0')
-OCELO_ANILLO = hx('c8a030'); OCELO_CENTRO = hx('0c1a6a'); OCELO_TURQ = hx('30a8a0')
-TREN = [True]
+HD = True
 SEMILLA = [0]
-# Aspectos: 0 azul (común de la India), 1 pava (hembra), 2 blanco (leucístico), 3 verde de Java
-TIPOS = [None, None,
-         dict(AZUL='dcdcd6', AZUL_CL='fafaf6', AZUL_OS='b0b0aa', VERDE='dcd8c8', BRONCE='ece8d8', BRONCE_CL='f6f2e6', CREMA='f8f4ea',
-              PARDO='d4d0c4', CANELA='e6dcc4', BLANCO='ffffff', PATA='d8b8a8', PICO='e8c8b0', OCELO_ANILLO='e8dcb8', OCELO_CENTRO='bcbcb4', OCELO_TURQ='d8d8d0'),
-         dict(AZUL='2a7a3a', AZUL_CL='4aaa54', AZUL_OS='18481f', VERDE='4a8a2a', BRONCE='a09020', BRONCE_CL='d4bc3a', CREMA='d8cc9c',
-              PARDO='5a6a2a', CANELA='b07828', PATA='6a6a60', PICO='3a3a38', OCELO_CENTRO='16348a', OCELO_TURQ='3a8aa8', OCELO_ANILLO='d8b030')]
-BASE = {k: globals()[k] for k in ('AZUL', 'AZUL_CL', 'AZUL_OS', 'VERDE', 'BRONCE', 'BRONCE_CL', 'CREMA', 'PARDO', 'CANELA', 'BLANCO', 'PATA', 'PICO',
-                                  'OCELO_ANILLO', 'OCELO_CENTRO', 'OCELO_TURQ')}
-
-
-def tipo():
-    g = globals()
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        for k, val in t.items():
-            g[k] = hx(val)
-
-
-def restaurar():
-    globals().update(BASE)
-
-HEMBRA = {
-    'AZUL': hx('3a6a4a'), 'AZUL_CL': hx('4e8a5e'), 'AZUL_OS': hx('2a4a34'), 'VERDE': hx('6a5a44'), 'BRONCE': hx('7a6a52'),
-    'BRONCE_CL': hx('9a8a70'), 'TREN': [False],
-}
-
-
-def cuello_p(p, cara, r):
-    plumon(p, r, cara, AZUL, AZUL_OS, AZUL_CL)
-
-
-def cabeza_p(p, cara, r):
-    plumon(p, r, cara, AZUL, AZUL_OS, AZUL_CL)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b'):
-        x = u + w - 2 if cara == 'lado_a' else u + 1
-        for xx in range(u, u + w):   # franjas blancas sobre y bajo el ojo
-            p.put(xx, v + 1, BLANCO if abs(xx - x) <= 1 else AZUL)
-        p.put(x, v + 1, OJO)
-        p.put(x, v + 2, BLANCO); p.put(x + (1 if cara == 'lado_b' else -1), v + 2, BLANCO)
-
-
-def cresta(p, cara, r):
-    """Cresta: varillas finas con una bolita azul en la punta (plano)."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            if (x - u) % 2 == 0:
-                p.put(x, y, AZUL_CL if y - v < 1 else hx('3a3a40'))
-            else:
-                p.put(x, y, TRANSP)
-
-
-def dorso(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            # escamado: cada pluma con borde oscuro en forma de U
-            bx, by = (x - u) % 2, (y - v + ((x - u) // 2) % 2) % 2
-            c = BRONCE if by == 0 else VERDE
-            if bx == 1 and by == 1:
-                c = oscurecer(VERDE, 0.3)
-            p.put(x, y, c)
-    if cara == 'frente':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                p.put(x, y, AZUL if p.rng.random() > 0.15 else AZUL_CL)
-    elif cara == 'abajo':
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                p.put(x, y, oscurecer(AZUL, 0.35) if TREN[0] else oscurecer(CREMA, 0.1))
-
-
-def ala(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = CREMA if (x + y) % 3 == 0 else PARDO
-            if TREN[0] and (x - u) > w * 0.7 and cara in ('lado_a', 'lado_b'):
-                c = CANELA   # primarias canela
-            p.put(x, y, c)
-
-
-def pluma_tren(p, cara, r):
-    """Pluma del tren: raquis claro, barbas verde que se vuelven bronce hacia la punta y dos ocelos grandes
-    (centro azul noche, anillo turquesa y halo dorado) cerca del final."""
-    u, v, w, h = r
-    cx = (w - 1) / 2
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            k = y - v
-            t = k / max(1, h - 1)
-            dx = abs(x - u - cx)
-            c = mezcla(VERDE, BRONCE_CL, t) if dx > 0.6 else aclarar(BRONCE_CL, 0.2)
-            if p.rng.random() < 0.12:
-                c = oscurecer(c, 0.15)
-            if TREN[0] and h >= 8:
-                for oy in (h - 3.5, h - 10.5):
-                    d = ((k - oy) ** 2 / 2.2 + dx ** 2) ** 0.5
-                    if d < 0.8:
-                        c = OCELO_CENTRO
-                    elif d < 1.35:
-                        c = OCELO_TURQ
-                    elif d < 1.95:
-                        c = OCELO_ANILLO
-            if k == h - 1 and dx > 1:
-                c = TRANSP
-            p.put(x, y, c)
-
-
-def cola_corta(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PARDO if (x + y) % 2 else oscurecer(PARDO, 0.2))
-
-
-def pata(p, cara, r):
-    p.liso(r, cara, PATA)
-
-
-def pico(p, cara, r):
-    p.liso(r, cara, PICO)
-
-
-def ala_p(p, cara, r):
-    """Ala plegada: secundarias barradas en crema y pardo, y primarias canela en la punta."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = mezcla(CREMA, PARDO, 0.45) if (y - v) % 2 == 0 else mezcla(PARDO, oscurecer(PARDO, 0.2), 0.5)
-            if (x - u) % 3 == 1 and p.rng.random() < 0.5:
-                c = oscurecer(c, 0.15)
-            if TREN[0] and (x - u) > w * 0.72 and cara in ('lado_a', 'lado_b'):
-                c = CANELA if (y - v) % 3 else oscurecer(CANELA, 0.2)
-            if y == v + h - 1:
-                c = oscurecer(c, 0.25)
-            p.put(x, y, c)
-
-
-def escapulares(p, cara, r):
-    """Plumas del hombro: verde bronce escamado, con el borde de cada pluma más claro."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = BRONCE if (x + y) % 2 == 0 else VERDE
-            if (y - v) % 2 == 1 and (x - u) % 2 == 0:
-                c = BRONCE_CL
-            p.put(x, y, c)
-
-
-def pecho_p(p, cara, r):
-    """Pecho azul cobalto metálico con reflejos; el vientre oscuro."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = AZUL if p.rng.random() > 0.2 else (AZUL_CL if p.rng.random() > 0.4 else AZUL_OS)
-            if cara == 'abajo':
-                c = oscurecer(AZUL if TREN[0] else CREMA, 0.3)
-            if y - v >= h - 1 and cara in ('frente', 'lado_a', 'lado_b'):
-                c = mezcla(c, VERDE, 0.4) if TREN[0] else mezcla(c, CREMA, 0.4)
-            p.put(x, y, c)
-
-
-def collar(p, cara, r):
-    """Base del cuello: plumitas azules con una línea de escamas verdes."""
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = AZUL if p.rng.random() > 0.25 else AZUL_CL
-            if y - v == h - 1:
-                c = BRONCE if (x - u) % 2 == 0 else VERDE
-            p.put(x, y, c)
-
-
-def pierna(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(PARDO, CREMA, 0.3) if (x + y) % 2 else PARDO)
+REDONDEAR = False
+BASE = dict(azul='1a4fb0', azul_cl='3a8ae8', azul_os='0f2e72', verde='3a8a4a', bronce='8a7a2a', bronce_cl='c0a844', crema='e8dcc0', pardo='7a5a3a', canela='c07a3a', blanco='f4f4f0', pata='a8a49a', pico='c8c0b0', o_an='d0a838', o_ce='0c1a6a', o_tu='34b8b0', ojo='2a1a10', linea='0a1430')
+TIPOS = [{}, dict(azul='3a6a4a', azul_cl='5a9a6a', azul_os='2a4a34', verde='6a5a44', bronce='7a6a52', bronce_cl='9a8a70', crema='d8ccb4', canela='8a6a4a', linea='1a1a14'),
+         dict(azul='dcdcd6', azul_cl='fdfdfa', azul_os='b4b4ae', verde='dcd8c8', bronce='ece8d8', bronce_cl='f6f2e6', crema='f8f4ea', pardo='d4d0c4', canela='e6dcc4', blanco='ffffff', pata='d8b8a8', pico='e8c8b0', o_an='e8dcb8', o_ce='b4b4ac', o_tu='d8d8d0', linea='8a7a74'),
+         dict(azul='2a7a3a', azul_cl='56ba62', azul_os='18481f', verde='4a8a2a', bronce='a09020', bronce_cl='d8c040', crema='d8cc9c', pardo='5a6a2a', canela='b07828', pata='6a6a60', pico='4a4a46', o_ce='16348a', o_tu='3a8aa8', o_an='d8b030', linea='0c1c0e')]
+HEMBRA = {'SEMILLA': [13]}
 
 
 def modelo():
-    tipo()
-    N = 9
-    plumas = []
-    for i in range(N):
-        plumas.append(P('feather_%d' % i, (0, -i * 0.05, 0), (0, (i - 4) * 5, 0),
-                        cajas=[C((-2, 0, 0), (4, 0, 17 + (1 if i in (3, 4, 5) else 0)), pluma_tren, clave='pluma')]))
-    cuerpo = P('body', (0, 14, 0), (-8, 0, 0), cajas=[
-        C((-2.5, -2.5, -4), (5, 5, 3), pecho_p),                 # pecho
-        C((-2, -2.5, -1), (4, 4, 5), dorso),                     # lomo y grupa
-        C((-2, 1.5, -1), (4, 1, 4), pecho_p),                    # vientre
-    ], hijos=[
-        P('right_wing', (-2.5, -2, -3), cajas=[C((-1, 0, 0), (1, 4, 7), ala_p, clave='ala'), C((-1.5, 0, 0.5), (1, 2, 5), escapulares, clave='ala')]),
-        P('left_wing', (2.5, -2, -3), cajas=[C((0, 0, 0), (1, 4, 7), ala_p, clave='ala'), C((0.5, 0, 0.5), (1, 2, 5), escapulares, clave='ala')]),
-        P('tail', (0, 0, 3.5), (-6, 0, 0), cajas=[C((-1.5, -1, 0), (3, 2, 2), cola_corta), C((-2, -1.5, 1), (4, 1, 1), escapulares)]),
-        P('train', (0, -1.5, 3), (14, 0, 0), hijos=plumas),
-    ])
-    cabeza = P('neck', (0, 12, -3.5), (12, 0, 0), cajas=[C((-1, -7, -1), (2, 7, 2), cuello_p), C((-1.5, -2, -1.5), (3, 2, 3), collar)], hijos=[
-        P('head', (0, -7, 0), (-12, 0, 0), cajas=[C((-1.5, -2, -2), (3, 2, 3), cabeza_p)], hijos=[
-            P('beak', (0, -0.5, -2), cajas=[C((-0.5, -0.5, -1.5), (1, 1, 2), pico)]),
-            P('crest', (0, -2, -0.5), (-10, 0, 0), cajas=[C((-2.5, -3, 0), (5, 3, 0), cresta)]),
-        ]),
-    ])
-    pata_p = lambda n, x: P(n, (x, 17, 0.5), cajas=[
-        C((-1, -1, -1), (2, 2, 2), pierna, clave='pierna'),
-        C((-0.5, 1, -0.5), (1, 5, 1), pata, clave='pata'),
-        C((-1.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'), C((-0.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'), C((0.5, 6, -2.5), (1, 1, 3), pata, clave='dedos'),
-    ])
-    return P('root', hijos=[cuerpo, cabeza, pata_p('right_leg', -1.2), pata_p('left_leg', 1.2)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def pecho(q):
+        V, L, S = desplegar(q)
+        r = mez(c['azul'], c['azul_cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 6) > .6) * .6); r = plumas(q, r, c['azul_os'], c['azul_cl'], 2, .5)
+        r = mez(r, c['verde'], suave(L, -1, 2) * .8 * (q.pieza == 'body')); return mez(r, c['bronce_cl'], ((q.cara == 'arriba') & (q.pieza == 'body') & (L > -1.5) & ((q.i + q.j) % 3 == 0)) * .8)
+
+    def ala(q):
+        r = mez(c['crema'], c['pardo'], ((q.j % 2 == 0) ^ (_h(q.i // 2, q.j, 0 * q.i, 3) > .8)) * .85); r = mez(r, c['canela'], ((q.b > .5) | ('tip' in q.pieza)) * .95); return remeras(q, r, c['pardo'], c['crema']) if 'tip' in q.pieza else r
+
+    def rostro(q):
+        r = mez(c['azul'], c['azul_cl'], (_h(q.i, q.j, 0 * q.i, 6) > .7) * .5); return mez(r, c['blanco'], ((q.cara in ('lado_a', 'lado_b')) & (q.c < -.1) & (np.abs(q.y + 1.6) < .6)) * 1.0 + ((q.cara == 'frente') & (q.j == 0)) * .85)
+
+    def pluma(q):
+        z = q.z; x = np.abs(q.x); r = mez(c['bronce'], c['bronce_cl'], ((q.i + 2 * q.j) % 3 == 0) * .7); r = mez(r, c['verde'], ((q.i + q.j) % 4 == 0) * .6); r = mez(r, c['crema'], (x < .3) * .6)
+        for z0, k in ((15.4, 1.0), (9.2, .72)):
+            d = np.sqrt((q.x / (1.7 * k)) ** 2 + ((z - z0) / (1.9 * k)) ** 2)
+            r = mez(r, c['o_an'], (d < 1) * 1.0); r = mez(r, c['o_tu'], (d < .74) * 1.0); r = mez(r, c['o_ce'], (d < .42) * 1.0)
+        return r
+    M, A, R, F = capa(pecho, .07), capa(ala, .04, tipo='liso'), capa(rostro, .05), capa(pluma, .02, tipo='liso')
+    tren = P('train', (0, -2, 3.25), (-10, 0, 0), hijos=[P('feather_%d' % i, (0, -.5 + .16 * abs(i - 5) + .07 * (i % 2), 0), (0, (i - 5) * 2.2, 0), cajas=[BC(0, -.1, 0, 1.5, .5, 7, F), BC(0, -.1, 6.5, 3.75 - .1 * (i % 2), .5, 11 - .35 * abs(i - 5), F)]) for i in range(11)])
+    cuerpo = P('body', (0, 14.5, 0), (-4, 0, 0), cajas=[BC(0, -2.5, -4, 4.75, 4.9, 3.75, M), BC(0, -2.6, -.75, 5, 5.1, 4.75, M)], hijos=[P('tail', (0, -.75, 3.75), (-12, 0, 0), cajas=[BC(0, -.75, -.25, 3.5, 1.75, 4, capa(lambda q: mez(c['canela'], c['pardo'], (q.i % 2 == 0) * .6), .1))]), tren] + alas(2.5, -2.1, -2.75, 6.5, 3.6, A))
+    cresta = P('crest', (0, -2.75, .5), (-14, 0, 0), cajas=[b for k in (-2, -1, 0, 1, 2) for b in (BC(k * .8, -2.25 + .15 * abs(k), 0, .5, 2.4, .5, capa(c['azul_os'], .02, tipo='liso')), BC(k * .8, -3 + .15 * abs(k), -.1, .7, 1, .7, capa(c['azul_cl'], .05)))])
+    cabeza = P('head', (0, -5, 0), (-2, 0, 0), cajas=[BC(0, -2.75, -1.75, 3.5, 3.1, 3.25, con_ojos(R, 'ave', t['ojo'], t['linea'], 1, 1)), BC(0, -1.1, -3.4, 1.25, 1, 1.75, capa(c['pico'], .03, tipo='liso'))], hijos=[cresta, P('jaw', (0, -.1, -1.5), cajas=[BC(0, -.1, -1.6, 1, .5, 1.75, boca(c['pico'] * .85))])])
+    n = P('neck', (0, 13, -3), (8, 0, 0), cajas=[BC(0, -2, -1.4, 2.9, 3.4, 2.9, M), BC(0, -5.5, -1, 2.1, 4, 2.1, M)], hijos=[cabeza])
+    zanca = lambda q: mez(c['pata'], c['pata'] * .7, (q.j % 2 == 1) * .4)
+    return P('root', hijos=[cuerpo, n] + patas_ave(1.3, 17, .5, (2, 2, 2.25), (.9, .9), (2, 2.75, .6), capa(c['pardo'], .1), zanca))

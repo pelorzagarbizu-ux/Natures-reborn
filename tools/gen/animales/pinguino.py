@@ -1,147 +1,45 @@
-"""Pingüinos: emperador (alto, pecho amarillo dorado, manchas naranjas en las mejillas), rey (más pequeño, pecho y
-mejillas naranja fuerte), de Adelia (negro y blanco, anillo blanco en el ojo) y papúa (parche blanco sobre el ojo,
-pico y patas naranjas). Se deslizan sobre la tripa."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
-from pinceles2 import plumon
+"""Pinguino: de etiqueta, con pecho de amanecer, mejillas doradas y andares de barril."""
+from animales.ave import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-NEGRO = hx('1b1e26'); NEGRO_CL = hx('2c313d'); BLANCO = hx('f3f1ea'); AMARILLO = hx('f2d98a'); NARANJA = hx('f0a43a')
-GRIS = hx('6d7380'); PICO_N = hx('121318'); PICO_R = hx('e8936a'); PATA = hx('2a2a2e'); OJO = hx('050506')
-ANILLO = None; PARCHE = None; MEJILLA_ALTA = False
+HD = True
 SEMILLA = [0]
-BASE = dict(NEGRO=NEGRO, NEGRO_CL=NEGRO_CL, AMARILLO=AMARILLO, NARANJA=NARANJA, GRIS=GRIS, PICO_R=PICO_R, PATA=PATA, ANILLO=None, PARCHE=None, MEJILLA_ALTA=False)
-TIPOS = [None,
-         dict(AMARILLO='f2a83a', NARANJA='f27a1e', PICO_R='ee6a2a', PATA='34343a', MEJILLA_ALTA=True),
-         dict(NEGRO='121216', NEGRO_CL='242430', AMARILLO='f4f2ec', NARANJA='121216', PICO_R='d8605a', PATA='9a6060', ANILLO='f6f4ee'),
-         dict(NEGRO='252c3c', NEGRO_CL='3a4458', GRIS='7a8496', AMARILLO='f4f2ec', NARANJA='252c3c', PICO_R='f08a2a', PATA='f09a40', PARCHE='f6f4ee')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v) if isinstance(v, str) else v
-
-
-def restaurar():
-    globals().update(BASE)
-
-
-def cuerpo_f(a, b):
-    """Parte del cuerpo; a..b es la franja de altura del cuerpo entero (0 arriba, 1 abajo) para que el degradado del pecho case."""
-    def f(p, cara, r):
-        u, v, w, h = r
-        if cara == 'frente':
-            for y in range(v, v + h):
-                t = a + (b - a) * (y - v) / max(1, h - 1)
-                c = mezcla(AMARILLO, BLANCO, min(1, t * 2.4))
-                for x in range(u, u + w):
-                    p.put(x, y, c if p.rng.random() > 0.08 else mezcla(c, GRIS, 0.2))
-            for y in range(v, v + h):   # borde oscuro de la espalda que rodea el vientre
-                p.put(u, y, NEGRO); p.put(u + w - 1, y, NEGRO)
-        elif cara == 'abajo':
-            p.liso(r, cara, BLANCO)
-        else:
-            plumon(p, r, cara, NEGRO, mezcla(NEGRO, hx('000000'), 0.4), GRIS if cara == 'detras' else NEGRO_CL)
-            if cara in ('lado_a', 'lado_b'):
-                col = (u + w - 1) if cara == 'lado_a' else u
-                for y in range(v + (2 if a < 0.1 else 0), v + h):
-                    p.put(col, y, BLANCO)
-                    if w > 5 and a > 0.3:
-                        p.put(col - 1 if cara == 'lado_a' else col + 1, y, BLANCO if p.rng.random() > 0.5 else NEGRO)
-    return f
-
-
-def cabeza_p(p, cara, r):
-    plumon(p, r, cara, NEGRO, mezcla(NEGRO, hx('000000'), 0.4), NEGRO_CL)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b'):
-        x = u + w - 2 if cara == 'lado_a' else u + 1
-        d = 1 if cara == 'lado_a' else -1
-        interior = range(u, u + 2) if cara == 'lado_a' else range(u + w - 2, u + w)
-        if NARANJA != NEGRO:   # mancha de la oreja (emperador y rey); en el rey, más alta y viva
-            for xx in interior:
-                for y in range(v + (1 if MEJILLA_ALTA else 2), v + h):
-                    p.put(xx, y, NARANJA if y < v + h - 1 else AMARILLO)
-        if ANILLO:
-            for xx, yy in ((x, v + 1), (x + d, v + 2), (x - d, v + 2), (x, v + 3), (x + d, v + 1), (x - d, v + 1), (x + d, v + 3), (x - d, v + 3)):
-                if u <= xx < u + w:
-                    p.put(xx, yy, ANILLO)
-        if PARCHE:
-            for xx in (x - d, x, x + d):
-                for yy in (v + 1,):
-                    if u <= xx < u + w:
-                        p.put(xx, yy, PARCHE)
-            p.put(x - d, v + 2, PARCHE)
-        p.put(x, v + 2, OJO)
-    elif cara == 'frente':
-        for x in range(u + 1, u + w - 1):
-            p.put(x, v + h - 1, AMARILLO)
-        if PARCHE:
-            for x in range(u + 1, u + w - 1):
-                p.put(x, v + 1, PARCHE)
-
-
-def pico(p, cara, r):
-    u, v, w, h = r
-    p.liso(r, cara, PICO_N)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, PICO_R if (x - u) < w - 1 or cara == 'lado_b' else PICO_N)
-    elif cara == 'abajo':
-        p.liso(r, cara, PICO_R)
-
-
-def aleta(p, cara, r):
-    plumon(p, r, cara, NEGRO, mezcla(NEGRO, hx('000000'), 0.4), NEGRO_CL)
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            if y == v + h - 1 and cara != 'arriba':
-                p.put(x, y, BLANCO)                  # borde blanco de la punta
-    if cara in ('frente', 'lado_b'):
-        for y in range(v + 2, v + h - 1):
-            p.put(u + w - 1 if cara == 'lado_b' else u, y, BLANCO)   # borde delantero claro
-
-
-def pata(p, cara, r):
-    p.liso(r, cara, PATA)
-
-
-def pie_p(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            c = PATA if (x - u) % 2 == 0 or cara != 'arriba' else oscurecer(PATA, 0.2)
-            p.put(x, y, c)
-
-
-def garra(p, cara, r):
-    p.liso(r, cara, oscurecer(PATA, 0.5))
+REDONDEAR = False
+BASE = dict(negro='1d212b', negro_cl='343b4a', blanco='f6f4ee', sombra='d6dade', amarillo='f2d98a', naranja='f0a43a', gris='6d7380', pico='16171d', pico_r='e8936a', pata='2e2e33', ojo='4a2a18', linea='08080a', parche='1d212b', anillo='1d212b')
+TIPOS = [{}, dict(amarillo='f2a83a', naranja='f27a1e', pico_r='ee6a2a', pata='34343a'), dict(negro='16161a', negro_cl='2c2c38', amarillo='f6f4ee', naranja='16161a', gris='16161a', pico='2a1c1a', pico_r='d8605a', pata='c08a86', anillo='fbfaf6', parche='16161a'),
+         dict(negro='252c3c', negro_cl='3e4a60', gris='7a8496', amarillo='f6f4ee', naranja='252c3c', pico='f08a2a', pico_r='f6a850', pata='f09a40', parche='fbfaf6', anillo='252c3c')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 22, 0), cajas=[
-        C((-3.5, -13, -3), (7, 5, 6), cuerpo_f(0.0, 0.38)),                 # pecho
-        C((-4, -8, -3.5), (8, 6, 7), cuerpo_f(0.38, 0.84), clave='barriga'),    # barriga redondeada
-        C((-3, -2, -3), (6, 2, 6), cuerpo_f(0.84, 1.0), clave='base'),
-        C((-3, -14, -2.6), (6, 2, 5), cuerpo_f(0.0, 0.1), clave='cuello'),
-    ], hijos=[
-        P('head', (0, -13, -0.5), cajas=[C((-2.5, -5, -2.5), (5, 5, 5), cabeza_p)], hijos=[
-            P('beak', (0, -2.5, -2.5), (10, 0, 0), cajas=[C((-0.5, -0.5, -3), (1, 1, 3), pico), C((-0.5, 0.3, -2.6), (1, 1, 2), pico, clave='mandibula')]),
-        ]),
-        P('right_wing', (-3.5, -11, 0), (0, 0, 8), cajas=[C((-1, 0, -1.5), (1, 9, 3), aleta, clave='aleta')]),
-        P('left_wing', (3.5, -11, 0), (0, 0, -8), cajas=[C((0, 0, -1.5), (1, 9, 3), aleta, clave='aleta')]),
-        P('tail', (0, -2, 3.2), (55, 0, 0), cajas=[C((-1.5, 0, 0), (3, 1, 3), lambda p, c, r: p.liso(r, c, NEGRO))]),
-    ])
-    pie = lambda n, x: P(n, (x, 22, -1), cajas=[
-        C((-1, 0, -1), (2, 1, 2), pata, clave='tobillo'),
-        C((-1.5, 1, -2.5), (1, 1, 4), pie_p, clave='pie'), C((-0.5, 1, -3), (1, 1, 4), pie_p, clave='pie'), C((0.5, 1, -2.5), (1, 1, 4), pie_p, clave='pie'),
-        C((-1.5, 1, -3), (1, 1, 1), garra, clave='garra'), C((-0.5, 1, -3.5), (1, 1, 1), garra, clave='garra'), C((0.5, 1, -3), (1, 1, 1), garra, clave='garra'),
-    ])
-    return P('root', hijos=[cuerpo, pie('right_leg', -1.5), pie('left_leg', 1.5)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0]); v = SEMILLA[0] // 13
+
+    def traje(q):
+        x = np.abs(q.X); espalda = plumas(q, mez(c['negro'], c['negro_cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 6) > .6) * .5), c['negro'] * .8, c['gris'], 2, .4)
+        panza = mez(c['blanco'], c['sombra'], (_h(q.i // 2, q.j // 2, 0 * q.i, 6) > .7) * .5); panza = mez(panza, c['amarillo'], suave(q.Y, 13, 9.5) * .95)
+        w = 3.3 - .8 * suave(q.Y, 11, 8.5); de = ((q.cara == 'frente') & (x < w)) | (q.cara == 'abajo') | ((q.cara in ('lado_a', 'lado_b')) & (q.Z < -2.2) & (q.Y > 13))
+        borde = (q.cara == 'frente') & (np.abs(x - w) < .3); r = mez(espalda, panza, de * 1.0); return mez(r, c['negro'], borde * .8)
+
+    def rostro(q):
+        r = mez(c['negro'], c['negro_cl'], (_h(q.i, q.j, 0 * q.i, 6) > .72) * .5)
+        if q.cara in ('lado_a', 'lado_b'):
+            r = mez(r, c['naranja'], ((q.c > -.35) & (q.c < .45) & (q.y > -3.9) & (q.y < -.6)) * 1.0); r = mez(r, c['amarillo'], ((q.c > -.35) & (q.c < .45) & (q.y > -1.8)) * .7)
+        if q.cara == 'arriba':
+            r = mez(r, c['parche'], (np.abs(q.z + .3) < .8) * 1.0)
+        return r
+
+    def con_anillo(base):
+        def m(q):
+            img, a = base(q)
+            if q.cara == 'frente' and v == 2:
+                img = img.copy(); f = lambda i0: (q.i >= i0) & (q.i < i0 + 4) & (q.j >= 1) & (q.j < 6); img[(f(q.w // 2 - 5) | f(q.w // 2 + 1))] = c['anillo']
+            return img, a
+        return m
+
+    def aleta(q):
+        dentro = (np.mean(q.x) * (1 if 'left' in q.pieza else -1)) < .3
+        r = plumas(q, c['negro'] + 0 * q.X[..., None], c['negro'] * .8, c['negro_cl'], 2, .4); return mez(r, c['blanco'], ((q.cara == ('lado_a' if 'left' in q.pieza else 'lado_b')) & (np.abs(q.c) < .7)) * 0.0 + ((q.cara == 'detras')) * .7)
+    pico = lambda q: mez(c['pico'], c['pico_r'], ((q.cara in ('lado_a', 'lado_b')) & (q.b > .1)) * .95)
+    M, R, A = capa(traje, .05, tipo='liso'), capa(rostro, .05, tipo='liso'), capa(aleta, .04, tipo='liso')
+    cuerpo = P('body', (0, 16, 0), cajas=[BC(0, -6.25, -3, 6.5, 3, 5.75, M), BC(0, -3.75, -3.5, 7.75, 7.25, 6.75, M), BC(0, 3, -3.1, 7, 2.75, 6, M)], hijos=[P('tail', (0, 4.75, 2.5), (-30, 0, 0), cajas=[BC(0, -.5, 0, 3, 1, 2.25, capa(c['negro'], .1))])] + alas(3.6, -5.25, -1.6, 3.5, 8.75, A, grueso=.75, rot=(4, 0, 6), con_punta=False))
+    cabeza = P('head', (0, 10, 0), cajas=[BC(0, -5, -2.75, 5.5, 5.25, 5.25, con_ojos(con_anillo(R), 'chico', t['ojo'], t['linea'], 1, 2)), BC(0, -2.1, -4.75, 1.75, 1.1, 2.25, capa(pico, .03, tipo='liso')), BC(0, -1.75, -5.6, 1.25, .9, 1.1, capa(c['pico'], .03, tipo='liso'))], hijos=[P('jaw', (0, -1.1, -2.5), cajas=[BC(0, 0, -2.6, 1.4, .6, 2.75, boca(c['pico']))])])
+    return P('root', hijos=[cuerpo, cabeza] + patas_ave(1.9, 21.25, -.25, (2.75, .75, 3), (2, 1.75), (3.25, 4, 1), M, lambda q: c['pata'] + 0 * q.X[..., None], c['pata'] * .5))

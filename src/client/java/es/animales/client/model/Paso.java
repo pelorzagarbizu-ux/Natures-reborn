@@ -24,6 +24,16 @@ import net.minecraft.util.Mth;
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
 		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.ofEntries(
+		Map.entry("Pelicano", new Paso(4.25F, 0.4F, 0.63F, 0.6F, 0.3F, 0.12F, 0.06F, 0.1F, 0.6F, false, true)),
+		Map.entry("Ciguena", new Paso(11.25F, 0.42F, 0.64F, 0.95F, 0.35F, 0.045F, 0.07F, 0.06F, 0.72F, false, true)),
+		Map.entry("Cisne", new Paso(3.5F, 0.38F, 0.64F, 0.6F, 0.25F, 0.12F, 0.06F, 0.12F, 0.6F, false, true)),
+		Map.entry("PinguinoMacaroni", new Paso(2.25F, 0.4F, 0.6F, 0.5F, 0.3F, 0.18F, 0.04F, 0.12F, 0.6F, false, true)),
+		Map.entry("Pinguino", new Paso(2.75F, 0.36F, 0.62F, 0.5F, 0.25F, 0.17F, 0.03F, 0.12F, 0.5F, false, true)),
+		Map.entry("PavoReal", new Paso(7F, 0.44F, 0.6F, 0.85F, 0.25F, 0.05F, 0.13F, 0.07F, 0.8F, false, true)),
+		Map.entry("Casuario", new Paso(11F, 0.44F, 0.62F, 0.85F, 0.4F, 0.05F, 0.09F, 0.06F, 0.9F, false, true)),
+		Map.entry("Kiwi", new Paso(3.75F, 0.5F, 0.6F, 0.7F, 0.25F, 0.12F, 0.08F, 0.05F, 0.85F, false, true)),
+		Map.entry("Avestruz", new Paso(13F, 0.46F, 0.6F, 0.9F, 0.5F, 0.045F, 0.07F, 0.06F, 0.95F, false, true)),
+		Map.entry("Flamenco", new Paso(12F, 0.42F, 0.64F, 0.95F, 0.35F, 0.05F, 0.07F, 0.06F, 0.72F, false, true)),
 		Map.entry("Morsa", new Paso(7F, 0.26F, 0.7F, 0.35F, 0.5F, 0.07F, 0.04F, 0.03F, 0.4F, false, true)),
 		Map.entry("LeonMarino", new Paso(6.5F, 0.32F, 0.66F, 0.4F, 0.45F, 0.09F, 0.06F, 0.05F, 0.5F, false, true)),
 		Map.entry("Foca", new Paso(2.5F, 0.4F, 0.6F, 0.4F, 0.2F, 0.05F, 0.04F, 0.02F, 0.5F, false, true)),
@@ -132,6 +142,65 @@ record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote,
 	}
 
 	/** Mueve el animal. suelta es la cabeza o el cuello si cuelgan de la raíz (deben seguir al cuerpo), o null. */
+	/** Andar a dos patas (aves): pasos alternos, contoneo, cabeza que se queda atrás y se adelanta, y alas que rebotan. */
+	void moverAve(final float pos, final float vel, final float escala, final ModelPart body, final ModelPart suelta, final ModelPart cuello,
+			final ModelPart head, final ModelPart tail, final ModelPart rl, final ModelPart ll, final ModelPart rw, final ModelPart lw) {
+		float k = suave(vel / 0.28F) * escala;
+		if (k <= 0.001F) {
+			return;
+		}
+		float g = suave((vel - 0.62F) / 0.28F), w = 1F - g;
+		float f = this.fase(pos), fase = f / VUELTA;
+		float amp = (this.amplitud * w + this.amplitudCorrer * g) * k;
+		float apoya = this.apoyo * w + 0.42F * g;
+		float y = Mth.cos(2F * f + 0.6F) * this.bote * (1F + 0.8F * g) * k, roll = Mth.sin(f + 0.9F) * this.balanceo * (1F - 0.6F * g) * k;
+		body.y += y;
+		body.zRot += roll;
+		body.yRot += Mth.cos(f + 0.9F) * this.balanceo * 0.6F * k;
+		if (suelta != null) {
+			float dy = suelta.getInitialPose().y() - body.getInitialPose().y();
+			suelta.y += y;
+			suelta.x -= dy * Mth.sin(roll);
+		}
+		float cab = Mth.sin(2F * f - 0.9F) * this.cabeceo * k;
+		if (cuello != null) {   // el cuello empuja y la cabeza compensa: mira siempre al frente
+			cuello.xRot += cab + 0.10F * g * k;
+			head.xRot -= cab * 0.9F + 0.10F * g * k;
+		} else if (head != null) {
+			head.xRot += cab;
+			head.zRot -= roll * 0.6F;
+		}
+		ModelPart[] patas = {rl, ll};
+		for (int i = 0; i < 2; i++) {
+			ModelPart pata = patas[i];
+			float c = Mth.positiveModulo(fase - 0.5F * i, 1F), a, sube = 0F, dobla = 0F;
+			if (c < apoya) {
+				float u = c / apoya;
+				a = (2F * u - 1F) * 0.75F - Mth.cos(Mth.PI * u) * 0.25F;
+			} else {
+				float u = (c - apoya) / (1F - apoya);
+				a = Mth.cos(Mth.PI * u);
+				sube = Mth.sin(Mth.PI * u);
+				dobla = Mth.sin(Mth.PI * (float) Math.pow(u, 0.75));
+			}
+			float muslo = a * amp - dobla * 0.25F * this.rodilla * k, rod = dobla * this.rodilla * (0.9F + 0.5F * g) * k;
+			pata.xRot += muslo;
+			pata.y += -sube * (0.35F + 0.7F * g) * k + y * 0.35F;
+			ModelPart cana = pata.getChild("shin");
+			cana.xRot += rod;
+			cana.getChild("foot").xRot += -(muslo + rod) * (0.9F - 0.6F * sube) + 0.45F * sube * k;
+		}
+		if (tail != null) {
+			tail.yRot += Mth.sin(f - 0.8F) * this.cola * k;
+			tail.xRot += Mth.sin(2F * f - 1F) * 0.05F * k;
+		}
+		if (rw != null && lw != null) {
+			float ala = (0.04F + 0.05F * Mth.sin(2F * f - 0.4F)) * (1F + 2F * g) * k;
+			rw.zRot += ala;
+			lw.zRot -= ala;
+		}
+	}
+
 	/** En qué punto de la zancada va (en radianes). */
 	float fase(final float pos) {
 		return pos * 0.8F * this.apoyo * 25F / (2F * this.amplitud * this.largo);

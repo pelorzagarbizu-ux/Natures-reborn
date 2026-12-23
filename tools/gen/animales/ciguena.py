@@ -1,148 +1,29 @@
-"""Cigüeña blanca (Ciconia ciconia): plumaje blanco con las plumas de vuelo negras, cuello largo y fino, pico rojo largo y recto,
-ojo con piel negra alrededor, plumas colgando en el pecho y patas largas rojas. Variantes: blanca, negra (oscura con la barriga
-blanca), de pico amarillo (cara roja desnuda, tinte rosado) y oriental (pico negro, anillo rojo en el ojo; rara)."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar, TRANSP
-from pinceles2 import plumon
+"""Cigueña: camisa blanca, frac negro, medias rojas y pico de castañuela."""
+from animales.ave import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = dict(BLANCO='f8f6f2', BLANCO2='fffdfa', NEGRO='1a1616', ALA='f4f2ee', CUELLO='f8f6f2', VIENTRE='f8f6f2', CABEZA='fcfaf6',
-            PICO='d83a2a', PICO_OSC='b02818', PATA='d84a3a', PATA2='b83428', PIEL='1a1414', OJO='140e0e', ANILLO_OJO='1a1414', PUNTA='1a1616')
-TIPOS = [None,
-         dict(BLANCO='24242c', BLANCO2='3a3c46', ALA='24242c', CUELLO='2a2c34', VIENTRE='f4f2ee', CABEZA='2a2c34', NEGRO='101014', PUNTA='101014',
-              PICO='c8302a', PICO_OSC='a02420', PATA='c8302a', PATA2='a02420', PIEL='c8302a', ANILLO_OJO='c8302a'),
-         dict(BLANCO='f6ece8', BLANCO2='fff8f4', ALA='f2e0dc', CUELLO='f6ece8', VIENTRE='f6ece8', CABEZA='d4402c', NEGRO='1a1616', PUNTA='1a1616',
-              PICO='e8c040', PICO_OSC='c89a28', PATA='d8706a', PATA2='b85450', PIEL='d4402c', ANILLO_OJO='d4402c'),
-         dict(PICO='221e1e', PICO_OSC='141010', PIEL='d83a2a', ANILLO_OJO='d83a2a', BLANCO='fafaf8', ALA='f6f6f4')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v)
-
-
-def restaurar():
-    globals().update({k: hx(v) for k, v in BASE.items()})
-
-
-def plumas(p, cara, r, base, claro=None):
-    plumon(p, r, cara, base, oscurecer(base, 0.1), claro or aclarar(base, 0.05))
-
-
-def cuerpo_l(p, cara, r):
-    plumas(p, cara, r, BLANCO, BLANCO2)
-
-
-def vientre_l(p, cara, r):
-    plumas(p, cara, r, VIENTRE)
-
-
-def cuello_l(p, cara, r):
-    plumas(p, cara, r, CUELLO)
-
-
-def pecho_l(p, cara, r):
-    u, v, w, h = r
-    plumas(p, cara, r, CUELLO, BLANCO2)
-    for x in range(u, u + w):
-        if (x - u) % 2 == 0:
-            p.put(x, v + h - 1, oscurecer(CUELLO, 0.2))           # puntas de las plumas colgantes
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    plumas(p, cara, r, CABEZA)
-    if cara in ('lado_a', 'lado_b'):
-        xf = u + w - 2 if cara == 'lado_a' else u + 1
-        d = 1 if cara == 'lado_a' else -1                                   # hacia el pico
-        for dx, dy in ((0, 0), (0, 2), (d, 1), (d, 0), (d, 2)):
-            p.put(xf + dx, v + dy, ANILLO_OJO)                              # piel desnuda alrededor del ojo
-        p.put(xf, v + 1, ANILLO_OJO)
-        p.put(xf, v + 1, OJO)
-    elif cara == 'frente':
-        p.put(u, v + 1, OJO); p.put(u + w - 1, v + 1, OJO)
-        p.put(u, v + 2, ANILLO_OJO); p.put(u + w - 1, v + 2, ANILLO_OJO)
-
-
-def pico_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PICO if p.rng.random() > 0.12 else PICO_OSC)
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, PICO_OSC)                         # borde de abajo más oscuro
-    if cara == 'frente':
-        p.put(u, v + 1, NEGRO); p.put(u + w - 1, v + 1, NEGRO)      # fosas nasales
-
-
-def ala_l(p, cara, r):
-    plumas(p, cara, r, ALA, BLANCO2)
-
-
-def ala_negra(p, cara, r):
-    u, v, w, h = r
-    plumon(p, r, cara, NEGRO, oscurecer(NEGRO, 0.4), mezcla(NEGRO, hx('ffffff'), 0.12))
-
-
-def pata_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PATA if (y - v) % 3 else PATA2)
-
-
-def pie_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, PATA if (x + y) % 3 else PATA2)
-
-
-def cola_l(p, cara, r):
-    plumas(p, cara, r, mezcla(BLANCO, NEGRO, 0.1))
+REDONDEAR = False
+BASE = dict(blanco='f8f6f2', cl='ffffff', os='d6d8da', negro='1c1819', negro_cl='3a3438', ala='f4f2ee', cuello='f8f6f2', vientre='f8f6f2', cabeza='fcfaf6', pico='dc3e2c', pico_os='a82a1a', pata='dc4e3e', pata_os='a83426', ojo='3a1a10', linea='1a1414')
+TIPOS = [{}, dict(blanco='282830', cl='4a5a66', os='16161c', ala='282830', cuello='30323c', vientre='f4f2ee', cabeza='30323c', negro='121218', negro_cl='34404a', pico='c8302a', pico_os='941e1a', pata='c8302a', pata_os='941e1a', linea='c8302a'),
+         dict(blanco='f8eeea', cl='fffaf8', os='e4c8c4', ala='f4e2de', cuello='f8eeea', vientre='f8eeea', cabeza='d4402c', pico='ecc444', pico_os='c89a28', pata='d8706a', pata_os='b04c48', linea='6a1c14'), dict(pico='241f20', pico_os='100c0c', linea='d83a2a')]
 
 
 def modelo():
-    tipo()
-    cuerpo = P('body', (0, 9, 0), (-10, 0, 0), cajas=[
-        C((-3, -3, -5), (6, 6, 10), cuerpo_l, clave='tronco'),
-        C((-2.5, 2.5, -4), (5, 1, 8), vientre_l, clave='panza'),
-        C((-2.5, -3.5, -4), (5, 1, 7), cuerpo_l, clave='lomo'),
-    ], hijos=[
-        P('right_wing', (-3, -2, -4), cajas=[
-            C((-1, 0, -1), (1, 3, 10), ala_l, clave='ala'),
-            C((-1, 2.5, 0), (1, 2, 9), ala_negra, clave='ala_neg'),
-        ]),
-        P('left_wing', (3, -2, -4), cajas=[
-            C((0, 0, -1), (1, 3, 10), ala_l, clave='ala'),
-            C((0, 2.5, 0), (1, 2, 9), ala_negra, clave='ala_neg'),
-        ]),
-        P('tail', (0, -2, 4), (-15, 0, 0), cajas=[C((-2, 0, 0), (4, 1, 4), cola_l, clave='cola')]),
-    ])
-    cuello = P('neck', (0, 7, -4), (-5, 0, 0), cajas=[
-        C((-1, -7, -1), (2, 7, 2), cuello_l, clave='cuello'),
-        C((-2, -2.5, -2), (4, 3, 2), pecho_l, clave='pecho'),         # plumas colgantes del pecho
-    ], hijos=[
-        P('head', (0, -6.5, 0), (5, 0, 0), cajas=[
-            C((-1.5, -2, -2), (3, 3, 3), cabeza_l, clave='craneo'),
-            C((-1, -1.5, 0.5), (2, 2, 1), cuello_l, clave='nuca'),
-        ], hijos=[
-            P('beak', (0, -0.5, -2), (8, 0, 0), cajas=[
-                C((-1, -1, -5), (2, 2, 5), pico_l, clave='pico'),
-                C((-0.5, -0.5, -9), (1, 1, 4), pico_l, clave='punta'),
-            ]),
-        ]),
-    ])
-    pata = lambda n, x: P(n, (x, 10, 0.5), cajas=[
-        C((-0.5, 0, -0.5), (1, 7, 1), pata_l, clave='muslo'),
-        C((-0.5, 7, -0.5), (1, 7, 1), pata_l, clave='tibia'),
-        C((-1.5, 14, -2.5), (3, 1, 4), pie_l, clave='pie'),
-    ])
-    return P('root', hijos=[cuerpo, cuello, pata('right_leg', -2), pata('left_leg', 2)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def plumon(q):
+        V, L, S = desplegar(q)
+        r = plumas(q, mez(c['blanco'], c['cl'], (_h(q.i // 2, q.j // 2, 0 * q.i, 6) > .6) * .6), c['os'], c['cl'], 2, .45); return mez(r, c['vientre'], (V > 11.5) * .9 * (q.pieza == 'body'))
+
+    def ala(q):
+        r = plumas(q, c['ala'] + 0 * q.X[..., None], c['os'], c['cl'], 2, .5); n = remeras(q, c['negro'] + 0 * q.X[..., None], c['negro'] * .6, c['negro_cl']); return mez(r, n, ((q.b > .15) | ('tip' in q.pieza) | (q.c > .75)) * 1.0)
+    cuello = lambda q: mez(c['cuello'], c['os'], ((q.j % 3 == 2) & (_h(q.i, q.j, 0 * q.i, 3) > .5)) * .4)
+    pico = lambda q: mez(mez(c['pico'], c['pico_os'], suave(q.z, -3, -8) * .5), c['pico_os'], ((q.cara in ('lado_a', 'lado_b')) & (q.j == q.h - 1)) * .6)
+    zanca = lambda q: mez(c['pata'], c['pata_os'], (np.abs(q.Y - 15.6) < .8) * .8 + (q.j % 3 == 0) * .25)
+    M, A, N, K_ = capa(plumon, .05), capa(ala, .03, tipo='liso'), capa(cuello, .05), capa(pico, .03, tipo='liso'); R = capa(lambda q: c['cabeza'] + 0 * q.X[..., None], .04)
+    cuerpo = P('body', (0, 10, 0), (-10, 0, 0), cajas=[BC(0, -2.5, -4.25, 4.75, 5, 3.5, M), BC(0, -2.75, -1.25, 5.25, 5.4, 5, M), BC(0, -2, 3.25, 3.75, 3.5, 2, M)], hijos=[P('tail', (0, -.75, 5), (-14, 0, 0), cajas=[BC(0, -.5, -.5, 3, 1.4, 3, M)])] + alas(2.6, -2.5, -3.25, 8.5, 4.1, A))
+    cabeza = P('head', (0, -3.75, 0), (6, 0, 0), cajas=[BC(0, -2.75, -2, 3.5, 3.1, 3.75, con_ojos(R, 'ave', t['ojo'], t['linea'], 1, 0)), BC(0, -1.1, -4.5, 1.6, 1.1, 2.75, K_), BC(0, -.95, -8.75, 1.1, .8, 4.5, K_)], hijos=[P('jaw', (0, 0, -1.75), cajas=[BC(0, -.05, -2.75, 1.4, .6, 2.9, boca(c['pico_os'])), BC(0, -.1, -6.75, .9, .5, 4.1, boca(c['pico_os']))])])
+    n = P('neck', (0, 8.25, -3.75), (22, 0, 0), cajas=[BC(0, -3.75, -1.25, 2.6, 4.75, 2.6, N)], hijos=[P('neck_up', (0, -3.4, 0), (-28, 0, 0), cajas=[BC(0, -4, -1, 2.1, 4.75, 2.1, N)], hijos=[cabeza])])
+    return P('root', hijos=[cuerpo, n] + patas_ave(1.4, 12.25, .5, (1.9, 2.5, 2.1), (1, 1), (2.4, 3, .6), M, zanca))

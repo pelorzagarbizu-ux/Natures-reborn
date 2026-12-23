@@ -87,6 +87,8 @@ class Bicho:
         self.cola_y = any(h.nombre == 'tail' and h.cajas and h.cajas[0].tam[1] > h.cajas[0].tam[2] for h in self.p['body'].hijos)
         self.patas = {}
         for c, n in PATAS.items():
+            if n not in self.p:          # las aves solo tienen las de atras
+                continue
             g = self.p[n]; s = g.hijos[0]; f = s.hijos[0]
             self.patas[c] = dict(n=n, hip=np.array(g.pivote, float), k=(s.pivote[1], s.pivote[2]), t=(f.pivote[1], f.pivote[2]))
         esq = [np.array([x, y, z]) for c in self.p['body'].cajas for x in (c.origen[0], c.origen[0] + c.tam[0])
@@ -128,6 +130,8 @@ class Bicho:
             if lado in self.ruta and (ore[0] or ore[1]):
                 out[self.ruta[lado]] = np.array([0, 0, 0, ore[0] * RAD, 0, s * ore[1] * RAD])
         for c, esp in (('rf', rf), ('lf', lf), ('rh', rh), ('lh', lh)):
+            if c not in self.patas:
+                continue
             out.update(self._pata(c, esp or {}, d, R))
         for k, v in (mas or {}).items():
             k = self.ruta.get(k, k)

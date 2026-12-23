@@ -430,6 +430,11 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 			final ModelPart delDer, final ModelPart delIzq, final ModelPart trasDer, final ModelPart trasIzq) {
 		if (this.paso != null) {
 			ModelPart suelta = primera(op("neck"), op("head"));
+			if (delDer == null) {   // aves: dos patas
+				this.paso.moverAve(pos, vel, Mth.clamp(amp, 0F, 1F), this.vBody, suelta, op("neck"), primera(op("head"), primera(op("neck", "head"), op("neck", "neck_up", "head"))),
+					op("body", "tail"), trasDer, trasIzq, op("body", "right_wing"), op("body", "left_wing"));
+				return;
+			}
 			this.paso.mover(pos, vel, Mth.clamp(amp, 0F, 1F), this.vBody, suelta, this.vNeck, this.vHead, this.vTail, this.vEarR, this.vEarL,
 				delDer, delIzq, trasDer, trasIzq);
 			return;

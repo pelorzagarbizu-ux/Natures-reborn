@@ -7,6 +7,16 @@ from math import sin, cos, pi
 
 # largo de pata en pixeles del juego, amplitud al andar, apoyo, rodilla, bote, balanceo, cabeceo, cola, amplitud al correr, ambladura
 PASO = {
+    'pelicano': (4.25, 0.4, 0.63, 0.6, 0.3, 0.12, 0.06, 0.1, 0.6, 0),
+    'ciguena': (11.25, 0.42, 0.64, 0.95, 0.35, 0.045, 0.07, 0.06, 0.72, 0),
+    'cisne': (3.5, 0.38, 0.64, 0.6, 0.25, 0.12, 0.06, 0.12, 0.6, 0),
+    'pinguino_macaroni': (2.25, 0.4, 0.6, 0.5, 0.3, 0.18, 0.04, 0.12, 0.6, 0),
+    'pinguino': (2.75, 0.36, 0.62, 0.5, 0.25, 0.17, 0.03, 0.12, 0.5, 0),
+    'pavo_real': (7, 0.44, 0.6, 0.85, 0.25, 0.05, 0.13, 0.07, 0.8, 0),
+    'casuario': (11, 0.44, 0.62, 0.85, 0.4, 0.05, 0.09, 0.06, 0.9, 0),
+    'kiwi': (3.75, 0.5, 0.6, 0.7, 0.25, 0.12, 0.08, 0.05, 0.85, 0),
+    'avestruz': (13, 0.46, 0.6, 0.9, 0.5, 0.045, 0.07, 0.06, 0.95, 0),
+    'flamenco': (12, 0.42, 0.64, 0.95, 0.35, 0.05, 0.07, 0.06, 0.72, 0),
     'morsa': (7, 0.26, 0.7, 0.35, 0.5, 0.07, 0.04, 0.03, 0.4, 0),
     'leon_marino': (6.5, 0.32, 0.66, 0.4, 0.45, 0.09, 0.06, 0.05, 0.5, 0),
     'foca': (2.5, 0.4, 0.6, 0.4, 0.2, 0.05, 0.04, 0.02, 0.5, 0),
@@ -82,7 +92,7 @@ PASO = {
     'liebre_artica': (6.5, 0.46, 0.54, 0.8, 0.55, 0.02, 0.05, 0, 0.98, 0),
     'ardilla': (3.5, 0.54, 0.55, 0.72, 0.4, 0.03, 0.05, 0.12, 0.92, 0),
     'numbat': (5, 0.5, 0.59, 0.7, 0.28, 0.05, 0.05, 0.14, 0.78, 0)}
-LARGA = ('morsa', 'leon_marino', 'foca', 'musarana_cueva', 'olm', 'salamandra_cueva', 'salamandra_china', 'geco_cueva', 'geco_tokay', 'geco_leopardo', 'chuckwalla', 'monstruo_gila', 'varano_roca', 'iguana_marina', 'camaleon', 'cocodrilo', 'komodo', 'topo_nariz_estrellada', 'rata_topo_desnuda', 'rata_monte', 'cerdo_hormiguero', 'ornitorrinco', 'puercoespin', 'pangolin', 'oso_hormiguero', 'leon', 'panda_rojo', 'guepardo', 'jaguar', 'lince', 'hipopotamo', 'mapache', 'leopardo', 'castor', 'nutria', 'tejon', 'mofeta', 'suricata', 'mandril', 'lemur', 'caracal', 'serval', 'fenec', 'coati', 'huron', 'tejon_miel', 'demonio_tasmania', 'marmota', 'liebre_artica', 'ardilla', 'numbat', 'wombat')
+LARGA = ('pelicano', 'ciguena', 'cisne', 'pinguino_macaroni', 'pinguino', 'pavo_real', 'casuario', 'kiwi', 'avestruz', 'flamenco', 'morsa', 'leon_marino', 'foca', 'musarana_cueva', 'olm', 'salamandra_cueva', 'salamandra_china', 'geco_cueva', 'geco_tokay', 'geco_leopardo', 'chuckwalla', 'monstruo_gila', 'varano_roca', 'iguana_marina', 'camaleon', 'cocodrilo', 'komodo', 'topo_nariz_estrellada', 'rata_topo_desnuda', 'rata_monte', 'cerdo_hormiguero', 'ornitorrinco', 'puercoespin', 'pangolin', 'oso_hormiguero', 'leon', 'panda_rojo', 'guepardo', 'jaguar', 'lince', 'hipopotamo', 'mapache', 'leopardo', 'castor', 'nutria', 'tejon', 'mofeta', 'suricata', 'mandril', 'lemur', 'caracal', 'serval', 'fenec', 'coati', 'huron', 'tejon_miel', 'demonio_tasmania', 'marmota', 'liebre_artica', 'ardilla', 'numbat', 'wombat')
 ORDEN = ('left_hind_leg', 'left_front_leg', 'right_hind_leg', 'right_front_leg')
 ANDAR, AMBLAR, GALOPE = (0, .25, .5, .75), (0, .10, .5, .60), (0, .45, .12, .57)
 
@@ -113,6 +123,8 @@ def postura(p, partes, fase, vel, i_=''):
     k = suave(vel / .28); g = suave((vel - .62) / .28); w = 1 - g
     amp = (A * w + Ag * g) * k; duty = d * w + .42 * g
     f = 2 * pi * fase
+    if 'right_front_leg' not in partes:
+        return postura_ave(p, partes, fase, k, g, w, amp, duty, f)
     y = (cos(2 * f + .6) * bote * w - cos(f + .3) * bote * 3 * g) * k
     pitch = (-sin(f + .3) * .30 * Ag * .55 * g + sin(2 * f) * .012 * w) * k
     s('body', 1, y); s('body', 3, pitch)
@@ -144,6 +156,32 @@ def postura(p, partes, fase, vel, i_=''):
         s(n, 4 if i_ in LARGA else 5, lado if i_ in LARGA else -lado); s(n, 3, sin(2 * f - 2 - j) * .06 * k)
     e = sin(2 * f + .4) * .07 * k
     s('right_ear', 5, e); s('left_ear', 5, -e)
+    return m
+
+
+def postura_ave(p, partes, fase, k, g, w, amp, duty, f):
+    """Dos patas: lo mismo que Paso.moverAve."""
+    L, A, d, rod, bote, bal, cab, cola, Ag, amb = p
+    m = {}
+    def s(n, i, v):
+        m.setdefault(n, [0] * 6)[i] += v
+    y = cos(2 * f + .6) * bote * (1 + .8 * g) * k; roll = sin(f + .9) * bal * (1 - .6 * g) * k
+    s('body', 1, y); s('body', 5, roll); s('body', 4, cos(f + .9) * bal * .6 * k)
+    suelta = 'neck' if 'neck' in partes else 'head'
+    s(suelta, 1, y); s(suelta, 0, -(partes[suelta][0][1] - partes['body'][0][1]) * sin(roll))
+    c = sin(2 * f - .9) * cab * k
+    if suelta == 'neck':
+        s('neck', 3, c + .1 * g * k); s('head', 3, -c * .9 - .1 * g * k)
+    else:
+        s('head', 3, c); s('head', 5, -roll * .6)
+    for i, n in enumerate(('right_hind_leg', 'left_hind_leg')):
+        a, sube, dobla = pierna(fase - .5 * i, duty)
+        muslo = a * amp - dobla * .25 * rod * k; r = dobla * rod * (.9 + .5 * g) * k
+        s(n, 3, muslo); s(n, 1, -sube * (.35 + .7 * g) * k + y * .35); s(n + '/shin', 3, r)
+        s(n + '/foot', 3, -(muslo + r) * (.9 - .6 * sube) + .45 * sube * k)
+    s('tail', 4, sin(f - .8) * cola * k); s('tail', 3, sin(2 * f - 1) * .05 * k)
+    al = (.04 + .05 * sin(2 * f - .4)) * (1 + 2 * g) * k
+    s('right_wing', 5, al); s('left_wing', 5, -al)
     return m
 
 
