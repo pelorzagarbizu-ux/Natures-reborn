@@ -1042,27 +1042,6 @@
   "lic": "CC BY 4.0",
   "titulo": "Gekko gecko — sonido 148862"
  },
- "salam_n55221": {
-  "archivo": "salam_n55221.mp3",
-  "autor": "Fernando Sessegolo",
-  "fuente": "https://www.inaturalist.org/observations/37747274",
-  "lic": "CC0",
-  "titulo": "Chiroxiphia caudata — sonido 55221"
- },
- "salam_n56584": {
-  "archivo": "salam_n56584.mp3",
-  "autor": "Fernando Sessegolo",
-  "fuente": "https://www.inaturalist.org/observations/38281190",
-  "lic": "CC0",
-  "titulo": "Chiroxiphia caudata — sonido 56584"
- },
- "salam_n340117": {
-  "archivo": "salam_n340117.wav",
-  "autor": "Vinicius Augusto De Souza",
-  "fuente": "https://www.inaturalist.org/observations/103581705",
-  "lic": "CC BY 4.0",
-  "titulo": "Chiroxiphia caudata — sonido 340117"
- },
  "sapo_p_n164362": {
   "archivo": "sapo_p_n164362.mp3",
   "autor": "Julia Moning",
@@ -1153,5 +1132,12 @@
   "fuente": "https://www.inaturalist.org/observations/328858513",
   "lic": "CC0",
   "titulo": "Mirounga angustirostris — sonido 1705590"
+ },
+ "bombina_n462519": {
+  "archivo": "bombina_n462519.wav",
+  "autor": "Philipp Pavelka",
+  "fuente": "https://www.inaturalist.org/observations/120383066",
+  "lic": "CC BY 4.0",
+  "titulo": "Bombina bombina — sonido 462519"
  }
 }

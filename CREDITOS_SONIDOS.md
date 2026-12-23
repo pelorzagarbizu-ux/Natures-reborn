@@ -101,9 +101,8 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | nutria, suricata, tapir | [Lutra lutra — sonido 836072](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
 | nutria, suricata, tapir | [Lutra lutra — sonido 836069](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
 | nutria, tapir | [Lontra canadensis — sonido 1740890](https://www.inaturalist.org/observations/334674995) | Konshau Duman | CC BY 4.0 |
-| olm, salamandra_china, salamandra_cueva | [Chiroxiphia caudata — sonido 55221](https://www.inaturalist.org/observations/37747274) | Fernando Sessegolo | CC0 |
-| olm, salamandra_china, salamandra_cueva | [Chiroxiphia caudata — sonido 56584](https://www.inaturalist.org/observations/38281190) | Fernando Sessegolo | CC0 |
-| olm, salamandra_china, salamandra_cueva | [Chiroxiphia caudata — sonido 340117](https://www.inaturalist.org/observations/103581705) | Vinicius Augusto De Souza | CC BY 4.0 |
+| olm, rana_cueva, salamandra_china, salamandra_cueva | [Hylidae — sonido 1213267](https://www.inaturalist.org/observations/244313545) | Josiah Londerée | CC BY 4.0 |
+| olm, salamandra_china, salamandra_cueva | [Bombina bombina — sonido 462519](https://www.inaturalist.org/observations/120383066) | Philipp Pavelka | CC BY 4.0 |
 | oso_negro, oso_pardo, oso_polar | [Bear](https://soundbible.com/1142-Bear.html) | Mike Koenig | CC BY 3.0 |
 | oso_pardo | [Yellowstone Sound Library — Grizzly bear](https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm) | National Park Service | Dominio público |
 | oso_polar | [Yellowstone Sound Library — Grizzly bear](https://www.nps.gov/yell/learn/photosmultimedia/grizzlysounds.htm) | National Park Service | Dominio público |
@@ -112,7 +111,6 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | puercoespin | [Rattlesnake Rattle](https://soundbible.com/237-Rattlesnake-Rattle.html) | fws.gov | Dominio público |
 | rana_cueva | [Frog Croaking](https://soundbible.com/1336-Frog-Croaking.html) | snottyboy | CC BY 3.0 |
 | rana_cueva | [Bull Frog](https://soundbible.com/972-Bull-Frog.html) | Mike Koenig | CC BY 3.0 |
-| rana_cueva | [Hylidae — sonido 1213267](https://www.inaturalist.org/observations/244313545) | Josiah Londerée | CC BY 4.0 |
 | sapo_partero | [Alytes obstetricans — sonido 164362](https://www.inaturalist.org/observations/69618539) | Julia Moning | CC BY 4.0 |
 | sapo_partero | [Alytes obstetricans — sonido 1043677](https://www.inaturalist.org/observations/216416578) | Wouter Beukema | CC BY 4.0 |
 | sapo_partero | [Tiny Frog](https://soundbible.com/1335-Tiny-Frog.html) | snottyboy | CC BY 3.0 |
