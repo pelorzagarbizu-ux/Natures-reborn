@@ -207,6 +207,7 @@ public class TroncoGoal extends Goal {
 
 	private void pasar(final Fase f) {
 		this.fase = f;
+		this.bicho.bajar(f == Fase.BAJAR);
 		this.ticks = 0;
 	}
 

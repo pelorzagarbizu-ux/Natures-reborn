@@ -70,6 +70,7 @@ OJO = {'cuenta': ('NW', 'NN', 'NN'),
     'manso': ["KKKK", "NWNN", "NNNN", ".ii."],
     'sereno': ["www", "KKK", "WNN"],      # parpado caido (w) y medio ojo
     'ave': ["KK", "WN", "NI"],
+    'bombilla': ["KIIK", "IWNI", "INNI", "KIIK"],
     'chico': ["KKK", "WNN", "iNN"],
 }
 

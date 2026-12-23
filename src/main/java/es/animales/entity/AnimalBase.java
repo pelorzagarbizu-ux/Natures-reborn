@@ -111,7 +111,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	/** Se queda quieto en el aire (colibrí, murciélagos); las demás aves bajan planeando y se posan. */
 	protected boolean flotaEnElAire() {
 		String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();
-		return id.equals("colibri") || id.startsWith("murcielago");
+		return id.equals("colibri") || id.equals("libelula") || id.startsWith("murcielago");
 	}
 
 	/** Vuela (con atributo de velocidad de vuelo). */
@@ -215,7 +215,7 @@ public abstract class AnimalBase extends TamableAnimal {
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {}
 
 	/** Puede ponerse con sus cosas: con los pies en el suelo o, los de mar, en el agua. */
-	public boolean enSuSitio() { return this.onGround() || this.acuatico() && this.isInWater(); }
+	public boolean enSuSitio() { return this.onGround() || this.posado || this.acuatico() && this.isInWater(); }
 
 	public int accion() { return this.entityData.get(DATA_ACCION); }
 
@@ -336,6 +336,18 @@ public abstract class AnimalBase extends TamableAnimal {
 
 	/** Está sujeto a un tronco. */
 	public boolean agarrado() { return this.agarrado; }
+	private boolean bajando, posado;
+
+	/** Baja del tronco (los que saben, cabeza abajo). */
+	public void bajar(final boolean si) { this.bajando = si; }
+	public boolean bajando() { return this.agarrado && this.bajando; }
+
+	/** Insectos: posado en una flor o encima de alguien (lo lleva PosarseGoal). */
+	public void posar(final boolean si) { this.posado = si; }
+	public boolean posado() { return this.posado; }
+	/** Cada tick que pasa posado; flor es null si está encima de una persona. */
+	public void enFlor(final ServerLevel level, final @Nullable BlockPos flor, final int ticks) {}
+
 	/** Va por el aire de un tronco a otro. */
 	public boolean saltando() { return this.saltando; }
 

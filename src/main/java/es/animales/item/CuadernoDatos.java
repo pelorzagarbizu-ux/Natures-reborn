@@ -206,6 +206,16 @@ public final class CuadernoDatos {
 		ORDEN.add("beluga");
 		ORDEN.add("tiburon_martillo");
 		ORDEN.add("cangrejo_ermitano");
+		ORDEN.add("mariposa");
+		ORDEN.add("libelula");
+		ORDEN.add("mantis");
+		ORDEN.add("escarabajo_hercules");
+		ORDEN.add("caracol_gigante");
+		ORDEN.add("quokka");
+		ORDEN.add("chinchilla");
+		ORDEN.add("jerbo");
+		ORDEN.add("aye_aye");
+		ORDEN.add("fosa");
 		TOTAL = ORDEN.size();
 	}
 }

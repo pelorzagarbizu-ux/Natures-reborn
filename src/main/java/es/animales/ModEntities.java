@@ -475,6 +475,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<es.animales.entity.CangrejoErmitano> CANGREJO_ERMITANO = animal("cangrejo_ermitano", es.animales.entity.CangrejoErmitano::new, MobCategory.CREATURE, 0.45F, 0.42F, es.animales.entity.CangrejoErmitano::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Mariposa> MARIPOSA = animal("mariposa", es.animales.entity.Mariposa::new, MobCategory.CREATURE, 0.35F, 0.3F, es.animales.entity.Mariposa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Libelula> LIBELULA = animal("libelula", es.animales.entity.Libelula::new, MobCategory.CREATURE, 0.4F, 0.25F, es.animales.entity.Libelula::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Mantis> MANTIS = animal("mantis", es.animales.entity.Mantis::new, MobCategory.CREATURE, 0.45F, 0.5F, es.animales.entity.Mantis::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.EscarabajoHercules> ESCARABAJO_HERCULES = animal("escarabajo_hercules", es.animales.entity.EscarabajoHercules::new, MobCategory.CREATURE, 0.55F, 0.35F, es.animales.entity.EscarabajoHercules::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.CaracolGigante> CARACOL_GIGANTE = animal("caracol_gigante", es.animales.entity.CaracolGigante::new, MobCategory.CREATURE, 0.6F, 0.6F, es.animales.entity.CaracolGigante::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Quokka> QUOKKA = animal("quokka", es.animales.entity.Quokka::new, MobCategory.CREATURE, 0.5F, 0.65F, es.animales.entity.Quokka::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Chinchilla> CHINCHILLA = animal("chinchilla", es.animales.entity.Chinchilla::new, MobCategory.CREATURE, 0.4F, 0.45F, es.animales.entity.Chinchilla::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Jerbo> JERBO = animal("jerbo", es.animales.entity.Jerbo::new, MobCategory.CREATURE, 0.35F, 0.5F, es.animales.entity.Jerbo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.AyeAye> AYE_AYE = animal("aye_aye", es.animales.entity.AyeAye::new, MobCategory.CREATURE, 0.5F, 0.6F, es.animales.entity.AyeAye::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Fosa> FOSA = animal("fosa", es.animales.entity.Fosa::new, MobCategory.CREATURE, 0.7F, 0.75F, es.animales.entity.Fosa::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -513,6 +533,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), FOSA, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), AYE_AYE, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS), JERBO, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.STONY_PEAKS), CHINCHILLA, 5, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.WINDSWEPT_SAVANNA), QUOKKA, 6, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.DARK_FOREST, Biomes.BAMBOO_JUNGLE), CARACOL_GIGANTE, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.DARK_FOREST), ESCARABAJO_HERCULES, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.CHERRY_GROVE, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), MANTIS, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER), LIBELULA, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST, Biomes.MEADOW, Biomes.SUNFLOWER_PLAINS, Biomes.CHERRY_GROVE), MARIPOSA, 10, 2, 4);
 		aparece(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.MANGROVE_SWAMP), CANGREJO_ERMITANO, 5, 2, 4);
 		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), TIBURON_MARTILLO, 2, 2, 4);
 		aparece(BiomeSelectors.includeByKey(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.COLD_OCEAN), BELUGA, 2, 2, 4);

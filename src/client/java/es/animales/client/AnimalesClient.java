@@ -242,6 +242,16 @@ public class AnimalesClient implements ClientModInitializer {
 		animal(ModEntities.VARANO_ROCA, "varano_roca", es.animales.client.model.capas.VaranoRocaLayer::create, es.animales.client.model.VaranoRocaModel::new, 0.35F, 1.0F, false);
 		animal(ModEntities.MONSTRUO_GILA, "monstruo_gila", es.animales.client.model.capas.MonstruoGilaLayer::create, es.animales.client.model.MonstruoGilaModel::new, 0.3F, 1.0F, false);
 		animal(ModEntities.CHUCKWALLA, "chuckwalla", es.animales.client.model.capas.ChuckwallaLayer::create, es.animales.client.model.ChuckwallaModel::new, 0.3F, 1.0F, false);
+		animal(ModEntities.FOSA, "fosa", es.animales.client.model.capas.FosaLayer::create, es.animales.client.model.FosaModel::new, 0.38F, 0.95F, false);
+		animal(ModEntities.AYE_AYE, "aye_aye", es.animales.client.model.capas.AyeAyeLayer::create, es.animales.client.model.AyeAyeModel::new, 0.28F, 0.75F, false);
+		animal(ModEntities.JERBO, "jerbo", es.animales.client.model.capas.JerboLayer::create, es.animales.client.model.JerboModel::new, 0.18F, 0.5F, false);
+		animal(ModEntities.CHINCHILLA, "chinchilla", es.animales.client.model.capas.ChinchillaLayer::create, es.animales.client.model.ChinchillaModel::new, 0.22F, 0.6F, false);
+		animal(ModEntities.QUOKKA, "quokka", es.animales.client.model.capas.QuokkaLayer::create, es.animales.client.model.QuokkaModel::new, 0.28F, 0.7F, false);
+		animal(ModEntities.CARACOL_GIGANTE, "caracol_gigante", es.animales.client.model.capas.CaracolGiganteLayer::create, es.animales.client.model.CaracolGiganteModel::new, 0.35F, 0.9F, false);
+		animal(ModEntities.ESCARABAJO_HERCULES, "escarabajo_hercules", es.animales.client.model.capas.EscarabajoHerculesLayer::create, es.animales.client.model.EscarabajoHerculesModel::new, 0.25F, 0.6F, false);
+		animal(ModEntities.MANTIS, "mantis", es.animales.client.model.capas.MantisLayer::create, es.animales.client.model.MantisModel::new, 0.2F, 0.55F, false);
+		animal(ModEntities.LIBELULA, "libelula", es.animales.client.model.capas.LibelulaLayer::create, es.animales.client.model.LibelulaModel::new, 0.1F, 0.6F, false);
+		animal(ModEntities.MARIPOSA, "mariposa", es.animales.client.model.capas.MariposaLayer::create, es.animales.client.model.MariposaModel::new, 0.1F, 0.55F, false);
 		animal(ModEntities.CANGREJO_ERMITANO, "cangrejo_ermitano", es.animales.client.model.capas.CangrejoErmitanoLayer::create, es.animales.client.model.CangrejoErmitanoModel::new, 0.2F, 0.6F, false);
 		animal(ModEntities.TIBURON_MARTILLO, "tiburon_martillo", es.animales.client.model.capas.TiburonMartilloLayer::create, es.animales.client.model.TiburonMartilloModel::new, 0F, 1.3F, false);
 		animal(ModEntities.BELUGA, "beluga", es.animales.client.model.capas.BelugaLayer::create, es.animales.client.model.BelugaModel::new, 0F, 1.25F, false);

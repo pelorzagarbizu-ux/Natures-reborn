@@ -317,6 +317,16 @@ public final class ModItems {
 	public static final Item VARANO_ROCA_SPAWN_EGG = huevo("varano_roca", ModEntities.VARANO_ROCA);
 	public static final Item MONSTRUO_GILA_SPAWN_EGG = huevo("monstruo_gila", ModEntities.MONSTRUO_GILA);
 	public static final Item CHUCKWALLA_SPAWN_EGG = huevo("chuckwalla", ModEntities.CHUCKWALLA);
+	public static final Item FOSA_SPAWN_EGG = huevo("fosa", ModEntities.FOSA);
+	public static final Item AYE_AYE_SPAWN_EGG = huevo("aye_aye", ModEntities.AYE_AYE);
+	public static final Item JERBO_SPAWN_EGG = huevo("jerbo", ModEntities.JERBO);
+	public static final Item CHINCHILLA_SPAWN_EGG = huevo("chinchilla", ModEntities.CHINCHILLA);
+	public static final Item QUOKKA_SPAWN_EGG = huevo("quokka", ModEntities.QUOKKA);
+	public static final Item CARACOL_GIGANTE_SPAWN_EGG = huevo("caracol_gigante", ModEntities.CARACOL_GIGANTE);
+	public static final Item ESCARABAJO_HERCULES_SPAWN_EGG = huevo("escarabajo_hercules", ModEntities.ESCARABAJO_HERCULES);
+	public static final Item MANTIS_SPAWN_EGG = huevo("mantis", ModEntities.MANTIS);
+	public static final Item LIBELULA_SPAWN_EGG = huevo("libelula", ModEntities.LIBELULA);
+	public static final Item MARIPOSA_SPAWN_EGG = huevo("mariposa", ModEntities.MARIPOSA);
 	public static final Item CANGREJO_ERMITANO_SPAWN_EGG = huevo("cangrejo_ermitano", ModEntities.CANGREJO_ERMITANO);
 	public static final Item TIBURON_MARTILLO_SPAWN_EGG = huevo("tiburon_martillo", ModEntities.TIBURON_MARTILLO);
 	public static final Item BELUGA_SPAWN_EGG = huevo("beluga", ModEntities.BELUGA);

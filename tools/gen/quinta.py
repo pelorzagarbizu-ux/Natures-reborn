@@ -61,6 +61,16 @@ ANIMALES = {
     'beluga': ('Beluga', 'Beluga Whale', 'f0f2f2', 'a4b0b4', [('minecraft:cod', 0, 2, 1)]),
     'tiburon_martillo': ('Tiburón martillo', 'Hammerhead Shark', '7a7e78', 'e8d890', [('diente_tiburon', 0, 2, 1)]),
     'cangrejo_ermitano': ('Cangrejo ermitaño', 'Hermit Crab', 'd8683a', 'e8d4b0', [('carne_cangrejo', 0, 1, 0)]),
+    'mariposa': ('Mariposa', 'Butterfly', 'e87a1c', '1a1416', []),
+    'libelula': ('Libélula', 'Dragonfly', '2a9ad0', '6af0c0', []),
+    'mantis': ('Mantis', 'Praying Mantis', '6aa83c', 'c8e08a', []),
+    'escarabajo_hercules': ('Escarabajo hércules', 'Hercules Beetle', 'a8a04a', '1a1614', []),
+    'caracol_gigante': ('Caracol gigante', 'Giant Snail', '8a5a30', 'c8b494', [('minecraft:slime_ball', 0, 1, 1)]),
+    'quokka': ('Quokka', 'Quokka', '8a6a48', 'd0b48c', []),
+    'chinchilla': ('Chinchilla', 'Chinchilla', '9aa0aa', 'd0a8a8', []),
+    'jerbo': ('Jerbo', 'Jerboa', 'd0a468', 'fdf8ec', []),
+    'aye_aye': ('Aye-aye', 'Aye-aye', '3a302c', 'f0a024', []),
+    'fosa': ('Fosa', 'Fossa', '8a4e2c', 'd8902a', []),
     # --ANIMALES--
 }
 
@@ -133,6 +143,16 @@ CUADERNO = {
     'beluga': ('Océanos helados y fríos', 'Pescado', 'Pacífica, cantarina', 'Dice que sí y que no con la cabeza y sopla anillos de burbujas que dan aire a quien bucea cerca.'),
     'tiburon_martillo': ('Océanos cálidos', 'Rayas, peces y pulpos', 'Neutral, en grupo', 'Barre el fondo con la cabeza como un detector de metales y a ratos nada de lado. Si atacas a uno, vienen todos.'),
     'cangrejo_ermitano': ('Playas y manglares', 'Algas', 'Pacífico, tímido', 'Se mete en su concha si te acercas. Cuando dos se encuentran, se las cambian; con una concha de nautilo también se muda.'),
+    'mariposa': ('Praderas, girasoles y bosques de flores', 'Néctar', 'Pacífica', 'Va de flor en flor y a veces hace brotar otra. Quédate muy quieto y se te posará en la cabeza.'),
+    'libelula': ('Pantanos, manglares y ríos', 'Mosquitos', 'Pacífica', 'Se queda clavada en el aire y sale disparada en línea recta. Descansa en la punta de cañas y nenúfares.'),
+    'mantis': ('Bosques, cerezos y selvas', 'Grillos, mariposas y libélulas', 'Neutral', 'Se balancea como una hoja y, si espera lo bastante, toma el color del sitio: verde, parda o rosa entre flores.'),
+    'escarabajo_hercules': ('Selvas y bosques oscuros', 'Fruta dulce', 'Neutral, fortísimo', 'Los machos se retan: el que gana levanta al otro con los cuernos y lo lanza. Si lo molestas, el que vuela eres tú.'),
+    'caracol_gigante': ('Pantanos, bosques oscuros y bambú', 'Hojas, zanahorias y setas', 'Pacífico, sin prisa', 'Sube por las paredes y deja rastro. Si corres cerca se mete en la concha. De vez en cuando suelta una bola de slime.'),
+    'quokka': ('Sabanas', 'Hojas y bayas', 'Pacífico, domesticable', 'Siempre sonríe. Míralo sin moverte y vendrá a posar contigo para la foto. Se domestica con manzanas o bayas dulces.'),
+    'chinchilla': ('Colinas y picos de piedra', 'Trigo y semillas', 'Pacífica, domesticable', 'Da saltos enormes y se baña en polvo: sobre arena o grava se cura. Domesticada con trigo, se sube al hombro.'),
+    'jerbo': ('Desiertos y badlands', 'Semillas y flores de cactus', 'Pacífico, escurridizo', 'Bota en zigzag y no hay quien lo pille. De noche escarba en la arena y a veces deja algo a la vista.'),
+    'aye_aye': ('Selvas', 'Gusanos, cacao y huevos', 'Pacífico', 'Golpea los troncos con su dedo larguísimo, escucha y saca el gusano. A veces se le escapa uno.'),
+    'fosa': ('Selvas', 'Lémures, conejos y pollos', 'Neutral, cazadora', 'La reina de su selva. Acecha pegada al suelo, trepa a los árboles y baja cabeza abajo.'),
     # --CUADERNO--
 }
 
@@ -196,5 +216,15 @@ CUADERNO_EN = {
     'beluga': ('Frozen and cold oceans', 'Fish', 'Passive, a singer', 'It nods and shakes its head, and blows bubble rings that refill the air of nearby divers.'),
     'tiburon_martillo': ('Warm oceans', 'Rays, fish and octopuses', 'Neutral, in schools', 'It sweeps the sea floor with its head like a metal detector and sometimes swims on its side. Hit one and they all come.'),
     'cangrejo_ermitano': ('Beaches and mangroves', 'Kelp and seagrass', 'Passive, shy', 'It hides in its shell if you get close. When two meet they swap shells; give it a nautilus shell and it moves house too.'),
+    'mariposa': ('Meadows, sunflower plains and flowery forests', 'Nectar', 'Passive', 'It flits from flower to flower and sometimes makes a new one sprout. Stand very still and it will land on your head.'),
+    'libelula': ('Swamps, mangroves and rivers', 'Mosquitoes', 'Passive', 'It hangs still in the air and then darts off in a straight line. It rests on sugar cane and lily pads.'),
+    'mantis': ('Forests, cherry groves and jungles', 'Crickets, butterflies and dragonflies', 'Neutral', 'It sways like a leaf and, given time, takes on the colour of its spot: green, brown or pink among flowers.'),
+    'escarabajo_hercules': ('Jungles and dark forests', 'Sweet fruit', 'Neutral, incredibly strong', 'Males duel: the winner lifts the other with its horns and tosses it. Bother it and you are the one who flies.'),
+    'caracol_gigante': ('Swamps, dark forests and bamboo', 'Leaves, carrots and mushrooms', 'Passive, in no hurry', 'It climbs walls and leaves a trail. Run near it and it hides in its shell. Now and then it drops a slimeball.'),
+    'quokka': ('Savannas', 'Leaves and berries', 'Passive, tameable', 'It is always smiling. Look at it without moving and it will come and pose for a picture. Tame it with apples or sweet berries.'),
+    'chinchilla': ('Windswept hills and stony peaks', 'Wheat and seeds', 'Passive, tameable', 'It makes huge leaps and bathes in dust: on sand or gravel it heals. Tamed with wheat, it rides on your shoulder.'),
+    'jerbo': ('Deserts and badlands', 'Seeds and cactus flowers', 'Passive, slippery', 'It bounces in zigzags and nobody can catch it. At night it digs in the sand and sometimes leaves something behind.'),
+    'aye_aye': ('Jungles', 'Grubs, cocoa and eggs', 'Passive', 'It taps on trunks with its very long finger, listens and pulls out the grub. Sometimes one gets away.'),
+    'fosa': ('Jungles', 'Lemurs, rabbits and chickens', 'Neutral hunter', 'Top hunter of its jungle. It stalks low to the ground, climbs trees and comes down head first.'),
     # --CUADERNO_EN--
 }

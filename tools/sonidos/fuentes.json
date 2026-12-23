@@ -1608,5 +1608,19 @@
   "fuente": "https://www.inaturalist.org/observations/416598065",
   "lic": "CC0",
   "titulo": "Coenobita clypeatus — sonido 2239021"
+ },
+ "abejorro_n790116": {
+  "archivo": "abejorro_n790116.m4a",
+  "autor": "Marius Faiß",
+  "fuente": "https://www.inaturalist.org/observations/177792486",
+  "lic": "CC BY 4.0",
+  "titulo": "Bombus terrestris — sonido 790116"
+ },
+ "dynastes_n34646": {
+  "archivo": "dynastes_n34646.wav",
+  "autor": "B. Phalan",
+  "fuente": "https://www.inaturalist.org/observations/22394263",
+  "lic": "CC BY 4.0",
+  "titulo": "Dynastinae — sonido 34646"
  }
 }

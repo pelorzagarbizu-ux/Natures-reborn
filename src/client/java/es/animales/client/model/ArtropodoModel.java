@@ -41,7 +41,7 @@ public abstract class ArtropodoModel extends AnimadoModel {
 	}
 
 	protected float peso(final AnimalRenderState s) {
-		return s.nadando ? 0F : Paso.suave(s.walkAnimationSpeed / 0.22F);
+		return s.nadando ? 0F : Paso.suave(s.walkAnimationSpeed / 0.22F) * (1F - this.vuelo);
 	}
 
 	@Override
