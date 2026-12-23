@@ -258,3 +258,14 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - La gamba ciega sigue en el sistema de peces; `PezModel.gamba` le mueve patas y antenas (solo si existe la pieza `pleo0r`).
 - Sonidos: erizo y grillo, de verdad (iNaturalist). Cangrejo, escorpion, arana y ciempies: chasquidos de gamba pistola y siseos/cascabel de serpiente adaptados. Cecilia y culebra: siseos. Calamar, pulpo y medusa son mudos: siguen con los del calamar de Minecraft.
 - Sin ver en el juego: andar, reptar y nadar en marcha.
+
+## Objetos rehechos (23-12-2026): iconos, armaduras 3D y objetos con volumen (en `cuevas`, pendiente de su visto bueno)
+- Pidio: "iconos estilo minecraft", "algo mas detalladas igual un 32x32" y via libre con las armaduras 3D "pero que esten chulas". Sustituye a los iconos de 16x16.
+- `pixel.py`: motor de pixel art 32x32 (se dibuja en coordenadas 0..16; el motor pone volumen y contorno). `iconos_mc.py` objetos, `peces_mc.py` pescados y cubos, `huevos_mc.py` huevos con la cara de cada animal.
+- `armaduras_hd.py`: modelo humanoide entero por juego (capa de fuera y piernas), mismas herramientas que los animales. Clases `Armadura<Juego>[Piernas]Layer`; `ArmaduraRenderer`. Vista previa: `armaduras_hd.py hoja.png polar ...`.
+- `objetos3d.py`: en el inventario se ve el icono; fuera, relieve redondeado (`models/item/relieve`) o modelo propio (`models/item/obj`: jaula, prismaticos, escudo, cuaderno, silbato, caca de wombat y los cubos con el pez de verdad dentro). La cana lanzada y el escudo alzado tienen su modelo.
+- Regenerar solo esto: `python3 tools/gen/armaduras_hd.py && python3 tools/gen/objetos3d.py`. Borrados `iconos16.py`, `armaduras2.py`, `armaduras3d.py` y `ArmadurasModelos.java`.
+- ARREGLO: las armaduras se dibujaban con un borde blanco brillante (se pasaba -1 como color de borde).
+- Prueba: rama `objetos` (lote "armaduras" de CapturasTest: armaduras, inventario entero, marcos, suelo y mano). Ultima: 51328548182.
+- Sin tocar: los bloques (mesa de curtido, farol, pecera, nasa, comedero).
+
