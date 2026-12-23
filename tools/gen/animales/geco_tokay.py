@@ -1,169 +1,34 @@
-"""Geco tokay: grande, gris azulado con motas naranjas, ojos amarillos y cola con bandas claras."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
+"""Geco tokay: gris azulado con lunares naranjas, ojazos amarillos y ventosas en los dedos."""
+from animales.reptil import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
+HD = True
 SEMILLA = [0]
-BASE = {'LOMO': '6a8aa0', 'LOMO2': '5a7a90', 'VIENTRE': 'c8d4d8', 'MOTA': 'e8782a', 'OJO': 'e8c828', 'PUPILA': '0a0808', 'DENS': '0.14', 'ANILLO': 'e8ecec'}
-TIPOS = [None] + [{'LOMO': '8a9a6a', 'LOMO2': '7a8a5a', 'VIENTRE': 'd4dcc0', 'MOTA': 'd8581a', 'DENS': '0.12'}, {'LOMO': '4a5460', 'LOMO2': '3a4450', 'VIENTRE': '98a4a8', 'MOTA': 'c86a28', 'DENS': '0.1'}, {'LOMO': '7ab0c8', 'LOMO2': '68a0b8', 'VIENTRE': 'e0eef0', 'MOTA': 'f0a830', 'OJO': 'f0e060', 'DENS': '0.2'}]
-FLAGS = ('DENS',)
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = float(v) if k in FLAGS else hx(v)
-
-
-def restaurar():
-    globals().update({k: (float(v) if k in FLAGS else hx(v)) for k, v in BASE.items()})
-
-
-def piel(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            t = (y - v) / max(1, h - 1)
-            col = LOMO if p.rng.random() > 0.3 else LOMO2
-            if (x + y) % 2 == 0:
-                col = mezcla(col, LOMO2, 0.35)                      # escamas en filas alternas
-            if cara == 'arriba' and x == u + w // 2:
-                col = mezcla(col, MOTA, 0.45)                       # línea de la columna
-            if cara == 'abajo':
-                col = mezcla(VIENTRE, LOMO2, 0.15 if (x + y) % 2 else 0.0)
-            else:
-                if cara in ('lado_a', 'lado_b') and t > 0.65:
-                    col = mezcla(col, VIENTRE, 0.6)
-                if False:
-                    col = mezcla(col, MOTA, 0.55)
-                if p.rng.random() < DENS * (1.4 if cara == 'arriba' else (1.0 - t * 0.8)):
-                    col = MOTA
-                    if p.rng.random() < 0.3:
-                        col = oscurecer(MOTA, 0.2)
-            p.put(x, y, col)
-
-
-def cabeza_l(p, cara, r):
-    u, v, w, h = r
-    piel(p, cara, r)
-    if cara in ('lado_a', 'lado_b'):
-        for k in range(1, w):
-            p.put(u + k, v + h - 1, oscurecer(LOMO, 0.45))           # línea de la boca
-        p.put(u + w - 1, v + max(0, h - 2), oscurecer(LOMO, 0.3))
-    if cara == 'frente':
-        p.put(u + 1, v + h - 1, oscurecer(LOMO, 0.45))
-        if w >= 3:
-            p.put(u + w - 2, v + h - 1, oscurecer(LOMO, 0.45))
-    if cara == 'arriba':
-        p.put(u + w // 2, v, oscurecer(LOMO, 0.3))
-
-
-def hocico_l(p, cara, r):
-    u, v, w, h = r
-    piel(p, cara, r)
-    if cara == 'frente':
-        p.put(u, v, oscurecer(LOMO, 0.5))                          # fosas nasales
-        p.put(u + w - 1, v, oscurecer(LOMO, 0.5))
-    if cara in ('lado_a', 'lado_b'):
-        p.put(u + w - 1, v, oscurecer(LOMO, 0.5))
-
-
-def ceja_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(LOMO2, MOTA, 0.4) if p.rng.random() > 0.4 else oscurecer(LOMO2, 0.2))
-
-
-def mandibula_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(VIENTRE, LOMO, 0.25) if (x + y) % 2 else VIENTRE)
-
-
-def ojo_b(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, OJO)
-    if cara == 'frente':
-        p.put(u, v, PUPILA)
-    elif cara in ('lado_a', 'lado_b'):
-        p.put(u + w // 2, v, oscurecer(OJO, 0.45))
-    else:
-        p.put(u, v, oscurecer(OJO, 0.3))
-
-
-def pata_l(p, cara, r):
-    u, v, w, h = r
-    piel(p, cara, r)
-    if cara in ('frente', 'lado_a', 'lado_b', 'detras'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, mezcla(LOMO, VIENTRE, 0.5))
-
-
-def dedo_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(VIENTRE, LOMO2, 0.35))
-    if cara in ('frente', 'arriba'):
-        p.put(u, v, oscurecer(LOMO2, 0.4))                         # uña
-
-
-def espina_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(LOMO2, MOTA, 0.5) if p.rng.random() > 0.3 else oscurecer(LOMO2, 0.25))
-
-
-def cola_l(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            col = LOMO if p.rng.random() > 0.25 else LOMO2
-            if (x + y) % 2 == 0:
-                col = mezcla(col, LOMO2, 0.35)
-            if cara == 'abajo':
-                col = mezcla(VIENTRE, LOMO2, 0.2)
-            elif True and (x - u) % 4 < 2:
-                col = ANILLO
-            elif cara == 'arriba' and x == u + w // 2:
-                col = mezcla(col, MOTA, 0.4)
-            p.put(x, y, col)
+REDONDEAR = False
+BASE = dict(lomo='6c90a8', lomo2='4e6e86', vientre='ccd8dc', mota='ec7a2c', ojo='e8c828', anillo='ecf0f0', linea='141a20', punto='c4dce6')
+TIPOS = [{}, dict(lomo='8e9e6e', lomo2='6c7c4c', vientre='d4dcc0', mota='dc5c1e', punto='c8d4a4'), dict(lomo='4e5a68', lomo2='343e4a', vientre='98a4a8', mota='d06e2a', punto='8898a8'), dict(lomo='7eb6ce', lomo2='5a94b0', vientre='e0eef0', mota='f4ae34', ojo='f0e060', punto='d0ecf4')]
 
 
 def modelo():
-    tipo()
-    cabeza = P('head', (0, 19.2, -4.5), cajas=[
-        C((-2.5, -1.5, -4), (5, 3, 4), cabeza_l, clave='craneo'),
-        C((-2, -1, -6), (4, 2, 2), hocico_l, clave='hocico'),
-        C((-2.5, -2.5, -3.5), (5, 1, 2), ceja_l, clave='ceja'),
-        C((-2, 1.5, -5.5), (4, 1, 5.5), mandibula_l, clave='mandibula'),
-        C((-3.5, -2, -3.5), (1, 1, 2), ojo_b, clave='ojoD'),
-        C((2.5, -2, -3.5), (1, 1, 2), ojo_b, clave='ojoI'),
-        C((-2.5, -1, 0), (5, 1, 1), piel, clave='nuca'),
-    ])
-    cola = P('tail', (0, 0, 5), cajas=[C((-1.5, -1.2, 0), (3, 3, 4), cola_l, clave='cola1')], hijos=[
-        P('tail_mid', (0, 0.2, 4), cajas=[C((-1, -0.7, 0), (2, 2, 4), cola_l, clave='cola2')], hijos=[
-            P('tail_tip', (0, 0.2, 4), cajas=[C((-0.5, -0.2, 0), (1, 1, 3), cola_l, clave='cola3')])])])
-    body = P('body', (0, 19.5, 0), cajas=[
-        C((-2.5, -1.5, -5), (5, 3, 10), piel, clave='torso'),
-        C((-2, -1.2, -6.5), (4, 2, 2), piel, clave='cuello'),
-        C((-2.5, -2, 3), (5, 1, 2), piel, clave='cadera'),
-    ], hijos=[cola])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
 
-    def pata(n, x, z, s):
-        return P(n, (x, 20.7, z), (0, 0, s * 55), cajas=[
-            C((-0.5, 0, -0.5), (1, 3, 1), pata_l, clave='pata'),
-            C((-1, 2.5, -1), (2, 1, 2), pata_l, clave='pie'),
-            C((-1, 2.5, -2), (1, 1, 1), dedo_l, clave='dedo'),
-            C((0, 2.5, -2), (1, 1, 1), dedo_l, clave='dedo')])
-    return P('root', hijos=[body, cabeza, pata('right_front_leg', -2.3, -3, -1), pata('left_front_leg', 2.3, -3, 1),
-                            pata('right_hind_leg', -2.3, 3, -1), pata('left_hind_leg', 2.3, 3, 1)])
+    def piel(q):
+        V, L, S = desplegar(q)
+        r = mez(c['lomo'], c['lomo2'], (_h(q.i // 2, q.j // 2, 0 * q.i, 5) > .66) * .5); r = mez(r, c['punto'], manchas(q, 1.5, .24, 21, .5) * .8); r = mez(r, c['mota'], manchas(q, 1.9, .34, 5, .7) * (V < 22) * 1.0)
+        if 'tail' in q.pieza:
+            r = mez(r, c['anillo'], ((q.z + 40) % 2.5 < .75) * .8)
+        r = mez(r, c['vientre'], suave(V, 21.9, 22.5) * (q.pieza == 'body')); return esc(q, r, c['lomo2'], c['punto'], 2, .15)
+
+    def rostro(q):
+        r = mez(c['lomo'], c['mota'], ((_h(q.i // 2, q.j // 2, 0 * q.i, 9) > .8) & (q.y < .6)) * .95); r = mez(r, c['punto'], (_h(q.i // 2, q.j // 2, 0 * q.i, 12) > .84) * .7); return mez(r, c['vientre'], ((q.y > .6) & (q.cara != 'arriba')) * .7)
+
+    def morro(q):
+        x = np.abs(q.x); return mez(rostro(q), c['linea'], ((q.cara == 'frente') & (np.abs(x - .5) < .26) & (q.j == 0)) * .9 + ((q.j == q.h - 1) & (q.cara != 'arriba')) * .55)
+    M, R, H = capa(piel, .03, tipo='cuero'), capa(rostro, .03, tipo='cuero'), capa(morro, .02, tipo='cuero')
+    cuerpo = P('body', (0, 20, 0), cajas=[BC(0, -1.4, -4.5, 4.25, 3.25, 3.75, M), BC(0, -1.75, -1.1, 5.25, 3.9, 3.9, M), BC(0, -1.4, 2.5, 4.25, 3.1, 2.25, M)], hijos=[
+        P('tail', (0, 0, 4.4), (-5, 0, 0), cajas=[BC(0, -1.1, -.4, 2.6, 2.4, 3.6, M)], hijos=[P('tail_mid', (0, .1, 3), cajas=[BC(0, -.9, -.25, 2, 1.9, 3.5, M)], hijos=[P('tail_tip', (0, .1, 3), cajas=[BC(0, -.6, -.25, 1.25, 1.25, 3.25, M)])])])])
+    ojo = ojo_s(t['ojo'], t['linea'], piel, c['punto'])
+    cabeza = P('head', (0, 19.25, -4.25), cajas=[BC(0, -1.6, -3.5, 5.5, 3, 4, R), BC(0, -.6, -5, 4.1, 2, 2, H), BC(-1.75, -2.25, -3.6, 2.1, 2.1, 2, ojo), BC(1.75, -2.25, -3.6, 2.1, 2.1, 2, ojo)], hijos=[P('jaw', (0, 1.3, -.5), cajas=[BC(0, -.05, -4.25, 4, .9, 4.25, boca(c['vientre']))])])
+
+    D, T = pata(piel, c['lomo2'], c['mota'], 1.4, 1.3, 2.4, 2.6, .7, 5), pata(piel, c['lomo2'], c['mota'], 1.6, 1.3, 2.6, 2.75, .7, 5)
+    return P('root', hijos=[cuerpo, cabeza] + patas((D, 1.9, 20.5, -3), (T, 1.9, 20.5, 2.9)))

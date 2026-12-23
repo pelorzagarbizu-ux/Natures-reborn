@@ -24,6 +24,16 @@ import net.minecraft.util.Mth;
 record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote, float balanceo, float cabeceo, float cola,
 		float amplitudCorrer, boolean ambladura, boolean colaLarga) {
 	private static final Map<String, Paso> TODOS = Map.ofEntries(
+		Map.entry("GecoTokay", new Paso(3.5F, 0.5F, 0.6F, 0.5F, 0.15F, 0.04F, 0.02F, 0.06F, 0.8F, false, true)),
+		Map.entry("GecoLeopardo", new Paso(3.75F, 0.44F, 0.62F, 0.55F, 0.18F, 0.05F, 0.02F, 0.05F, 0.7F, false, true)),
+		Map.entry("Chuckwalla", new Paso(3.5F, 0.42F, 0.66F, 0.45F, 0.18F, 0.06F, 0.02F, 0.05F, 0.6F, false, true)),
+		Map.entry("MonstruoGila", new Paso(3.25F, 0.4F, 0.68F, 0.45F, 0.18F, 0.07F, 0.02F, 0.05F, 0.55F, false, true)),
+		Map.entry("VaranoRoca", new Paso(4.25F, 0.5F, 0.6F, 0.55F, 0.18F, 0.04F, 0.02F, 0.06F, 0.75F, false, true)),
+		Map.entry("IguanaMarina", new Paso(4F, 0.44F, 0.64F, 0.5F, 0.18F, 0.05F, 0.02F, 0.06F, 0.62F, false, true)),
+		Map.entry("Camaleon", new Paso(5.75F, 0.36F, 0.7F, 0.55F, 0.15F, 0.06F, 0.02F, 0F, 0.5F, false, true)),
+		Map.entry("Cocodrilo", new Paso(3.5F, 0.44F, 0.66F, 0.45F, 0.18F, 0.05F, 0.02F, 0.05F, 0.6F, false, true)),
+		Map.entry("Komodo", new Paso(4.25F, 0.46F, 0.62F, 0.5F, 0.2F, 0.05F, 0.02F, 0.06F, 0.62F, false, true)),
+		Map.entry("TortugaGigante", new Paso(7F, 0.26F, 0.74F, 0.4F, 0.25F, 0.05F, 0.04F, 0.1F, 0.36F, false, false)),
 		Map.entry("TopoNarizEstrellada", new Paso(3F, 0.46F, 0.62F, 0.5F, 0.18F, 0.09F, 0.04F, 0.12F, 0.7F, false, true)),
 		Map.entry("RataTopoDesnuda", new Paso(2.6F, 0.46F, 0.62F, 0.5F, 0.15F, 0.08F, 0.04F, 0.12F, 0.7F, false, true)),
 		Map.entry("RataMonte", new Paso(3F, 0.55F, 0.55F, 0.7F, 0.2F, 0.04F, 0.04F, 0.18F, 0.9F, false, true)),
@@ -112,6 +122,11 @@ record Paso(float largo, float amplitud, float apoyo, float rodilla, float bote,
 	}
 
 	/** Mueve el animal. suelta es la cabeza o el cuello si cuelgan de la raíz (deben seguir al cuerpo), o null. */
+	/** En qué punto de la zancada va (en radianes). */
+	float fase(final float pos) {
+		return pos * 0.8F * this.apoyo * 25F / (2F * this.amplitud * this.largo);
+	}
+
 	void mover(final float pos, final float vel, final float escala, final ModelPart body, final ModelPart suelta, final ModelPart cuello,
 			final ModelPart head, final ModelPart tail, final ModelPart re, final ModelPart le,
 			final ModelPart rf, final ModelPart lf, final ModelPart rh, final ModelPart lh) {

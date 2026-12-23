@@ -1,156 +1,51 @@
-"""Camaleón velado (v2): verde intenso con bandas verticales amarillo-turquesa, motas naranjas, línea lateral clara,
-vientre amarillo verdoso, casco alto con borde dentado, cresta dorsal de dientecillos, ojos cónicos con anillo y
-pupila, labios marcados, cola en espiral y patas en pinza. En el juego solo matiza su verde hacia el color del suelo."""
-from modelo import C, P
-from comun import *
-from pintura import mezcla, oscurecer, aclarar
+"""Camaleón: casco de vela, ojos torreta, manos de pinza y cola en caracol."""
+from animales.reptil import *  # noqa: F401,F403
+from escultor import _h  # noqa: F401
 
-VERDE = hx('5fae3a'); VERDE_CL = hx('8fd25a'); VERDE_OS = hx('3a7a26'); TURQ = hx('3fb8a0'); AMAR = hx('e2d84a')
-NARANJA = hx('e88a2a'); VIENTRE = hx('c9dc78'); OJO = hx('101408'); IRIS = hx('d8c040'); LENGUA = hx('e48aa0'); BOCA = hx('2e5a1e')
-
+HD = True
 SEMILLA = [0]
-# Aspectos: 0 velado, 1 pantera (turquesa con bandas rojas), 2 común (oliva con motas claras), 3 enano de hojarasca (pardo)
-BASE = dict(VERDE=VERDE, VERDE_CL=VERDE_CL, VERDE_OS=VERDE_OS, TURQ=TURQ, AMAR=AMAR, NARANJA=NARANJA, VIENTRE=VIENTRE, IRIS=IRIS)
-TIPOS = [None,
-         dict(VERDE='3a9ab0', VERDE_CL='6ac8d0', VERDE_OS='1f6a80', TURQ='2fb8c8', AMAR='d84830', NARANJA='f08a30', VIENTRE='a8d8c0', IRIS='e8a030'),
-         dict(VERDE='8a9a4a', VERDE_CL='b0b86a', VERDE_OS='5a6a30', TURQ='d0c898', AMAR='d8d098', NARANJA='b07a3a', VIENTRE='d8d4a0', IRIS='c8a030'),
-         dict(VERDE='8a6a3a', VERDE_CL='b08a50', VERDE_OS='5a4224', TURQ='a88a5a', AMAR='c8a868', NARANJA='a85a2a', VIENTRE='c8b080', IRIS='d8c040')]
-
-
-def tipo():
-    g = globals()
-    d = dict(BASE)
-    t = TIPOS[SEMILLA[0] // 13]
-    if t:
-        d.update(t)
-    for k, v in d.items():
-        g[k] = hx(v) if isinstance(v, str) else v
-
-
-def restaurar():
-    globals().update(BASE)
-
-
-def piel(bandas=True):
-    def f(p, cara, r):
-        u, v, w, h = r
-        for x in range(u, u + w):
-            for y in range(v, v + h):
-                t = (y - v) / max(1, h - 1)
-                c = mezcla(VERDE_CL, VERDE, t) if cara not in ('arriba', 'abajo') else (VERDE if cara == 'arriba' else VIENTRE)
-                q = p.rng.random()
-                p.put(x, y, aclarar(c, 0.12) if q < 0.12 else oscurecer(c, 0.1) if q < 0.24 else c)
-        if bandas and cara in ('lado_a', 'lado_b'):
-            for k, x in enumerate(range(u + 1, u + w, 3)):   # bandas verticales: amarillo arriba, turquesa abajo
-                for y in range(v, v + h - 1):
-                    if p.rng.random() < 0.9:
-                        p.put(x, y, AMAR if y < v + h // 2 else TURQ)
-                if x + 1 < u + w and h > 3:
-                    p.put(x + 1, v + h // 2, TURQ)
-            for _ in range(w * h // 10):     # motas naranjas
-                p.put(u + p.rng.randrange(w), v + p.rng.randrange(max(1, h - 1)), NARANJA)
-            for x in range(u, u + w):       # línea lateral clara y vientre
-                p.put(x, v + h - 2, aclarar(VIENTRE, 0.25))
-                p.put(x, v + h - 1, VIENTRE)
-        if cara == 'arriba':
-            for y in range(v, v + h, 2):
-                p.put(u + w // 2, y, VERDE_OS)
-    return f
-
-
-def cresta(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            diente = (x - u) % 2 == 0
-            if cara in ('lado_a', 'lado_b') and y == v and not diente:
-                p.put(x, y, (0, 0, 0, 0))      # borde dentado
-            else:
-                p.put(x, y, AMAR if diente and y <= v + 1 else VERDE_CL)
-
-
-def cabeza(p, cara, r):
-    piel(False)(p, cara, r)
-    u, v, w, h = r
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):   # labio y línea de la boca hasta atrás
-            p.put(x, v + h - 1, BOCA)
-            p.put(x, v + h - 2, AMAR if (x - u) % 2 else VERDE_CL)
-        x = u + w - 1 if cara == 'lado_a' else u
-        p.put(x, v + 1, TURQ)
-    elif cara == 'frente':
-        p.put(u, v + h - 1, BOCA); p.put(u + w - 1, v + h - 1, BOCA)
-        p.put(u + w // 2, v + 1, VERDE_OS)
-
-
-def casco(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, mezcla(VERDE_CL, VERDE, (y - v) / max(1, h - 1)))
-    if cara in ('lado_a', 'lado_b'):
-        for x in range(u, u + w):
-            p.put(x, v + h - 1, AMAR)   # borde amarillo del casco
-            if (x - u) % 2 == 0:
-                p.put(x, v, (0, 0, 0, 0))
-
-
-def torreta(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VERDE if (x + y) % 3 else VERDE_OS)   # escamitas en anillos
-    if cara in ('frente', 'lado_a', 'lado_b'):
-        p.put(u + w // 2, v + h // 2, IRIS)
-        if w > 1 and cara == 'frente':
-            p.put(u + w // 2, v + h // 2, OJO)
-
-
-def lengua(p, cara, r):
-    p.liso(r, cara, LENGUA)
-
-
-def pata(p, cara, r):
-    piel(False)(p, cara, r)
-    u, v, w, h = r
-    for x in range(u, u + w):
-        p.put(x, v + h - 1, VERDE_OS)
-
-
-def pinza(p, cara, r):
-    u, v, w, h = r
-    for x in range(u, u + w):
-        for y in range(v, v + h):
-            p.put(x, y, VERDE_OS if (x - u) % 2 == 0 else VERDE)
+REDONDEAR = False
+BASE = dict(verde='5aa83a', cl='86c858', os='35701f', turq='2fa09a', amar='e8c83a', naranja='e07a2a', vientre='c8d890', iris='d8982a', linea='14200c')
+TIPOS = [{}, dict(verde='3a9ab0', cl='6ac8d0', os='1f6a80', turq='2fb8c8', amar='d84830', naranja='f08a30', vientre='a8d8c0', iris='e8a030'), dict(verde='8a9a4a', cl='b0b86a', os='5a6a30', turq='d0c898', amar='d8d098', naranja='b07a3a', vientre='d8d4a0', iris='c8a030'),
+         dict(verde='8a6a3a', cl='b08a50', os='5a4224', turq='a88a5a', amar='c8a868', naranja='a85a2a', vientre='c8b080', iris='d8c040')]
 
 
 def modelo():
-    tipo()
-    tramo = lambda n, rot, z0, largo, hijos=(): P(n, (0, 0, z0), (rot, 0, 0), cajas=[C((-0.5, -0.5, 0), (1, 1, largo), piel(False), clave='cola%d' % largo)], hijos=hijos)
-    cuerpo = P('body', (0, 19.5, 0), cajas=[
-        C((-1.5, -2.5, -4), (3, 5, 7), piel()),
-        C((-1, -3, -3.5), (2, 1, 6), piel(False), clave='lomo'),
-        C((-0.5, -4.5, -3.5), (1, 2, 7), cresta),
-        C((-1.5, 2, -3), (3, 1, 5), piel(False), clave='vientre'),
-    ], hijos=[
-        P('tail', (0, 0.5, 3), (-15, 0, 0), cajas=[C((-1, -1, 0), (2, 2, 3), piel(False), clave='cola_base'),
-                                               C((-0.5, -1.8, 0), (1, 1, 3), cresta, clave='cresta_cola')], hijos=[
-            tramo('tail2', -50, 3, 3, [tramo('tail3', -65, 3, 3, [tramo('tail4', -75, 3, 2)])]),
-        ]),
-    ])
-    cab = P('head', (0, 19, -4), cajas=[
-        C((-1.5, -2, -3), (3, 4, 3), cabeza),
-        C((-1, -1, -4), (2, 3, 1), cabeza, clave='hocico'),
-        C((-1, -4, -1.5), (2, 2, 3), casco, clave='casco'),
-        C((-0.5, -5.5, -0.5), (1, 2, 3), casco, clave='casco_alto'),
-    ], hijos=[
-        P('right_eye', (-1.4, -0.8, -1.8), cajas=[C((-1, -1, -1), (1, 2, 2), torreta, clave='ojo')]),
-        P('left_eye', (1.4, -0.8, -1.8), cajas=[C((0, -1, -1), (1, 2, 2), torreta, clave='ojo')]),
-        P('tongue', (0, 1, -4), cajas=[C((-0.5, -0.5, -1), (1, 1, 1), lengua)]),
-    ])
-    pata_p = lambda n, x, z: P(n, (x, 21, z), cajas=[
-        C((-0.5, 0, -0.5), (1, 3, 1), pata, clave='pata'),
-        C((-1, 2.5, -1), (2, 1, 2), pinza, clave='pinza'),
-    ])
-    return P('root', hijos=[cuerpo, cab, pata_p('right_front_leg', -1.8, -2.5), pata_p('left_front_leg', 1.8, -2.5),
-                            pata_p('right_hind_leg', -1.8, 2), pata_p('left_hind_leg', 1.8, 2)])
+    t, c = paleta(BASE, TIPOS, SEMILLA[0])
+
+    def piel(q):
+        V, L, S = desplegar(q)
+        r = mez(c['verde'], c['cl'], suave(ruido(q.X * .5, q.Y * .5, q.Z * .5, 5), .4, .65) * .7)
+        if q.pieza == 'body':
+            b = np.abs((L + 40 + .3 * (V - 16)) % 2.75 - 1.4); r = mez(r, c['amar'], ((b < .55) & (V > 13) & (V < 18.4)) * .9); r = mez(r, c['naranja'], ((b < .3) & (V > 14) & (V < 16.5)) * .9)
+            r = mez(r, c['turq'], ((np.abs(V - 16.75) < .55) & (b > .8)) * .9); r = mez(r, c['vientre'], (V > 19) * .8)
+        elif 'tail' in q.pieza:
+            r = mez(r, c['os'], ((q.z + 40) % 1.6 < .55) * .6)
+        else:
+            r = mez(r, c['os'], ((q.Y + 40) % 1.75 < .5) * .5 * (q.pieza != 'head'))
+        return esc(q, r, c['os'], c['cl'], 2, .2)
+
+    def rostro(q):
+        r = piel(q); r = mez(r, c['os'], ((q.cara in ('lado_a', 'lado_b')) & (np.abs(q.y - .9) < .25) & (q.z < -.5)) * .8)
+        r = mez(r, c['turq'], ((q.y > .2) & (q.y < .7) & (q.cara != 'arriba')) * .5); return mez(r, c['linea'], ((q.cara == 'frente') & (((np.abs(q.y - 1) < .25) & (np.abs(q.x) < 1.5)) | ((np.abs(np.abs(q.x) - .5) < .25) & (np.abs(q.y + .25) < .25)))) * .75)
+
+    def casco(q):
+        return mez(piel(q), c['amar'], ((q.j < 1) | (q.c > .8)) * .8 + ((q.cara in ('lado_a', 'lado_b')) & ((q.i + q.j) % 4 == 0)) * .4)
+
+    def torreta(q):
+        if q.cara == 'frente':
+            m = np.maximum(np.abs(q.a), np.abs(q.b)); return mez(mez(c['verde'], c['iris'], (m < .8) * 1.0), hx('0c0a08'), (m < .4) * 1.0) if q.w > 3 else c['iris']
+        return mez(c['cl'], c['os'], ((q.c + 1) % .8 < .4) * .4)
+    M, R = capa(piel, .03, tipo='cuero'), capa(rostro, .03, tipo='cuero')
+    cresta = [BC(0, -4.6 + .28 * abs(i - 2), -3.4 + i * 1.45, .6, 1, .9, capa(mez(c['cl'], c['amar'], .6), .03)) for i in range(5)]
+    cuerpo = P('body', (0, 16.5, 0), cajas=[BC(0, -3, -3.75, 3.25, 5.5, 3, M), BC(0, -3.9, -1.25, 3.75, 6.75, 3.5, M), BC(0, -3, 1.75, 3.1, 5.25, 2.25, M)] + cresta, hijos=[
+        P('tail', (0, -.75, 3.5), (-24, 0, 0), cajas=[BC(0, -1, -.25, 1.75, 2, 3, M)], hijos=[P('tail_mid', (0, 0, 2.6), (-52, 0, 0), cajas=[BC(0, -.75, -.25, 1.4, 1.6, 2.75, M)], hijos=[
+            P('tail_tip', (0, 0, 2.3), (-64, 0, 0), cajas=[BC(0, -.6, -.2, 1.1, 1.25, 2.1, M)], hijos=[P('tail_end', (0, 0, 1.8), (-78, 0, 0), cajas=[BC(0, -.5, -.2, .9, 1, 1.5, M), BC(0, -1.1, .5, .8, .9, .8, M)])])])])])
+    torre = lambda n, s: P(n, (s * 1.7, -.9, -1.7), cajas=[BC(0, -1.1, -1.5, 2, 2, 2, capa(torreta, .02, tipo='liso'))])
+    cabeza = P('head', (0, 14.75, -3.5), cajas=[BC(0, -2, -3, 3.6, 4, 3.5, R), BC(0, -.75, -4.25, 2.75, 2.6, 1.5, R), BC(0, -3.6, -1.75, 1.75, 2, 3, capa(casco, .03, tipo='cuero')), BC(0, -4.75, -.25, 1.1, 1.75, 2.1, capa(casco, .03, tipo='cuero'))],
+               hijos=[torre('right_eye', -1), torre('left_eye', 1), P('jaw', (0, 1.6, -.75), cajas=[BC(0, 0, -3.25, 2.6, .9, 3.5, boca(c['vientre']))]), P('tongue', (0, 1.4, -3.75), cajas=[BC(0, -.35, -1.25, .75, .6, 1.25, capa(hx('d86a74'), .03, tipo='liso'))])])
+
+    def mano(q):
+        return mez(c['verde'], c['os'], ((q.cara in ('frente', 'arriba')) & (np.abs(q.x) < .3)) * .9)
+    leg = lambda y0, z0: (lambda n, x: P(n, (x, y0, z0), cajas=[BC(np.sign(x) * .4, -.75, -.75, 1.4, 3.1, 1.6, M), BC(np.sign(x) * .6, 2, -.6, 1.1, 24 - y0 - 3, 1.25, M), BC(np.sign(x) * .6, 24 - y0 - 1.25, -1.25, 1.9, 1.25, 2.25, capa(mano, .03, tipo='cuero'))]))
+    return P('root', hijos=[cuerpo, cabeza] + cuatro(leg(18.25, -2.75), leg(18.25, 2.5), 1.5, 1.5))

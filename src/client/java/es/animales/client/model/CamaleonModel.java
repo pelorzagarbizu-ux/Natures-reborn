@@ -5,81 +5,34 @@ import es.animales.entity.Camaleon;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Camaleón: paso vacilante adelante y atrás, ojos que giran cada uno a su aire y lengua disparada. */
-public class CamaleonModel extends AnimalModel {
-	private final ModelPart body, tail, tail2, head, re, le, tongue, rf, lf, rh, lh;
+/** Camaleón: cada ojo va por su lado y la lengua sale disparada. Sus movimientos están en tools/gen/movimientos.py. */
+public class CamaleonModel extends AnimadoModel {
+	private final ModelPart ojoDer, ojoIzq, tongue;
 
 	public CamaleonModel(final ModelPart root) {
-		super(root); this.ataqueComun = 1;
-		body = p("body"); tail = p("body", "tail"); tail2 = p("body", "tail", "tail2"); head = p("head");
-		re = p("head", "right_eye"); le = p("head", "left_eye"); tongue = p("head", "tongue");
-		rf = p("right_front_leg"); lf = p("left_front_leg"); rh = p("right_hind_leg"); lh = p("left_hind_leg");
+		super(root, "camaleon");
+		ojoDer = p("head", "right_eye"); ojoIzq = p("head", "left_eye"); tongue = p("head", "tongue");
+		cria = 1.3F; miraArriba = 15F; miraLado = 25F;
+	}
+
+	/** Los ojos se quedan clavados en un sitio y saltan de golpe a otro. */
+	private static float salto(final float t, final float cada, final int azar) {
+		float n = t / cada + azar * 0.37F;
+		int i = Mth.floor(n);
+		float a = Mth.sin(i * 12.9F + azar) , b = Mth.sin((i + 1) * 12.9F + azar);
+		return Mth.lerp(Paso.suave((n - i) * 5F - 4F), a, b);
 	}
 
 	@Override
-	public void setupAnim(final AnimalRenderState s) {
-		super.setupAnim(s);
-		float t = s.ageInTicks, pos = s.walkAnimationPos, vel = s.walkAnimationSpeed;
-		cabezaCria(head, s, 1.3F);
-		andar(pos, vel, 0.7F, 0.9F, rf, lf, rh, lh);
-		body.yRot += Mth.sin(t * 0.3F) * 0.05F * vel;   // balanceo dudoso
-		mirar(head, s, 15, 25);
-		re.yRot += Mth.sin(t * 0.13F) * 0.7F; re.xRot += Mth.sin(t * 0.07F) * 0.4F;
-		le.yRot += Mth.sin(t * 0.11F + 2) * 0.7F; le.xRot += Mth.sin(t * 0.09F + 1) * 0.4F;
-		tail.xRot += Mth.sin(t * 0.05F) * 0.08F; tail2.xRot += Mth.sin(t * 0.05F + 1) * 0.1F;
-		tongue.visible = false;
-		float l = progreso(s.especial[es.animales.entity.Camaleon.ESP_LENGUA], t, 12);
-		if (l >= 0) {
-			tongue.visible = true;
-			tongue.zScale = 1F + 7F * campana(l);
-			re.yRot = 0; le.yRot = 0;   // los dos ojos miran al frente para apuntar
+	protected void extra(final AnimalRenderState s) {
+		float t = s.ageInTicks, k = s.accion == Camaleon.ESCANEAR ? 1.3F : 1F;
+		float l = progreso(s.especial[Camaleon.ESP_LENGUA], t, 12);
+		tongue.visible = l >= 0F;
+		if (l >= 0F) {   // para apuntar, los dos ojos miran al frente
+			tongue.zScale = 1F + 11F * campana(l);
+			return;
 		}
-		if (s.accion != 0) {
-			this.accion(s);
-		}
-	}
-
-	/** Las posturas propias (generadas por tools/gen/acciones.py). */
-	private void accion(final AnimalRenderState s) {
-		float e = s.pesoAccion, t = s.edadAccion;
-		head.yRot *= 1 - e;
-		switch (s.accion) {
-			case Camaleon.ENROLLAR_COLA -> {
-				tail.xRot += (-0.5F + 0.08F * Mth.sin(t * 0.6F)) * e;
-				tail2.xRot += (-1F + 0.15F * Mth.sin(t * 0.6F + 1F)) * e;
-				head.xRot += (0.1F) * e;
-			}
-			case Camaleon.MECERSE -> {
-				body.zRot += (0.1F * Mth.sin(t * 1.4F)) * e;
-				head.zRot += (-0.08F * Mth.sin(t * 1.4F)) * e;
-				rf.xRot += (0.2F * Mth.sin(t * 1.4F)) * e;
-				lf.xRot += (-0.2F * Mth.sin(t * 1.4F)) * e;
-				rh.xRot += (-0.2F * Mth.sin(t * 1.4F)) * e;
-				lh.xRot += (0.2F * Mth.sin(t * 1.4F)) * e;
-				tail.zRot += (0.15F * Mth.sin(t * 1.4F)) * e;
-			}
-			case Camaleon.ACECHAR -> {
-				rf.xRot += (-0.6F + 0.05F * Mth.sin(t * 0.5F)) * e;
-				head.xRot += (0.15F) * e;
-				body.xRot += (-0.05F) * e;
-				re.yRot += (0.9F) * e;
-				le.yRot += (-0.9F) * e;
-				tail.xRot += (-0.25F) * e;
-			}
-			case Camaleon.INFLARSE -> {
-				body.yScale += (0.25F + 0.03F * Mth.sin(t * 1.2F)) * e;
-				body.zScale += (0.08F) * e;
-				head.xRot += (-0.15F) * e;
-				tail.xRot += (-0.2F) * e;
-			}
-			case Camaleon.ESCANEAR -> {
-				re.yRot += (1.2F * Mth.sin(t * 0.9F)) * e;
-				le.yRot += (1.2F * Mth.sin(t * 0.9F + 3.14F)) * e;
-				re.xRot += (0.4F * Mth.sin(t * 0.5F)) * e;
-				le.xRot += (0.4F * Mth.sin(t * 0.5F + 1.5F)) * e;
-				head.yRot += (0.25F * Mth.sin(t * 0.45F)) * e;
-			}
-			default -> {}
-		}
+		ojoDer.yRot += (0.25F + salto(t, 34F, 3) * 0.45F) * k; ojoDer.xRot += salto(t, 41F, 7) * 0.35F * k;
+		ojoIzq.yRot += (-0.25F + salto(t, 29F, 11) * 0.45F) * k; ojoIzq.xRot += salto(t, 37F, 5) * 0.35F * k;
 	}
 }
