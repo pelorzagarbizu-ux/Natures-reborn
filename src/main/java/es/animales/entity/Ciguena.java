@@ -117,7 +117,7 @@ public class Ciguena extends AnimalBase {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PICOTEAR, 30, 150, m -> true, m -> {}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_ACICALARSE, 40, 600, m -> true, m -> {}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_CROTORAR, 50, 500, m -> true, m -> {
-			if (m.tickCount % 3 == 0) m.playSound(SoundEvents.SPIDER_STEP, 0.5F, 2.0F);   // clac-clac
+			m.llamar("voz", 0.7F);   // clac-clac-clac
 		}));
 	}
 

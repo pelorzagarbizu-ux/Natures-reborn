@@ -712,13 +712,34 @@ public abstract class AnimalBase extends TamableAnimal {
 		return super.getVoicePitch() * this.sonidos().tono() * cria;
 	}
 
+	private int ultimaLlamada = -100;
+
+	/** Suena con su voz grabada (voz, grito o bajo), sin pisar la anterior si aún está sonando. */
+	public void llamar(final String tipo, final float volumen) {
+		SoundEvent s = this.propio(tipo);
+		if (s != null) {
+			this.llamar(s, volumen);
+		}
+	}
+
+	private void llamar(final SoundEvent s, final float volumen) {
+		if (this.tickCount - this.ultimaLlamada >= 30) {
+			this.ultimaLlamada = this.tickCount;
+			super.playSound(s, volumen, this.getVoicePitch());
+		}
+	}
+
 	/** Las acciones que rugían, aullaban o gruñían con la voz de otra criatura usan ahora la suya. */
 	@Override
 	public void playSound(final SoundEvent sonido, final float volumen, final float tono) {
 		String tipo = es.animales.ModSonidos.tipoDe(sonido, volumen);
 		SoundEvent s = tipo != null ? this.propio(tipo) : null;
 		if (s != null) {
-			super.playSound(s, volumen, this.getVoicePitch());
+			if (tipo.equals("dano") || tipo.equals("muerte")) {
+				super.playSound(s, volumen, this.getVoicePitch());
+			} else {
+				this.llamar(s, volumen);
+			}
 		} else {
 			super.playSound(sonido, volumen, tono);
 		}

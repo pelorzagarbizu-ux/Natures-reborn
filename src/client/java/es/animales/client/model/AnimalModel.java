@@ -36,7 +36,8 @@ public abstract class AnimalModel extends EntityModel<AnimalRenderState> {
 		super(root);
 		this.raiz = root;
 		this.vBody = op("body");
-		this.paso = root.hasChild("right_front_leg") && root.getChild("right_front_leg").hasChild("shin") ? Paso.de(this.getClass()) : null;
+		String pata = root.hasChild("right_front_leg") ? "right_front_leg" : "right_hind_leg";   // las aves solo tienen las de atrás
+		this.paso = root.hasChild(pata) && root.getChild(pata).hasChild("shin") ? Paso.de(this.getClass()) : null;
 		this.vNeck = primera(op("neck"), op("body", "neck"));
 		this.vHead = primera(op("head"), op("neck", "head"), op("body", "head"), op("body", "neck", "head"), op("body", "neck", "neck_upper", "head"));
 		this.vJaw = this.vHead != null ? hijo(this.vHead, "jaw") : null;

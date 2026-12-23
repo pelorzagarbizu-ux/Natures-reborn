@@ -124,7 +124,7 @@ public class Cisne extends AnimalBase {
 
 	@Override
 	protected void alVerObjetivo(final LivingEntity objetivo) {
-		this.playSound(SoundEvents.LLAMA_SPIT, 1.0F, 0.6F);   // bufido
+		this.llamar("grito", 1.0F);
 	}
 
 	// ---- acciones propias (generadas por tools/gen/acciones.py) ----

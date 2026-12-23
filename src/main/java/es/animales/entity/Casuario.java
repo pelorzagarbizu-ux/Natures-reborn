@@ -117,7 +117,7 @@ public class Casuario extends AnimalBase {
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PICOTEAR, 30, 200, m -> true, m -> {}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_RETUMBAR, 40, 700, m -> true, m -> {
-			if (m.tickCount % 20 == 0) m.playSound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.0F, 0.5F);
+			m.llamar("grito", 1.0F);   // retumbo
 		}));
 	}
 
