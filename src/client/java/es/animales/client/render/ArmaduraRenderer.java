@@ -53,7 +53,7 @@ public class ArmaduraRenderer implements ArmorRenderer {
 		m.rightLeg.visible = piernas || slot == EquipmentSlot.FEET;
 		m.leftLeg.visible = piernas || slot == EquipmentSlot.FEET;
 		ArmorRenderer.submitTransformCopyingModel(contexto, s, m, s, false, col, pose,
-			RenderTypes.armorCutoutNoCull(piernas ? this.texInterior : this.texExterior), luz, OverlayTexture.NO_OVERLAY, -1);
+			RenderTypes.armorCutoutNoCull(piernas ? this.texInterior : this.texExterior), luz, OverlayTexture.NO_OVERLAY, s.outlineColor);
 	}
 
 	private static void juego(final String nombre, final Supplier<LayerDefinition> capa, final Supplier<LayerDefinition> piernas, final net.minecraft.world.level.ItemLike... piezas) {

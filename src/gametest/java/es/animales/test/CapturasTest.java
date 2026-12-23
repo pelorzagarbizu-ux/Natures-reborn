@@ -87,19 +87,19 @@ public class CapturasTest implements FabricClientGameTest {
 			}
 			server.runCommand("summon armor_stand 8.5 150 0.5 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[160f,0f],equipment:{feet:{id:\"animales:botas_plumas\"}}}");
 			ctx.waitTicks(200);
-			server.runCommand("tp @a 4.5 151.6 -4.2 facing 4.5 151.2 0.5");
+			server.runCommand("tp @a 4.0 149.6 -3.4 facing 4.0 151.0 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-frente");
-			server.runCommand("tp @a 1.5 151.8 -1.8 facing 1.5 151.6 0.5");
+			server.runCommand("tp @a 1.5 149.9 -2.2 facing 1.5 151.1 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-cerca-1");
-			server.runCommand("tp @a 5.5 151.8 -1.8 facing 5.5 151.6 0.5");
+			server.runCommand("tp @a 5.5 149.9 -2.2 facing 5.5 151.1 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-cerca-2");
-			server.runCommand("tp @a 4.5 151.6 5.0 facing 4.5 151.2 0.5");
+			server.runCommand("tp @a 4.0 149.8 4.4 facing 4.0 151.0 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-detras");
-			server.runCommand("tp @a 7.0 151.4 -1.4 facing 8.5 150.5 0.5");
+			server.runCommand("tp @a 7.2 149.4 -1.0 facing 8.5 150.4 0.5");
 			ctx.waitTicks(20);
 			ctx.takeScreenshot("armaduras-plumas");
 			objetos(ctx, sp, server);
@@ -149,21 +149,23 @@ public class CapturasTest implements FabricClientGameTest {
 		server.runCommand("kill @e[type=!player]");
 		String[] mano = { "hacha_castor", "daga_tiburon", "arpon_morsa", "cana_nutria", "escudo_caparazon", "jaula", "prismaticos", "silbato", "cuaderno", "cubo_pez_payaso", "leon_spawn_egg", "carne_bisonte", "pescado_atun", "caca_wombat", "asta_alce" };
 		for (int i = 0; i < mano.length; i++) {
-			server.runCommand(String.format(java.util.Locale.ROOT, "summon armor_stand %.2f %d 0.2 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[150f,0f],Pose:{RightArm:[-20f,0f,0f],LeftArm:[-20f,0f,0f]},"
+			server.runCommand(String.format(java.util.Locale.ROOT, "summon armor_stand %.2f %d 0.2 {NoGravity:1b,ShowArms:1b,NoBasePlate:1b,Rotation:[150f,0f],Pose:{RightArm:[-14f,0f,0f],LeftArm:[-14f,0f,0f]},"
 				+ "equipment:{mainhand:{id:\"animales:%s\"},offhand:{id:\"animales:%s\"}}}", 11.0 - (i % 8) * 1.4, i < 8 ? 150 : 153, mano[i], mano[i]));
 		}
 		server.runCommand("tp @a 6.2 151.3 -5.2 facing 6.2 151.3 0");
 		ctx.waitTicks(20);
 		ctx.takeScreenshot("mano-soportes-0");
-		server.runCommand("tp @a 6.2 154.3 -5.2 facing 6.2 154.3 0");
-		ctx.waitTicks(20);
-		ctx.takeScreenshot("mano-soportes-1");
+		for (int k = 0; k < 4; k++) {
+			server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f -2.6 facing %.1f %.1f 0", 3.2 + k % 2 * 5.6, 151.0 + k / 2 * 3 - 1.0, 3.2 + k % 2 * 5.6, 151.0 + k / 2 * 3));
+			ctx.waitTicks(16);
+			ctx.takeScreenshot("mano-soportes-" + (k + 1));
+		}
 		server.runCommand("kill @e[type=!player]");
 		server.runCommand("gamemode creative @a");
 		server.runCommand("tp @a 6 150 -4 facing 6 151 1");
 		for (String m : mano) {
 			server.runCommand("item replace entity @a weapon.mainhand with animales:" + m);
-			ctx.waitTicks(14);
+			ctx.waitTicks(26);
 			ctx.takeScreenshot("mano-" + m);
 		}
 	}

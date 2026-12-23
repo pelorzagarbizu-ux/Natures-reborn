@@ -158,25 +158,25 @@ def cubo():
     dentro = lambda q: (q.cara == 'arriba') & (np.abs(q.x) < q.tam[0] / 2.0 - .8) & (np.abs(q.c) < 1 - 1.6 / q.tam[2]); h = lambda c: capa(lambda q: mez(mez(c, c * 1.25, (np.abs(q.a) < .3) * .5 if q.cara in ('frente', 'detras') else 0 * q.x), c * .7, (q.j == q.h - 1) * .7), .02, tipo='liso')
     agua = capa(lambda q: mez(hx('3f76e4'), hx('7aa8ff'), (_h(q.i // 2, q.j, 0 * q.i, 3) > .75) * .8), .02, tipo='liso')
     c = [BC(0, 14, -3, 6, 2, 6, h(HI * .9)), BC(0, 10.6, -3.5, 7, 3.6, 7, h(HI)), BC(0, 7.4, -4, 8, 3.4, 8, recorte(h(HI), dentro)), BC(0, 6.6, -4.4, 8.8, 1, 8.8, recorte(liso_(hx('d8dee6')), dentro)), BC(0, 7.5, -3.5, 7, .1, 7, agua)]
-    return P('root', hijos=[P('c', cajas=c), Q((0, 7, 0), (.9, 0, 0), BC(-4.6, -.4, -.4, .6, .8, 5.6, hierro_o), BC(4.6, -.4, -.4, .6, .8, 5.6, hierro_o), BC(0, -.4, 4.8, 9.8, .8, .7, hierro_o))])
+    return P('root', hijos=[P('c', cajas=c), Q((0, 7, 0), (1.3, 0, 0), BC(-4.6, -.4, -.4, .6, .8, 5.6, hierro_o), BC(4.6, -.4, -.4, .6, .8, 5.6, hierro_o), BC(0, -.4, 4.8, 9.8, .8, .7, hierro_o))])
 
 
 def silbato():
     b = bronce; return P('root', hijos=[P('s', cajas=[BC(0, 5, -7, 3.2, 3.2, 8, b), BC(0, 4.6, -7.6, 3.8, 1.2, 1.4, b), BC(0, 4.8, -1.6, 2, .5, 2.4, liso_(hx('2a1e10'))), BC(0, 5, 0, 3.4, 7, 6, b), BC(0, 6, -1, 3.4, 5, 8, b), BC(0, 4, 5.4, 1, 2, 2, recorte(liso_(hx('a87828')), lambda q: (np.abs(q.b) < .5) & (np.abs(q.c) < .5)))]), Q((0, 5, 6.8), (.5, 0, 0), BC(0, 0, -.3, .6, 6, .6, liso_(hx('b8382a'))), BC(0, 5.6, -.8, 1.4, 1.4, 1.6, liso_(hx('b8382a'))))])
 
 
-T0 = dict(ground=([0, 0, 0], [0, 3, 0], .5), fixed=([0, 180, 0], [0, 0, 0], .9), head=([0, 180, 0], [0, 13, 7], 1))
+T0 = dict(ground=([0, 0, 0], [0, 3, 0], .5), fixed=([0, 0, 0], [0, 0, 0], .9), head=([0, 0, 0], [0, 13, 7], 1))
 def pose(tp, fp, tpl=None, fpl=None, **k):
     d = dict(T0, thirdperson_righthand=tp, firstperson_righthand=fp, **k); d['thirdperson_lefthand'] = tpl or tp; d['firstperson_lefthand'] = fpl or fp
     return {n: {'rotation': r, 'translation': t, 'scale': [s] * 3} for n, (r, t, s) in d.items()}
 
 
-BLOQUE = pose(([75, 45, 0], [0, 2.5, 0], .45), ([0, 45, 0], [0, 0, 0], .5))
+BLOQUE = pose(([75, 45, 0], [0, 2.5, 0], .45), ([0, 45, 0], [0, 4, 0], .5))
 PROPIOS = {  # modelo, escala, centro (en las medidas del arbol), postura
-    'jaula': (jaula, .92, (0, 7.6, 0), pose(([20, 0, 0], [0, -1.5, 1], .62), ([0, 25, 0], [0, 1.5, 0], .6))), 'prismaticos': (prismaticos, .9, (0, 10, 0), pose(([20, 0, 0], [0, 1.5, 0], .6), ([0, 185, 0], [0, 3, 0], .62))),
+    'jaula': (jaula, .92, (0, 7.6, 0), pose(([80, 0, 0], [0, 2, -3], .62), ([0, 25, 0], [0, 1.5, 0], .6))), 'prismaticos': (prismaticos, .9, (0, 10, 0), pose(([20, 0, 0], [0, 1.5, 0], .6), ([0, 6, 0], [0, 3.4, 0], .62))),
     'escudo_caparazon': (escudo, 1.0, (0, 8, 0), pose(([0, 90, 0], [1.5, 1.5, 1], .95), ([0, 10, 0], [-2, 1.5, -1], .85), ([0, -90, 0], [1.5, 1.5, 1], .95), ([0, -10, 0], [2, 1.5, -1], .85))),
-    'cuaderno': (cuaderno, .95, (0, 8.3, 0), pose(([0, 0, 0], [0, 3, 1], .55), ([0, -25, 0], [1.13, 3.2, 1.13], .68))), 'caca_wombat': (caca, .9, (0, 8, 0), BLOQUE), 'silbato': (silbato, .8, (0, 8, 0), pose(([75, 45, 0], [0, 2.5, 0], .5), ([0, 150, 0], [0, 3, 0], .6)))}
-CUBO = pose(([10, 0, 0], [0, 0, 1], .6), ([0, 30, 0], [0, 1.5, 0], .62))
+    'cuaderno': (cuaderno, .95, (0, 8.3, 0), pose(([0, 0, 0], [0, 3, 1], .55), ([10, 160, 0], [0, 4, 0], .68))), 'caca_wombat': (caca, .9, (0, 8, 0), BLOQUE), 'silbato': (silbato, .8, (0, 8, 0), pose(([75, 45, 0], [0, 2.5, 0], .5), ([0, 150, 0], [0, 3, 0], .6)))}
+CUBO = pose(([80, 0, 0], [0, 2.5, -1.5], .6), ([0, 30, 0], [0, 1.5, 0], .62))
 
 
 def guarda(ruta, d):

@@ -343,7 +343,7 @@ def _(o):       # dos incisivos naranjas atados a un palo
 def _(o):       # hoja con dientes a los lados
     d = D('5e4630', 'c8d2da', 'fbf8f0', 'd0a040').trazo([(6, 10), (14.4, 1.6)], 2.9, 1.6, 1)
     for k in range(5):
-        a = 12.6 + k * 3; d.fino(["222", ".22", "..2"], int(a), int(27 - a) - 10 + 1).fino(["2..", "22.", "222"], int(a) + 2, int(33 - a))
+        a = 12.6 + k * 3; d.fino(["222", ".22", "..2"], int(a) + 1, int(27 - a) - 7).fino(["2..", "22.", "222"], int(a) + 1, int(32 - a))
     d.liso.add(2); d.plano.add(2); return d.trazo([(1.6, 14.4), (5, 11)], 2.1, 2.1, 0).trazo([(3, 8.6), (7.6, 13.2)], 1.7, 1.7, 3)
 
 
