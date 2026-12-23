@@ -117,7 +117,7 @@ public class Ballena extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_CANTAR, 100, 600, m -> m.isInWater(), m -> {
-			if (m.tickCount % 25 == 0) m.playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 3.0F, 0.5F + m.getRandom().nextFloat() * 0.3F);
+			m.llamar("grito", 3.0F);   // canta
 		}));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, 2, 60, 1200, m -> m.isInWater(), m -> {
 			if (m.tickCount % 60 == 40 && m.level() instanceof ServerLevel sl) {

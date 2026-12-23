@@ -52,7 +52,7 @@ public class Serpiente extends AnimalBase {
 			this.getNavigation().stop();
 			this.getLookControl().setLookAt(p);
 			if (this.tickCount % 4 == 0) {
-				this.playSound(SoundEvents.SILVERFISH_AMBIENT, 0.6F, 2.0F);
+				this.llamar("grito", 0.8F);   // el cascabel
 			}
 		}
 	}
@@ -92,7 +92,7 @@ public class Serpiente extends AnimalBase {
 	protected void durante(final ServerLevel level, final int accion, final int pasados) {
 		if (accion == CASCABELEAR) {
 			if (pasados % 4 == 3) {
-				this.playSound(SoundEvents.SILVERFISH_AMBIENT, 0.5F, 2F);
+				this.llamar("grito", 0.7F);
 			}
 		}
 	}

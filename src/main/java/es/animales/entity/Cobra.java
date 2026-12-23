@@ -123,7 +123,7 @@ public class Cobra extends AnimalBase {
 		if (this.tickCount % 10 == 0) {
 			for (Player p : Util.cerca(this, Player.class, 5)) {
 				if (p.isCreative() || p.isSpectator()) continue;
-				if (this.alzada <= 0) this.playSound(SoundEvents.LLAMA_SPIT, 1.0F, 0.5F);   // bufido
+				if (this.alzada <= 0) this.llamar("grito", 1.0F);   // bufido
 				this.alzada = 60;
 				this.getLookControl().setLookAt(p);
 				// si sigue acercándose, ataca
