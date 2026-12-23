@@ -29,7 +29,8 @@ public abstract class AnimadoModel extends AnimalModel {
 		h = h != null ? h : op("neck", "head");
 		h = h != null ? h : op("neck", "neck_up", "head");
 		this.head = h != null ? h : op("body", "neck", "neck_upper", "head");
-		this.rf = op("right_front_leg"); this.lf = op("left_front_leg");   // las aves no tienen this.rh = p("right_hind_leg"); this.lh = p("left_hind_leg");
+		this.rf = op("right_front_leg"); this.lf = op("left_front_leg");   // las aves no tienen
+		this.rh = p("right_hind_leg"); this.lh = p("left_hind_leg");
 		this.movs = Movimientos.de(id, root);
 	}
 

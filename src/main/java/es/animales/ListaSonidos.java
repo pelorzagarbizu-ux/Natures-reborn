@@ -94,7 +94,17 @@ final class ListaSonidos {
 		Map.entry("musarana_cueva", "voz grito dano muerte"),
 		Map.entry("foca", "voz grito dano muerte"),
 		Map.entry("leon_marino", "voz grito dano muerte"),
-		Map.entry("morsa", "voz grito dano muerte"));
+		Map.entry("morsa", "voz grito dano muerte"),
+		Map.entry("flamenco", "voz grito dano muerte"),
+		Map.entry("avestruz", "voz grito dano muerte"),
+		Map.entry("kiwi", "voz grito dano muerte"),
+		Map.entry("casuario", "voz grito dano muerte"),
+		Map.entry("pavo_real", "voz grito dano muerte"),
+		Map.entry("pinguino", "voz grito dano muerte"),
+		Map.entry("pinguino_macaroni", "voz grito dano muerte"),
+		Map.entry("cisne", "voz grito dano muerte"),
+		Map.entry("ciguena", "voz grito dano muerte"),
+		Map.entry("pelicano", "voz grito dano muerte"));
 
 	private ListaSonidos() {}
 }

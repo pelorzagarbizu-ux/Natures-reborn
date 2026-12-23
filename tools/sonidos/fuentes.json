@@ -1139,5 +1139,145 @@
   "fuente": "https://www.inaturalist.org/observations/120383066",
   "lic": "CC BY 4.0",
   "titulo": "Bombina bombina — sonido 462519"
+ },
+ "flamen2_n1690066": {
+  "archivo": "flamen2_n1690066.wav",
+  "autor": "Mateusz Bronikowski",
+  "fuente": "https://www.inaturalist.org/observations/325698139",
+  "lic": "CC BY 4.0",
+  "titulo": "Phoenicopterus roseus — sonido 1690066"
+ },
+ "emu_n781925": {
+  "archivo": "emu_n781925.m4a",
+  "autor": "gsexauer",
+  "fuente": "https://www.inaturalist.org/observations/175847918",
+  "lic": "CC0",
+  "titulo": "Dromaius novaehollandiae — sonido 781925"
+ },
+ "kiwi_n989580": {
+  "archivo": "kiwi_n989580.m4a",
+  "autor": "kiwialli",
+  "fuente": "https://www.inaturalist.org/observations/210090883",
+  "lic": "CC BY 4.0",
+  "titulo": "Apteryx owenii — sonido 989580"
+ },
+ "kiwi_n1257469": {
+  "archivo": "kiwi_n1257469.mp3",
+  "autor": "Richard Littauer",
+  "fuente": "https://www.inaturalist.org/observations/253150430",
+  "lic": "CC BY 4.0",
+  "titulo": "Apteryx mantelli — sonido 1257469"
+ },
+ "casuario_n2140123": {
+  "archivo": "casuario_n2140123.mp3",
+  "autor": "Richard Littauer",
+  "fuente": "https://www.inaturalist.org/observations/395748186",
+  "lic": "CC BY 4.0",
+  "titulo": "Casuarius casuarius — sonido 2140123"
+ },
+ "pavo_n1776009": {
+  "archivo": "pavo_n1776009.mp3",
+  "autor": "Andrejus Gaidamavičius",
+  "fuente": "https://www.inaturalist.org/observations/339889320",
+  "lic": "CC BY 4.0",
+  "titulo": "Pavo cristatus — sonido 1776009"
+ },
+ "pavo_n1694674": {
+  "archivo": "pavo_n1694674.wav",
+  "autor": "Ram Dayal Vaishnav",
+  "fuente": "https://www.inaturalist.org/observations/326637676",
+  "lic": "CC BY 4.0",
+  "titulo": "Pavo cristatus — sonido 1694674"
+ },
+ "pinguino_n2263749": {
+  "archivo": "pinguino_n2263749.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/420633081",
+  "lic": "CC0",
+  "titulo": "Aptenodytes forsteri — sonido 2263749"
+ },
+ "pinguino_n908836": {
+  "archivo": "pinguino_n908836.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/200575498",
+  "lic": "CC0",
+  "titulo": "Aptenodytes forsteri — sonido 908836"
+ },
+ "pinguino_n2243250": {
+  "archivo": "pinguino_n2243250.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/417326190",
+  "lic": "CC0",
+  "titulo": "Aptenodytes forsteri — sonido 2243250"
+ },
+ "pinguino_n364458": {
+  "archivo": "pinguino_n364458.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/107786503",
+  "lic": "CC0",
+  "titulo": "Aptenodytes patagonicus — sonido 364458"
+ },
+ "pingu2_n364415": {
+  "archivo": "pingu2_n364415.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/107779876",
+  "lic": "CC0",
+  "titulo": "Pygoscelis papua — sonido 364415"
+ },
+ "pingu2_n364474": {
+  "archivo": "pingu2_n364474.wav",
+  "autor": "steve b",
+  "fuente": "https://www.inaturalist.org/observations/107788518",
+  "lic": "CC0",
+  "titulo": "Pygoscelis adeliae — sonido 364474"
+ },
+ "cisne2_n2196860": {
+  "archivo": "cisne2_n2196860.wav",
+  "autor": "Sean Frey",
+  "fuente": "https://www.inaturalist.org/observations/408380392",
+  "lic": "CC BY 4.0",
+  "titulo": "Cygnus buccinator — sonido 2196860"
+ },
+ "cisne_n1438143": {
+  "archivo": "cisne_n1438143.mp3",
+  "autor": "Andrejus Gaidamavičius",
+  "fuente": "https://www.inaturalist.org/observations/278167069",
+  "lic": "CC BY 4.0",
+  "titulo": "Cygnus cygnus — sonido 1438143"
+ },
+ "cisne_n1793739": {
+  "archivo": "cisne_n1793739.mp3",
+  "autor": "Andrejus Gaidamavičius",
+  "fuente": "https://www.inaturalist.org/observations/341566832",
+  "lic": "CC BY 4.0",
+  "titulo": "Cygnus cygnus — sonido 1793739"
+ },
+ "ciguena_n362896": {
+  "archivo": "ciguena_n362896.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/107577758",
+  "lic": "CC BY 4.0",
+  "titulo": "Ciconia ciconia — sonido 362896"
+ },
+ "ciguena_n1201133": {
+  "archivo": "ciguena_n1201133.wav",
+  "autor": "Naelin",
+  "fuente": "https://www.inaturalist.org/observations/241768332",
+  "lic": "CC BY 4.0",
+  "titulo": "Ciconia maguari — sonido 1201133"
+ },
+ "pelicano_n1741822": {
+  "archivo": "pelicano_n1741822.m4a",
+  "autor": "orionid",
+  "fuente": "https://www.inaturalist.org/observations/334846112",
+  "lic": "CC0",
+  "titulo": "Pelecanus onocrotalus — sonido 1741822"
+ },
+ "pingu3_n926231": {
+  "archivo": "pingu3_n926231.mp3",
+  "autor": "Christoph Moning",
+  "fuente": "https://www.inaturalist.org/observations/202168783",
+  "lic": "CC BY 4.0",
+  "titulo": "Spheniscus magellanicus — sonido 926231"
  }
 }
