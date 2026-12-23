@@ -38,6 +38,6 @@ public class SaigaTests {
 		var a = h.spawn(ModEntities.SAIGA, POS);
 		var b = h.spawn(ModEntities.SAIGA, new BlockPos(4, 2, 4));
 		h.runAfterDelay(5, () -> a.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1F));
-		h.succeedWhen(() -> h.assertTrue(!b.getNavigation().isDone(), "la otra también sale corriendo"));
+		h.succeedWhen(() -> h.assertTrue(b.asustada(), "la otra también sale corriendo"));
 	}
 }

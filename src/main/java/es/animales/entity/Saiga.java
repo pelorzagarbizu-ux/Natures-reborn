@@ -23,6 +23,8 @@ public class Saiga extends AnimalBase {
 	private static final Sonidos SONIDOS = new Sonidos(SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, SoundEvents.GOAT_DEATH, null, 0.8F, 0.1F);
 	public static final int OLFATEAR = 1, VIGILAR = 2, RUMIAR = 3, RASCARSE = 4, LEVANTAR_POLVO = 5, ESTIRARSE = 6;
 	public static final int ESP_ESTORNUDO = 0;
+	private int susto;
+	private Vec3 deQue = Vec3.ZERO;
 
 	public Saiga(final EntityType<? extends Saiga> type, final Level level) {
 		super(type, level);
@@ -64,12 +66,12 @@ public class Saiga extends AnimalBase {
 	}
 
 	public void estampida(final Vec3 de) {
-		Vec3 p = DefaultRandomPos.getPosAway(this, 16, 7, de);
-		if (p != null) {
-			this.terminarAccion();
-			this.getNavigation().moveTo(p.x, p.y, p.z, this.velocidadHuida());
-		}
+		this.terminarAccion();
+		this.susto = 80 + this.random.nextInt(40);
+		this.deQue = de;
 	}
+
+	public boolean asustada() { return this.susto > 0; }
 
 	// ---- acciones propias ----
 	@Override protected boolean tieneAcciones() { return true; }
@@ -116,6 +118,12 @@ public class Saiga extends AnimalBase {
 		AttributeInstance escala = this.getAttribute(Attributes.SCALE);
 		if (escala != null && escala.getBaseValue() != talla) {
 			escala.setBaseValue(talla);
+		}
+		if (this.susto > 0 && --this.susto % 5 == 0 && this.getNavigation().isDone()) {   // en estampida
+			Vec3 p = DefaultRandomPos.getPosAway(this, 16, 7, this.deQue);
+			if (p != null) {
+				this.getNavigation().moveTo(p.x, p.y, p.z, this.velocidadHuida());
+			}
 		}
 		if (this.tickCount % 3 == 0 && this.corre() && this.onGround()) {
 			BlockState suelo = level.getBlockState(this.blockPosition().below());

@@ -40,7 +40,6 @@ public class CaballitoMarTests {
 		}
 		for (int x = 1; x < 6; x += 2) {
 			for (int z = 1; z < 6; z += 2) {
-				h.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.SAND);
 				h.setBlock(new BlockPos(x, 2, z), net.minecraft.world.level.block.Blocks.SEAGRASS);
 			}
 		}
