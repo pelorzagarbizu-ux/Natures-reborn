@@ -75,10 +75,6 @@ public class Gloton extends AnimalBase {
 
 	@Override
 	protected void alGolpear(final ServerLevel level, final LivingEntity objetivo) {
-		if (leSacaTalla(objetivo, this)) {
-			objetivo.invulnerableTime = 0;
-			objetivo.hurtServer(level, this.damageSources().mobAttack(this), 3.0F);   // se engancha y no suelta
-		}
 		if (!objetivo.isAlive()) {
 			this.saciado = 9000 + this.random.nextInt(6000);
 			this.heal(8.0F);
@@ -143,6 +139,12 @@ public class Gloton extends AnimalBase {
 		}
 		if (this.saciado > 0) {
 			this.saciado--;
+		}
+		// contra alguien más grande muerde con más saña
+		AttributeInstance mordisco = this.getAttribute(Attributes.ATTACK_DAMAGE);
+		double fuerza = this.getTarget() != null && leSacaTalla(this.getTarget(), this) ? 9.0 : 6.0;
+		if (mordisco != null && mordisco.getBaseValue() != fuerza) {
+			mordisco.setBaseValue(fuerza);
 		}
 	}
 

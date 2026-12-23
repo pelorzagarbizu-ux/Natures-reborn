@@ -34,7 +34,6 @@ public class OrixTests {
 		var tigre = h.spawnWithNoFreeWill(ModEntities.TIGRE, new BlockPos(2, 2, 2));
 		h.onEachTick(() -> {
 			o.setHealth(o.getMaxHealth());
-			o.invulnerableTime = 0;
 			o.hurtServer(h.getLevel(), h.getLevel().damageSources().mobAttack(tigre), 1F);
 		});
 		h.succeedWhen(() -> h.assertTrue(tigre.getHealth() < tigre.getMaxHealth(), "se ha pinchado"));

@@ -6570,7 +6570,7 @@ class TortugaCaiman(TortugaGigante):
     def V1(self):       # pesca: boca de par en par, inmovil, y el gusanito bailando en la lengua
         def f(t):
             g = 34 * onda(t, 10) * tramo(t, 6, 14, 60, 70) + 20 * onda(t, 14) * tramo(t, 86, 92, 140, 150)
-            return self.P(y=2.4, n=(4, 0, 0), h=(-20, 0, 0), jaw=52, mas={'lure': (10 * onda(t, 20), g, .6 * g)}, rf=dict(x=.8, z=-.8, y=-1.9), lf=dict(x=.8, z=-.4, y=-1.9), rh=dict(x=.8, z=.4, y=-1.9), lh=dict(x=.8, z=.8, y=-1.9), cola=(-6, 10))
+            return self.P(y=2.4, n=(2, 0, 0), h=(-34, 0, 0), jaw=48, mas={'lure': (10 * onda(t, 20), g, .6 * g)}, rf=dict(x=.8, z=-.8, y=-1.9), lf=dict(x=.8, z=-.4, y=-1.9), rh=dict(x=.8, z=.4, y=-1.9), lh=dict(x=.8, z=.8, y=-1.9), cola=(-6, 10))
         return Anim(f, 160, 0)
 
     def ATAQUE(self):   # cepo: estira el cuello de golpe y cierra (en el 6)
