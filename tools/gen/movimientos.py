@@ -3661,6 +3661,12 @@ class Reptil(Base):
             return self.P(alza=-2 * (a + b), y=.8 * q * (a + b), rol=4 * (a - b), rf=dict(z=(-2.2 * a + v) * q, x=.6 * a), lh=dict(z=(2.4 * a + v) * q, x=.6 * a, pie=24 * a), lf=dict(z=(-2.2 * b + v) * q, x=.6 * b), rh=dict(z=(2.4 * b + v) * q, x=.6 * b, pie=24 * b), cola=(10 * (a + b), 10 * (a - b)), jaw=10 * (a + b), **self.cuello(-10 * (a + b), 8 * (b - a)))
         return Anim(f, dur)
 
+    def G6(self):
+        return self.estira(84)
+
+    def G7(self):
+        return self.cola_viva(72)
+
     def SENTADO(self):
         def f(t):
             w = suave(t, 0, 16); p = max(0, t - 16); d = self.ola(p, 5 * w, 80); d['cola'] = (2 * w, 24 * w + 5 * onda(p, 80) * w); d['cola2'] = (0, 22 * w); d.update(self.cuello((-14 + 1.5 * onda(p, 40)) * w, 16 * onda(p, 160) * w))
@@ -3974,6 +3980,12 @@ class Olm(GecoCueva):
 class Rana(Reptil):
     SENTADO = None
     calma = .7
+
+    def G6(self):
+        return self.estira_patas(84)
+
+    def G7(self):
+        return self.croa(72, 20.0)
 
     def papo(self, g):
         return {'throat': (0, 1.1 * g, -.9 * g, -6 * g, 0, 0)}

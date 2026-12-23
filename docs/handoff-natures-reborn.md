@@ -220,4 +220,12 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Grupo 6: perro_salvaje, coati, huron, tejon_miel, demonio_tasmania, wombat, marmota, liebre_artica, ardilla, numbat.
 - `Simio` en movimientos.py: posturas del gorila ajustadas a otros monos. `ovillo()`: dormir enroscado.
 - Con voz de un pariente (sin grabacion propia libre): orangutan, mandril (papion), lemur, yak, caracal, serval, fenec (zorro), perro_salvaje, huron (turon americano), tejon_miel, demonio_tasmania, wombat, liebre_artica, numbat.
-- Quedan por rehacer mamiferos: perezoso, oso_hormiguero, pangolin, puercoespin, equidna, ornitorrinco, cerdo_hormiguero, foca, morsa, leon_marino, manati...; despues aves, reptiles, etc. (los peces no se tocan).
+
+## Grupos 7, 8 y 9 (en la rama `cuevas`; NO publicar hasta que Paul los vea)
+- Grupo 7: perezoso (V1 colgado boca abajo), oso_hormiguero, pangolin (V1 bola), puercoespin, equidna (el huevo que llevaba se ha quitado), ornitorrinco, cerdo_hormiguero, rata_monte, rata_topo_desnuda, topo_nariz_estrellada (la estrella se mueve en su modelo Java).
+- Grupo 8: tortuga_gigante, komodo, cocodrilo, camaleon, iguana_marina, varano_roca, monstruo_gila, chuckwalla, geco_leopardo, geco_tokay.
+- Grupo 9: geco_cueva, salamandra_china, salamandra_cueva, olm, sapo_partero (sin huevos en las patas), rana_cueva, musarana_cueva, foca, leon_marino, morsa.
+- `tools/gen/animales/reptil.py`: escamas, manchas, ojos salientes y patas abiertas. `Reptil`, `Lagarto`, `Rana` y `Foca` en movimientos.py. `ReptilModel.java`: el cuerpo se dobla en S al andar y saca la lengua.
+- Grabacion propia: oso_hormiguero (olfateo), puercoespin (americano), cocodrilo (aligator), geco_tokay, salamandras (gigante del Pacifico y parientes), sapo_partero, rana_cueva (otra rana), foca, leon_marino. El resto, de parientes o parecidos:
+  bufido de aligator en lagartos, pangolin y equidna; cobaya en ratas, topo, musarana, perezoso y ornitorrinco; elefante marino en la morsa; otra tortuga en la gigante.
+- Quedan por rehacer: aves, mamiferos marinos (delfines, ballenas, manati...), murcielagos, serpientes, insectos y demas; erizo aparte. Los peces no se tocan.
