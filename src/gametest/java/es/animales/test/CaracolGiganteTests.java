@@ -38,4 +38,23 @@ public class CaracolGiganteTests {
 			h.succeed();
 		});
 	}
+
+	@GameTest(maxTicks = 900)
+	public void subePorLaPared(final GameTestHelper h) {
+		for (int x = 0; x < 7; x++) {
+			for (int z = 0; z < 7; z++) {
+				h.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
+			}
+		}
+		for (int x = 0; x < 7; x++) {
+			for (int y = 2; y < 5; y++) {
+				h.setBlock(new BlockPos(x, y, 4), net.minecraft.world.level.block.Blocks.STONE);
+			}
+		}
+		CaracolGigante c = h.spawn(ModEntities.CARACOL_GIGANTE, new BlockPos(3, 2, 2));
+		double suelo = c.getY();
+		net.minecraft.world.phys.Vec3 meta = h.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 5, 4.5));
+		h.onEachTick(() -> c.getMoveControl().setWantedPosition(meta.x, meta.y, meta.z, 1.0));
+		h.succeedWhen(() -> h.assertTrue(c.getY() > suelo + 1.5, "pared arriba; altura=" + (c.getY() - suelo)));
+	}
 }
