@@ -66,7 +66,11 @@ public abstract class AnimadoModel extends AnimalModel {
 		float ocupado = 0F;   // cuánto manda un movimiento de cuerpo entero
 
 		if (s.nadando) {
-			this.movs.poner("NADAR", t + sem * 20F, 1F);
+			float otro = 0F;   // si tiene un estado propio en el agua (la nutria boca arriba), ese manda
+			for (int i = 1; i < s.valor.length; i++) {
+				otro = this.movs.get("V" + i) != null ? Math.max(otro, s.valor[i]) : otro;
+			}
+			this.movs.poner("NADAR", t + sem * 20F, 1F - otro);
 		}
 		if (s.sentado && this.movs.get("SENTADO") != null) {
 			Movimientos.Mov m = this.movs.get("SENTADO");
@@ -98,7 +102,7 @@ public abstract class AnimadoModel extends AnimalModel {
 		if (s.valor[0] > 0F) {
 			this.movs.poner("ACECHO", t, s.valor[0]);
 		}
-		for (int i = 1; i < s.valor.length; i++) {   // estados propios: agotado, erguido, con algo en la boca...
+		for (int i = s.valor.length - 1; i > 0; i--) {   // estados propios: agotado, erguido, con algo en la boca...
 			if (s.valor[i] > 0F && this.movs.get("V" + i) != null) {
 				float w = s.valor[i] * (this.estadoAndando ? 1F : quieto) * (1F - ocupado);
 				this.movs.poner("V" + i, t, w);

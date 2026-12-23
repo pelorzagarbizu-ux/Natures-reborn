@@ -409,9 +409,9 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<CerdoHormiguero> CERDO_HORMIGUERO = animal("cerdo_hormiguero", CerdoHormiguero::new, MobCategory.AMBIENT, 0.8F, 0.8F, CerdoHormiguero::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
-	public static final EntityType<Leopardo> LEOPARDO = animal("leopardo", Leopardo::new, MobCategory.AMBIENT, 0.8F, 0.8F, Leopardo::createAttributes,
+	public static final EntityType<Leopardo> LEOPARDO = animal("leopardo", Leopardo::new, MobCategory.AMBIENT, 0.95F, 0.95F, Leopardo::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
-	public static final EntityType<OsoNegro> OSO_NEGRO = animal("oso_negro", OsoNegro::new, MobCategory.AMBIENT, 1.2F, 1.1F, OsoNegro::createAttributes,
+	public static final EntityType<OsoNegro> OSO_NEGRO = animal("oso_negro", OsoNegro::new, MobCategory.AMBIENT, 1.25F, 1.2F, OsoNegro::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
 	public static final EntityType<VaranoRoca> VARANO_ROCA = animal("varano_roca", VaranoRoca::new, MobCategory.AMBIENT, 0.6F, 0.45F, VaranoRoca::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, ModEntities::reglasCueva);
