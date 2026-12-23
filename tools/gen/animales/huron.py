@@ -6,7 +6,7 @@ HD = True
 SEMILLA = [0]
 REDONDEAR = False
 BASE = dict(piel='8a7254', lomo='3e3024', claro='c8b494', vientre='d8c8a4', cara='e8dcc0', antifaz='2a1e16', nariz='7a4a44', ojo='4a2814', linea='120a06', pata='2a2018', cola='32261c', oreja='e0c8b0', garra='c8b898')
-TIPOS = [{}, dict(piel='f4eee0', lomo='e4dac4', claro='fdf9f0', vientre='ffffff', cara='faf4e8', antifaz='f0e4d0', nariz='e89aa0', ojo='b8202c', linea='7a2028', pata='f0e8d8', cola='ece2ce', oreja='f2b8b4'),
+TIPOS = [{}, dict(piel='f4eee0', lomo='e4dac4', claro='fdf9f0', vientre='ffffff', cara='faf4e8', antifaz='f0e4d0', nariz='e89aa0', ojo='b8202c', linea='a88478', pata='f0e8d8', cola='ece2ce', oreja='f2b8b4'),
          dict(piel='c89a62', lomo='9a6c3a', claro='e0be8c', vientre='ecd8b0', cara='f0e0c0', antifaz='6a4224', nariz='8a5448', pata='6a4424', cola='7a5028'),
          dict(piel='a4a4ac', lomo='62626c', claro='ccccd4', vientre='e4e4e8', cara='ececf0', antifaz='3a3a42', nariz='6a5a60', pata='44444c', cola='4a4a54', oreja='d8c0c4')]
 
