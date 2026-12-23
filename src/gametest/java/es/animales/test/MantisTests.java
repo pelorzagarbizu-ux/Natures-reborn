@@ -32,12 +32,12 @@ public class MantisTests {
 	public void tomaElColorDelSitio(final GameTestHelper h) {
 		for (int x = 0; x < 7; x++) {
 			for (int z = 0; z < 7; z++) {
-				h.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.SAND);
+				h.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.COARSE_DIRT);
 			}
 		}
 		Mantis m = h.spawn(ModEntities.MANTIS, new BlockPos(3, 2, 3));
 		m.fijarVariante(0);
 		h.onEachTick(m::saltarEspera);
-		h.succeedWhen(() -> h.assertValueEqual(1, m.variante(), "parda en la arena"));
+		h.succeedWhen(() -> h.assertTrue(m.variante() == 1, "parda en la tierra; al acecho=" + m.alAcecho() + " suelo=" + m.onGround() + " " + m.level().getBlockState(m.blockPosition().below())));
 	}
 }

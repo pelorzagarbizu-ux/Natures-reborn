@@ -127,7 +127,7 @@ public class Mantis extends AnimalBase {
 			Mantis yo = Mantis.this;
 			yo.getNavigation().stop();
 			yo.emboscada += 2;
-			if (yo.emboscada >= 100 && yo.emboscada < 102) {   // ya lleva un rato: toma el color
+			if (yo.emboscada > 100 && yo.emboscada % 40 == 1) {   // ya lleva un rato: toma el color
 				int c = yo.colorDelSitio();
 				if (c != yo.variante()) {
 					yo.fijarVariante(c);
