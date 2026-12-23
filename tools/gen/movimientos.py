@@ -6858,7 +6858,7 @@ class ElefanteMarino(Morsa):
 
     def alza_(self, K, **o):
         """Pecho en alto como una torre, apoyado en las aletas."""
-        d = dict(alza=30 * K, y=-3.4 * K, z=2.4 * K, h=(-12 * K, 0, 0), rf=dict(ang=(-14 * K, 0, 0)), lf=dict(ang=(-14 * K, 0, 0))); d.update(o); return d
+        d = dict(alza=26 * K, y=-3.7 * K, z=1.6 * K, h=(-14 * K, 0, 0), rf=dict(z=.6 * K, x=.5 * K), lf=dict(z=.6 * K, x=.5 * K)); d.update(o); return d
 
     def A1(self):       # bramido con la trompa inflada (cada 18)
         def f(t):

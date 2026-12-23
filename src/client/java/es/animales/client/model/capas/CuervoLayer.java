@@ -38,7 +38,7 @@ public final class CuervoLayer {
 			PartPose.offsetAndRotation(0.0F, 4.15F, 0.0F, 0.0F, 0.0F, 3.1067F));
 		PartDefinition p7 = root.addOrReplaceChild("neck", CubeListBuilder.create()
 				.texOffs(15, 25).addBox(-1.625F, -2.75F, -1.6F, 3.0F, 4.0F, 3.5F)
-				.texOffs(10, 38).addBox(-1.125F, -0.6F, -2.1F, 2.0F, 2.0F, 1.0F),
+				.texOffs(10, 38).addBox(-1.0F, -1.9F, -1.9F, 2.0F, 2.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 15.0F, -3.1F, 0.2443F, 0.0F, 0.0F));
 		PartDefinition p8 = p7.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(35, 13).addBox(-1.875F, -3.1F, -2.1F, 4.0F, 3.5F, 4.0F)
