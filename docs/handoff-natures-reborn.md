@@ -237,7 +237,7 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Voz propia: flamenco, kiwi, casuario, pavo_real, pinguino (emperador y rey), cisne (cantor y trompetero), ciguena (crotoreo) y pelicano (con algun trozo de pinguino de Magallanes). De parientes: avestruz (emu), pinguino_macaroni (papua y Adelia).
 - Prueba en el juego: 51300636761. Sin ver en el juego: andar, nadar, el abanico del pavo real, el panzazo del pinguino y el avestruz con jinete.
 
-## Grupos 11 y 12 (en la rama `cuevas`; NO pasar a `main` hasta que Paul lo diga)
+## Grupos 11 y 12 (publicados en `main` el 23-12-2026)
 - Grupo 11: aguila, tucan, buho (parpados que se cierran al dormir), condor, frailecillo, colibri, martin_pescador, salangana, guacharo, murcielago_orejudo.
 - Grupo 12: murcielago_pescador, murcielago_vampiro, murcielago_herradura, orca, ballena, narval, manati, serpiente, anaconda, cobra.
 - Vuelo: `VOLAR` (un aletazo de 40 ticks que el juego reproduce al ritmo `aletazo` de cada modelo), `PLANEAR` y `PICADO`; se mezclan en `AnimadoModel.volar`. `girar()` inclina el animal entero.
