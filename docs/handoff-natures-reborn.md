@@ -284,3 +284,11 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Sonidos: libélula (abejorro) y escarabajo (un Dynastes de verdad) son grabaciones de insectos; quokka, chinchilla, jerbo, aye-aye y fosa usan parientes o parecidos retocados porque no había grabación libre. Mariposa, mantis y caracol no tienen voz.
 - Probado en la nube: posarse en flor, color de la mantis, duelo, concha, pared, baño de polvo, tronco (aye-aye y fosa, también bajando), caza de la fosa. Sin probar: foto del quokka con un jugador real, posarse en la cabeza, ráfagas de la libélula a la vista, botes del jerbo andando, sonidos al oído.
 - Grupo 2 (propuesto, falta su visto bueno del 1): saiga, binturong, babirusa, lechuza, abubilla, grulla coronada, quetzal, caballito de mar, sepia, bogavante.
+
+## Tanda nueva, grupo 2: raros de tierra, aves y mar — hecho, en `cuevas`, SIN publicar en `main`
+- El grupo 1 (bichos y pequeños) se publicó en `main` el 24-12-2026 con su visto bueno.
+- `saiga` (estampida, estornudo), `binturong` (`ai/RamaGoal`: colgado de la cola; olor a palomitas), `babirusa` (boxeo), `lechuza` (nocturna, bufa), `abubilla` (cresta V2 al posarse), `grulla_coronada` (baile en pareja o con el jugador que salta), `quetzal` (siembra), `caballito_mar` (se amarra a algas y coral), `sepia` (color, destellos, tinta), `bogavante` (anda por el fondo, coletazo). El mod queda en 215.
+- Movimientos: "grupo 18" de `movimientos.py`. Sonidos reales: lechuza, abubilla, quetzal y grulla (es la grulla común); adaptados: saiga, binturong y babirusa. Caballito, sepia y bogavante sin grabación propia.
+- Arreglado de paso: al calamar gigante le faltaba el ojo derecho en la textura.
+- `Corral` en las pruebas: devuelve a su sitio a los animales sueltos que se escapan (fallaba a ratos la del carpintero).
+- Sin probar: baile con un jugador real, caza nocturna de la lechuza, estampida a la vista, bogavante cazando, sonidos al oído.
