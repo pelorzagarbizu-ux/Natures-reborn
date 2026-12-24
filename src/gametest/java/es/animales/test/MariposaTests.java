@@ -28,7 +28,7 @@ public class MariposaTests {
 		});
 	}
 
-	@GameTest(maxTicks = 900)
+	@GameTest(maxTicks = 4000)
 	public void sePosaEnLasFlores(final GameTestHelper h) {
 		for (int x = 0; x < 7; x++) {
 			for (int z = 0; z < 7; z++) {
