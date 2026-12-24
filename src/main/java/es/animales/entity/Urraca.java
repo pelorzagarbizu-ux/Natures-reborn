@@ -139,6 +139,9 @@ public class Urraca extends AnimalBase {
 		@Override
 		public void tick() {
 			Urraca yo = Urraca.this;
+			if (this.joya == null) {
+				return;   // ya acabó; el objetivo se cierra en el siguiente repaso
+			}
 			if (this.ticks++ % 10 == 0) {
 				yo.getNavigation().moveTo(this.joya, 1.2);
 			}

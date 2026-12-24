@@ -13,6 +13,8 @@ import net.minecraft.resources.Identifier;
 
 /** Renderizador común: el modelo y la textura cambian según el animal. */
 public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalRenderState, AnimalModel> {
+	/** Los que llevan algo que brilla en la oscuridad (textura id_luz.png). */
+	private static final java.util.Set<String> CON_LUZ = java.util.Set.of("rape_abisal");
 	private final Identifier textura;
 	private final Identifier texturaCria;
 	private final Identifier[] variantes;
@@ -29,6 +31,9 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 			AnimalesMod.id("textures/entity/" + id + "/" + id + "_2.png"),
 			AnimalesMod.id("textures/entity/" + id + "/" + id + "_3.png") };
 		this.escala = escala;
+		if (CON_LUZ.contains(id)) {
+			this.addLayer(new LuzLayer(this, AnimalesMod.id("textures/entity/" + id + "/" + id + "_luz.png")));
+		}
 	}
 
 	@Override
@@ -58,6 +63,7 @@ public class AnimalRenderer<T extends AnimalBase> extends MobRenderer<T, AnimalR
 		s.ladeo = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(e.yBodyRot - e.yBodyRotO) * 0.05F, -0.5F, 0.5F);
 		s.subido = e.subidoAlDueno();
 		s.macho = e instanceof es.animales.entity.Leon l && l.macho();
+		s.brazo = e instanceof es.animales.entity.EstrellaMar m ? m.brazo() : 0;
 		s.semilla = e.getId();
 		net.minecraft.world.phys.Vec3 d = e.getDeltaMovement();
 		s.velY = (float) d.y;

@@ -110,7 +110,7 @@ public class RevisionTest implements FabricClientGameTest {
 		}
 		final double[] yy = new double[1];
 		server.runOnServer(s -> yy[0] = caja[0].getY());
-		if (!agua) {
+		if (!agua || caja[0] instanceof es.animales.entity.FondoBase) {
 			server.runOnServer(s -> caja[0].setOnGround(true));   // sin IA no se actualiza solo: así se ve posado de verdad
 			ctx.waitTicks(5);
 		}
@@ -234,7 +234,7 @@ public class RevisionTest implements FabricClientGameTest {
 	}
 
 	/** Los estados propios que no son acciones: volar, colgarse, enroscarse, alzarse... (sin IA hay que ponerlos a mano). */
-	private static final java.util.Set<String> NUEVOS = java.util.Set.of("buey_almizclero", "facoquero", "manul", "gineta", "orix", "tarsio", "lagarto_gorguera", "tortuga_caiman", "picozapato", "correcaminos", "cangrejo_ermitano", "tiburon_martillo", "mantis", "caracol_gigante", "chinchilla", "jerbo", "aye_aye", "fosa", "saiga", "binturong", "caballito_mar", "bogavante", "kudu", "dik_dik", "mono_narigudo", "titi_emperador", "marta", "liron", "tamandua", "musarana_elefante", "ciervo_almizclero", "emu", "kakapo", "basilisco", "gavial", "dragon_volador");
+	private static final java.util.Set<String> NUEVOS = java.util.Set.of("buey_almizclero", "facoquero", "manul", "gineta", "orix", "tarsio", "lagarto_gorguera", "tortuga_caiman", "picozapato", "correcaminos", "cangrejo_ermitano", "tiburon_martillo", "mantis", "caracol_gigante", "chinchilla", "jerbo", "aye_aye", "fosa", "saiga", "binturong", "caballito_mar", "bogavante", "kudu", "dik_dik", "mono_narigudo", "titi_emperador", "marta", "liron", "tamandua", "musarana_elefante", "ciervo_almizclero", "emu", "kakapo", "basilisco", "gavial", "dragon_volador", "morena", "nutria_marina", "cangrejo_herradura", "estrella_mar");
 	private static final java.util.Set<String> CON_V2 = java.util.Set.of("gineta", "tarsio", "fosa");
 
 	private static void estados(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
@@ -256,6 +256,9 @@ public class RevisionTest implements FabricClientGameTest {
 			}
 			if (NUEVOS.contains(id)) {   // los estados propios, uno detrás de otro
 				((AnimalBase) caja[0]).forzarValor(CON_V2.contains(id) ? 2 : 1);
+				if (caja[0] instanceof es.animales.entity.EstrellaMar e) {
+					e.soltarBrazo(s.overworld());
+				}
 				hay[0] = true;
 			}
 			if (!hay[0] && !caja[0].isInWater()) {
@@ -273,7 +276,7 @@ public class RevisionTest implements FabricClientGameTest {
 			ctx.waitTicks(40);
 			ctx.takeScreenshot(id + "-v1c");
 		}
-		if (id.equals("tarsio") || id.equals("pajaro_carpintero") || id.equals("fosa") || id.equals("caracol_gigante") || id.equals("mantis") || id.equals("binturong") || id.equals("lechuza") || id.equals("abubilla") || id.equals("mono_narigudo") || id.equals("titi_emperador") || id.equals("marta") || id.equals("tamandua") || id.equals("ardilla") || id.equals("urraca") || id.equals("kakapo") || id.equals("garza_real") || id.equals("dragon_volador") || id.equals("gavial")) {
+		if (id.equals("tarsio") || id.equals("pajaro_carpintero") || id.equals("fosa") || id.equals("caracol_gigante") || id.equals("mantis") || id.equals("binturong") || id.equals("lechuza") || id.equals("abubilla") || id.equals("mono_narigudo") || id.equals("titi_emperador") || id.equals("marta") || id.equals("tamandua") || id.equals("ardilla") || id.equals("urraca") || id.equals("kakapo") || id.equals("garza_real") || id.equals("dragon_volador") || id.equals("gavial") || id.equals("cachalote") || id.equals("tiburon_ballena") || id.equals("rape_abisal")) {
 			server.runOnServer(s -> {
 				caja[0].setNoGravity(false);
 				caja[0].setOnGround(true);

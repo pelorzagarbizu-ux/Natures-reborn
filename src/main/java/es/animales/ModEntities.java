@@ -555,6 +555,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<es.animales.entity.DragonVolador> DRAGON_VOLADOR = animal("dragon_volador", es.animales.entity.DragonVolador::new, MobCategory.CREATURE, 0.35F, 0.3F, es.animales.entity.DragonVolador::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Cachalote> CACHALOTE = animal("cachalote", es.animales.entity.Cachalote::new, MobCategory.WATER_CREATURE, 3F, 2.6F, es.animales.entity.Cachalote::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<es.animales.entity.TiburonBallena> TIBURON_BALLENA = animal("tiburon_ballena", es.animales.entity.TiburonBallena::new, MobCategory.WATER_CREATURE, 2.6F, 1.8F, es.animales.entity.TiburonBallena::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.RapeAbisal> RAPE_ABISAL = animal("rape_abisal", es.animales.entity.RapeAbisal::new, MobCategory.WATER_CREATURE, 0.8F, 0.8F, es.animales.entity.RapeAbisal::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<es.animales.entity.Morena> MORENA = animal("morena", es.animales.entity.Morena::new, MobCategory.WATER_CREATURE, 0.6F, 0.55F, es.animales.entity.Morena::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.GambaMantis> GAMBA_MANTIS = animal("gamba_mantis", es.animales.entity.GambaMantis::new, MobCategory.WATER_CREATURE, 0.6F, 0.4F, es.animales.entity.GambaMantis::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.NutriaMarina> NUTRIA_MARINA = animal("nutria_marina", es.animales.entity.NutriaMarina::new, MobCategory.WATER_CREATURE, 0.8F, 0.6F, es.animales.entity.NutriaMarina::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.CangrejoArana> CANGREJO_ARANA = animal("cangrejo_arana", es.animales.entity.CangrejoArana::new, MobCategory.WATER_CREATURE, 1.6F, 1.2F, es.animales.entity.CangrejoArana::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<es.animales.entity.CangrejoHerradura> CANGREJO_HERRADURA = animal("cangrejo_herradura", es.animales.entity.CangrejoHerradura::new, MobCategory.WATER_CREATURE, 0.75F, 0.4F, es.animales.entity.CangrejoHerradura::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.PulpoDumbo> PULPO_DUMBO = animal("pulpo_dumbo", es.animales.entity.PulpoDumbo::new, MobCategory.WATER_CREATURE, 0.55F, 0.75F, es.animales.entity.PulpoDumbo::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
+	public static final EntityType<es.animales.entity.EstrellaMar> ESTRELLA_MAR = animal("estrella_mar", es.animales.entity.EstrellaMar::new, MobCategory.WATER_CREATURE, 0.6F, 0.25F, es.animales.entity.EstrellaMar::createAttributes,
+		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -593,6 +613,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.OCEAN), ESTRELLA_MAR, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), PULPO_DUMBO, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.WARM_OCEAN), CANGREJO_HERRADURA, 4, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_OCEAN, Biomes.DEEP_FROZEN_OCEAN), CANGREJO_ARANA, 2, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.OCEAN), NUTRIA_MARINA, 4, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN), GAMBA_MANTIS, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN), MORENA, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_FROZEN_OCEAN), RAPE_ABISAL, 3, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), TIBURON_BALLENA, 1, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), CACHALOTE, 1, 1, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), DRAGON_VOLADOR, 6, 1, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP), GAVIAL, 4, 1, 1);
 		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP), BASILISCO, 6, 1, 2);

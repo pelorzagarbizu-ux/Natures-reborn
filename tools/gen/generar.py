@@ -238,6 +238,16 @@ ANIMALES = {
     'basilisco': ('BasiliscoLayer', {'variantes': 4}),
     'gavial': ('GavialLayer', {'variantes': 4}),
     'dragon_volador': ('DragonVoladorLayer', {'variantes': 4}),
+    'cachalote': ('CachaloteLayer', {'variantes': 4}),
+    'tiburon_ballena': ('TiburonBallenaLayer', {'variantes': 4}),
+    'rape_abisal': ('RapeAbisalLayer', {'variantes': 4}),
+    'morena': ('MorenaLayer', {'variantes': 4}),
+    'gamba_mantis': ('GambaMantisLayer', {'variantes': 4}),
+    'nutria_marina': ('NutriaMarinaLayer', {'variantes': 4}),
+    'cangrejo_arana': ('CangrejoAranaLayer', {'variantes': 4}),
+    'cangrejo_herradura': ('CangrejoHerraduraLayer', {'variantes': 4}),
+    'pulpo_dumbo': ('PulpoDumboLayer', {'variantes': 4}),
+    'estrella_mar': ('EstrellaMarLayer', {'variantes': 4}),
     'chuckwalla': ('ChuckwallaLayer', {'variantes': 4}),
     'geco_cueva': ('GecoCuevaLayer', {'variantes': 4}),
     'geco_tokay': ('GecoTokayLayer', {'variantes': 4}),
@@ -281,6 +291,11 @@ def main():
             textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
             mod.SEMILLA[0] = 0
+        if hasattr(mod, 'PIEZAS_LUZ'):       # lo que brilla en la oscuridad, en una textura aparte
+            raiz = _forma(i, mod)
+            repartir(raiz)
+            import escultor
+            escultor.textura(raiz, tam, solo=mod.PIEZAS_LUZ).save(os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_luz.png' % (i, i)))
         if hasattr(mod, 'restaurar'):
             mod.restaurar()
         if op.get('hembra'):

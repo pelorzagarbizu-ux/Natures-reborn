@@ -16,8 +16,8 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | alce, gacela, okapi, orix, reno | [Alces alces — sonido 1125768](https://www.inaturalist.org/observations/228107348) | Linda Lötjönen | CC BY 4.0 |
 | anaconda, arana_ciega, cecilia, ciempies_gigante, cobra, culebra_cuevas, escorpion, lagarto_gorguera, serpiente | [Pituophis catenifer sayi — sonido 1945073](https://www.inaturalist.org/observations/360761247) | ayden | CC BY 4.0 |
 | anaconda, avestruz, basilisco, camaleon, cecilia, chuckwalla, cisne, cocodrilo, dragon_barbudo, dragon_volador, equidna, gavial, iguana_marina, komodo, lagarto_gorguera, monstruo_gila, oso_hormiguero, pangolin, serpiente, tortuga_caiman, tortuga_gigante, varano_roca | [Alligator Hissing](https://soundbible.com/233-Alligator-Hissing.html) | fws.gov | Dominio público |
-| arana_ciega, cangrejo, ciempies_gigante, escorpion | [Alpheidae — sonido 657700](https://www.inaturalist.org/observations/156839631) | Malaika Mathew Chawla | CC BY 4.0 |
-| arana_ciega, cangrejo, escorpion | [Alpheidae — sonido 665281](https://www.inaturalist.org/observations/157691288) | Jade Fortnash | CC0 |
+| arana_ciega, cangrejo, cangrejo_arana, ciempies_gigante, escorpion, gamba_mantis | [Alpheidae — sonido 657700](https://www.inaturalist.org/observations/156839631) | Malaika Mathew Chawla | CC BY 4.0 |
+| arana_ciega, cangrejo, cangrejo_arana, escorpion, gamba_mantis | [Alpheidae — sonido 665281](https://www.inaturalist.org/observations/157691288) | Jade Fortnash | CC0 |
 | ardilla, liebre_artica | [Sciurus carolinensis — sonido 1737685](https://www.inaturalist.org/observations/334209495) | Elena Obradović | CC BY 4.0 |
 | ardilla, numbat | [Sciurus vulgaris — sonido 1741686](https://www.inaturalist.org/observations/334825241) | Slaven Kljucanin | CC BY 4.0 |
 | ave_paraiso | [Nestor meridionalis — sonido 1837108](https://www.inaturalist.org/observations/346914897) | Heidi Meudt | CC BY 4.0 |
@@ -41,9 +41,11 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | cabra_montes | [Capra ibex — sonido 1130820](https://www.inaturalist.org/observations/229027580) | Valentin Moser | CC BY 4.0 |
 | cabra_montes | [Rupicapra rupicapra — sonido 842341](https://www.inaturalist.org/observations/190197357) | Lucy Milan Neuhaus | CC BY 4.0 |
 | cabra_montes | [Rupicapra rupicapra — sonido 25134](https://www.inaturalist.org/observations/15486090) | Philipp Pavelka | CC BY 4.0 |
+| cachalote | [Physeter macrocephalus — sonido 1205938](https://www.inaturalist.org/observations/242844954) | Claude Kolwelter | CC BY 4.0 |
+| cachalote | [Physeter macrocephalus — sonido 1206844](https://www.inaturalist.org/observations/242844954) | Claude Kolwelter | CC BY 4.0 |
 | calao | [Bucerotidae — sonido 530240](https://www.inaturalist.org/observations/133442747) | Tim | CC BY 4.0 |
 | calao | [Bucerotidae — sonido 530243](https://www.inaturalist.org/observations/133442751) | Tim | CC BY 4.0 |
-| cangrejo_ermitano | [Coenobita clypeatus — sonido 2239021](https://www.inaturalist.org/observations/416598065) | chelseabequia | CC0 |
+| cangrejo_ermitano, cangrejo_herradura | [Coenobita clypeatus — sonido 2239021](https://www.inaturalist.org/observations/416598065) | chelseabequia | CC0 |
 | capibara, quokka, saiga, wombat | [Hydrochoerus hydrochaeris — sonido 2008780](https://www.inaturalist.org/observations/369492429) | Nicolas Olejnik | CC BY 4.0 |
 | caracal, fosa, gineta, leopardo_nieves, manul, puma, serval | [Puma concolor — sonido 1189983](https://www.inaturalist.org/observations/238981410) | Martin Mortensen | CC BY 4.0 |
 | caracal, lince, manul, serval | [Lynx rufus — sonido 56059](https://www.inaturalist.org/observations/38076846) | Thomas Koffel | CC BY 4.0 |
@@ -179,6 +181,7 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | nutria, suricata, tapir | [Lutra lutra — sonido 836072](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
 | nutria, suricata, tapir | [Lutra lutra — sonido 836069](https://www.inaturalist.org/observations/188752225) | Anónimo (iNaturalist) | CC0 1.0 |
 | nutria, tapir | [Lontra canadensis — sonido 1740890](https://www.inaturalist.org/observations/334674995) | Konshau Duman | CC BY 4.0 |
+| nutria_marina | [Enhydra lutris nereis — sonido 1535837](https://www.inaturalist.org/observations/291620511) | John Matthew Erickson | CC BY 4.0 |
 | olm, rana_cueva, salamandra_china, salamandra_cueva | [Hylidae — sonido 1213267](https://www.inaturalist.org/observations/244313545) | Josiah Londerée | CC BY 4.0 |
 | olm, salamandra_china, salamandra_cueva | [Bombina bombina — sonido 462519](https://www.inaturalist.org/observations/120383066) | Philipp Pavelka | CC BY 4.0 |
 | orca | [Orcinus orca — sonido 710312](https://www.inaturalist.org/observations/163442616) | steve b | CC0 |

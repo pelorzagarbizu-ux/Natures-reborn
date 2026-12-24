@@ -1846,5 +1846,26 @@
   "fuente": "https://www.inaturalist.org/observations/107577792",
   "lic": "CC BY 4.0",
   "titulo": "Ardea cinerea — sonido 362902"
+ },
+ "cachalote_n1205938": {
+  "archivo": "cachalote_n1205938.wav",
+  "autor": "Claude Kolwelter",
+  "fuente": "https://www.inaturalist.org/observations/242844954",
+  "lic": "CC BY 4.0",
+  "titulo": "Physeter macrocephalus — sonido 1205938"
+ },
+ "cachalote_n1206844": {
+  "archivo": "cachalote_n1206844.wav",
+  "autor": "Claude Kolwelter",
+  "fuente": "https://www.inaturalist.org/observations/242844954",
+  "lic": "CC BY 4.0",
+  "titulo": "Physeter macrocephalus — sonido 1206844"
+ },
+ "nutriamar_n1535837": {
+  "archivo": "nutriamar_n1535837.m4a",
+  "autor": "John Matthew Erickson",
+  "fuente": "https://www.inaturalist.org/observations/291620511",
+  "lic": "CC BY 4.0",
+  "titulo": "Enhydra lutris nereis — sonido 1535837"
  }
 }

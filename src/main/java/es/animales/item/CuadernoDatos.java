@@ -246,6 +246,16 @@ public final class CuadernoDatos {
 		ORDEN.add("basilisco");
 		ORDEN.add("gavial");
 		ORDEN.add("dragon_volador");
+		ORDEN.add("cachalote");
+		ORDEN.add("tiburon_ballena");
+		ORDEN.add("rape_abisal");
+		ORDEN.add("morena");
+		ORDEN.add("gamba_mantis");
+		ORDEN.add("nutria_marina");
+		ORDEN.add("cangrejo_arana");
+		ORDEN.add("cangrejo_herradura");
+		ORDEN.add("pulpo_dumbo");
+		ORDEN.add("estrella_mar");
 		TOTAL = ORDEN.size();
 	}
 }

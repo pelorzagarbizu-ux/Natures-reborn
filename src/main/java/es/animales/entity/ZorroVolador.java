@@ -100,6 +100,9 @@ public class ZorroVolador extends MurcielagoBase {
 		@Override
 		public void tick() {
 			ZorroVolador yo = ZorroVolador.this;
+			if (this.fruta == null) {
+				return;   // ya acabó; el objetivo se cierra en el siguiente repaso
+			}
 			if (this.ticks++ % 10 == 0) {
 				yo.getNavigation().moveTo(this.fruta, 1.1);
 			}

@@ -323,13 +323,16 @@ def reposo(raiz):
     return out
 
 
-def textura(raiz, tam):
+def textura(raiz, tam, solo=None):
+    """solo: nombres de las piezas que se pintan (el resto queda transparente); para la capa de luz."""
     img = np.zeros((tam[1] * K, tam[0] * K, 4), np.uint8)
     hechas = set()
     for p, c, R, T in reposo(raiz):
         if c.clave and c.uv in hechas:
             continue
         hechas.add(c.uv)
+        if solo and p.nombre not in solo:
+            continue
         for cara, r in c.caras().items():
             q = _cara(c, cara, r, R, T)
             if q is None:

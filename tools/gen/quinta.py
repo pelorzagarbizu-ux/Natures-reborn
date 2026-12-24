@@ -101,6 +101,16 @@ ANIMALES = {
     'basilisco': ('Basilisco', 'Basilisk Lizard', '3aa04a', 'a0ecd8', []),
     'gavial': ('Gavial', 'Gharial', '7a7a56', 'e0dcb8', [('minecraft:leather', 0, 2, 1)]),
     'dragon_volador': ('Dragón volador', 'Flying Dragon Lizard', '8a7a62', 'e8842a', []),
+    'cachalote': ('Cachalote', 'Sperm Whale', '5a5854', 'd8d4cc', [('minecraft:leather', 1, 3, 0)]),
+    'tiburon_ballena': ('Tiburón ballena', 'Whale Shark', '3e5a72', 'eef6f4', [('minecraft:leather', 0, 2, 0)]),
+    'rape_abisal': ('Rape abisal', 'Deep-sea Anglerfish', '3a2c2e', '8af8e8', [('minecraft:glowstone_dust', 0, 2, 0)]),
+    'morena': ('Morena', 'Moray Eel', 'd8a838', '4a2e14', [('minecraft:cod', 0, 1, 1)]),
+    'gamba_mantis': ('Gamba mantis', 'Mantis Shrimp', '2e9a5a', 'e84a30', [('carne_cangrejo', 0, 1, 0)]),
+    'nutria_marina': ('Nutria marina', 'Sea Otter', '5a3e2c', 'e0c8a4', []),
+    'cangrejo_arana': ('Cangrejo araña gigante', 'Giant Spider Crab', 'd85a2e', 'fbe0c4', [('carne_cangrejo', 2, 4, 0)]),
+    'cangrejo_herradura': ('Cangrejo herradura', 'Horseshoe Crab', '7a6440', '3a2c1c', []),
+    'pulpo_dumbo': ('Pulpo dumbo', 'Dumbo Octopus', 'f0a080', 'ffd8c8', [('minecraft:glow_ink_sac', 0, 1, 0)]),
+    'estrella_mar': ('Estrella de mar', 'Starfish', 'f07830', 'ffd8a0', []),
     # --ANIMALES--
 }
 
@@ -213,6 +223,16 @@ CUADERNO = {
     'basilisco': ('Selvas y manglares', 'Grillos, gusanos y bayas luminosas', 'Pacífico, asustadizo', 'Si lo asustas, corre a dos patas tan deprisa que cruza el agua sin hundirse.'),
     'gavial': ('Ríos, pantanos y manglares', 'Peces', 'Neutral, solo pesca', 'Un cocodrilo con morro de pinza. Pesca a tijeretazos y a ti ni te mira, salvo que le pegues.'),
     'dragon_volador': ('Selvas', 'Grillos y gusanos', 'Pacífico, planeador', 'Trepa por los troncos, abre las costillas como alas y planea hasta otro árbol. Saca la papada para presumir.'),
+    'cachalote': ('Océanos profundos', 'Calamares gigantes', 'Neutral, cazador', 'Baja a oscuras a por calamares gigantes, guiándose a chasquidos. Para dormir se pone de pie, y si duerme uno, se apuntan los demás.'),
+    'tiburon_ballena': ('Océanos cálidos y templados', 'Lo más pequeño del mar', 'Pacífico, enorme', 'El pez más grande del mundo no hace daño a nadie. Pasea con la boca abierta y con un séquito de peces. Nada a su lado: su estela te lleva.'),
+    'rape_abisal': ('Océanos profundos', 'Peces curiosos', 'Neutral, emboscador', 'Se queda quieto con el farol encendido. Los peces van a ver qué es esa lucecita. Y ya no vuelven.'),
+    'morena': ('Océanos cálidos y templados', 'Peces, pulpos y cangrejos', 'Neutral, territorial', 'Vive metida en un hueco de la roca con la cabeza fuera. No metas la mano: si te acercas demasiado, muerde y se vuelve a esconder.'),
+    'gamba_mantis': ('Océanos cálidos y templados', 'Cangrejos y bogavantes', 'Neutral, boxeadora', 'Da el puñetazo más rápido del mar: el agua hierve y la concha se parte. Cuando no tiene con quién, boxea con su sombra.'),
+    'nutria_marina': ('Océanos y océanos fríos', 'Almejas y pescado', 'Pacífica, domesticable', 'Vive tumbada boca arriba en las olas. Se pone una piedra en la barriga y abre las almejas a golpes: toc, toc, toc.'),
+    'cangrejo_arana': ('Océanos profundos y fríos', 'Restos del fondo', 'Neutral, tranquilo', 'Unas patas larguísimas con un cangrejo pequeño encima. Barre el fondo y se come lo que cae. Si te acercas, abre los brazos.'),
+    'cangrejo_herradura': ('Océanos templados y cálidos', 'Algas y gusanos', 'Pacífico, acorazado', 'A veces acaba patas arriba. Clava la cola, hace palanca y se da la vuelta él solo. Si le ayudas, te lo agradece.'),
+    'pulpo_dumbo': ('Océanos profundos', 'Bichitos del fondo', 'Pacífico, curioso', 'Nada moviendo las orejas. Vive tan hondo que casi no ve a nadie, así que si bajas vendrá a saludarte.'),
+    'estrella_mar': ('Océanos templados y cálidos', 'Almejas y algas', 'Pacífica, muy lenta', 'Si la molestas suelta un brazo y se va con los otros cuatro. Le vuelve a crecer. A veces, del brazo suelto sale otra estrella.'),
     # --CUADERNO--
 }
 
@@ -316,5 +336,15 @@ CUADERNO_EN = {
     'basilisco': ('Jungles and mangroves', 'Crickets, worms and glow berries', 'Passive, jumpy', 'Scare it and it runs on two legs so fast that it crosses water without sinking.'),
     'gavial': ('Rivers, swamps and mangroves', 'Fish', 'Neutral, only fishes', 'A crocodile with a snout like tongs. It catches fish with sideways snaps and ignores you unless you hit it.'),
     'dragon_volador': ('Jungles', 'Crickets and worms', 'Passive, a glider', 'It climbs trunks, spreads its ribs like wings and glides to another tree. It flicks out its dewlap to show off.'),
+    'cachalote': ('Deep oceans', 'Giant squid', 'Neutral, hunter', 'It dives into the dark after giant squid, finding its way with clicks. It sleeps standing up, and when one dozes off the rest join in.'),
+    'tiburon_ballena': ('Warm and lukewarm oceans', 'The tiniest things in the sea', 'Passive, enormous', 'The biggest fish in the world harms nobody. It cruises with its mouth open and an escort of fish. Swim beside it and its wake carries you.'),
+    'rape_abisal': ('Deep oceans', 'Curious fish', 'Neutral, ambusher', 'It stays still with its lantern lit. Fish come to see what that little light is. They do not come back.'),
+    'morena': ('Warm and lukewarm oceans', 'Fish, octopuses and crabs', 'Neutral, territorial', 'It lives in a gap in the rock with its head poking out. Keep your hands off: get too close and it bites, then hides again.'),
+    'gamba_mantis': ('Warm and lukewarm oceans', 'Crabs and lobsters', 'Neutral, a boxer', 'It throws the fastest punch in the sea: the water boils and the shell cracks. With nobody to hit, it shadow-boxes.'),
+    'nutria_marina': ('Oceans and cold oceans', 'Clams and fish', 'Passive, tameable', 'It lives on its back in the waves. It puts a stone on its belly and cracks clams open on it: tap, tap, tap.'),
+    'cangrejo_arana': ('Deep and cold oceans', 'Leftovers on the sea floor', 'Neutral, calm', 'Very long legs with a small crab on top. It sweeps the sea floor and eats whatever falls. Get close and it opens its arms.'),
+    'cangrejo_herradura': ('Lukewarm and warm oceans', 'Kelp and worms', 'Passive, armoured', 'Sometimes it ends up on its back. It digs its tail in, levers itself up and flips over. Lend it a hand and it will thank you.'),
+    'pulpo_dumbo': ('Deep oceans', 'Tiny sea-floor critters', 'Passive, curious', 'It swims by flapping its ears. It lives so deep it hardly meets anyone, so if you go down it will come and say hello.'),
+    'estrella_mar': ('Lukewarm and warm oceans', 'Clams and kelp', 'Passive, very slow', 'Bother it and it drops an arm and leaves with the other four. The arm grows back. Sometimes the lost arm becomes another starfish.'),
     # --CUADERNO_EN--
 }

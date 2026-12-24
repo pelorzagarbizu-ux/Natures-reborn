@@ -7,6 +7,7 @@ from math import sin, cos, pi
 
 # largo de pata en pixeles del juego, amplitud al andar, apoyo, rodilla, bote, balanceo, cabeceo, cola, amplitud al correr, ambladura
 PASO = {
+    'nutria_marina': (3, 0.55, 0.58, 0.6, 0.3, 0.06, 0.06, 0.2, 0.8, 0),
     'dragon_volador': (2.5, 0.48, 0.62, 0.5, 0.18, 0.05, 0.02, 0.06, 0.85, 0),
     'gavial': (3, 0.42, 0.67, 0.4, 0.16, 0.05, 0.02, 0.05, 0.55, 0),
     'basilisco': (4.25, 0.48, 0.62, 0.55, 0.22, 0.05, 0.02, 0.06, 0.95, 0),

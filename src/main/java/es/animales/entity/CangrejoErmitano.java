@@ -84,7 +84,7 @@ public class CangrejoErmitano extends AnimalBase {
 	/** Metido en casa casi no le entran los golpes. */
 	@Override
 	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
-		boolean golpe = super.hurtServer(level, source, this.escondido > 0 ? damage * 0.25F : damage);
+		boolean golpe = super.hurtServer(level, source, this.escondido > 0 && !(source.getEntity() instanceof GambaMantis) ? damage * 0.25F : damage);
 		if (golpe && this.isAlive()) {
 			this.esconderse(100);
 		}
