@@ -3,6 +3,7 @@ package es.animales.entity.ai;
 import es.animales.entity.AnimalBase;
 import es.animales.entity.Util;
 import java.util.EnumSet;
+import java.util.function.IntSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -27,26 +28,33 @@ public class TroncoGoal extends Goal {
 
 	private final AnimalBase bicho;
 	private final int alto, unaDeCada, saltos;
+	private final @Nullable IntSupplier ganas;
 	private Fase fase = Fase.ANDAR;
 	private @Nullable Agarre sitio;
 	private Vec3 desde = Vec3.ZERO;
 	private int ticks, espera, subido, quedan;
 
 	/** saltos: cuántas veces cambia de tronco como mucho (0: no salta). */
-	public TroncoGoal(final AnimalBase bicho, final int alto, final int unaDeCada, final int saltos) {
+	public TroncoGoal(final AnimalBase bicho, final int alto, final int unaDeCada, final int saltos) { this(bicho, alto, unaDeCada, saltos, null); }
+
+	/** ganas: sustituye a unaDeCada en cada momento (0: ninguna) y permite saltar también de día. */
+	public TroncoGoal(final AnimalBase bicho, final int alto, final int saltos, final IntSupplier ganas) { this(bicho, alto, 1, saltos, ganas); }
+
+	private TroncoGoal(final AnimalBase bicho, final int alto, final int unaDeCada, final int saltos, final @Nullable IntSupplier ganas) {
 		this.bicho = bicho;
 		this.alto = alto;
 		this.unaDeCada = unaDeCada;
 		this.saltos = saltos;
+		this.ganas = ganas;
 		this.setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP, Flag.LOOK));
 	}
 
-	private boolean deNoche() { return !Util.esDeDia(this.bicho.level()); }
+	private boolean deNoche() { return this.ganas != null || !Util.esDeDia(this.bicho.level()); }
 
 	@Override
 	public boolean canUse() {
-		int una = this.saltos > 0 && !this.deNoche() ? this.unaDeCada * 6 : this.unaDeCada;
-		if (this.bicho.getTarget() != null || this.bicho.isOrderedToSit() || this.bicho.isPassenger() || this.bicho.isInWater() || !this.bicho.onGround()
+		int una = this.ganas != null ? this.ganas.getAsInt() : this.saltos > 0 && !this.deNoche() ? this.unaDeCada * 6 : this.unaDeCada;
+		if (una <= 0 || this.bicho.getTarget() != null || this.bicho.isOrderedToSit() || this.bicho.isPassenger() || this.bicho.isInWater() || !this.bicho.onGround()
 				|| this.bicho.accion() != 0 || this.bicho.getRandom().nextInt(reducedTickDelay(una)) != 0) {
 			return false;
 		}

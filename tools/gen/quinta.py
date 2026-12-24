@@ -81,6 +81,16 @@ ANIMALES = {
     'caballito_mar': ('Caballito de mar', 'Seahorse', 'f0b030', 'a8661a', []),
     'sepia': ('Sepia', 'Cuttlefish', 'b88a5a', 'f8ecd4', [('minecraft:ink_sac', 1, 2, 1)]),
     'bogavante': ('Bogavante', 'Lobster', '2c4a7a', 'e08a4a', [('carne_cangrejo', 1, 2, 0)]),
+    'kudu': ('Kudú', 'Greater Kudu', '9c8a78', 'f2ece0', [('minecraft:leather', 1, 2, 1)]),
+    'dik_dik': ('Dik-dik', 'Dik-dik', 'b08a62', '7a4a28', [('minecraft:leather', 0, 1, 1)]),
+    'ciervo_almizclero': ('Ciervo almizclero', 'Musk Deer', '5e4838', 'fffaec', [('minecraft:leather', 0, 2, 1)]),
+    'mono_narigudo': ('Mono narigudo', 'Proboscis Monkey', 'b8683a', 'e8a488', []),
+    'titi_emperador': ('Tití emperador', 'Emperor Tamarin', '8a8478', 'fbf9f4', []),
+    'tamandua': ('Tamandúa', 'Tamandua', 'dcb47c', '2a2220', []),
+    'marta': ('Marta', 'Pine Marten', '6a442a', 'f0d088', [('minecraft:leather', 0, 1, 1)]),
+    'liron': ('Lirón', 'Dormouse', 'a89078', '2a2020', []),
+    'musarana_elefante': ('Musaraña elefante', 'Elephant Shrew', 'a8683a', 'e0a830', []),
+    'zorro_volador': ('Zorro volador', 'Flying Fox', '4a342a', 'e09a3c', []),
     # --ANIMALES--
 }
 
@@ -173,6 +183,16 @@ CUADERNO = {
     'caballito_mar': ('Océanos cálidos y templados', 'Bichitos diminutos', 'Pacífico', 'Nada de pie y muy despacio. Se agarra a las algas y al coral con la cola para que no se lo lleve la corriente.'),
     'sepia': ('Océanos', 'Pececitos y ermitaños', 'Pacífica, escurridiza', 'Toma el color del fondo y lanza destellos para hipnotizar. Si la atacas, te ciega con tinta y sale a chorro.'),
     'bogavante': ('Fondos de océanos fríos', 'Cangrejos y pescado', 'Neutral, acorazado', 'Camina por el fondo. Una pinza corta y la otra machaca conchas. Si lo golpeas, huye hacia atrás a coletazos.'),
+    'kudu': ('Sabanas', 'Hojas y trigo', 'Pacífico, muy asustadizo', 'Los cuernos dan vueltas como un sacacorchos. Cuando corre, pasa por encima de los matorrales de un salto.'),
+    'dik_dik': ('Sabanas y badlands con árboles', 'Hojas y bayas', 'Pacífico, en pareja', 'Un antílope de bolsillo. Elige pareja para siempre y no se separa de ella. Si te acercas, silba «zik-zik» y huyen los dos.'),
+    'ciervo_almizclero': ('Taigas y arboledas nevadas', 'Musgo y bayas', 'Pacífico, con colmillos', 'No tiene cuernos, tiene colmillos, y te los enseña si te acercas. Escarba la nieve y a veces desentierra musgo o setas.'),
+    'mono_narigudo': ('Manglares y selvas', 'Hojas y fruta', 'Pacífico, en grupo', 'La nariz le hace de bocina. Trepa a los árboles de la orilla y se tira al agua desde lo alto.'),
+    'titi_emperador': ('Selvas', 'Bayas, fruta y grillos', 'Pacífico, domesticable', 'Se atusa el bigote cada dos por tres. Dómalo con sandía, manzana o bayas luminosas: irá en tu hombro y señalará a quien te ataque.'),
+    'tamandua': ('Selvas y sabanas', 'Termitas, gusanos y grillos', 'Neutral', 'Abre los nidos de termitas de los troncos y de la tierra seca. Si lo molestas, se pone de pie con los brazos abiertos.'),
+    'marta': ('Bosques y taigas', 'Ardillas, ratas y bayas', 'Neutral, cazadora', 'Persigue a las ardillas tronco arriba y salta tras ellas de árbol en árbol. Casi siempre se le escapan.'),
+    'liron': ('Bosques', 'Bellotas, bayas y manzanas', 'Pacífico, domesticable', 'De día duerme hecho una bola y ronca. De noche corretea. Dómalo con bellotas o manzanas y viajará en tu hombro.'),
+    'musarana_elefante': ('Sabanas y selvas abiertas', 'Grillos y gusanos', 'Pacífica, velocísima', 'La trompita no para de buscar. Limpia sus senderos y luego los recorre a toda velocidad. Si tamborilea, hay peligro.'),
+    'zorro_volador': ('Selvas y manglares', 'Fruta', 'Pacífico, domesticable', 'Un murciélago enorme que solo come fruta. Duerme colgado de los árboles, envuelto en sus alas. A veces planta lo que se come.'),
     # --CUADERNO--
 }
 
@@ -256,5 +276,15 @@ CUADERNO_EN = {
     'caballito_mar': ('Warm and lukewarm oceans', 'Tiny critters', 'Passive', 'It swims upright and very slowly. It holds on to seagrass, kelp and coral with its tail so the current does not take it.'),
     'sepia': ('Oceans', 'Small fish and hermit crabs', 'Passive, slippery', 'It takes on the colour of the sea floor and flashes to hypnotise. Attack it and it blinds you with ink and jets away.'),
     'bogavante': ('Cold ocean floors', 'Crabs and fish', 'Neutral, armoured', 'It walks along the sea floor. One claw cuts and the other crushes shells. Hit it and it shoots backwards with its tail.'),
+    'kudu': ('Savannas', 'Leaves and wheat', 'Passive, very shy', 'Its horns twist like a corkscrew. On the run, it clears bushes in a single leap.'),
+    'dik_dik': ('Savannas and wooded badlands', 'Leaves and berries', 'Passive, in pairs', 'A pocket-sized antelope. It picks a mate for life and never strays far. Get close and it whistles "zik-zik": both run off.'),
+    'ciervo_almizclero': ('Taigas and snowy groves', 'Moss and berries', 'Passive, with fangs', 'It has no antlers, just fangs, and it will show you them. It scrapes at the snow and sometimes digs up moss or mushrooms.'),
+    'mono_narigudo': ('Mangroves and jungles', 'Leaves and fruit', 'Passive, in groups', 'Its nose works like a horn. It climbs riverside trees and dives into the water from the top.'),
+    'titi_emperador': ('Jungles', 'Berries, fruit and crickets', 'Passive, tameable', 'Always grooming its moustache. Tame it with melon, apple or glow berries: it rides on your shoulder and points out whoever attacks you.'),
+    'tamandua': ('Jungles and savannas', 'Termites, worms and crickets', 'Neutral', 'It opens termite nests in logs and dry soil. Bother it and it stands up with its arms spread wide.'),
+    'marta': ('Forests and taigas', 'Squirrels, rats and berries', 'Neutral, hunter', 'It chases squirrels up the trunk and leaps after them from tree to tree. They usually get away.'),
+    'liron': ('Forests', 'Acorns, berries and apples', 'Passive, tameable', 'It sleeps all day curled up, snoring. At night it scurries about. Tame it with acorns or apples and it rides on your shoulder.'),
+    'musarana_elefante': ('Savannas and sparse jungles', 'Crickets and worms', 'Passive, blazing fast', 'Its little trunk never stops searching. It sweeps its trails clean and then races along them. Drumming feet mean danger.'),
+    'zorro_volador': ('Jungles and mangroves', 'Fruit', 'Passive, tameable', 'A huge bat that eats nothing but fruit. It sleeps hanging from trees, wrapped in its wings. Sometimes it plants what it eats.'),
     # --CUADERNO_EN--
 }

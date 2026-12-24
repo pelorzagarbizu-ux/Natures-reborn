@@ -47,7 +47,8 @@ public class ColgarseGoal extends Goal {
 	}
 
 	private boolean sirve(final BlockPos p) {
-		return this.bicho.level().getBlockState(p).isFaceSturdy(this.bicho.level(), p, Direction.DOWN);
+		var b = this.bicho.level().getBlockState(p);
+		return b.isFaceSturdy(this.bicho.level(), p, Direction.DOWN) || this.bicho.enHojas() && b.is(net.minecraft.tags.BlockTags.LEAVES);
 	}
 
 	private boolean asustado() {

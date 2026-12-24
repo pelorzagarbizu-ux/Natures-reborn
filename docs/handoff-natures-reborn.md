@@ -278,17 +278,24 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Ojo: `isImmobile()` a true para la IA entera (y `customServerAiStep`); los contadores van en `tick()`.
 - Sonidos del grupo 2: reales en correcaminos, carpintero, gaviota, cuervo, elefante marino y ermitaño; adaptados en picozapato, secretario y beluga; el martillo es mudo salvo al recibir daño.
 
-## Tanda nueva (diciembre 2026), grupo 1: bichos y pequeños — hecho, en `cuevas`, SIN publicar en `main`
+## Tanda nueva (diciembre 2026), grupo 1: bichos y pequeños — hecho, en `cuevas`, publicado en `main` el 24-12-2026
 - `mariposa`, `libelula`, `mantis`, `escarabajo_hercules`, `caracol_gigante`, `quokka`, `chinchilla`, `jerbo`, `aye_aye`, `fosa`. El mod queda en 205.
 - Piezas nuevas: `tools/gen/animales/alado.py` (alas recortadas), clases `Insecto`… `Fosa` en `movimientos.py` ("grupo 17"), `ai/PosarseGoal` (posarse en flores o en quien está quieto), `AnimalBase.posado()/bajando()`.
 - Sonidos: libélula (abejorro) y escarabajo (un Dynastes de verdad) son grabaciones de insectos; quokka, chinchilla, jerbo, aye-aye y fosa usan parientes o parecidos retocados porque no había grabación libre. Mariposa, mantis y caracol no tienen voz.
 - Probado en la nube: posarse en flor, color de la mantis, duelo, concha, pared, baño de polvo, tronco (aye-aye y fosa, también bajando), caza de la fosa. Sin probar: foto del quokka con un jugador real, posarse en la cabeza, ráfagas de la libélula a la vista, botes del jerbo andando, sonidos al oído.
 - Grupo 2 (propuesto, falta su visto bueno del 1): saiga, binturong, babirusa, lechuza, abubilla, grulla coronada, quetzal, caballito de mar, sepia, bogavante.
 
-## Tanda nueva, grupo 2: raros de tierra, aves y mar — hecho, en `cuevas`, SIN publicar en `main`
+## Tanda nueva, grupo 2: raros de tierra, aves y mar — hecho, en `cuevas`, publicado en `main` el 24-12-2026
 - El grupo 1 (bichos y pequeños) se publicó en `main` el 24-12-2026 con su visto bueno.
 - `saiga` (estampida, estornudo), `binturong` (`ai/RamaGoal`: colgado de la cola; olor a palomitas), `babirusa` (boxeo), `lechuza` (nocturna, bufa), `abubilla` (cresta V2 al posarse), `grulla_coronada` (baile en pareja o con el jugador que salta), `quetzal` (siembra), `caballito_mar` (se amarra a algas y coral), `sepia` (color, destellos, tinta), `bogavante` (anda por el fondo, coletazo). El mod queda en 215.
 - Movimientos: "grupo 18" de `movimientos.py`. Sonidos reales: lechuza, abubilla, quetzal y grulla (es la grulla común); adaptados: saiga, binturong y babirusa. Caballito, sepia y bogavante sin grabación propia.
 - Arreglado de paso: al calamar gigante le faltaba el ojo derecho en la textura.
 - `Corral` en las pruebas: devuelve a su sitio a los animales sueltos que se escapan (fallaba a ratos la del carpintero).
 - Sin probar: baile con un jugador real, caza nocturna de la lechuza, estampida a la vista, bogavante cazando, sonidos al oído.
+
+## Dos tandas más (40 animales aprobados el 24-12-2026, 4 grupos de 10). Grupo 1: tierra y árboles — hecho, en `cuevas`, SIN publicar en `main`
+- `kudu` (salta setos), `dik_dik` (pareja fija, avisa y huyen los dos), `ciervo_almizclero` (colmillos, escarba nieve), `mono_narigudo` (se zambulle desde el tronco), `titi_emperador` (hombro; marca con brillo a quien ataca al dueño), `tamandua` (abre nidos de termitas en troncos y tierra seca, no rompe bloques), `marta` (repite el camino de la ardilla por el tronco), `liron` (duerme de día con párpados y ronca; hombro), `musarana_elefante` (carreras, barre hojarasca), `zorro_volador` (se cuelga también de hojas, come fruta del suelo, a veces siembra). El mod queda en 225.
+- `ardilla`: ahora trepa, salta entre árboles y se escapa de las martas. `TroncoGoal` admite `ganas` (IntSupplier) y saltos de día; `MurcielagoBase.enHojas()`; `Corral` recoge también a quien se cae de la plataforma.
+- Movimientos: "grupo 19" de `movimientos.py`. Sonidos del propio animal o su género: mono narigudo, tití, tamandúa, marta, zorro volador, kudú (Tragelaphus); de parientes: dik-dik (saltarrocas), ciervo almizclero (muntíaco), lirón (lirón gris y careto), musaraña elefante (lirón careto y cobaya).
+- Sin probar: persecución larga por un bosque de verdad, tití en el hombro avisando, pareja de dik-dik con jugador, sonidos al oído.
+- Quedan: grupo 2 (emú, cálao, urraca, ave del paraíso, águila arpía, kakapo, garza real, basilisco, gavial, dragón volador), grupo 3 (cachalote, tiburón ballena, rape, morena, gamba mantis, nutria marina, cangrejo araña, cangrejo herradura, pulpo dumbo, estrella de mar), grupo 4 (tarántula, luciérnaga, hormiga cortahojas, escarabajo pelotero, insecto palo, polilla luna, mariquita, rana dardo, salamandra de fuego, tuátara).

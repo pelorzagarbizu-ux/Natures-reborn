@@ -29,8 +29,29 @@ public class Ardilla extends AnimalBase {
 	@Override public Sonidos sonidos() { return SONIDOS; }
 	@Override protected double velocidadHuida() { return 2.1; }
 
+	/** 1: saltando de árbol en árbol. 2: subiendo. 3: bajando cabeza abajo. */
+	@Override
+	protected float objetivoValor(final int i) { return i == 1 && this.saltando() || i == 2 && this.agarrado() && !this.bajando() || i == 3 && this.bajando() ? 1.0F : 0.0F; }
+
+	@Override
+	protected void leerPropio(final net.minecraft.world.level.storage.ValueInput in) { this.setNoGravity(false); }
+
+	@Override
+	public boolean causeFallDamage(final double fallDistance, final float multiplier, final net.minecraft.world.damagesource.DamageSource source) { return false; }
+
+	/** Con una marta cerca, al árbol de cabeza; si no, solo de vez en cuando. */
+	private int ganasDeTrepar() {
+		for (Marta m : Util.cerca(this, Marta.class, 7)) {
+			if (!m.isBaby()) {
+				return 1;
+			}
+		}
+		return 500;
+	}
+
 	@Override
 	protected void objetivosPropios() {
+		this.goalSelector.addGoal(1, new es.animales.entity.ai.TroncoGoal(this, 5, 6, this::ganasDeTrepar));
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_ROER, 60, 250, m -> true, m -> {
 			if (m.tickCount % 6 == 0) {
 				m.playSound(SoundEvents.FOX_EAT, 0.3F, 1.9F);

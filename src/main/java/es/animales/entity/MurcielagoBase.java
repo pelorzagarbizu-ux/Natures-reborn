@@ -16,6 +16,9 @@ public abstract class MurcielagoBase extends AnimalBase {
 
 	public void colgar(final boolean si) { this.colgado = si; }
 
+	/** Los grandes se cuelgan también de las hojas de los árboles. */
+	public boolean enHojas() { return false; }
+
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();

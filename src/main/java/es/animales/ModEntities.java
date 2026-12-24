@@ -515,6 +515,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
 	public static final EntityType<es.animales.entity.Bogavante> BOGAVANTE = animal("bogavante", es.animales.entity.Bogavante::new, MobCategory.WATER_CREATURE, 0.7F, 0.35F, es.animales.entity.Bogavante::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.Kudu> KUDU = animal("kudu", es.animales.entity.Kudu::new, MobCategory.CREATURE, 1F, 1.75F, es.animales.entity.Kudu::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.DikDik> DIK_DIK = animal("dik_dik", es.animales.entity.DikDik::new, MobCategory.CREATURE, 0.5F, 0.65F, es.animales.entity.DikDik::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.CiervoAlmizclero> CIERVO_ALMIZCLERO = animal("ciervo_almizclero", es.animales.entity.CiervoAlmizclero::new, MobCategory.CREATURE, 0.65F, 0.9F, es.animales.entity.CiervoAlmizclero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.MonoNarigudo> MONO_NARIGUDO = animal("mono_narigudo", es.animales.entity.MonoNarigudo::new, MobCategory.CREATURE, 0.7F, 0.9F, es.animales.entity.MonoNarigudo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.TitiEmperador> TITI_EMPERADOR = animal("titi_emperador", es.animales.entity.TitiEmperador::new, MobCategory.CREATURE, 0.4F, 0.5F, es.animales.entity.TitiEmperador::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Tamandua> TAMANDUA = animal("tamandua", es.animales.entity.Tamandua::new, MobCategory.CREATURE, 0.65F, 0.75F, es.animales.entity.Tamandua::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Marta> MARTA = animal("marta", es.animales.entity.Marta::new, MobCategory.CREATURE, 0.55F, 0.6F, es.animales.entity.Marta::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Liron> LIRON = animal("liron", es.animales.entity.Liron::new, MobCategory.CREATURE, 0.4F, 0.45F, es.animales.entity.Liron::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.MusaranaElefante> MUSARANA_ELEFANTE = animal("musarana_elefante", es.animales.entity.MusaranaElefante::new, MobCategory.CREATURE, 0.4F, 0.5F, es.animales.entity.MusaranaElefante::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.ZorroVolador> ZORRO_VOLADOR = animal("zorro_volador", es.animales.entity.ZorroVolador::new, MobCategory.CREATURE, 0.7F, 0.85F, es.animales.entity.ZorroVolador::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -553,6 +573,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP), ZORRO_VOLADOR, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.WOODED_BADLANDS), MUSARANA_ELEFANTE, 6, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST), LIRON, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA), MARTA, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE, Biomes.JUNGLE, Biomes.SAVANNA), TAMANDUA, 5, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), TITI_EMPERADOR, 5, 2, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.MANGROVE_SWAMP, Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), MONO_NARIGUDO, 5, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE), CIERVO_ALMIZCLERO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WOODED_BADLANDS), DIK_DIK, 6, 2, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA), KUDU, 5, 2, 4);
 		aparece(BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.OCEAN), BOGAVANTE, 5, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.DEEP_OCEAN), SEPIA, 5, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), CABALLITO_MAR, 6, 1, 3);

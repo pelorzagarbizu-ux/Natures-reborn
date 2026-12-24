@@ -226,6 +226,16 @@ public final class CuadernoDatos {
 		ORDEN.add("caballito_mar");
 		ORDEN.add("sepia");
 		ORDEN.add("bogavante");
+		ORDEN.add("kudu");
+		ORDEN.add("dik_dik");
+		ORDEN.add("ciervo_almizclero");
+		ORDEN.add("mono_narigudo");
+		ORDEN.add("titi_emperador");
+		ORDEN.add("tamandua");
+		ORDEN.add("marta");
+		ORDEN.add("liron");
+		ORDEN.add("musarana_elefante");
+		ORDEN.add("zorro_volador");
 		TOTAL = ORDEN.size();
 	}
 }

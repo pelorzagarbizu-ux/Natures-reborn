@@ -15,7 +15,7 @@ final class Corral {
 	static void cerca(final GameTestHelper h, final Mob bicho, final BlockPos casa, final Vec3 medio, final double radio) {
 		Vec3 sitio = h.absoluteVec(Vec3.atBottomCenterOf(casa)), centro = h.absoluteVec(medio);
 		h.onEachTick(() -> {
-			if (bicho.position().distanceToSqr(centro) > radio * radio) {
+			if (bicho.position().distanceToSqr(centro) > radio * radio || radio >= 6 && bicho.getY() < sitio.y - 0.7) {   // lejos, o caído fuera de la plataforma
 				bicho.getNavigation().stop();
 				bicho.setDeltaMovement(Vec3.ZERO);
 				bicho.setPos(sitio.x, sitio.y, sitio.z);

@@ -1671,5 +1671,110 @@
   "fuente": "https://www.inaturalist.org/observations/109486616",
   "lic": "CC BY 4.0",
   "titulo": "Pharomachrus mocinno — sonido 378650"
+ },
+ "kudu_n1772643": {
+  "archivo": "kudu_n1772643.m4a",
+  "autor": "Valentin Moser",
+  "fuente": "https://www.inaturalist.org/observations/339398056",
+  "lic": "CC BY 4.0",
+  "titulo": "Tragelaphus — sonido 1772643"
+ },
+ "klip_n62702": {
+  "archivo": "klip_n62702.mp3",
+  "autor": "Matthew Fainman",
+  "fuente": "https://www.inaturalist.org/observations/40276749",
+  "lic": "CC BY 4.0",
+  "titulo": "Oreotragus oreotragus oreotragus — sonido 62702"
+ },
+ "muntjac_n346092": {
+  "archivo": "muntjac_n346092.mp3",
+  "autor": "Stuart Fisher",
+  "fuente": "https://www.inaturalist.org/observations/104881649",
+  "lic": "CC BY 4.0",
+  "titulo": "Muntiacus reevesi — sonido 346092"
+ },
+ "muntjac_n1630740": {
+  "archivo": "muntjac_n1630740.m4a",
+  "autor": "Richard Littauer",
+  "fuente": "https://www.inaturalist.org/observations/312733768",
+  "lic": "CC BY 4.0",
+  "titulo": "Muntiacus reevesi — sonido 1630740"
+ },
+ "muntjac_n50438": {
+  "archivo": "muntjac_n50438.wav",
+  "autor": "Lin Scott",
+  "fuente": "https://www.inaturalist.org/observations/35722994",
+  "lic": "CC BY 4.0",
+  "titulo": "Muntiacus reevesi micrurus — sonido 50438"
+ },
+ "narigudo_n48183": {
+  "archivo": "narigudo_n48183.wav",
+  "autor": "Cheng-Te Hsu",
+  "fuente": "https://www.inaturalist.org/observations/34146241",
+  "lic": "CC BY 4.0",
+  "titulo": "Nasalis larvatus — sonido 48183"
+ },
+ "titi_n822504": {
+  "archivo": "titi_n822504.m4a",
+  "autor": "keesgroenendijk",
+  "fuente": "https://www.inaturalist.org/observations/185641342",
+  "lic": "CC BY 4.0",
+  "titulo": "Saguinus geoffroyi — sonido 822504"
+ },
+ "titi_n535067": {
+  "archivo": "titi_n535067.m4a",
+  "autor": "keesgroenendijk",
+  "fuente": "https://www.inaturalist.org/observations/134842106",
+  "lic": "CC BY 4.0",
+  "titulo": "Saguinus geoffroyi — sonido 535067"
+ },
+ "tamandua_n1299606": {
+  "archivo": "tamandua_n1299606.m4a",
+  "autor": "Martha Lucia Ortiz-Moreno",
+  "fuente": "https://www.inaturalist.org/observations/260551679",
+  "lic": "CC BY 4.0",
+  "titulo": "Myrmecophaga tridactyla — sonido 1299606"
+ },
+ "marta_n1824167": {
+  "archivo": "marta_n1824167.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/345295882",
+  "lic": "CC BY 4.0",
+  "titulo": "Martes foina — sonido 1824167"
+ },
+ "marta_n1847563": {
+  "archivo": "marta_n1847563.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/348313532",
+  "lic": "CC BY 4.0",
+  "titulo": "Martes foina — sonido 1847563"
+ },
+ "glis_n1595584": {
+  "archivo": "glis_n1595584.mp3",
+  "autor": "Vsevolod Rudyi",
+  "fuente": "https://www.inaturalist.org/observations/303948976",
+  "lic": "CC BY 4.0",
+  "titulo": "Glis glis — sonido 1595584"
+ },
+ "eliomys_n1165554": {
+  "archivo": "eliomys_n1165554.m4a",
+  "autor": "Claude Kolwelter",
+  "fuente": "https://www.inaturalist.org/observations/236337907",
+  "lic": "CC BY 4.0",
+  "titulo": "Eliomys quercinus — sonido 1165554"
+ },
+ "zorrovol_n151809": {
+  "archivo": "zorrovol_n151809.m4a",
+  "autor": "John Cull",
+  "fuente": "https://www.inaturalist.org/observations/65928653",
+  "lic": "CC0",
+  "titulo": "Pteropus poliocephalus — sonido 151809"
+ },
+ "zorrovol_n850273": {
+  "archivo": "zorrovol_n850273.m4a",
+  "autor": "John Cull",
+  "fuente": "https://www.inaturalist.org/observations/191979254",
+  "lic": "CC0",
+  "titulo": "Pteropus poliocephalus — sonido 850273"
  }
 }
