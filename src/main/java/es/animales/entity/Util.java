@@ -24,6 +24,11 @@ public final class Util {
 		return level.getSkyDarken() < 4;
 	}
 
+	/** Tierra de la que se puede hozar o escarbar, con hierba o sin ella (la hierba ya no cuenta como BlockTags.DIRT). */
+	public static boolean tierra(final BlockState b) {
+		return b.is(net.minecraft.tags.BlockTags.DIRT) || b.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || b.is(net.minecraft.world.level.block.Blocks.PODZOL) || b.is(net.minecraft.world.level.block.Blocks.MYCELIUM);
+	}
+
 	/** Color (RGB) del bloque sobre el que está: el del suelo o, si es aire, el de debajo. */
 	public static int colorSuelo(final Level level, final BlockPos pos) {
 		BlockPos b = pos.below();

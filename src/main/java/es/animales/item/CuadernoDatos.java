@@ -256,6 +256,16 @@ public final class CuadernoDatos {
 		ORDEN.add("cangrejo_herradura");
 		ORDEN.add("pulpo_dumbo");
 		ORDEN.add("estrella_mar");
+		ORDEN.add("tarantula");
+		ORDEN.add("luciernaga");
+		ORDEN.add("hormiga_cortahojas");
+		ORDEN.add("escarabajo_pelotero");
+		ORDEN.add("insecto_palo");
+		ORDEN.add("polilla_luna");
+		ORDEN.add("mariquita");
+		ORDEN.add("rana_dardo");
+		ORDEN.add("salamandra_fuego");
+		ORDEN.add("tuatara");
 		TOTAL = ORDEN.size();
 	}
 }

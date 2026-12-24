@@ -95,6 +95,7 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | erizo | [Erinaceus europaeus — sonido 1566128](https://www.inaturalist.org/observations/297413268) | Mathew Robinson | CC0 |
 | erizo | [Erinaceus europaeus — sonido 1985633](https://www.inaturalist.org/observations/366082636) | j_bur | CC0 |
 | escarabajo_hercules | [Dynastinae — sonido 34646](https://www.inaturalist.org/observations/22394263) | B. Phalan | CC BY 4.0 |
+| escarabajo_pelotero, tarantula | [Scarabaeoidea — sonido 1188890](https://www.inaturalist.org/observations/190773514) | Sofia Zvolanek | CC BY 4.0 |
 | facoquero, jabali | [Sus scrofa — sonido 449664](https://www.inaturalist.org/observations/118517713) | Anónimo (iNaturalist) | CC0 1.0 |
 | fenec, perro_salvaje | [Vulpes vulpes — sonido 133868](https://www.inaturalist.org/observations/58209632) | Claudia Schipp | CC0 1.0 |
 | fenec, perro_salvaje | [Vulpes vulpes — sonido 1323421](https://www.inaturalist.org/observations/263952120) | Ghostomelon | CC BY 4.0 |
@@ -207,6 +208,9 @@ Recordings were trimmed, denoised, levelled and sometimes pitch-shifted. Each on
 | quetzal | [Pharomachrus mocinno — sonido 378650](https://www.inaturalist.org/observations/109486616) | anasacuta | CC BY 4.0 |
 | rana_cueva | [Frog Croaking](https://soundbible.com/1336-Frog-Croaking.html) | snottyboy | CC BY 3.0 |
 | rana_cueva | [Bull Frog](https://soundbible.com/972-Bull-Frog.html) | Mike Koenig | CC BY 3.0 |
+| rana_dardo | [Oophaga vicentei — sonido 1430974](https://www.inaturalist.org/observations/277325196) | Brian Gratwicke | CC BY 4.0 |
+| rana_dardo | [Oophaga pumilio — sonido 621406](https://www.inaturalist.org/observations/151997314) | sin autor (CC0) | CC0 |
+| rana_dardo | [Oophaga pumilio — sonido 2064234](https://www.inaturalist.org/observations/379759168) | Noland Martin | CC BY 4.0 |
 | salangana | [Aerodramus fuciphagus germani — sonido 859852](https://www.inaturalist.org/observations/193940268) | Sam Hambly | CC BY 4.0 |
 | sapo_partero | [Alytes obstetricans — sonido 164362](https://www.inaturalist.org/observations/69618539) | Julia Moning | CC BY 4.0 |
 | sapo_partero | [Alytes obstetricans — sonido 1043677](https://www.inaturalist.org/observations/216416578) | Wouter Beukema | CC BY 4.0 |

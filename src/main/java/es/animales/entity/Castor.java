@@ -297,7 +297,7 @@ public class Castor extends AnimalBase {
 			BlockPos base = Castor.this.hogar != null ? Castor.this.hogar : Castor.this.blockPosition();
 			for (BlockPos p : BlockPos.betweenClosed(base.offset(-10, -2, -10), base.offset(10, 3, 10))) {
 				BlockState s = Castor.this.level().getBlockState(p);
-				if (s.is(BlockTags.LOGS) && Castor.this.level().getBlockState(p.below()).is(BlockTags.DIRT)) {
+				if (s.is(BlockTags.LOGS) && Util.tierra(Castor.this.level().getBlockState(p.below()))) {
 					this.tronco = p.immutable();
 					return true;
 				}

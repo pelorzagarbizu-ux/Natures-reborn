@@ -575,6 +575,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasProfundo);
 	public static final EntityType<es.animales.entity.EstrellaMar> ESTRELLA_MAR = animal("estrella_mar", es.animales.entity.EstrellaMar::new, MobCategory.WATER_CREATURE, 0.6F, 0.25F, es.animales.entity.EstrellaMar::createAttributes,
 		SpawnPlacementTypes.IN_WATER, ModEntities::reglasAgua);
+	public static final EntityType<es.animales.entity.Tarantula> TARANTULA = animal("tarantula", es.animales.entity.Tarantula::new, MobCategory.CREATURE, 0.75F, 0.45F, es.animales.entity.Tarantula::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Luciernaga> LUCIERNAGA = animal("luciernaga", es.animales.entity.Luciernaga::new, MobCategory.CREATURE, 0.3F, 0.25F, es.animales.entity.Luciernaga::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.HormigaCortahojas> HORMIGA_CORTAHOJAS = animal("hormiga_cortahojas", es.animales.entity.HormigaCortahojas::new, MobCategory.CREATURE, 0.35F, 0.3F, es.animales.entity.HormigaCortahojas::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.EscarabajoPelotero> ESCARABAJO_PELOTERO = animal("escarabajo_pelotero", es.animales.entity.EscarabajoPelotero::new, MobCategory.CREATURE, 0.45F, 0.35F, es.animales.entity.EscarabajoPelotero::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.InsectoPalo> INSECTO_PALO = animal("insecto_palo", es.animales.entity.InsectoPalo::new, MobCategory.CREATURE, 0.55F, 0.45F, es.animales.entity.InsectoPalo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.PolillaLuna> POLILLA_LUNA = animal("polilla_luna", es.animales.entity.PolillaLuna::new, MobCategory.CREATURE, 0.55F, 0.35F, es.animales.entity.PolillaLuna::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Mariquita> MARIQUITA = animal("mariquita", es.animales.entity.Mariquita::new, MobCategory.CREATURE, 0.3F, 0.25F, es.animales.entity.Mariquita::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.RanaDardo> RANA_DARDO = animal("rana_dardo", es.animales.entity.RanaDardo::new, MobCategory.CREATURE, 0.4F, 0.35F, es.animales.entity.RanaDardo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.SalamandraFuego> SALAMANDRA_FUEGO = animal("salamandra_fuego", es.animales.entity.SalamandraFuego::new, MobCategory.CREATURE, 0.55F, 0.3F, es.animales.entity.SalamandraFuego::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Tuatara> TUATARA = animal("tuatara", es.animales.entity.Tuatara::new, MobCategory.CREATURE, 0.65F, 0.45F, es.animales.entity.Tuatara::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -613,6 +633,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.STONY_SHORE), TUATARA, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA), SALAMANDRA_FUEGO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), RANA_DARDO, 7, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST), MARIQUITA, 8, 2, 4);
+		aparece(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST), POLILLA_LUNA, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.JUNGLE, Biomes.DARK_FOREST), INSECTO_PALO, 4, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.PLAINS), ESCARABAJO_PELOTERO, 5, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE), HORMIGA_CORTAHOJAS, 8, 4, 7);
+		aparece(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.FOREST, Biomes.DARK_FOREST), LUCIERNAGA, 8, 3, 6);
+		aparece(BiomeSelectors.includeByKey(Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.DESERT, Biomes.SAVANNA, Biomes.JUNGLE), TARANTULA, 4, 1, 1);
 		aparece(BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.OCEAN), ESTRELLA_MAR, 5, 1, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), PULPO_DUMBO, 3, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.WARM_OCEAN), CANGREJO_HERRADURA, 4, 1, 3);

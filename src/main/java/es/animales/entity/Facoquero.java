@@ -5,7 +5,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -43,7 +42,7 @@ public class Facoquero extends AnimalBase {
 		// de las fieras grandes sale corriendo; a lo demás le planta cara
 		this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, AnimalBase.class, 9.0F, 1.4, 1.75, o -> o instanceof AnimalBase a
 			&& a.caracter() == Caracter.AGRESIVO && !a.isBaby() && !a.isTame() && a.getBbWidth() > 0.9F && this.getTarget() != a));
-		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_HOZAR, 50, 600, m -> m.level().getBlockState(m.blockPosition().below()).is(BlockTags.DIRT), m -> {
+		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_HOZAR, 50, 600, m -> Util.tierra(m.level().getBlockState(m.blockPosition().below())), m -> {
 			if (m.tickCount % 7 == 0) {
 				m.playSound(SoundEvents.ROOTED_DIRT_BREAK, 0.3F, 0.8F);
 			}
@@ -94,7 +93,7 @@ public class Facoquero extends AnimalBase {
 					level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, suelo), this.getX() + this.getLookAngle().x * 0, this.getY() + 0.1, this.getZ() + this.getLookAngle().z * 0, 8, 0.2, 0.05, 0.2, 0.05);
 				}
 			}
-			if (pasados == 100 && (level.getBlockState(this.blockPosition().below()).is(BlockTags.DIRT) || level.isRainingAt(this.blockPosition()))) {
+			if (pasados == 100 && (Util.tierra(level.getBlockState(this.blockPosition().below())) || level.isRainingAt(this.blockPosition()))) {
 				this.heal(3.0F);   // el barro le quita los bichos
 			}
 		}

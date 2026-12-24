@@ -190,7 +190,10 @@ final class ListaSonidos {
 		Map.entry("nutria_marina", "voz grito dano muerte"),
 		Map.entry("gamba_mantis", "voz grito dano muerte"),
 		Map.entry("cangrejo_arana", "voz grito dano muerte"),
-		Map.entry("cangrejo_herradura", "voz grito dano muerte"));
+		Map.entry("cangrejo_herradura", "voz grito dano muerte"),
+		Map.entry("rana_dardo", "voz grito dano muerte"),
+		Map.entry("escarabajo_pelotero", "voz grito dano muerte"),
+		Map.entry("tarantula", "voz grito dano muerte"));
 
 	private ListaSonidos() {}
 }

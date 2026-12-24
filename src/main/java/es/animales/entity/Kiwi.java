@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
@@ -127,7 +126,7 @@ public class Kiwi extends AnimalBase {
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_PICOTEAR, 30, 120, m -> m.onGround(), m -> {
 			if (m.tickCount % 29 == 0 && m.getRandom().nextInt(12) == 0 && m.level() instanceof ServerLevel sl
-					&& sl.getBlockState(m.blockPosition().below()).is(BlockTags.DIRT)) {
+					&& Util.tierra(sl.getBlockState(m.blockPosition().below()))) {
 				m.spawnAtLocation(sl, new ItemStack(ModItems.GUSANO));
 			}
 		}));

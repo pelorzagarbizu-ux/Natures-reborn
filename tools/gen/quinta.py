@@ -111,6 +111,16 @@ ANIMALES = {
     'cangrejo_herradura': ('Cangrejo herradura', 'Horseshoe Crab', '7a6440', '3a2c1c', []),
     'pulpo_dumbo': ('Pulpo dumbo', 'Dumbo Octopus', 'f0a080', 'ffd8c8', [('minecraft:glow_ink_sac', 0, 1, 0)]),
     'estrella_mar': ('Estrella de mar', 'Starfish', 'f07830', 'ffd8a0', []),
+    'tarantula': ('Tarántula', 'Tarantula', '3a2a26', 'e8782a', [('minecraft:string', 0, 2, 0)]),
+    'luciernaga': ('Luciérnaga', 'Firefly', '2a221e', 'c8ff4a', []),
+    'hormiga_cortahojas': ('Hormiga cortahojas', 'Leafcutter Ant', 'a8482a', '5aa83a', []),
+    'escarabajo_pelotero': ('Escarabajo pelotero', 'Dung Beetle', '2a3240', '8e6a44', []),
+    'insecto_palo': ('Insecto palo', 'Stick Insect', '8a6642', '7a9a4a', [('minecraft:stick', 0, 1, 0)]),
+    'polilla_luna': ('Polilla luna', 'Luna Moth', 'a8e0a0', '8a4a6a', []),
+    'mariquita': ('Mariquita', 'Ladybug', 'd8281e', '1a1414', []),
+    'rana_dardo': ('Rana dardo', 'Poison Dart Frog', '1e6af0', '0c1020', []),
+    'salamandra_fuego': ('Salamandra de fuego', 'Fire Salamander', '1c1a20', 'f8c81e', []),
+    'tuatara': ('Tuátara', 'Tuatara', '7a8060', 'f0ecd4', []),
     # --ANIMALES--
 }
 
@@ -233,6 +243,16 @@ CUADERNO = {
     'cangrejo_herradura': ('Océanos templados y cálidos', 'Algas y gusanos', 'Pacífico, acorazado', 'A veces acaba patas arriba. Clava la cola, hace palanca y se da la vuelta él solo. Si le ayudas, te lo agradece.'),
     'pulpo_dumbo': ('Océanos profundos', 'Bichitos del fondo', 'Pacífico, curioso', 'Nada moviendo las orejas. Vive tan hondo que casi no ve a nadie, así que si bajas vendrá a saludarte.'),
     'estrella_mar': ('Océanos templados y cálidos', 'Almejas y algas', 'Pacífica, muy lenta', 'Si la molestas suelta un brazo y se va con los otros cuatro. Le vuelve a crecer. A veces, del brazo suelto sale otra estrella.'),
+    'tarantula': ('Páramos, desiertos, sabanas y junglas', 'Grillos y bichos', 'Neutral, quisquillosa', 'Si la molestas se frota la barriga y te llena los ojos de pelos que pican. De vez en cuando muda la piel, deja hilo y crece un poco.'),
+    'luciernaga': ('Pantanos y bosques', 'Néctar', 'Pacífica, nocturna', 'De día duerme en la hierba. De noche se encienden todas a la vez, dos destellos y pausa, como si alguien llevara la cuenta.'),
+    'hormiga_cortahojas': ('Junglas', 'Setas que cultiva ella', 'Neutral, en colonia', 'Va y viene en fila entre una planta y el hormiguero con trozos de hoja a cuestas. Con las hojas cultivan setas marrones.'),
+    'escarabajo_pelotero': ('Sabanas y llanuras', 'Mejor no preguntar', 'Pacífico, trabajador', 'Hace una bola cerca del ganado, la empuja del revés con las patas de atrás y la entierra. Donde la entierra, crece hierba.'),
+    'insecto_palo': ('Bosques y junglas', 'Hojas', 'Pacífico, camuflado', 'Quieto es una ramita más, y los depredadores pasan de largo. Si lo pillas, se tira al suelo tieso y espera a que te vayas.'),
+    'polilla_luna': ('Bosques de abedules y bosques oscuros', 'De mayor, nada', 'Pacífica, nocturna', 'Gigante y verde, con dos colas de cometa. De noche no puede evitarlo: si ve una luz, tiene que darle vueltas.'),
+    'mariquita': ('Llanuras, prados y campos de flores', 'Pulgones', 'Pacífica, amiga del huerto', 'Revisa los cultivos planta por planta y se come los pulgones. Donde ella se posa, crecen antes. Si le das, se hace la muerta.'),
+    'rana_dardo': ('Junglas', 'Grillos y gusanos', 'Pacífica, venenosa', 'Preciosa, y mejor sin tocar: envenena con solo rozarla. Si le acercas una flecha, te la devuelve envenenada.'),
+    'salamandra_fuego': ('Bosques y taigas', 'Gusanos y grillos', 'Pacífica, venenosa', 'Con sol se aplasta contra el suelo y espera. En cuanto llueve sale de paseo. Si le das, suelta un chorrito que escuece.'),
+    'tuatara': ('Colinas ventosas y costas rocosas', 'Bichos', 'Neutral, muy lento', 'Lleva aquí desde los dinosaurios y no piensa correr ahora. De día toma el sol y de noche caza bichos, sin prisa.'),
     # --CUADERNO--
 }
 
@@ -346,5 +366,15 @@ CUADERNO_EN = {
     'cangrejo_herradura': ('Lukewarm and warm oceans', 'Kelp and worms', 'Passive, armoured', 'Sometimes it ends up on its back. It digs its tail in, levers itself up and flips over. Lend it a hand and it will thank you.'),
     'pulpo_dumbo': ('Deep oceans', 'Tiny sea-floor critters', 'Passive, curious', 'It swims by flapping its ears. It lives so deep it hardly meets anyone, so if you go down it will come and say hello.'),
     'estrella_mar': ('Lukewarm and warm oceans', 'Clams and kelp', 'Passive, very slow', 'Bother it and it drops an arm and leaves with the other four. The arm grows back. Sometimes the lost arm becomes another starfish.'),
+    'tarantula': ('Badlands, deserts, savannas and jungles', 'Crickets and bugs', 'Neutral, touchy', 'Bother it and it rubs its belly and fills your eyes with itchy hairs. Now and then it sheds its skin, leaves some string and grows a little.'),
+    'luciernaga': ('Swamps and forests', 'Nectar', 'Passive, nocturnal', 'It sleeps in the grass by day. At night they all light up together, two flashes and a pause, as if someone were counting.'),
+    'hormiga_cortahojas': ('Jungles', 'Mushrooms it farms itself', 'Neutral, lives in colonies', 'It marches in line between a plant and the nest, carrying bits of leaf. The colony uses the leaves to farm brown mushrooms.'),
+    'escarabajo_pelotero': ('Savannas and plains', 'Better not to ask', 'Passive, hard-working', 'It makes a ball near livestock, pushes it backwards with its hind legs and buries it. Grass grows where it is buried.'),
+    'insecto_palo': ('Forests and jungles', 'Leaves', 'Passive, camouflaged', 'Standing still it is just another twig, and predators walk right past. Catch it out and it drops stiff to the ground until you leave.'),
+    'polilla_luna': ('Birch and dark forests', 'As an adult, nothing', 'Passive, nocturnal', 'Huge and green, with two kite tails. At night it cannot help itself: if it sees a light, it has to circle it.'),
+    'mariquita': ('Plains, meadows and flower fields', 'Aphids', 'Passive, a friend of farms', 'It checks crops one plant at a time and eats the aphids. Plants it lands on grow faster. Hit it and it plays dead.'),
+    'rana_dardo': ('Jungles', 'Crickets and worms', 'Passive, poisonous', 'Gorgeous, and best left alone: just brushing against it will poison you. Hold an arrow to it and you get it back poisoned.'),
+    'salamandra_fuego': ('Forests and taigas', 'Worms and crickets', 'Passive, toxic', 'In dry weather it lies flat and waits. As soon as it rains, out it goes for a walk. Hit it and it squirts something that stings.'),
+    'tuatara': ('Windswept hills and stony shores', 'Bugs', 'Neutral, very slow', 'It has been around since the dinosaurs and will not start running now. It basks by day and hunts bugs at night, in no hurry.'),
     # --CUADERNO_EN--
 }
