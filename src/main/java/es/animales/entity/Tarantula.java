@@ -72,7 +72,7 @@ public class Tarantula extends AnimalBase {
 		a.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
 		if (this.level() instanceof ServerLevel sl) {
 			Vec3 d = a.position().subtract(this.position()).scale(0.5);
-			sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BROWN_WOOL.defaultBlockState()), this.getX() + d.x, this.getY() + 0.5, this.getZ() + d.z, 24, 0.4, 0.3, 0.4, 0.05);
+			sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COARSE_DIRT.defaultBlockState()), this.getX() + d.x, this.getY() + 0.5, this.getZ() + d.z, 24, 0.4, 0.3, 0.4, 0.05);
 		}
 	}
 
