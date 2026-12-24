@@ -57,7 +57,10 @@ public class EscarabajoPelotero extends AnimalBase {
 		return i == 2 ? (this.bola > 0 ? 1.0F : 0.0F) : i == 3 ? Math.min(1.0F, this.bola / (float) HECHA) : 0.0F;
 	}
 
-	private boolean enTierra() { return this.level().getBlockState(this.blockPosition().below()).is(BlockTags.DIRT) || this.level().getBlockState(this.blockPosition().below()).is(BlockTags.SAND); }
+	private boolean enTierra() {
+		BlockState b = this.level().getBlockState(this.blockPosition().below());
+		return b.is(Blocks.GRASS_BLOCK) || b.is(BlockTags.DIRT) || b.is(BlockTags.SAND);
+	}
 
 	@Override
 	protected void objetivosPropios() {

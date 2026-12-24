@@ -42,7 +42,7 @@ public class MariquitaTests {
 		}
 		Mariquita a = h.spawn(ModEntities.MARIQUITA, new BlockPos(1, 3, 1));
 		a.impaciente();
-		Corral.cerca(h, a, new BlockPos(1, 3, 1));
+		Corral.cerca(h, a, new BlockPos(1, 2, 1));
 		h.succeedWhen(() -> h.assertTrue(a.posado() || a.accion() == Mariquita.COMER_PULGONES, "sobre el trigo"));
 	}
 }
