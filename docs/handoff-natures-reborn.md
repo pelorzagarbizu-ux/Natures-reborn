@@ -312,7 +312,7 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Sin probar con un jugador de verdad: la estela del tiburón ballena, el mordisco de la morena desde su agujero, la curiosidad del pulpo dumbo y darle la vuelta al herradura.
 - Fallo cazado el 24-12-2026: en `Urraca.RobarGoal` (y el mismo patrón en `ZorroVolador`) el objetivo ponía a null su presa y el juego volvía a llamar a `tick()` antes de cerrarlo: cierre del servidor. Regla: si un `tick()` anula su campo, que empiece comprobando que no es null.
 
-## Grupo 4 de esas tandas: bichos y pequeños — hecho, en `cuevas`, SIN publicar en `main`
+## Grupo 4 de esas tandas: bichos y pequeños — hecho, publicado en `main` el 24-12-2026 (744c4b2f, 544 tests)
 - `tarantula` (E0 lanza pelos al que le pega: ceguera y debilidad; E1 muda cada 24000-48000 ticks: suelta hilo, se cura y crece un 8 %, hasta 3 veces), `luciernaga` (V2 encendida de noche o a oscuras; la pieza `glow` se ve según `AnimalRenderState.hora`, la hora del mundo, por eso van a la vez; `LuzLayer` con una textura `_luz_N` por color), `hormiga_cortahojas` (`CosechaGoal`: nido y planta compartidos, V2 con hoja, cada 12 viajes una seta), `escarabajo_pelotero` (`BolaGoal`: amasa E0, empuja del revés V2, V3 = tamaño de la bola, la entierra y crece hierba; se la pueden robar), `insecto_palo` (V1 camuflado: `canBeSeenAsEnemy` falso; E0 tieso), `polilla_luna` (`LuzGoal`: vueltas a bloques con luz >= 10), `mariquita` (posada en un cultivo lo hace crecer una fase; E0 se hace la muerta), `rana_dardo` (veneno al tocarla; flecha en la mano = flecha envenenada cada 1200 ticks), `salamandra_fuego` (V1 escondida si no llueve; E0 chorrito), `tuatara` (V1 al sol; caza bichos).
 - `QuietoGoal`: objetivo nuevo para quedarse quieto mientras se cumpla una condición. Movimientos: "grupo 22".
 - Ojo: en 26.3 `BlockTags.DIRT` no incluye `GRASS_BLOCK`; hay que mirar los dos.
@@ -320,3 +320,4 @@ guepardo, jaguar, lince, oso_polar, lobo_artico, reno, alce, rinoceronte, hipopo
 - Sin probar con un jugador de verdad: la fila larga de hormigas, el parpadeo de noche, la salamandra con lluvia, la flecha de la rana.
 - Con esto se acaban los 40 animales de las dos tandas.
 - Arreglado de paso: tejón, jabalí, kiwi, colibrí, facoquero, abubilla, castor, gaviota y babirusa no hozaban ni escarbaban sobre hierba (`Util.tierra`).
+- Tests que a veces fallan por azar: `jabaliNoAtacaSolo` (otro jabalí de una prueba vecina le avisa) y `CaracolGiganteTests.subePorLaPared`. Repetir la prueba basta; pendiente de estabilizarlos.
