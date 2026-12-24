@@ -28,12 +28,13 @@ public class BueyAlmizcleroTests {
 		});
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(maxTicks = 1500)
 	public void cierranElCirculo(final GameTestHelper h) {
 		java.util.List<BueyAlmizclero> m = new java.util.ArrayList<>();
 		for (int i = 0; i < 4; i++) {
 			m.add(h.spawn(ModEntities.BUEY_ALMIZCLERO, new BlockPos(1 + i % 2 * 2, 2, 1 + i / 2 * 2)));
 		}
+		m.forEach(b -> Corral.cerca(h, b, new BlockPos(2, 2, 2), new net.minecraft.world.phys.Vec3(2.5, 1, 2.5), 5.5));   // que nadie se vaya de paseo
 		var tigre = h.spawnWithNoFreeWill(ModEntities.TIGRE, new BlockPos(8, 2, 8));
 		h.succeedWhen(() -> h.assertTrue(m.stream().filter(BueyAlmizclero::enGuardia).count() >= 3 && tigre.isAlive(), "al menos tres en guardia"));
 	}

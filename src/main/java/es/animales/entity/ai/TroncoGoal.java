@@ -29,6 +29,7 @@ public class TroncoGoal extends Goal {
 	private final AnimalBase bicho;
 	private final int alto, unaDeCada, saltos;
 	private final @Nullable IntSupplier ganas;
+	private int alcance, vuelo = VUELO;   // alcance > 0: planea hasta troncos lejanos, perdiendo altura
 	private Fase fase = Fase.ANDAR;
 	private @Nullable Agarre sitio;
 	private Vec3 desde = Vec3.ZERO;
@@ -47,6 +48,12 @@ public class TroncoGoal extends Goal {
 		this.saltos = saltos;
 		this.ganas = ganas;
 		this.setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP, Flag.LOOK));
+	}
+
+	/** En vez de saltar, planea hasta troncos que estén a esa distancia o menos. */
+	public TroncoGoal planeando(final int bloques) {
+		this.alcance = bloques;
+		return this;
 	}
 
 	private boolean deNoche() { return this.ganas != null || !Util.esDeDia(this.bicho.level()); }
@@ -178,6 +185,7 @@ public class TroncoGoal extends Goal {
 						this.quedan--;
 						this.desde = this.bicho.position();
 						this.sitio = otro;
+						this.vuelo = this.alcance > 0 ? Math.max(VUELO, (int) (this.desde.distanceTo(this.punto(otro)) * 2.4)) : VUELO;
 						this.agarrar(false, true);
 						this.bicho.playSound(net.minecraft.sounds.SoundEvents.AZALEA_LEAVES_STEP, 0.4F, 1.4F);
 						this.pasar(Fase.SALTO);
@@ -187,9 +195,9 @@ public class TroncoGoal extends Goal {
 				}
 			}
 			case SALTO -> {
-				double k = Math.min(1.0, this.ticks / (double) VUELO);
+				double k = Math.min(1.0, this.ticks / (double) this.vuelo);
 				Vec3 v = p.subtract(this.desde);
-				this.poner(this.desde.add(v.scale(k)).add(0, Math.sin(Math.PI * k) * 0.8, 0));
+				this.poner(this.desde.add(v.scale(k)).add(0, Math.sin(Math.PI * k) * (this.alcance > 0 ? 0.3 : 0.8), 0));
 				float g = (float) (Math.atan2(v.z, v.x) * 180 / Math.PI) - 90F;
 				this.bicho.setYRot(g);
 				this.bicho.yBodyRot = g;
@@ -219,9 +227,26 @@ public class TroncoGoal extends Goal {
 		this.ticks = 0;
 	}
 
+	/** Un tronco lejano, igual de alto o más bajo, por la cara que da hacia aquí. */
+	private @Nullable Agarre lejos() {
+		BlockPos aqui = this.bicho.blockPosition();
+		var azar = this.bicho.getRandom();
+		for (int k = 0; k < 600; k++) {
+			BlockPos p = aqui.offset(azar.nextInt(2 * this.alcance + 1) - this.alcance, -azar.nextInt(4), azar.nextInt(2 * this.alcance + 1) - this.alcance);
+			if (this.bicho.level().getBlockState(p).is(BlockTags.LOGS)) {
+				Direction cara = Direction.getApproximateNearest(aqui.getX() - p.getX(), 0, aqui.getZ() - p.getZ());
+				Agarre a = new Agarre(p.relative(cara), cara.getOpposite());
+				if (cara.getAxis().isHorizontal() && this.sirve(a)) {
+					return a;
+				}
+			}
+		}
+		return null;
+	}
+
 	/** Otro tronco a tiro, con el aire libre por medio. */
 	private @Nullable Agarre otroTronco() {
-		Agarre a = this.buscar(this.bicho.blockPosition(), 5, 2, false);
+		Agarre a = this.alcance > 0 ? this.lejos() : this.buscar(this.bicho.blockPosition(), 5, 2, false);
 		if (a == null || a.hueco.distSqr(this.sitio.hueco) < 4 || a.hueco.relative(a.tronco).atY(0).equals(this.sitio.hueco.relative(this.sitio.tronco).atY(0))) {
 			return null;
 		}

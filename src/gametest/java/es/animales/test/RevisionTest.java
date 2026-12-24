@@ -162,7 +162,7 @@ public class RevisionTest implements FabricClientGameTest {
 			if (puesta[0] != k) {
 				break;
 			}
-			ctx.waitTicks(38);
+			ctx.waitTicks(id.equals("calao") && k == 3 ? 18 : 38);
 			ctx.takeScreenshot(id + "-a" + k);
 			server.runOnServer(s -> {
 				if (caja[0] instanceof AnimalBase a) {
@@ -234,7 +234,7 @@ public class RevisionTest implements FabricClientGameTest {
 	}
 
 	/** Los estados propios que no son acciones: volar, colgarse, enroscarse, alzarse... (sin IA hay que ponerlos a mano). */
-	private static final java.util.Set<String> NUEVOS = java.util.Set.of("buey_almizclero", "facoquero", "manul", "gineta", "orix", "tarsio", "lagarto_gorguera", "tortuga_caiman", "picozapato", "correcaminos", "cangrejo_ermitano", "tiburon_martillo", "mantis", "caracol_gigante", "chinchilla", "jerbo", "aye_aye", "fosa", "saiga", "binturong", "caballito_mar", "bogavante", "kudu", "dik_dik", "mono_narigudo", "titi_emperador", "marta", "liron", "tamandua", "musarana_elefante", "ciervo_almizclero");
+	private static final java.util.Set<String> NUEVOS = java.util.Set.of("buey_almizclero", "facoquero", "manul", "gineta", "orix", "tarsio", "lagarto_gorguera", "tortuga_caiman", "picozapato", "correcaminos", "cangrejo_ermitano", "tiburon_martillo", "mantis", "caracol_gigante", "chinchilla", "jerbo", "aye_aye", "fosa", "saiga", "binturong", "caballito_mar", "bogavante", "kudu", "dik_dik", "mono_narigudo", "titi_emperador", "marta", "liron", "tamandua", "musarana_elefante", "ciervo_almizclero", "emu", "kakapo", "basilisco", "gavial", "dragon_volador");
 	private static final java.util.Set<String> CON_V2 = java.util.Set.of("gineta", "tarsio", "fosa");
 
 	private static void estados(final ClientGameTestContext ctx, final TestServerContext server, final Mob[] caja, final String id) {
@@ -273,7 +273,7 @@ public class RevisionTest implements FabricClientGameTest {
 			ctx.waitTicks(40);
 			ctx.takeScreenshot(id + "-v1c");
 		}
-		if (id.equals("tarsio") || id.equals("pajaro_carpintero") || id.equals("fosa") || id.equals("caracol_gigante") || id.equals("mantis") || id.equals("binturong") || id.equals("lechuza") || id.equals("abubilla") || id.equals("mono_narigudo") || id.equals("titi_emperador") || id.equals("marta") || id.equals("tamandua") || id.equals("ardilla")) {
+		if (id.equals("tarsio") || id.equals("pajaro_carpintero") || id.equals("fosa") || id.equals("caracol_gigante") || id.equals("mantis") || id.equals("binturong") || id.equals("lechuza") || id.equals("abubilla") || id.equals("mono_narigudo") || id.equals("titi_emperador") || id.equals("marta") || id.equals("tamandua") || id.equals("ardilla") || id.equals("urraca") || id.equals("kakapo") || id.equals("garza_real") || id.equals("dragon_volador") || id.equals("gavial")) {
 			server.runOnServer(s -> {
 				caja[0].setNoGravity(false);
 				caja[0].setOnGround(true);

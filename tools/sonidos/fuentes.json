@@ -1776,5 +1776,75 @@
   "fuente": "https://www.inaturalist.org/observations/191979254",
   "lic": "CC0",
   "titulo": "Pteropus poliocephalus — sonido 850273"
+ },
+ "calao_n530240": {
+  "archivo": "calao_n530240.mp3",
+  "autor": "Tim",
+  "fuente": "https://www.inaturalist.org/observations/133442747",
+  "lic": "CC BY 4.0",
+  "titulo": "Bucerotidae — sonido 530240"
+ },
+ "calao_n530243": {
+  "archivo": "calao_n530243.mp3",
+  "autor": "Tim",
+  "fuente": "https://www.inaturalist.org/observations/133442751",
+  "lic": "CC BY 4.0",
+  "titulo": "Bucerotidae — sonido 530243"
+ },
+ "urraca_n1104781": {
+  "archivo": "urraca_n1104781.m4a",
+  "autor": "sin autor (CC0)",
+  "fuente": "https://www.inaturalist.org/observations/224426330",
+  "lic": "CC0",
+  "titulo": "Pica hudsonia — sonido 1104781"
+ },
+ "urraca_n350675": {
+  "archivo": "urraca_n350675.wav",
+  "autor": "Gavin Slater",
+  "fuente": "https://www.inaturalist.org/observations/105640364",
+  "lic": "CC BY 4.0",
+  "titulo": "Colaptes auratus — sonido 350675"
+ },
+ "kea_n1837108": {
+  "archivo": "kea_n1837108.m4a",
+  "autor": "Heidi Meudt",
+  "fuente": "https://www.inaturalist.org/observations/346914897",
+  "lic": "CC BY 4.0",
+  "titulo": "Nestor meridionalis — sonido 1837108"
+ },
+ "kea_n1242520": {
+  "archivo": "kea_n1242520.m4a",
+  "autor": "Peter Hancock",
+  "fuente": "https://www.inaturalist.org/observations/250070553",
+  "lic": "CC BY 4.0",
+  "titulo": "Nestor meridionalis septentrionalis — sonido 1242520"
+ },
+ "morphnus_n286510": {
+  "archivo": "morphnus_n286510.m4a",
+  "autor": "Sebastián de Jesús Herrera Buenfil",
+  "fuente": "https://www.inaturalist.org/observations/89724256",
+  "lic": "CC BY 4.0",
+  "titulo": "Spizaetus tyrannus — sonido 286510"
+ },
+ "morphnus_n511757": {
+  "archivo": "morphnus_n511757.mp3",
+  "autor": "Rodrigo Paiva Lazaro",
+  "fuente": "https://www.inaturalist.org/observations/128910788",
+  "lic": "CC BY 4.0",
+  "titulo": "Spizaetus tyrannus — sonido 511757"
+ },
+ "garza_n1182238": {
+  "archivo": "garza_n1182238.m4a",
+  "autor": "Zoltán Stekkelpak",
+  "fuente": "https://www.inaturalist.org/observations/237245986",
+  "lic": "CC0",
+  "titulo": "Ardea cinerea — sonido 1182238"
+ },
+ "garza_n362902": {
+  "archivo": "garza_n362902.wav",
+  "autor": "Yves Bas",
+  "fuente": "https://www.inaturalist.org/observations/107577792",
+  "lic": "CC BY 4.0",
+  "titulo": "Ardea cinerea — sonido 362902"
  }
 }

@@ -387,9 +387,9 @@ def main(solo=None):
     # nombre y descripción del mod en la lista de mods (Mod Menu)
     es['modmenu.nameTranslation.animales'] = "Nature's Reborn"
     en['modmenu.nameTranslation.animales'] = "Nature's Reborn"
-    es['modmenu.descriptionTranslation.animales'] = ('Añade 225 animales y peces reales, cada uno con su modelo, animaciones, sonidos y botín, '
+    es['modmenu.descriptionTranslation.animales'] = ('Añade 235 animales y peces reales, cada uno con su modelo, animaciones, sonidos y botín, '
                                                      'con domesticación, armaduras, herramientas y un aldeano naturalista.')
-    en['modmenu.descriptionTranslation.animales'] = ('Adds 225 real-life animals and fish, each with its own model, animations, sounds and drops, '
+    en['modmenu.descriptionTranslation.animales'] = ('Adds 235 real-life animals and fish, each with its own model, animations, sounds and drops, '
                                                      'plus taming, armor, tools and a Naturalist villager.')
     for t, (t_es, t_en) in ETIQUETAS.items():
         es['tag.item.animales.%s' % t] = t_es

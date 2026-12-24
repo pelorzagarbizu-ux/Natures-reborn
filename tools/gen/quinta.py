@@ -91,6 +91,16 @@ ANIMALES = {
     'liron': ('Lirón', 'Dormouse', 'a89078', '2a2020', []),
     'musarana_elefante': ('Musaraña elefante', 'Elephant Shrew', 'a8683a', 'e0a830', []),
     'zorro_volador': ('Zorro volador', 'Flying Fox', '4a342a', 'e09a3c', []),
+    'emu': ('Emú', 'Emu', '6a5846', '7a9cb0', [('minecraft:feather', 0, 3, 1)]),
+    'calao': ('Cálao', 'Hornbill', '1e1c22', 'f2b428', [('minecraft:feather', 0, 2, 1)]),
+    'urraca': ('Urraca', 'Magpie', '1a1a22', 'f8f8f4', [('minecraft:feather', 0, 1, 1)]),
+    'ave_paraiso': ('Ave del paraíso', 'Bird-of-paradise', '6e3a26', 'e8622a', [('minecraft:feather', 0, 2, 1)]),
+    'aguila_arpia': ('Águila arpía', 'Harpy Eagle', '4a4c56', 'f2f2ee', [('minecraft:feather', 1, 3, 1)]),
+    'kakapo': ('Kakapo', 'Kakapo', '7a9a3a', 'c4a868', [('minecraft:feather', 0, 2, 1)]),
+    'garza_real': ('Garza real', 'Grey Heron', '8a98a8', 'e8a838', [('minecraft:feather', 0, 2, 1)]),
+    'basilisco': ('Basilisco', 'Basilisk Lizard', '3aa04a', 'a0ecd8', []),
+    'gavial': ('Gavial', 'Gharial', '7a7a56', 'e0dcb8', [('minecraft:leather', 0, 2, 1)]),
+    'dragon_volador': ('Dragón volador', 'Flying Dragon Lizard', '8a7a62', 'e8842a', []),
     # --ANIMALES--
 }
 
@@ -193,6 +203,16 @@ CUADERNO = {
     'liron': ('Bosques', 'Bellotas, bayas y manzanas', 'Pacífico, domesticable', 'De día duerme hecho una bola y ronca. De noche corretea. Dómalo con bellotas o manzanas y viajará en tu hombro.'),
     'musarana_elefante': ('Sabanas y selvas abiertas', 'Grillos y gusanos', 'Pacífica, velocísima', 'La trompita no para de buscar. Limpia sus senderos y luego los recorre a toda velocidad. Si tamborilea, hay peligro.'),
     'zorro_volador': ('Selvas y manglares', 'Fruta', 'Pacífico, domesticable', 'Un murciélago enorme que solo come fruta. Duerme colgado de los árboles, envuelto en sus alas. A veces planta lo que se come.'),
+    'emu': ('Sabanas, llanuras y badlands', 'Trigo, semillas y grillos', 'Neutral, muy cotilla', 'Si te ve, te sigue a unos pasos para enterarse de todo. No te acerques demasiado enfadándolo: da unas patadas tremendas.'),
+    'calao': ('Selvas', 'Fruta', 'Pacífico', 'Un pico encima de otro pico. Dale fruta y verás el truco: la lanza al aire y la caza al vuelo.'),
+    'urraca': ('Llanuras, prados y bosques', 'Gusanos, grillos y bayas', 'Pacífica, ladrona', 'Se lleva lo que brilla del suelo, de uno en uno, y lo guarda siempre en el mismo escondite. Síguela y encontrarás el tesoro.'),
+    'ave_paraiso': ('Selvas', 'Bayas y grillos', 'Pacífica, bailarina', 'Cuando tiene público, se inclina, abre sus plumas de fuego y baila. Las demás se paran a mirar.'),
+    'aguila_arpia': ('Selvas', 'Monos y perezosos', 'Neutral, cazadora', 'Tiene garras de oso. Caza monos y perezosos en las copas. Si te acercas, se le pone el penacho de punta.'),
+    'kakapo': ('Taigas de árboles viejos y bosques oscuros', 'Bayas, manzanas y semillas', 'Pacífico, nocturno, domesticable', 'El loro más gordo del mundo. No vuela: cae en paracaídas. De noche se hincha y hace «bum» para llamar a los demás.'),
+    'garza_real': ('Ríos, pantanos y playas', 'Peces y ranas', 'Pacífica, muy paciente', 'Vuela a la orilla y se queda de piedra. Cuando pasa un pez, arponazo y para dentro.'),
+    'basilisco': ('Selvas y manglares', 'Grillos, gusanos y bayas luminosas', 'Pacífico, asustadizo', 'Si lo asustas, corre a dos patas tan deprisa que cruza el agua sin hundirse.'),
+    'gavial': ('Ríos, pantanos y manglares', 'Peces', 'Neutral, solo pesca', 'Un cocodrilo con morro de pinza. Pesca a tijeretazos y a ti ni te mira, salvo que le pegues.'),
+    'dragon_volador': ('Selvas', 'Grillos y gusanos', 'Pacífico, planeador', 'Trepa por los troncos, abre las costillas como alas y planea hasta otro árbol. Saca la papada para presumir.'),
     # --CUADERNO--
 }
 
@@ -286,5 +306,15 @@ CUADERNO_EN = {
     'liron': ('Forests', 'Acorns, berries and apples', 'Passive, tameable', 'It sleeps all day curled up, snoring. At night it scurries about. Tame it with acorns or apples and it rides on your shoulder.'),
     'musarana_elefante': ('Savannas and sparse jungles', 'Crickets and worms', 'Passive, blazing fast', 'Its little trunk never stops searching. It sweeps its trails clean and then races along them. Drumming feet mean danger.'),
     'zorro_volador': ('Jungles and mangroves', 'Fruit', 'Passive, tameable', 'A huge bat that eats nothing but fruit. It sleeps hanging from trees, wrapped in its wings. Sometimes it plants what it eats.'),
+    'emu': ('Savannas, plains and badlands', 'Wheat, seeds and crickets', 'Neutral, very nosy', 'If it sees you, it follows a few steps behind to find out what you are up to. Do not make it angry: its kicks are brutal.'),
+    'calao': ('Jungles', 'Fruit', 'Passive', 'A beak on top of another beak. Give it fruit and watch the trick: it tosses it up and catches it in mid-air.'),
+    'urraca': ('Plains, meadows and forests', 'Worms, crickets and berries', 'Passive, a thief', 'It picks up shiny things from the ground, one at a time, and always hides them in the same spot. Follow it to find the treasure.'),
+    'ave_paraiso': ('Jungles', 'Berries and crickets', 'Passive, a dancer', 'When it has an audience, it bows, fans out its fiery plumes and dances. The others stop to watch.'),
+    'aguila_arpia': ('Jungles', 'Monkeys and sloths', 'Neutral, hunter', 'Its talons are as big as bear claws. It hunts monkeys and sloths in the treetops. Get close and its crest stands on end.'),
+    'kakapo': ('Old growth taigas and dark forests', 'Berries, apples and seeds', 'Passive, nocturnal, tameable', 'The fattest parrot in the world. It cannot fly: it parachutes down. At night it puffs up and goes "boom" to call the others.'),
+    'garza_real': ('Rivers, swamps and beaches', 'Fish and frogs', 'Passive, very patient', 'It flies to the shore and turns to stone. When a fish swims by, one strike and down it goes.'),
+    'basilisco': ('Jungles and mangroves', 'Crickets, worms and glow berries', 'Passive, jumpy', 'Scare it and it runs on two legs so fast that it crosses water without sinking.'),
+    'gavial': ('Rivers, swamps and mangroves', 'Fish', 'Neutral, only fishes', 'A crocodile with a snout like tongs. It catches fish with sideways snaps and ignores you unless you hit it.'),
+    'dragon_volador': ('Jungles', 'Crickets and worms', 'Passive, a glider', 'It climbs trunks, spreads its ribs like wings and glides to another tree. It flicks out its dewlap to show off.'),
     # --CUADERNO_EN--
 }

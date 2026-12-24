@@ -535,6 +535,26 @@ public final class ModEntities {
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	public static final EntityType<es.animales.entity.ZorroVolador> ZORRO_VOLADOR = animal("zorro_volador", es.animales.entity.ZorroVolador::new, MobCategory.CREATURE, 0.7F, 0.85F, es.animales.entity.ZorroVolador::createAttributes,
 		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Emu> EMU = animal("emu", es.animales.entity.Emu::new, MobCategory.CREATURE, 0.9F, 1.9F, es.animales.entity.Emu::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Calao> CALAO = animal("calao", es.animales.entity.Calao::new, MobCategory.CREATURE, 0.55F, 0.85F, es.animales.entity.Calao::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Urraca> URRACA = animal("urraca", es.animales.entity.Urraca::new, MobCategory.CREATURE, 0.45F, 0.6F, es.animales.entity.Urraca::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.AveParaiso> AVE_PARAISO = animal("ave_paraiso", es.animales.entity.AveParaiso::new, MobCategory.CREATURE, 0.45F, 0.65F, es.animales.entity.AveParaiso::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.AguilaArpia> AGUILA_ARPIA = animal("aguila_arpia", es.animales.entity.AguilaArpia::new, MobCategory.CREATURE, 0.8F, 1.15F, es.animales.entity.AguilaArpia::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Kakapo> KAKAPO = animal("kakapo", es.animales.entity.Kakapo::new, MobCategory.CREATURE, 0.55F, 0.7F, es.animales.entity.Kakapo::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.GarzaReal> GARZA_REAL = animal("garza_real", es.animales.entity.GarzaReal::new, MobCategory.CREATURE, 0.6F, 1.6F, es.animales.entity.GarzaReal::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Animal::checkAnimalSpawnRules);
+	public static final EntityType<es.animales.entity.Basilisco> BASILISCO = animal("basilisco", es.animales.entity.Basilisco::new, MobCategory.CREATURE, 0.5F, 0.5F, es.animales.entity.Basilisco::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.Gavial> GAVIAL = animal("gavial", es.animales.entity.Gavial::new, MobCategory.CREATURE, 1.4F, 0.6F, es.animales.entity.Gavial::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
+	public static final EntityType<es.animales.entity.DragonVolador> DRAGON_VOLADOR = animal("dragon_volador", es.animales.entity.DragonVolador::new, MobCategory.CREATURE, 0.35F, 0.3F, es.animales.entity.DragonVolador::createAttributes,
+		SpawnPlacementTypes.ON_GROUND, Mob::checkMobSpawnRules);
 	private ModEntities() {}
 
 	/** Animales de agua: en el agua y un poco por debajo de la superficie. */
@@ -573,6 +593,16 @@ public final class ModEntities {
 	}
 
 	public static void init() {
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), DRAGON_VOLADOR, 6, 1, 3);
+		aparece(BiomeSelectors.includeByKey(Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP), GAVIAL, 4, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.MANGROVE_SWAMP), BASILISCO, 6, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.BEACH), GARZA_REAL, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.DARK_FOREST), KAKAPO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), AGUILA_ARPIA, 3, 1, 1);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE), AVE_PARAISO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.MEADOW), URRACA, 6, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE), CALAO, 5, 1, 2);
+		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.PLAINS, Biomes.BADLANDS), EMU, 5, 2, 3);
 		aparece(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP), ZORRO_VOLADOR, 5, 2, 4);
 		aparece(BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.WOODED_BADLANDS), MUSARANA_ELEFANTE, 6, 1, 2);
 		aparece(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST), LIRON, 5, 1, 2);

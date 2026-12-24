@@ -236,6 +236,16 @@ public final class CuadernoDatos {
 		ORDEN.add("liron");
 		ORDEN.add("musarana_elefante");
 		ORDEN.add("zorro_volador");
+		ORDEN.add("emu");
+		ORDEN.add("calao");
+		ORDEN.add("urraca");
+		ORDEN.add("ave_paraiso");
+		ORDEN.add("aguila_arpia");
+		ORDEN.add("kakapo");
+		ORDEN.add("garza_real");
+		ORDEN.add("basilisco");
+		ORDEN.add("gavial");
+		ORDEN.add("dragon_volador");
 		TOTAL = ORDEN.size();
 	}
 }

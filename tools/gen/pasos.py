@@ -7,6 +7,16 @@ from math import sin, cos, pi
 
 # largo de pata en pixeles del juego, amplitud al andar, apoyo, rodilla, bote, balanceo, cabeceo, cola, amplitud al correr, ambladura
 PASO = {
+    'dragon_volador': (2.5, 0.48, 0.62, 0.5, 0.18, 0.05, 0.02, 0.06, 0.85, 0),
+    'gavial': (3, 0.42, 0.67, 0.4, 0.16, 0.05, 0.02, 0.05, 0.55, 0),
+    'basilisco': (4.25, 0.48, 0.62, 0.55, 0.22, 0.05, 0.02, 0.06, 0.95, 0),
+    'garza_real': (10.5, 0.4, 0.65, 0.95, 0.3, 0.04, 0.09, 0.05, 0.65, 0),
+    'kakapo': (3.5, 0.48, 0.6, 0.6, 0.3, 0.16, 0.07, 0.1, 0.8, 0),
+    'aguila_arpia': (4.5, 0.42, 0.62, 0.6, 0.3, 0.12, 0.06, 0.08, 0.7, 0),
+    'ave_paraiso': (3.5, 0.44, 0.6, 0.6, 0.35, 0.08, 0.08, 0.06, 0.7, 0),
+    'urraca': (3.5, 0.46, 0.6, 0.6, 0.35, 0.07, 0.1, 0.08, 0.75, 0),
+    'calao': (3.5, 0.42, 0.62, 0.6, 0.3, 0.1, 0.06, 0.06, 0.65, 0),
+    'emu': (12, 0.46, 0.6, 0.95, 0.4, 0.04, 0.09, 0.06, 0.95, 0),
     'zorro_volador': (2.2, 0.4, 0.62, 0.4, 0.25, 0.16, 0.05, 0.08, 0.6, 0),
     'musarana_elefante': (5, 0.5, 0.56, 0.8, 0.35, 0.025, 0.06, 0.14, 0.95, 0),
     'liron': (2.75, 0.54, 0.57, 0.65, 0.35, 0.04, 0.05, 0.12, 0.85, 0),
@@ -145,7 +155,7 @@ PASO = {
     'liebre_artica': (6.5, 0.46, 0.54, 0.8, 0.55, 0.02, 0.05, 0, 0.98, 0),
     'ardilla': (3.5, 0.54, 0.55, 0.72, 0.4, 0.03, 0.05, 0.12, 0.92, 0),
     'numbat': (5, 0.5, 0.59, 0.7, 0.28, 0.05, 0.05, 0.14, 0.78, 0)}
-LARGA = ('zorro_volador', 'musarana_elefante', 'liron', 'marta', 'tamandua', 'titi_emperador', 'mono_narigudo', 'quetzal', 'grulla_coronada', 'abubilla', 'lechuza', 'binturong', 'fosa', 'aye_aye', 'jerbo', 'chinchilla', 'quokka', 'elefante_marino', 'cuervo', 'gaviota', 'pajaro_carpintero', 'correcaminos', 'secretario', 'picozapato', 'tortuga_caiman', 'dragon_barbudo', 'lagarto_gorguera', 'tarsio', 'gineta', 'manul', 'gloton', 'erizo', 'murcielago_herradura', 'murcielago_vampiro', 'murcielago_pescador', 'murcielago_orejudo', 'guacharo', 'salangana', 'martin_pescador', 'colibri', 'frailecillo', 'buho', 'tucan', 'condor', 'aguila', 'pelicano', 'ciguena', 'cisne', 'pinguino_macaroni', 'pinguino', 'pavo_real', 'casuario', 'kiwi', 'avestruz', 'flamenco', 'morsa', 'leon_marino', 'foca', 'musarana_cueva', 'olm', 'salamandra_cueva', 'salamandra_china', 'geco_cueva', 'geco_tokay', 'geco_leopardo', 'chuckwalla', 'monstruo_gila', 'varano_roca', 'iguana_marina', 'camaleon', 'cocodrilo', 'komodo', 'topo_nariz_estrellada', 'rata_topo_desnuda', 'rata_monte', 'cerdo_hormiguero', 'ornitorrinco', 'puercoespin', 'pangolin', 'oso_hormiguero', 'leon', 'panda_rojo', 'guepardo', 'jaguar', 'lince', 'hipopotamo', 'mapache', 'leopardo', 'castor', 'nutria', 'tejon', 'mofeta', 'suricata', 'mandril', 'lemur', 'caracal', 'serval', 'fenec', 'coati', 'huron', 'tejon_miel', 'demonio_tasmania', 'marmota', 'liebre_artica', 'ardilla', 'numbat', 'wombat')
+LARGA = ('dragon_volador', 'gavial', 'basilisco', 'garza_real', 'kakapo', 'aguila_arpia', 'ave_paraiso', 'urraca', 'calao', 'emu', 'zorro_volador', 'musarana_elefante', 'liron', 'marta', 'tamandua', 'titi_emperador', 'mono_narigudo', 'quetzal', 'grulla_coronada', 'abubilla', 'lechuza', 'binturong', 'fosa', 'aye_aye', 'jerbo', 'chinchilla', 'quokka', 'elefante_marino', 'cuervo', 'gaviota', 'pajaro_carpintero', 'correcaminos', 'secretario', 'picozapato', 'tortuga_caiman', 'dragon_barbudo', 'lagarto_gorguera', 'tarsio', 'gineta', 'manul', 'gloton', 'erizo', 'murcielago_herradura', 'murcielago_vampiro', 'murcielago_pescador', 'murcielago_orejudo', 'guacharo', 'salangana', 'martin_pescador', 'colibri', 'frailecillo', 'buho', 'tucan', 'condor', 'aguila', 'pelicano', 'ciguena', 'cisne', 'pinguino_macaroni', 'pinguino', 'pavo_real', 'casuario', 'kiwi', 'avestruz', 'flamenco', 'morsa', 'leon_marino', 'foca', 'musarana_cueva', 'olm', 'salamandra_cueva', 'salamandra_china', 'geco_cueva', 'geco_tokay', 'geco_leopardo', 'chuckwalla', 'monstruo_gila', 'varano_roca', 'iguana_marina', 'camaleon', 'cocodrilo', 'komodo', 'topo_nariz_estrellada', 'rata_topo_desnuda', 'rata_monte', 'cerdo_hormiguero', 'ornitorrinco', 'puercoespin', 'pangolin', 'oso_hormiguero', 'leon', 'panda_rojo', 'guepardo', 'jaguar', 'lince', 'hipopotamo', 'mapache', 'leopardo', 'castor', 'nutria', 'tejon', 'mofeta', 'suricata', 'mandril', 'lemur', 'caracal', 'serval', 'fenec', 'coati', 'huron', 'tejon_miel', 'demonio_tasmania', 'marmota', 'liebre_artica', 'ardilla', 'numbat', 'wombat')
 ORDEN = ('left_hind_leg', 'left_front_leg', 'right_hind_leg', 'right_front_leg')
 ANDAR, AMBLAR, GALOPE = (0, .25, .5, .75), (0, .10, .5, .60), (0, .45, .12, .57)
 
