@@ -28,7 +28,7 @@ public class RevisionTest implements FabricClientGameTest {
 		}
 		String solo = System.getenv("REVISION_SOLO");
 		if ("1".equals(System.getenv("REVISION_AVES"))) {
-			solo = "cabra_montes,colibri,condor,guacharo,martin_pescador,murcielago_herradura,murcielago_orejudo,murcielago_pescador,murcielago_vampiro,orangutan,salangana,tucan,aguila,buho";
+			solo = "luciernaga,escarabajo_pelotero,mariquita,jabali";
 		}
 		if ("1".equals(System.getenv("REVISION_NADO"))) {   // solo los que nadan sin ser acuáticos, metidos en un estanque
 			solo = String.join(",", NADADORES);
