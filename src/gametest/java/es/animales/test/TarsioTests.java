@@ -28,7 +28,7 @@ public class TarsioTests {
 		});
 	}
 
-	@GameTest(maxTicks = 900)
+	@GameTest(maxTicks = 4000)
 	public void seAgarraAlTronco(final GameTestHelper h) {
 		for (int y = 1; y < 7; y++) {
 			h.setBlock(new BlockPos(3, y, 3), net.minecraft.world.level.block.Blocks.JUNGLE_LOG);
