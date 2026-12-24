@@ -7,7 +7,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -43,7 +42,7 @@ public class Jabali extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_HOZAR, 50, 300,
-			m -> m.level().getBlockState(m.blockPosition().below()).is(BlockTags.DIRT), Jabali::hozar));
+			m -> Util.tierra(m.level().getBlockState(m.blockPosition().below())), Jabali::hozar));
 	}
 
 	private static void hozar(final AnimalBase m) {

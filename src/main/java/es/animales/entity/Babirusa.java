@@ -3,7 +3,6 @@ package es.animales.entity;
 import java.util.EnumSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -112,7 +111,7 @@ public class Babirusa extends AnimalBase {
 		if (accion == HUSMEAR && pasados == 60) {
 			this.animacionEspecial(ESP_HOZAR);
 			this.playSound(SoundEvents.ROOTED_DIRT_BREAK, 0.5F, 0.8F);
-			if (this.random.nextInt(6) == 0 && level.getBlockState(this.blockPosition().below()).is(BlockTags.DIRT)) {
+			if (this.random.nextInt(6) == 0 && Util.tierra(level.getBlockState(this.blockPosition().below()))) {
 				this.spawnAtLocation(level, new ItemStack(this.random.nextInt(3) == 0 ? Items.BROWN_MUSHROOM : Items.HANGING_ROOTS));
 			}
 		}

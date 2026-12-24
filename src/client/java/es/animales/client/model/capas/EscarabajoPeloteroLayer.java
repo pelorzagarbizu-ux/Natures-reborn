@@ -18,11 +18,11 @@ public final class EscarabajoPeloteroLayer {
 		PartDefinition p1 = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 26).addBox(-2.5F, -1.4F, -0.9F, 5.0F, 3.0F, 5.0F)
 				.texOffs(0, 34).addBox(-2.75F, -2.1F, -3.75F, 5.5F, 3.5F, 3.0F)
-				.texOffs(48, 41).addBox(-2.0F, -2.6F, -3.25F, 4.0F, 1.0F, 2.0F)
+				.texOffs(46, 41).addBox(-2.0F, -2.6F, -3.25F, 4.0F, 1.0F, 2.0F)
 				.texOffs(17, 34).addBox(-2.25F, 1.0F, -3.4F, 4.5F, 0.5F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 20.75F, 0.0F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p2 = p1.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(38, 41).addBox(-1.5F, -1.1F, -1.75F, 3.0F, 2.0F, 2.0F)
+				.texOffs(36, 41).addBox(-1.5F, -1.1F, -1.75F, 3.0F, 2.0F, 2.0F)
 				.texOffs(0, 45).addBox(-1.8F, 0.2F, -2.75F, 3.5F, 0.5F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 0.5F, -3.6F, 0.1745F, 0.0F, 0.0F));
 		PartDefinition p3 = p2.addOrReplaceChild("right_antenna", CubeListBuilder.create()
@@ -42,11 +42,11 @@ public final class EscarabajoPeloteroLayer {
 				.texOffs(47, 34).addBox(0.15F, -0.75F, 0.5F, 2.0F, 1.0F, 3.5F),
 			PartPose.offsetAndRotation(0.1F, -2.2F, -0.8F, 0.0F, 0.0F, 0.0F));
 		PartDefinition p7 = p1.addOrReplaceChild("right_wing", CubeListBuilder.create()
-				.texOffs(0, 41).addBox(-5.5F, -0.1F, -1.7F, 5.5F, 0.0F, 4.0F),
-			PartPose.offsetAndRotation(-0.6F, -1.6F, 0.2F, 0.0F, 1.4312F, 0.0F));
+				.texOffs(0, 41).addBox(-4.9F, -0.1F, -1.7F, 5.0F, 0.0F, 4.0F),
+			PartPose.offsetAndRotation(-0.6F, -1.6F, -1.1F, 0.0F, 1.4661F, 0.0F));
 		PartDefinition p8 = p1.addOrReplaceChild("left_wing", CubeListBuilder.create()
-				.texOffs(19, 41).addBox(0.0F, -0.1F, -1.7F, 5.5F, 0.0F, 4.0F),
-			PartPose.offsetAndRotation(0.6F, -1.6F, 0.2F, 0.0F, -1.4312F, 0.0F));
+				.texOffs(18, 41).addBox(0.0F, -0.1F, -1.7F, 5.0F, 0.0F, 4.0F),
+			PartPose.offsetAndRotation(0.6F, -1.6F, -1.1F, 0.0F, -1.4661F, 0.0F));
 		PartDefinition p9 = p1.addOrReplaceChild("leg_r0", CubeListBuilder.create(),
 			PartPose.offsetAndRotation(-2.2F, 0.6F, -2.2F, 0.0F, -0.6632F, 0.0F));
 		PartDefinition p10 = p9.addOrReplaceChild("fem_r0", CubeListBuilder.create()

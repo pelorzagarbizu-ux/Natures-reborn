@@ -6,7 +6,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -40,7 +39,7 @@ public class Tejon extends AnimalBase {
 	@Override
 	protected void objetivosPropios() {
 		this.goalSelector.addGoal(6, new AccionQuietaGoal(this, ESP_ESCARBAR, 50, 300,
-			m -> m.level().getBlockState(m.blockPosition().below()).is(BlockTags.DIRT), m -> {
+			m -> Util.tierra(m.level().getBlockState(m.blockPosition().below())), m -> {
 				if (m.level() instanceof ServerLevel sl && m.tickCount % 4 == 0) {
 					BlockPos b = m.blockPosition().below();
 					double a = Math.toRadians(m.getYRot());

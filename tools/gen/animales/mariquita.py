@@ -35,6 +35,6 @@ def modelo():
     ant = lambda l, s: P(l + '_antenna', (s * .8, -.9, -.8), (-48, -s * 36, 0), cajas=[BC(0, -.15, -1.4, .3, .3, 1.5, N), BC(0, -.3, -1.9, .6, .6, .6, N)])
     cab = P('head', (0, .3, -3.6), cajas=[BC(0, -1, -1.4, 3, 2, 1.75, rostro)], hijos=[ant('right', -1), ant('left', 1)])
     eli = [P(l + '_elytron', (s * .02, -2.5, -2), cajas=[BC(s * 1.75, .1, 0, 3.5, 2.9, 6, EL), BC(s * 1.45, -.7, .7, 2.9, .9, 4.5, EL), BC(s * .95, -1.25, 1.5, 1.9, .7, 2.75, EL), BC(s * 1.4, .6, 5.75, 2.75, 2.2, .7, EL)]) for l, s in (('right', -1), ('left', 1))]
-    al = [ala(l + '_wing', s, .6, -1.7, -.6, (0, -82, 0), 6.4, -1.8, 4, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 3.2, .2, 3.2, 1.9, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
+    al = [ala(l + '_wing', s, .6, -1.7, -.8, (0, -84, 0), 5.2, -1.8, 4, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 2.6, .2, 2.6, 1.9, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
     cuerpo = P('body', (0, 21.5, 0), cajas=[BC(0, -1.6, -1.9, 5.9, 2.4, 5.75, capa(c['vientre'], .03, tipo='liso')), BC(0, -2, -3.75, 4.75, 2.6, 2.1, capa(nuca, .03, tipo='liso'))], hijos=[cab] + eli + al + patas_art(3, 2.4, .4, -1.9, 1.7, [-32, 4, 36], [1.5, 1.6, 1.7], 18, 68, (.6, .45), N, None, 21.5))
     return P('root', hijos=[cuerpo])

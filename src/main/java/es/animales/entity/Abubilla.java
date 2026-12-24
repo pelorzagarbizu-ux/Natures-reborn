@@ -3,7 +3,6 @@ package es.animales.entity;
 import es.animales.ModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -63,7 +62,7 @@ public class Abubilla extends AnimalBase {
 		if (accion == CANTAR && pasados == 6) {
 			this.llamar("grito", 0.9F);
 		}
-		if (accion == SONDEAR && pasados == 60 && level.getBlockState(this.blockPosition().below()).is(BlockTags.DIRT)) {
+		if (accion == SONDEAR && pasados == 60 && Util.tierra(level.getBlockState(this.blockPosition().below()))) {
 			this.playSound(SoundEvents.ROOTED_DIRT_BREAK, 0.3F, 1.6F);
 			if (this.random.nextInt(4) == 0) {
 				this.spawnAtLocation(level, new ItemStack(ModItems.GUSANO));   // se le cae

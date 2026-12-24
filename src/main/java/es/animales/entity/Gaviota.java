@@ -7,7 +7,6 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -162,7 +161,7 @@ public class Gaviota extends AnimalBase {
 		if (accion == CARCAJADA && pasados == 28) {
 			this.llamar("grito", 0.9F);
 		}
-		if (accion == BAILE_DE_LA_LLUVIA && pasados == 90 && this.random.nextInt(6) == 0 && level.getBlockState(this.blockPosition().below()).is(BlockTags.DIRT)) {
+		if (accion == BAILE_DE_LA_LLUVIA && pasados == 90 && this.random.nextInt(6) == 0 && Util.tierra(level.getBlockState(this.blockPosition().below()))) {
 			this.spawnAtLocation(level, new ItemStack(ModItems.GUSANO));   // funciona de verdad
 		}
 	}

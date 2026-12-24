@@ -26,7 +26,7 @@ def modelo():
     ant = lambda l, s: P(l + '_antenna', (s * .7, -.9, -1), (-40, -s * 32, 0), cajas=[BC(0, -.15, -2.6, .35, .35, 2.7, N)])
     cab = P('head', (0, .1, -3), cajas=[BC(0, -.9, -1.5, 3, 1.9, 1.75, rostro)], hijos=[ant('right', -1), ant('left', 1)])
     eli = [P(l + '_elytron', (s * .1, -1.35, -1), cajas=[BC(s * .95, -.35, 0, 1.9, 1, 5.75, EL)]) for l, s in (('right', -1), ('left', 1))]
-    al = [ala(l + '_wing', s, .4, -1, -.4, (0, -82, 0), 6, -1.6, 3.6, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 3, .2, 3, 1.7, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
+    al = [ala(l + '_wing', s, .4, -1, -.6, (0, -84, 0), 5.1, -1.4, 3.2, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 2.55, .2, 2.55, 1.5, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
     rabo = P('tail', (0, .1, 1.4), (4, 0, 0), cajas=[BC(0, -.9, 0, 2.75, 1.75, 2, N), BC(0, -.75, 1.75, 2.4, 1.6, 2.25, F)], hijos=[P('glow', (0, 0, 2), cajas=[BC(0, -1, -.3, 2.95, 2.1, 2.6, luz)])])
     cuerpo = P('body', (0, 21.75, 0), cajas=[BC(0, -1.1, -1.5, 3, 2, 3.25, N), BC(0, -1.6, -3.4, 3.4, .9, 2.5, Es)], hijos=[cab, rabo] + eli + al + patas_art(3, 1.2, .5, -1.1, .95, [-34, 4, 36], [1.5, 1.6, 1.8], 28, 68, (.45, .35), N, None, 21.75))
     return P('root', hijos=[cuerpo])

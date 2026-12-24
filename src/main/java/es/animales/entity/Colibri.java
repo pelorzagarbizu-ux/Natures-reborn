@@ -136,7 +136,7 @@ public class Colibri extends AnimalBase {
 				level.sendParticles(ParticleTypes.HAPPY_VILLAGER, ante.x, ante.y, ante.z, 3, 0.3, 0.2, 0.3, 0);
 				if (this.random.nextInt(5) == 0) {   // poliniza: brota otra flor igual cerca
 					BlockPos n = this.flor.offset(this.random.nextInt(5) - 2, 0, this.random.nextInt(5) - 2);
-					if (level.getBlockState(n).isAir() && level.getBlockState(n.below()).is(BlockTags.DIRT)) {
+					if (level.getBlockState(n).isAir() && Util.tierra(level.getBlockState(n.below()))) {
 						level.setBlockAndUpdate(n, f);
 					}
 				}

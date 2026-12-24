@@ -30,7 +30,7 @@ def modelo():
     cab = P('head', (0, .5, -3.6), (10, 0, 0), cajas=[BC(0, -1.1, -1.75, 3, 1.9, 2, rostro), BC(0, .2, -2.75, 3.6, .4, 1.75, pala)], hijos=[ant('right', -1), ant('left', 1)])
     torax = [BC(0, -2.1, -3.75, 5.5, 3.6, 3, N), BC(0, -2.6, -3.25, 4, .75, 2.25, N), BC(0, 1, -3.4, 4.5, .7, 5, H)]
     eli = [P(l + '_elytron', (s * .1, -2.2, -.8), cajas=[BC(s * 1.5, -.2, 0, 2.9, 2.9, 4.75, EL), BC(s * 1.25, -.75, .5, 2.2, .75, 3.4, EL)]) for l, s in (('right', -1), ('left', 1))]
-    al = [ala(l + '_wing', s, .6, -1.6, .2, (0, -82, 0), 5.5, -1.7, 3.8, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 2.75, .2, 2.75, 1.8, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
+    al = [ala(l + '_wing', s, .6, -1.6, -1.1, (0, -84, 0), 4.9, -1.7, 3.8, (lambda s: lambda q: (lambda o: (mez(c['ala'], c['vena'], (np.abs((o[1] * 3 + 30) % 1 - .5) < .12) * .8), o[0] < 1))(ovalo(q, s, 2.45, .2, 2.45, 1.8, 0)))(s)) for l, s in (('right', -1), ('left', 1))]
     r = 4.0; M_ = capa(mundo, .05, tipo='cuero'); bola = P('ball', (0, 24 - r, -7.5), cajas=[BC(0, -r + .75, -r + .75, 2 * r - 1.5, 2 * r - 1.5, 2 * r - 1.5, M_), BC(0, -r, -r + 1.6, 2 * r - 3.2, 2 * r, 2 * r - 3.2, M_), BC(0, -r + 1.6, -r, 2 * r - 3.2, 2 * r - 3.2, 2 * r, M_), BC(0, -r + 1.6, -r + 1.6, 2 * r, 2 * r - 3.2, 2 * r - 3.2, M_)])
     cuerpo = P('body', (0, 20.75, 0), cajas=[BC(0, -1.4, -.9, 5, 2.75, 5, N)] + torax, hijos=[cab] + eli + al + patas_art(3, 2.2, .6, -2.2, 1.9, [-38, 6, 44], [2.3, 2.4, 2.9], 28, 68, (1.0, .7), Z, None, 20.75))
     return P('root', hijos=[cuerpo, bola])

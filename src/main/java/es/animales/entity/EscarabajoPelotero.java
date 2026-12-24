@@ -59,7 +59,7 @@ public class EscarabajoPelotero extends AnimalBase {
 
 	private boolean enTierra() {
 		BlockState b = this.level().getBlockState(this.blockPosition().below());
-		return b.is(Blocks.GRASS_BLOCK) || b.is(BlockTags.DIRT) || b.is(BlockTags.SAND);
+		return Util.tierra(b) || b.is(BlockTags.SAND);
 	}
 
 	@Override
