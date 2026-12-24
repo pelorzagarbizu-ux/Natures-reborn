@@ -248,6 +248,16 @@ ANIMALES = {
     'cangrejo_herradura': ('CangrejoHerraduraLayer', {'variantes': 4}),
     'pulpo_dumbo': ('PulpoDumboLayer', {'variantes': 4}),
     'estrella_mar': ('EstrellaMarLayer', {'variantes': 4}),
+    'tarantula': ('TarantulaLayer', {'variantes': 4}),
+    'luciernaga': ('LuciernagaLayer', {'variantes': 4}),
+    'hormiga_cortahojas': ('HormigaCortahojasLayer', {'variantes': 4}),
+    'escarabajo_pelotero': ('EscarabajoPeloteroLayer', {'variantes': 4}),
+    'insecto_palo': ('InsectoPaloLayer', {'variantes': 4}),
+    'polilla_luna': ('PolillaLunaLayer', {'variantes': 4}),
+    'mariquita': ('MariquitaLayer', {'variantes': 4}),
+    'rana_dardo': ('RanaDardoLayer', {'variantes': 4}),
+    'salamandra_fuego': ('SalamandraFuegoLayer', {'variantes': 4}),
+    'tuatara': ('TuataraLayer', {'variantes': 4}),
     'chuckwalla': ('ChuckwallaLayer', {'variantes': 4}),
     'geco_cueva': ('GecoCuevaLayer', {'variantes': 4}),
     'geco_tokay': ('GecoTokayLayer', {'variantes': 4}),
@@ -291,11 +301,14 @@ def main():
             textura(raiz, tam, hash(i) % 1000 + k).save(os.path.join(
                 RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_%d.png' % (i, i, k)))
             mod.SEMILLA[0] = 0
-        if hasattr(mod, 'PIEZAS_LUZ'):       # lo que brilla en la oscuridad, en una textura aparte
-            raiz = _forma(i, mod)
-            repartir(raiz)
+        if hasattr(mod, 'PIEZAS_LUZ'):       # lo que brilla en la oscuridad, en texturas aparte (una por color)
             import escultor
-            escultor.textura(raiz, tam, solo=mod.PIEZAS_LUZ).save(os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_luz.png' % (i, i)))
+            for k in range(4):
+                mod.SEMILLA[0] = k * 13
+                raiz = _forma(i, mod)
+                repartir(raiz)
+                escultor.textura(raiz, tam, solo=mod.PIEZAS_LUZ).save(os.path.join(RAIZ, 'src/main/resources/assets/animales/textures/entity/%s/%s_luz_%d.png' % (i, i, k)))
+            mod.SEMILLA[0] = 0
         if hasattr(mod, 'restaurar'):
             mod.restaurar()
         if op.get('hembra'):

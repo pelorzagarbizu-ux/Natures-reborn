@@ -18,6 +18,8 @@ public class AnimalRenderState extends LivingEntityRenderState {
 	public boolean sentado;
 	public boolean subido;
 	public boolean macho;
+	/** La hora del mundo en ticks, igual para todos: las luciérnagas se guían por ella. */
+	public float hora;
 	public int brazo;   // el que le falta a la estrella de mar (1 a 5)
 	/** Número propio de cada animal, para que no hagan todos lo mismo a la vez. */
 	public int semilla;

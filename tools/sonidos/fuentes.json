@@ -1867,5 +1867,33 @@
   "fuente": "https://www.inaturalist.org/observations/291620511",
   "lic": "CC BY 4.0",
   "titulo": "Enhydra lutris nereis — sonido 1535837"
+ },
+ "oophaga_n1430974": {
+  "archivo": "oophaga_n1430974.m4a",
+  "autor": "Brian Gratwicke",
+  "fuente": "https://www.inaturalist.org/observations/277325196",
+  "lic": "CC BY 4.0",
+  "titulo": "Oophaga vicentei — sonido 1430974"
+ },
+ "oophaga_n621406": {
+  "archivo": "oophaga_n621406.wav",
+  "autor": "sin autor (CC0)",
+  "fuente": "https://www.inaturalist.org/observations/151997314",
+  "lic": "CC0",
+  "titulo": "Oophaga pumilio — sonido 621406"
+ },
+ "oophaga_n2064234": {
+  "archivo": "oophaga_n2064234.m4a",
+  "autor": "Noland Martin",
+  "fuente": "https://www.inaturalist.org/observations/379759168",
+  "lic": "CC BY 4.0",
+  "titulo": "Oophaga pumilio — sonido 2064234"
+ },
+ "geotrupes_n1188890": {
+  "archivo": "geotrupes_n1188890.m4a",
+  "autor": "Sofia Zvolanek",
+  "fuente": "https://www.inaturalist.org/observations/190773514",
+  "lic": "CC BY 4.0",
+  "titulo": "Scarabaeoidea — sonido 1188890"
  }
 }
